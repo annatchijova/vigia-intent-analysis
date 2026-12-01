@@ -11261,3 +11261,75 @@ coupled decision cannot drift back silently) and
 `tests/test_b224_self_correction_docs_are_honest.py` (13 tests: the risk
 inverted from overclaiming to stale under-claiming, and both directions are
 now guarded). Full suite: 2138 passed, 0 failed.
+
+---
+
+## B-254 — L-019b cited two bundles as "canonical EBS v1" that fail the verifier [RESOLVED — documentation fix, Claude 2026-11-30]
+
+| Field | Value |
+|-------|-------|
+| **Status** | RESOLVED |
+| **Severity** | P3 — documentation error, zero impact on code or verdicts |
+| **File** | `KNOWN_LIMITATIONS.md` (L-019b) |
+| **Detected in** | Session 2026-11-30, cross-checking the `fracture-frontend` reconnaissance against this repo |
+
+### Description
+
+L-019b cited `AV-001_bundle.json` and `ADMIN-001_bundle.json`
+(`results/srl2018/`) as canonical EBS v1 examples, "with the full structured
+schema". Running `forensics/verify_ebs_v1.py` directly on both:
+`FAIL` / `L1_STRUCTURE`, 0/1 checks, missing all eight level-1 fields
+(`bundle_version`, `evidence_graph`, `decision_trace`, `policy_spec`,
+`actions`, `system_state`, `integrity`, `timestamp`). They are agent-runtime
+(Mode 1) bundles, not EBS v1 — the citation was simply wrong, not a schema
+edge case.
+
+### Fix applied
+
+Replaced the citations with three bundles that actually pass the verifier
+(Level 2, confirmed by direct execution in `fracture`, this repo's sibling):
+`results/real/VIGIA-REAL-009_bundle.json`,
+`results/agent_batch/bundle_VIGIA-REAL-NINA.json`,
+`results/agent_batch/bundle_VIGIA-REAL-VANKO-CORRECTED.json`.
+`VIGIA-REAL-SRL-DMZ-FTP_bundle.json` (which also passes) was excluded as a
+canonical example because it has its own, unrelated problem, documented
+separately in B-255.
+
+---
+
+## Review 2026-11-30 — `fracture-frontend` EF-5/EF-8: findings refuted against B-095 and B-166
+
+The `fracture-frontend` reconnaissance (branch `claude/funny-shannon-nvbq9g`,
+`ENGINE_FINDINGS.md`) proposed two findings that, once cross-checked against
+this file, turn out to be already-resolved or already-intentional behavior.
+Documented here as discarded — not as new bugs — so they are not
+rediscovered or filed by mistake.
+
+**EF-5 ("180 bundles have no `agent_verdict`, recomputed by `main()`,
+contradicts 'the UI never recomputes verdicts'"):** this is already **B-095**
+(above, RESOLVED 2026-07-10). B-095 found exactly this divergence (29% of
+`agent_batch` bundles) and fixed it in the comparators (`run_all_agent.py`,
+`run_llm_cases.py`): both now read the sealed `agent_verdict` first and
+**only** fall back to the re-derivation heuristic when the bundle is legacy
+and lacks the field — deliberately preserved "for byte-for-byte compatibility
+with the 82/291 unsealed legacy bundles." This is not an unauthorized
+re-derivation by the engine; it is the documented, tested fallback
+(`tests/test_b10_comparator_reads_sealed_verdict.py`) for bundles predating
+`agent_verdict` as a sealed field. Real residual for the product, not the
+engine: a frontend reading these legacy bundles needs to distinguish a
+"sealed post-gate verdict" from a "comparator-rederived verdict" — which is,
+in fact, what `CASE_MODEL.md` (in `fracture-frontend`) already proposes with
+its "unverifiable" state.
+
+**EF-8 ("`runtime_fingerprint` changes with evidence location, contradicts
+B-166"):** this is the **designed** behavior of B-166 (above, RESOLVED
+2026-07-21), not a contradiction. B-166 explicitly states the fingerprint
+must include "the `VIGIA_*`/`PYTHONHASHSEED` context that can change a
+decision," on purpose, so the batch does not reuse a bundle when the
+evidence or runtime changes. The real gap, which is genuinely new and is
+documented separately as B-253: B-166 fused "code identity" (the `.py` files
+under `vigia/`) and "operational context" (paths, env vars) into a single
+hash, and there is today no way to ask for only the former — which is what
+cross-examiner corroboration on different machines with evidence at
+different paths would need. That was never in B-166's scope and does not
+contradict it; it is a new use B-166 never promised to serve.

@@ -1695,3 +1695,266 @@ Para el fork AI, CAIE debe seguir siendo una barrera determinista capaz de
 forzar `ABSTAIN`, no una opinión LLM.
 
 ---
+
+## B-248 — Gate de Grice en camino de testimonio: el veredicto depende de qué dependencias opcionales están instaladas y del ritmo de llamadas, sin sellar la degradación
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | ABIERTO |
+| **Severidad** | P1 — cambia el veredicto sellado sin dejar rastro en el bundle; es exactamente la "degradación deshonesta" que B-227 nombró y prohibió, pero en el camino de producción, no en tests |
+| **Archivo** | `sift_orchestrator.py` (gate de testimonio, líneas ~1141–1188, B-127), `vigia/vigia_sift_bridge.py` (`audit_grice_maxims`, rate limiter) |
+| **Detectado en** | Sesión 2026-11-30, corridas frescas de Mode 1 sobre KIWI-006/KIWI-007 (reconocimiento `fracture-frontend`), verificado directamente contra el código de este repo |
+
+### Descripción
+
+Mismo código, misma evidencia, mismo `runtime_fingerprint` — dos veredictos
+distintos:
+
+1. **Dependencia opcional ausente.** El gate de testimonio importa
+   `audit_grice_maxims` desde `vigia/vigia_sift_bridge.py`, que arrastra el
+   servidor MCP completo (`mcp<2`, `psutil`). Un `except Exception` alrededor
+   de ese import lo registra con `logger.debug` como "non-fatal" y el gate B-126
+   simplemente no se dispara. Con las dos dependencias ausentes, KIWI-006 y
+   KIWI-007 dan NOISE. Con ambas presentes, Grice corre, da SUSPICION (P=0.3),
+   y el veredicto sube. El bundle con NOISE no menciona a Grice ni una vez.
+2. **Rate limit sin autoridad separada.** `audit_grice_maxims` limita a 30
+   llamadas/minuto. Dentro de un mismo proceso, la llamada 31 con la *misma*
+   evidencia devuelve `RATE_LIMITED` sin veredicto — pero el campo
+   `grice_source` queda en `"live_grice"`, como si el análisis hubiera corrido.
+   La evidencia pasa de SUSPICION a NOISE a partir de esa llamada.
+
+### Por qué esto no es un hallazgo aislado — ya se nombró esta clase de bug
+
+B-227 (RESUELTO 2026-08-12) describe la misma ley general, una capa más abajo:
+"una excepción permitida que degrada deshonestamente... un entorno roto se
+vería como una pared de skips verdes — exactamente la degradación deshonesta
+que §5.3 prohíbe." B-227 arregló esto en los *guards de test*
+(`pytest.importorskip("mcp.server.fastmcp")`) y advirtió explícitamente que
+apuntar el guard al subpaquete real "introduce un riesgo nuevo" de
+degradación silenciosa. Esa advertencia nunca se llevó al camino de
+*producción*: el `except Exception` de `sift_orchestrator.py` sigue sin
+distinguir "Grice no corrió" de "Grice corrió y no encontró nada", y
+`requirements-ci.txt` excluye `mcp` a propósito (L-045), así que ningún test
+de CI ejerce este camino.
+
+### Alcance medido
+
+Hoy `vigia_agent.py` (CLI) y `run_all_agent.py` lanzan un proceso por caso, así
+que el riesgo de rate limit no se dispara en los flujos documentados. Queda
+latente para cualquier proceso de larga vida que invoque el motor
+directamente — que es exactamente la forma de un backend de producto
+multiusuario. Las cifras de corpus para KIWI-006/007 en L-058/`agent_batch`
+no se pueden dar por buenas sin volver a medir registrando qué dependencias
+estaban instaladas en esa corrida.
+
+### Decisión pendiente
+
+Mover `audit_grice_maxims` (o una copia pura del detector, sin MCP ni server)
+a un módulo sin la dependencia del bridge completo, para que el gate de
+testimonio no dependa de instalar un servidor MCP. Separar la autoridad del
+veredicto del rate limit: una llamada `RATE_LIMITED` no puede sellar
+`grice_source="live_grice"`. Sellar un campo de disclosure
+(`grice_gate_status: ok | skipped_missing_dependency | rate_limited`) para que
+el bundle reporte honestamente si el gate corrió.
+
+---
+
+## B-249 — CAIE no disponible baja MALICE a SUSPICION sin dejar rastro — variante no cubierta por B-170/L-063
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | ABIERTO |
+| **Severidad** | P1 — mismo patrón de degradación deshonesta que B-248, en el camino CAIE |
+| **Archivo** | `vigia_scorer.py` (`_vigia_score`, camino CAIE no disponible), `sift_orchestrator.py` (`_resolve_hypothesis`) |
+| **Detectado en** | Sesión 2026-11-30, inyección de fallas sobre 10 casos frescos (reconocimiento `fracture-frontend`), verificado contra el código de este repo |
+
+### Descripción
+
+Simulando que `vigia.tools.caie` no se puede importar, el veredicto cambia en
+los 10 casos probados y 3 (REAL-009, KIWI-004, KIWI-005) bajan de **MALICE a
+SUSPICION**, sin que ninguna corrida reporte error. El scorer sí calcula un
+marcador de procedencia que distingue los dos regímenes
+(`caie_fractures_source`: `live_caie` vs `json_fallback`), pero
+`_resolve_hypothesis` copia solo cinco campos fijos a `resolve_meta` y ese
+marcador no es uno de ellos — nunca llega al bundle sellado.
+
+### Por qué no es B-170/L-063
+
+L-063 (RESUELTO por B-170) cubre un incidente distinto y más angosto: cuando
+el JSON del caso **declara** una `caie_fracture` de tipo reconocido y CAIE no
+está disponible, el fix hace que el bundle reporte
+`unverified_json_no_verdict_authority` y caiga a ABSTAIN. Ese gate se dispara
+solo si existe esa declaración JSON. REAL-009/KIWI-004/KIWI-005 no la tienen
+— no hay nada que el gate de B-170 pueda interceptar — así que el cómputo vivo
+de CAIE simplemente falta, el veredicto baja en silencio, y no hay disclosure
+de ningún tipo.
+
+### Reproducibilidad
+
+`caie.py` no tiene dependencias externas, así que un `ImportError` en una
+instalación normal es poco probable. El disparador realista es el "modo
+standalone" que el propio header del módulo documenta como soportado: en ese
+modo, la misma evidencia da otro veredicto que en el paquete completo, sin que
+nada lo señale.
+
+### Decisión pendiente
+
+Llevar `caie_fractures_source` a través de `_resolve_hypothesis` hasta el
+bundle sellado (mismo patrón quirúrgico que B-170, extendido al caso sin
+declaración JSON). Definir qué puede reclamar el "modo standalone" sobre su
+propio veredicto cuando CAIE no corrió.
+
+---
+
+## B-250 — `expected_verdict` queda sellado en `pipeline_meta`: filtra la respuesta de una revisión ciega
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | ABIERTO |
+| **Severidad** | P2 — integridad de revisión ciega, no integridad de score (eso ya lo cubre B-075) |
+| **Archivo** | `sift_orchestrator.py` / construcción de `pipeline_meta` |
+| **Detectado en** | Sesión 2026-11-30, 5 corridas frescas de Mode 1 (reconocimiento `fracture-frontend`) |
+
+### Descripción
+
+B-075 ("blinded before scoring") remueve `expected_verdict` **antes de que
+pueda influir el score**. Nunca prometió sacarlo del bundle. Medido en 5
+corridas frescas de Mode 1: `expected_verdict` queda sellado tal cual dentro
+de `pipeline_meta` del bundle de salida. Para un revisor ciego que recibe el
+bundle terminado y tiene que validarlo sin conocer la etiqueta de prueba —
+el caso de uso que la regla de visibilidad para revisión ciega de
+`CASE_MODEL.md` (en `fracture-frontend`) está diseñada para servir — la
+respuesta correcta está ahí, al lado del veredicto.
+
+### Decisión pendiente
+
+Remover o redactar `expected_verdict`/etiquetas solo-de-oráculo del bundle
+sellado/exportado para consumidores de revisión ciega (del lado del servidor,
+según la regla de visibilidad que `CASE_MODEL.md` ya propone), independiente
+del blindaje de score de B-075.
+
+---
+
+## B-251 — El sidecar `.sha256` de Mode 1 sella una ruta absoluta local: rompe la verificación entre máquinas y filtra el usuario local
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | ABIERTO |
+| **Severidad** | P2 — rompe el chequeo de integridad que L-019b documenta como autoritativo para estos bundles, en cualquier máquina que no sea la que lo produjo |
+| **Archivo** | `vigia_agent.py` (`abs_output_path = str(Path(output_path).resolve())`) |
+| **Detectado en** | Sesión 2026-11-30, 594 bundles de Mode 1 (reconocimiento `fracture-frontend`) |
+
+### Descripción
+
+590 de 594 sidecars `.sha256` de Mode 1 fallan `sha256sum -c` en una máquina
+distinta de la que los generó, aunque el contenido coincide en 592 de 592 —
+lo único que falla es la ruta registrada. L-019b documenta `sha256sum -c`
+como el chequeo de integridad para estos bundles; en la práctica ese chequeo
+falla por construcción en cualquier máquina que no sea la productora. Efecto
+colateral: el sidecar incrusta el `$HOME` del usuario que lo generó
+(`/home/<usuario>/...`) dentro de un artefacto forense pensado para viajar.
+
+### Decisión pendiente
+
+Registrar una ruta relativa a una raíz declarada (o solo el nombre de
+archivo) en vez de la ruta absoluta resuelta, o documentar explícitamente que
+el sidecar es de una sola máquina y debe regenerarse antes de verificarse en
+otra.
+
+---
+
+## B-252 — La integridad del camino principal de Mode 1 es sin clave y su audit trail no está encadenado
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | ABIERTO |
+| **Severidad** | P1 — contradice directamente el formato v2 con HMAC que `CLAUDE.md` §9 exige para el tool execution log, y que este camino no usa |
+| **Archivo** | `vigia_agent.py` (camino principal), construcción de `audit_trail` |
+| **Detectado en** | Sesión 2026-11-30 (reconocimiento `fracture-frontend`), verificado contra el código de este repo |
+
+### Descripción
+
+El sidecar de Mode 1 es un SHA-256 sin HMAC, y cada entrada de `audit_trail`
+lleva un hash propio pero sin `prev_hash`. Cualquiera con acceso de escritura
+local puede editar, borrar o reordenar entradas de `audit_trail` y recalcular
+los hashes sin que nada lo detecte. No encontré esto documentado en
+`KNOWN_LIMITATIONS.md` ni en este archivo antes de esta sesión.
+
+### Decisión pendiente
+
+Cablear `vigia.core.tool_log_chain.ToolExecutionLogChain` en el escritor
+principal de `audit_trail` de Mode 1, y exigir `VIGIA_HMAC_KEY` para el
+sidecar de la misma forma que `bundle_builder.seal()` ya lo exige para EBS v1.
+
+---
+
+## B-253 — `evidence_path` se sella como ruta absoluta: rompe la identidad entre corridas y filtra la disposición del filesystem local
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | ABIERTO |
+| **Severidad** | P2 |
+| **Archivo** | `vigia_agent.py` / señales selladas |
+| **Detectado en** | Sesión 2026-11-30, corridas frescas desde dos ubicaciones (reconocimiento `fracture-frontend`) |
+
+### Descripción
+
+La misma evidencia, corrida desde otro directorio, da otro fingerprint
+incluso después de excluir los campos de tiempo, porque `evidence_path` se
+sella como ruta absoluta — esto es distinto, y además de, el fingerprint de
+contexto `VIGIA_*` que B-166 diseñó a propósito (ver nota en
+`BUGS_HISTORICO.md`, B-166). Dos corridas idénticas desde la misma ruta dan
+bundles byte-idénticos fuera de 17 campos de tiempo, lo que confirma que el
+motor en sí es determinista; es específicamente la ruta absoluta incrustada
+en el contenido sellado — no el diseño de `runtime_fingerprint` — lo que
+rompe la identidad independiente de la ubicación.
+
+### Decisión pendiente
+
+Sellar `evidence_path` relativo a `VIGIA_EVIDENCE_DIR` (o a una raíz de caso
+declarada) en vez de la ruta absoluta resuelta.
+
+---
+
+## B-255 — `SRL-DMZ-FTP`: bundle que pasa el verificador EBS v1 pero sella una traza de decisión internamente contradictoria
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | ABIERTO — causa no rastreada |
+| **Severidad** | P2 — no cambia ningún veredicto hoy, pero el bundle no es confiable como ejemplo de traza coherente |
+| **Archivo** | `results/srl2018/VIGIA-REAL-SRL-DMZ-FTP_bundle.json` |
+| **Detectado en** | Sesión 2026-11-30 (reconocimiento `fracture-frontend`), verificado directamente contra el bundle en este repo |
+
+### Descripción
+
+El bundle pasa `forensics/verify_ebs_v1.py` (Level 2) pero su traza de
+decisión se contradice sola:
+
+- `lr: 0.0` y `log_lr: 0.0` a la vez.
+- `decision: "ABSTAIN"` con `abstain_reason` vacío (`""` o `null` según el
+  archivo).
+- `reason_code: "VIGIA_SCORER:MALICE:R3_CALIBRATED"` — un código de MALICE en
+  un bundle que decidió ABSTAIN.
+
+`grep -rn "R3_CALIBRATED"` sobre todo `*.py` del repo no encuentra ningún
+productor actual de ese reason code (sí aparece en datos de
+`results/`, nunca en código). `git log --all -S"R3_CALIBRATED"` tampoco
+encuentra el string en ningún diff de `.py` histórico. Es un dato huérfano:
+no hay código vivo ni código histórico rastreable que lo haya emitido.
+
+### Por qué queda como ABIERTO y no REFUTADO
+
+No alcanza para llamarlo bug de un módulo concreto — podría ser una edición
+manual del bundle de demo (ver commit `c21a8191`, "demo: add patched
+canonical cases + SRL-DMZ-FTP full investigation"), un reason code de una
+versión anterior del scorer ya removida, o un campo escrito por una
+herramienta externa al pipeline. Cualquier vista de producto que muestre
+`decision` y `reason_code` lado a lado va a exhibir esta combinación
+incoherente si usa este bundle como ejemplo.
+
+### Decisión pendiente
+
+Regenerar `VIGIA-REAL-SRL-DMZ-FTP_bundle.json` con el pipeline vigente y
+confirmar si la traza coherente resultante reemplaza a esta, o investigar el
+origen exacto del campo (git blame más profundo, o los autores del commit
+`c21a8191`) antes de usar este bundle como ejemplo canónico de nada.

@@ -1407,3 +1407,263 @@ transport control, and input limits. For the AI fork, CAIE should remain a
 deterministic barrier that can force `ABSTAIN`, not an LLM opinion.
 
 ---
+
+## B-248 — Testimony-path Grice gate: verdict depends on which optional dependencies are installed and on call rate, with no sealed disclosure of the degradation
+
+| Field | Value |
+|-------|-------|
+| **Status** | OPEN |
+| **Severity** | P1 — changes the sealed verdict with no trace left in the bundle; this is exactly the "dishonest degradation" B-227 named and forbade, but in the production path instead of tests |
+| **File** | `sift_orchestrator.py` (testimony gate, lines ~1141-1188, B-127), `vigia/vigia_sift_bridge.py` (`audit_grice_maxims`, rate limiter) |
+| **Detected in** | Session 2026-11-30, fresh Mode 1 runs on KIWI-006/KIWI-007 (`fracture-frontend` reconnaissance), verified directly against this repo's code |
+
+### Description
+
+Same code, same evidence, same `runtime_fingerprint` — two different
+verdicts:
+
+1. **Missing optional dependency.** The testimony gate imports
+   `audit_grice_maxims` from `vigia/vigia_sift_bridge.py`, which drags in the
+   full MCP server (`mcp<2`, `psutil`). An `except Exception` around that
+   import logs it with `logger.debug` as "non-fatal" and the B-126 gate simply
+   never fires. With both dependencies absent, KIWI-006 and KIWI-007 return
+   NOISE. With both present, Grice runs, returns SUSPICION (P=0.3), and the
+   verdict escalates. The NOISE bundle never mentions Grice.
+2. **Rate limit with no separate authority.** `audit_grice_maxims` caps calls
+   at 30/minute. Within one process, call 31 on the *same* evidence returns
+   `RATE_LIMITED` with no verdict — but `grice_source` is still sealed as
+   `"live_grice"`, as if the analysis had run. The evidence flips from
+   SUSPICION to NOISE starting at that call.
+
+### Why this is not an isolated finding — this bug class was already named
+
+B-227 (RESOLVED 2026-08-12) describes the exact same general law, one layer
+down: "an allowlisted exception that blows up at import time is not a
+documented exception, it's a crashed suite with a footnote." B-227 fixed
+this in the *test guards* (`pytest.importorskip("mcp.server.fastmcp")`) and
+explicitly warned that pointing the guard at the real subpackage "introduces
+a new risk" of silent degradation. That warning was never carried into the
+*production* path: `sift_orchestrator.py`'s `except Exception` still does not
+distinguish "Grice did not run" from "Grice ran and found nothing," and
+`requirements-ci.txt` deliberately excludes `mcp` (L-045), so no CI test
+exercises this path.
+
+### Measured scope
+
+Today `vigia_agent.py` (CLI) and `run_all_agent.py` spawn one process per
+case, so the rate-limit risk does not fire in the documented flows. It stays
+latent for any long-lived process that calls the engine directly — which is
+exactly the shape of a multi-user product backend. KIWI-006/007 corpus
+figures in L-058/`agent_batch` cannot be trusted without re-measuring while
+logging which dependencies were installed during that run.
+
+### Pending decision
+
+Move `audit_grice_maxims` (or a pure copy of the detector, with no MCP/server
+dependency) to a module that does not require the full bridge, so the
+testimony gate does not depend on installing an MCP server. Decouple verdict
+authority from the rate limit: a `RATE_LIMITED` call must not seal
+`grice_source="live_grice"`. Seal a disclosure field
+(`grice_gate_status: ok | skipped_missing_dependency | rate_limited`) so the
+bundle honestly reports whether the gate ran.
+
+---
+
+## B-249 — CAIE unavailable silently drops MALICE to SUSPICION — variant not covered by B-170/L-063
+
+| Field | Value |
+|-------|-------|
+| **Status** | OPEN |
+| **Severity** | P1 — same dishonest-degradation pattern as B-248, on the CAIE path |
+| **File** | `vigia_scorer.py` (`_vigia_score`, CAIE-unavailable path), `sift_orchestrator.py` (`_resolve_hypothesis`) |
+| **Detected in** | Session 2026-11-30, fault injection over 10 fresh cases (`fracture-frontend` reconnaissance), verified against this repo's code |
+
+### Description
+
+Simulating that `vigia.tools.caie` cannot be imported changes the verdict on
+all 10 tested cases, and 3 of them (REAL-009, KIWI-004, KIWI-005) drop from
+**MALICE to SUSPICION**, with no run reporting an error. The scorer does
+compute a provenance marker that distinguishes the two regimes
+(`caie_fractures_source`: `live_caie` vs `json_fallback`), but
+`_resolve_hypothesis` copies only five fixed fields into `resolve_meta`, and
+that marker is not one of them — it never reaches the sealed bundle.
+
+### Why this is not L-063/B-170
+
+L-063 (RESOLVED by B-170) covers a different, narrower incident: when the
+case JSON **declares** a recognized `caie_fracture` type and CAIE is
+unavailable, the fix makes the bundle report
+`unverified_json_no_verdict_authority` and fall to ABSTAIN. That gate fires
+only when such a JSON declaration exists. REAL-009/KIWI-004/KIWI-005 have
+none — there is nothing for B-170's gate to intercept — so the live CAIE
+computation is simply missing, the verdict silently drops, and there is no
+disclosure of any kind.
+
+### Reproducibility
+
+`caie.py` has no external dependencies, so an `ImportError` in a normal
+install is unlikely. The realistic trigger is the "standalone mode" the
+module's own header documents as supported: in that mode, the same evidence
+yields a different verdict than in the full package, with nothing flagging
+it.
+
+### Pending decision
+
+Carry `caie_fractures_source` through `_resolve_hypothesis` into the sealed
+bundle (same surgical fix pattern as B-170, extended to the undeclared case).
+Define what "standalone mode" is allowed to claim about its own verdict when
+CAIE did not run.
+
+---
+
+## B-250 — `expected_verdict` is sealed in `pipeline_meta`: leaks the answer key to a blind review
+
+| Field | Value |
+|-------|-------|
+| **Status** | OPEN |
+| **Severity** | P2 — blind-review integrity, not score integrity (already covered by B-075) |
+| **File** | `sift_orchestrator.py` / `pipeline_meta` construction |
+| **Detected in** | Session 2026-11-30, 5 fresh Mode 1 runs (`fracture-frontend` reconnaissance) |
+
+### Description
+
+B-075 ("blinded before scoring") removes `expected_verdict` **before it can
+influence the score**. It never promised to remove it from the bundle.
+Measured on 5 fresh Mode 1 runs: `expected_verdict` is sealed verbatim inside
+`pipeline_meta` of the output bundle. For a blind reviewer who receives the
+finished bundle and must validate it without knowing the test label — the use
+case `CASE_MODEL.md`'s (in `fracture-frontend`) blind-review visibility rule
+is designed to serve — the correct answer sits right next to the verdict.
+
+### Pending decision
+
+Strip or redact `expected_verdict`/oracle-only labels from the
+sealed/exported bundle for blind-review consumers (server-side, per the
+visibility rule `CASE_MODEL.md` already proposes), independent of B-075's
+scoring blind.
+
+---
+
+## B-251 — Mode 1's `.sha256` sidecar bakes in an absolute local path: breaks cross-machine verification and leaks the local username
+
+| Field | Value |
+|-------|-------|
+| **Status** | OPEN |
+| **Severity** | P2 — breaks the integrity check L-019b documents as authoritative for these bundles, on any machine other than the one that produced them |
+| **File** | `vigia_agent.py` (`abs_output_path = str(Path(output_path).resolve())`) |
+| **Detected in** | Session 2026-11-30, 594 Mode 1 bundles (`fracture-frontend` reconnaissance) |
+
+### Description
+
+590 of 594 Mode 1 `.sha256` sidecars fail `sha256sum -c` on a machine other
+than the one that generated them, even though content hashes agree in 592 of
+592 — only the recorded path mismatches. L-019b documents `sha256sum -c` as
+the integrity check for these bundles; in practice that check fails by
+construction anywhere but the producing machine. Side effect: the sidecar
+embeds the producing user's home directory (`/home/<user>/...`) inside a
+forensic artifact meant to travel.
+
+### Pending decision
+
+Record a path relative to a declared root (or the bare filename) instead of
+the resolved absolute path, or explicitly document that the sidecar is
+single-machine-only and must be regenerated before being verified elsewhere.
+
+---
+
+## B-252 — Mode 1's main-path integrity is unkeyed and its audit trail is unchained
+
+| Field | Value |
+|-------|-------|
+| **Status** | OPEN |
+| **Severity** | P1 — directly contradicts the HMAC-chained v2 format `CLAUDE.md` §9 requires for the tool execution log, which this path does not use |
+| **File** | `vigia_agent.py` (main path), `audit_trail` construction |
+| **Detected in** | Session 2026-11-30 (`fracture-frontend` reconnaissance), verified against this repo's code |
+
+### Description
+
+Mode 1's sidecar is a bare SHA-256 with no HMAC, and each `audit_trail` entry
+carries its own hash but no `prev_hash`. Anyone with local write access can
+edit, delete, or reorder `audit_trail` entries and recompute the hashes
+undetected. Not found documented in `KNOWN_LIMITATIONS.md` or this file
+before this session.
+
+### Pending decision
+
+Wire `vigia.core.tool_log_chain.ToolExecutionLogChain` into Mode 1's main
+`audit_trail` writer, and require `VIGIA_HMAC_KEY` for the sidecar the same
+way `bundle_builder.seal()` already requires it for EBS v1.
+
+---
+
+## B-253 — `evidence_path` is sealed as an absolute path: breaks run-to-run identity and leaks local filesystem layout
+
+| Field | Value |
+|-------|-------|
+| **Status** | OPEN |
+| **Severity** | P2 |
+| **File** | `vigia_agent.py` / sealed signals |
+| **Detected in** | Session 2026-11-30, fresh runs from two locations (`fracture-frontend` reconnaissance) |
+
+### Description
+
+The same evidence, run from a different directory, yields a different
+fingerprint even after excluding timestamp fields, because `evidence_path` is
+sealed as an absolute path — distinct from, and in addition to, the
+`VIGIA_*` context fingerprint B-166 deliberately designed (see the B-166 note
+in `BUGS_HISTORICO.md`). Two identical runs from the same path produce
+byte-identical bundles outside of 17 time fields, confirming the engine
+itself is deterministic; it is specifically the absolute path baked into the
+sealed content — not the `runtime_fingerprint` design — that breaks
+location-independent identity.
+
+### Pending decision
+
+Seal `evidence_path` relative to `VIGIA_EVIDENCE_DIR` (or a declared case
+root) instead of the resolved absolute path.
+
+---
+
+## B-255 — `SRL-DMZ-FTP`: bundle passes the EBS v1 verifier but seals an internally contradictory decision trace
+
+| Field | Value |
+|-------|-------|
+| **Status** | OPEN — cause not traced |
+| **Severity** | P2 — does not change any verdict today, but the bundle cannot be trusted as an example of a coherent trace |
+| **File** | `results/srl2018/VIGIA-REAL-SRL-DMZ-FTP_bundle.json` |
+| **Detected in** | Session 2026-11-30 (`fracture-frontend` reconnaissance), verified directly against the bundle in this repo |
+
+### Description
+
+The bundle passes `forensics/verify_ebs_v1.py` (Level 2) but its decision
+trace contradicts itself:
+
+- `lr: 0.0` and `log_lr: 0.0` at the same time.
+- `decision: "ABSTAIN"` with an empty `abstain_reason` (`""` or `null`
+  depending on the file).
+- `reason_code: "VIGIA_SCORER:MALICE:R3_CALIBRATED"` — a MALICE reason code
+  in a bundle that decided ABSTAIN.
+
+`grep -rn "R3_CALIBRATED"` over every `*.py` in the repo finds no current
+producer of that reason code (it does appear in `results/` data, never in
+code). `git log --all -S"R3_CALIBRATED"` finds the string in no historical
+`.py` diff either. It is an orphaned value: no live or traceable historical
+code emitted it.
+
+### Why this stays OPEN instead of REFUTED
+
+It is not enough to pin on one concrete module — it could be a manual edit
+to the demo bundle (see commit `c21a8191`, "demo: add patched canonical
+cases + SRL-DMZ-FTP full investigation"), a reason code from an earlier,
+since-removed scorer version, or a field written by a tool outside the
+pipeline. Any product view that shows `decision` and `reason_code`
+side by side will surface this inconsistency if it uses this bundle as an
+example.
+
+### Pending decision
+
+Regenerate `VIGIA-REAL-SRL-DMZ-FTP_bundle.json` with the current pipeline and
+confirm whether the resulting coherent trace should replace this one, or
+investigate the field's exact origin (deeper git blame, or the authors of
+commit `c21a8191`) before using this bundle as a canonical example of
+anything.

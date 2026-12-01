@@ -1136,14 +1136,33 @@ to the real file.
 
 `vigia_agent.py` produces runtime agent bundles with SHA-256 chain of custody
 (Evidence SHA-256 → Bundle SHA-256). These are NOT the same as canonical EBS v1
-bundles (`AV-001_bundle.json`, `ADMIN-001_bundle.json`), which have the full
-structured schema (`bundle_version`, `evidence_graph`, `decision_trace`, etc.).
+bundles, which have the full structured schema (`bundle_version`,
+`evidence_graph`, `decision_trace`, etc.) and are independently verifiable
+with `forensics/verify_ebs_v1.py`. Examples that actually pass the verifier
+(Level 2) as of 2026-11-30: `results/real/VIGIA-REAL-009_bundle.json`,
+`results/agent_batch/bundle_VIGIA-REAL-NINA.json`,
+`results/agent_batch/bundle_VIGIA-REAL-VANKO-CORRECTED.json`.
+
+**Correction 2026-11-30 (B-254):** this entry previously cited
+`AV-001_bundle.json` and `ADMIN-001_bundle.json` (both in
+`results/srl2018/`) as the canonical EBS v1 examples. Both are agent-runtime
+(Mode 1) bundles, not EBS v1 bundles: running
+`forensics/verify_ebs_v1.py` on either returns `FAIL` / `L1_STRUCTURE`,
+"Campos faltantes: bundle_version, timestamp, evidence_graph, decision_trace,
+policy_spec, actions, system_state, integrity" — 0/1 checks pass. The
+citation was simply wrong, not a schema edge case. See `BUGS_PENDIENTES.md`
+B-255 for a separate, unrelated issue found in one of the bundles now cited
+above as passing (`VIGIA-REAL-SRL-DMZ-FTP_bundle.json` was considered and
+excluded from this list for that reason).
 
 `forensics/verify_ebs_v1.py` validates the canonical EBS v1 schema only.
 For agent bundles, use the SHA-256 verification printed by the agent:
   `sha256sum -c results/real/${CASE}_bundle.json.sha256`
+(see B-251 in `BUGS_PENDIENTES.md`: that check fails by construction on any
+machine other than the one that produced the sidecar).
 
-**Impact:** Zero — verdicts, z-scores, and chain of custody are unaffected.
+**Impact:** Zero on verdicts or z-scores. Chain of custody for agent
+bundles carries the caveats documented in B-251/B-252.
 
 ## L-028 — Golden Rule LOG_VS_MEMORY Requires metadata["verdict"] Convention
 

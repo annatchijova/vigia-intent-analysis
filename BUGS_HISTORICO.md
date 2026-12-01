@@ -11844,3 +11844,75 @@ para que la decisión acoplada no derive en silencio) y
 `tests/test_b224_self_correction_docs_are_honest.py` (13 tests: el riesgo se
 invirtió de sobre-afirmar a sub-afirmar obsoleto, y ahora se guardan las dos
 direcciones). Suite completa: 2138 passed, 0 failed.
+
+---
+
+## B-254 — L-019b citaba como "EBS v1 canónico" dos bundles que fallan el verificador [RESUELTO — corrección documental, Claude 2026-11-30]
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | RESUELTO |
+| **Severidad** | P3 — error de documentación, cero impacto en código o veredictos |
+| **Archivo** | `KNOWN_LIMITATIONS.md` (L-019b) |
+| **Detectado en** | Sesión 2026-11-30, cruce del reconocimiento de `fracture-frontend` contra este repo |
+
+### Descripción
+
+L-019b citaba `AV-001_bundle.json` y `ADMIN-001_bundle.json`
+(`results/srl2018/`) como ejemplos de bundle EBS v1 canónico, "con el schema
+estructurado completo". Corriendo `forensics/verify_ebs_v1.py` directamente
+sobre ambos: `FAIL` / `L1_STRUCTURE`, 0/1 checks, les faltan los ocho campos
+de nivel 1 (`bundle_version`, `evidence_graph`, `decision_trace`,
+`policy_spec`, `actions`, `system_state`, `integrity`, `timestamp`). Son
+bundles de agente (Mode 1), no EBS v1 — la cita estaba simplemente mal, no
+era un caso límite del schema.
+
+### Fix aplicado
+
+Reemplazadas las citas por tres bundles que sí pasan el verificador (Level 2,
+confirmado por ejecución directa en `fracture`, repo hermano de este):
+`results/real/VIGIA-REAL-009_bundle.json`,
+`results/agent_batch/bundle_VIGIA-REAL-NINA.json`,
+`results/agent_batch/bundle_VIGIA-REAL-VANKO-CORRECTED.json`.
+Se descartó `VIGIA-REAL-SRL-DMZ-FTP_bundle.json` (también pasa el
+verificador) como ejemplo canónico porque tiene su propio problema sin
+relación, documentado por separado en B-255.
+
+---
+
+## Revisión 2026-11-30 — EF-5/EF-8 de `fracture-frontend`: hallazgos refutados contra B-095 y B-166
+
+El reconocimiento de `fracture-frontend` (rama `claude/funny-shannon-nvbq9g`,
+`ENGINE_FINDINGS.md`) propuso dos hallazgos que, al cruzarse contra este
+archivo, resultan ser comportamiento ya resuelto o ya diseñado a propósito.
+Se documentan como descartados — no como bugs nuevos — para que no se
+re-descubran ni se filen por error.
+
+**EF-5 ("180 bundles sin `agent_verdict`, recalculado por `main()`, choca con
+'la UI nunca recalcula veredictos'"):** ya es **B-095** (arriba, RESUELTO
+2026-07-10). B-095 encontró exactamente esta divergencia (29% de los
+bundles de `agent_batch`) y la arregló en los comparadores (`run_all_agent.py`,
+`run_llm_cases.py`): ambos leen primero `agent_verdict` sellado y **solo**
+caen a la heurística de re-derivación cuando el bundle es legacy y no tiene
+el campo — preservado a propósito "para compatibilidad byte a byte con los
+82/291 bundles legacy sin sellar". No es una re-derivación no autorizada del
+motor; es el fallback documentado y probado (`tests/test_b10_comparator_reads_sealed_verdict.py`)
+para bundles anteriores a que `agent_verdict` existiera como campo sellado.
+Residual real para el producto, no para el motor: un frontend que lea estos
+bundles legacy necesita distinguir "veredicto sellado post-gate" de
+"veredicto re-derivado por el comparador" — que es, de hecho, lo que
+`CASE_MODEL.md` (en `fracture-frontend`) ya propone con su estado "no
+verificable".
+
+**EF-8 ("`runtime_fingerprint` cambia con la ubicación de la evidencia,
+contradice B-166"):** es el comportamiento **diseñado** por B-166 (arriba,
+RESUELTO 2026-07-21), no una contradicción. B-166 dice explícitamente que el
+fingerprint debe incluir "el contexto `VIGIA_*`/`PYTHONHASHSEED` que puede
+cambiar una decisión", a propósito, para que el batch no reutilice un bundle
+cuando cambia la evidencia o el runtime. El gap real, que sí es nuevo y queda
+documentado por separado en B-253: B-166 fusionó en un solo hash "identidad
+de código" (los `.py` de `vigia/`) y "contexto operativo" (rutas, env vars),
+y hoy no existe una forma de pedir solo la primera — que es lo que
+necesitaría una corroboración entre examinadores en máquinas distintas con
+evidencia en rutas distintas. Eso no estaba en el alcance de B-166 y no lo
+contradice; es un uso nuevo que B-166 nunca prometió servir.
