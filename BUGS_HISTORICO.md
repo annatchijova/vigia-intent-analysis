@@ -11965,3 +11965,47 @@ el fix (`AssertionError: sidecar still records an absolute path`) y pasa con
 él. Suite completa tras el fix: 2500 passed, 0 failed (fracture y
 fracture-comercial), 2474 passed, 0 failed (vigia-repo, misma suite con
 menos fixtures de corpus disponibles en ese layout).
+
+---
+
+## B-253 — `evidence_path` se sellaba como ruta absoluta: rompía la identidad entre corridas y filtraba la disposición del filesystem local [RESUELTO — Claude 2026-12-01]
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | RESUELTO |
+| **Severidad** | P2 |
+| **Archivo** | `vigia_agent.py` (nuevo `_seal_evidence_path()`) |
+| **Detectado en** | Sesión 2026-11-30, corridas frescas desde dos ubicaciones (reconocimiento `fracture-frontend`) |
+
+### Descripción
+
+La misma evidencia, corrida desde otro directorio, daba otro fingerprint
+incluso después de excluir los campos de tiempo, porque `evidence_path` se
+sellaba como `str(self.evidence_path)` — exactamente la forma (relativa o
+absoluta) que el invocador le pasó a `--evidence`. Esto es distinto, y
+además de, el fingerprint de contexto `VIGIA_*` que B-166 diseñó a
+propósito (ver nota arriba, B-166 y la refutación de EF-8): ese diseño
+sigue intacto y es correcto para su propósito (invalidar reutilización de
+caché). `evidence_path` es un campo de contenido plano, no una clave de
+identidad/caché — sellar en él una ruta absoluta solo filtraba la
+disposición del filesystem de la máquina productora.
+
+### Fix aplicado
+
+`_seal_evidence_path()` sella la ruta relativa a `VIGIA_EVIDENCE_DIR`
+(siempre seteado al momento del sellado, por el operador o auto-derivado en
+`main()`); si la evidencia cae fuera de esa raíz, cae al nombre de archivo
+desnudo — nunca a una ruta absoluta. Mismo principio que B-251.
+
+### Validación
+
+`tests/test_b253_evidence_path_relative.py` (nuevo): corre el agente dos
+veces sobre la misma evidencia desde el mismo `cwd` (PathGuard rechaza
+`--output` fuera del directorio de trabajo, así que no se pudo variar el
+`cwd` como hizo la medición original de `fracture-frontend` — se varió en
+cambio cómo se escribe `--evidence`: relativo vs. absoluto resuelto, que es
+la variación real que se filtraba al campo sellado). Confirma que
+`evidence_path` no es absoluto, no contiene `$HOME`, y es idéntico entre
+ambas corridas. Rojo-primero verificado: falla contra el código sin el fix
+(`AssertionError: evidence_path is still absolute`) y pasa con él. Suite
+completa: 2501 passed, 0 failed.

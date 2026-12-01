@@ -368,6 +368,25 @@ def _utc_iso_timestamp() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+def _seal_evidence_path(evidence_path: Path) -> str:
+    """B-253: seal a path relative to VIGIA_EVIDENCE_DIR, never the resolved
+    absolute path. An absolute evidence_path breaks location-independent
+    bundle identity (the same evidence, run from a different directory,
+    produces a different sealed value with nothing else changed) and leaks
+    the producing machine's filesystem layout — same failure class as
+    B-251's sidecar path. VIGIA_EVIDENCE_DIR is always set by the time a
+    bundle is sealed (operator-provided or auto-derived in main()); if the
+    evidence path somehow falls outside it, fall back to the bare filename
+    rather than ever sealing an absolute path."""
+    evidence_dir = os.environ.get("VIGIA_EVIDENCE_DIR", "").strip()
+    if evidence_dir:
+        try:
+            return str(evidence_path.resolve().relative_to(Path(evidence_dir).resolve()))
+        except ValueError:
+            pass
+    return evidence_path.name
+
+
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -1498,7 +1517,7 @@ class VIGIAAgent:
         bundle = {
             "vigia_agent_version": AGENT_VERSION,
             "case_id": self.case_id,
-            "evidence_path": str(self.evidence_path),
+            "evidence_path": _seal_evidence_path(self.evidence_path),
             "evidence_sha256": evidence_sha256,
             # B-166: versioned content manifest of the deterministic runtime.
             # A batch may reuse this sealed result only if its current runtime

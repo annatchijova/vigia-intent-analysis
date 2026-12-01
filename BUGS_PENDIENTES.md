@@ -1860,34 +1860,6 @@ sidecar de la misma forma que `bundle_builder.seal()` ya lo exige para EBS v1.
 
 ---
 
-## B-253 — `evidence_path` se sella como ruta absoluta: rompe la identidad entre corridas y filtra la disposición del filesystem local
-
-| Campo | Valor |
-|-------|-------|
-| **Estado** | ABIERTO |
-| **Severidad** | P2 |
-| **Archivo** | `vigia_agent.py` / señales selladas |
-| **Detectado en** | Sesión 2026-11-30, corridas frescas desde dos ubicaciones (reconocimiento `fracture-frontend`) |
-
-### Descripción
-
-La misma evidencia, corrida desde otro directorio, da otro fingerprint
-incluso después de excluir los campos de tiempo, porque `evidence_path` se
-sella como ruta absoluta — esto es distinto, y además de, el fingerprint de
-contexto `VIGIA_*` que B-166 diseñó a propósito (ver nota en
-`BUGS_HISTORICO.md`, B-166). Dos corridas idénticas desde la misma ruta dan
-bundles byte-idénticos fuera de 17 campos de tiempo, lo que confirma que el
-motor en sí es determinista; es específicamente la ruta absoluta incrustada
-en el contenido sellado — no el diseño de `runtime_fingerprint` — lo que
-rompe la identidad independiente de la ubicación.
-
-### Decisión pendiente
-
-Sellar `evidence_path` relativo a `VIGIA_EVIDENCE_DIR` (o a una raíz de caso
-declarada) en vez de la ruta absoluta resuelta.
-
----
-
 ## B-255 — `SRL-DMZ-FTP`: bundle que pasa el verificador EBS v1 pero sella una traza de decisión internamente contradictoria
 
 | Campo | Valor |

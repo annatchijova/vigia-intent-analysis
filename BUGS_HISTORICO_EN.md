@@ -11382,3 +11382,48 @@ fix (`AssertionError: sidecar still records an absolute path`) and passes
 with it. Full suite after the fix: 2500 passed, 0 failed (fracture and
 fracture-comercial), 2474 passed, 0 failed (vigia-repo, same suite with
 fewer corpus fixtures available in that layout).
+
+---
+
+## B-253 — `evidence_path` was sealed as an absolute path: broke run-to-run identity and leaked local filesystem layout [RESOLVED — Claude 2026-12-01]
+
+| Field | Value |
+|-------|-------|
+| **Status** | RESOLVED |
+| **Severity** | P2 |
+| **File** | `vigia_agent.py` (new `_seal_evidence_path()`) |
+| **Detected in** | Session 2026-11-30, fresh runs from two locations (`fracture-frontend` reconnaissance) |
+
+### Description
+
+The same evidence, run from a different directory, yielded a different
+fingerprint even after excluding timestamp fields, because `evidence_path`
+was sealed as `str(self.evidence_path)` — exactly whatever form (relative
+or absolute) the caller passed to `--evidence`. This is distinct from, and
+in addition to, the `VIGIA_*` context fingerprint B-166 deliberately
+designed (see the B-166 note above and the EF-8 refutation): that design
+stays intact and is correct for its purpose (invalidating cache reuse).
+`evidence_path` is a plain content field, not an identity/cache key —
+sealing an absolute path into it only leaked the producing machine's
+filesystem layout.
+
+### Fix applied
+
+`_seal_evidence_path()` seals the path relative to `VIGIA_EVIDENCE_DIR`
+(always set by the time sealing happens, either operator-provided or
+auto-derived in `main()`); if the evidence falls outside that root, it
+falls back to the bare filename — never an absolute path. Same principle
+as B-251.
+
+### Validation
+
+`tests/test_b253_evidence_path_relative.py` (new): runs the agent twice on
+the same evidence from the same `cwd` (PathGuard rejects `--output`
+outside the working directory, so `cwd` could not be varied the way the
+original `fracture-frontend` measurement did — instead, how `--evidence`
+itself is spelled was varied: relative vs. resolved absolute, which is the
+actual variation that leaked into the sealed field). Confirms
+`evidence_path` is not absolute, contains no `$HOME`, and is identical
+across both runs. Red-first verified: fails against the code without the
+fix (`AssertionError: evidence_path is still absolute`) and passes with
+it. Full suite: 2501 passed, 0 failed.

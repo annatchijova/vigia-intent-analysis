@@ -1569,34 +1569,6 @@ way `bundle_builder.seal()` already requires it for EBS v1.
 
 ---
 
-## B-253 — `evidence_path` is sealed as an absolute path: breaks run-to-run identity and leaks local filesystem layout
-
-| Field | Value |
-|-------|-------|
-| **Status** | OPEN |
-| **Severity** | P2 |
-| **File** | `vigia_agent.py` / sealed signals |
-| **Detected in** | Session 2026-11-30, fresh runs from two locations (`fracture-frontend` reconnaissance) |
-
-### Description
-
-The same evidence, run from a different directory, yields a different
-fingerprint even after excluding timestamp fields, because `evidence_path` is
-sealed as an absolute path — distinct from, and in addition to, the
-`VIGIA_*` context fingerprint B-166 deliberately designed (see the B-166 note
-in `BUGS_HISTORICO.md`). Two identical runs from the same path produce
-byte-identical bundles outside of 17 time fields, confirming the engine
-itself is deterministic; it is specifically the absolute path baked into the
-sealed content — not the `runtime_fingerprint` design — that breaks
-location-independent identity.
-
-### Pending decision
-
-Seal `evidence_path` relative to `VIGIA_EVIDENCE_DIR` (or a declared case
-root) instead of the resolved absolute path.
-
----
-
 ## B-255 — `SRL-DMZ-FTP`: bundle passes the EBS v1 verifier but seals an internally contradictory decision trace
 
 | Field | Value |
