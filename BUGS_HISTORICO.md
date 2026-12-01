@@ -11916,3 +11916,52 @@ y hoy no existe una forma de pedir solo la primera — que es lo que
 necesitaría una corroboración entre examinadores en máquinas distintas con
 evidencia en rutas distintas. Eso no estaba en el alcance de B-166 y no lo
 contradice; es un uso nuevo que B-166 nunca prometió servir.
+
+---
+
+## B-251 — El sidecar `.sha256` de Mode 1 sellaba una ruta absoluta local: rompía la verificación entre máquinas y filtraba el usuario local [RESUELTO — Claude 2026-12-01]
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | RESUELTO |
+| **Severidad** | P2 — rompía el chequeo de integridad que L-019b documenta como autoritativo para estos bundles, en cualquier máquina que no fuera la que lo produjo |
+| **Archivo** | `vigia_agent.py` (sección "Write .sha256 file") |
+| **Detectado en** | Sesión 2026-11-30, 594 bundles de Mode 1 (reconocimiento `fracture-frontend`) |
+
+### Descripción
+
+590 de 594 sidecars `.sha256` de Mode 1 fallaban `sha256sum -c` en una
+máquina distinta de la que los generó, aunque el contenido coincidía en 592
+de 592 — lo único que fallaba era la ruta registrada. Efecto colateral: el
+sidecar incrustaba el `$HOME` del usuario que lo generó
+(`/home/<usuario>/...`) dentro de un artefacto forense pensado para viajar.
+
+### Por qué no hace falta tocar otros consumidores
+
+Se verificó antes de tocar nada: `vigia/ui/verify.py::check_sidecar()` lee
+el sidecar pero solo consume el primer token (el hash); nunca parsea ni
+compara la ruta registrada. `vigia/ui/bundle_index.py` solo chequea
+existencia del archivo por nombre, no su contenido. Ningún test del repo
+pinneaba el formato de la ruta. El cambio queda aislado a `vigia_agent.py`.
+
+### Fix aplicado
+
+Se registra `Path(output_path).name` (solo el nombre de archivo) en vez de
+`str(Path(output_path).resolve())`. Es la convención estándar de
+`sha256sum`: el chequeo resuelve la ruta registrada relativa al directorio
+de trabajo, así que `cd` al directorio del bundle y correr
+`sha256sum -c <bundle>.json.sha256` desde ahí funciona en cualquier máquina.
+El mensaje de log de `vigia_agent.py` se actualizó para instruir ese `cd`
+explícitamente.
+
+### Validación
+
+`tests/test_b251_sidecar_relative_path.py` (nuevo): corre el agente
+end-to-end sobre `VIGIA-BREAK-016`, confirma que la ruta registrada no es
+absoluta, que es exactamente el nombre de archivo, que no contiene
+`$HOME`, y que `sha256sum -c` pasa de verdad (no solo que el string tenga la
+forma esperada). Rojo-primero verificado: el test falla contra el código sin
+el fix (`AssertionError: sidecar still records an absolute path`) y pasa con
+él. Suite completa tras el fix: 2500 passed, 0 failed (fracture y
+fracture-comercial), 2474 passed, 0 failed (vigia-repo, misma suite con
+menos fixtures de corpus disponibles en ese layout).

@@ -1544,33 +1544,6 @@ scoring blind.
 
 ---
 
-## B-251 — Mode 1's `.sha256` sidecar bakes in an absolute local path: breaks cross-machine verification and leaks the local username
-
-| Field | Value |
-|-------|-------|
-| **Status** | OPEN |
-| **Severity** | P2 — breaks the integrity check L-019b documents as authoritative for these bundles, on any machine other than the one that produced them |
-| **File** | `vigia_agent.py` (`abs_output_path = str(Path(output_path).resolve())`) |
-| **Detected in** | Session 2026-11-30, 594 Mode 1 bundles (`fracture-frontend` reconnaissance) |
-
-### Description
-
-590 of 594 Mode 1 `.sha256` sidecars fail `sha256sum -c` on a machine other
-than the one that generated them, even though content hashes agree in 592 of
-592 — only the recorded path mismatches. L-019b documents `sha256sum -c` as
-the integrity check for these bundles; in practice that check fails by
-construction anywhere but the producing machine. Side effect: the sidecar
-embeds the producing user's home directory (`/home/<user>/...`) inside a
-forensic artifact meant to travel.
-
-### Pending decision
-
-Record a path relative to a declared root (or the bare filename) instead of
-the resolved absolute path, or explicitly document that the sidecar is
-single-machine-only and must be regenerated before being verified elsewhere.
-
----
-
 ## B-252 — Mode 1's main-path integrity is unkeyed and its audit trail is unchained
 
 | Field | Value |

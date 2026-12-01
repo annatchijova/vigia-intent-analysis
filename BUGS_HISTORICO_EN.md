@@ -11333,3 +11333,52 @@ hash, and there is today no way to ask for only the former — which is what
 cross-examiner corroboration on different machines with evidence at
 different paths would need. That was never in B-166's scope and does not
 contradict it; it is a new use B-166 never promised to serve.
+
+---
+
+## B-251 — Mode 1's `.sha256` sidecar baked in an absolute local path: broke cross-machine verification and leaked the local username [RESOLVED — Claude 2026-12-01]
+
+| Field | Value |
+|-------|-------|
+| **Status** | RESOLVED |
+| **Severity** | P2 — broke the integrity check L-019b documents as authoritative for these bundles, on any machine other than the one that produced them |
+| **File** | `vigia_agent.py` ("Write .sha256 file" section) |
+| **Detected in** | Session 2026-11-30, 594 Mode 1 bundles (`fracture-frontend` reconnaissance) |
+
+### Description
+
+590 of 594 Mode 1 `.sha256` sidecars failed `sha256sum -c` on a machine
+other than the one that generated them, even though content hashes agreed
+in 592 of 592 — only the recorded path mismatched. Side effect: the
+sidecar embedded the producing user's home directory
+(`/home/<user>/...`) inside a forensic artifact meant to travel.
+
+### Why no other consumer needed touching
+
+Verified before changing anything: `vigia/ui/verify.py::check_sidecar()`
+reads the sidecar but only consumes the first token (the hash); it never
+parses or compares the recorded path. `vigia/ui/bundle_index.py` only
+checks file existence by name, not its content. No test in the repo pinned
+the path's format. The change stays isolated to `vigia_agent.py`.
+
+### Fix applied
+
+Record `Path(output_path).name` (the bare filename) instead of
+`str(Path(output_path).resolve())`. This is the standard `sha256sum`
+convention: the check resolves the recorded path relative to the current
+working directory, so `cd`-ing into the bundle's directory and running
+`sha256sum -c <bundle>.json.sha256` from there works on any machine.
+`vigia_agent.py`'s log message was updated to spell out that `cd`
+explicitly.
+
+### Validation
+
+`tests/test_b251_sidecar_relative_path.py` (new): runs the agent
+end-to-end on `VIGIA-BREAK-016`, confirms the recorded path is not
+absolute, is exactly the bare filename, contains no `$HOME`, and that
+`sha256sum -c` actually passes (not just that the string has the expected
+shape). Red-first verified: the test fails against the code without the
+fix (`AssertionError: sidecar still records an absolute path`) and passes
+with it. Full suite after the fix: 2500 passed, 0 failed (fracture and
+fracture-comercial), 2474 passed, 0 failed (vigia-repo, same suite with
+fewer corpus fixtures available in that layout).

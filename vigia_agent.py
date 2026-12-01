@@ -2294,10 +2294,20 @@ Exit codes:
             raise RuntimeError(
                 "Bundle hash mismatch after write — possible filesystem corruption or race condition"
             )
-        # Use absolute path so sha256sum -c works from any directory
-        abs_output_path = str(Path(output_path).resolve())
-        atomic_write_text(sha256_path, f"{disk_digest}  {abs_output_path}\n")
-        logger.info("[BUNDLE] Verification: sha256sum -c %s", sha256_path)
+        # B-251: record the bare filename, not the resolved absolute path.
+        # An absolute path only verifies on the machine that produced it (it
+        # bakes in that machine's $HOME) and leaks the producing user's
+        # username into a forensic artifact meant to travel. The bare
+        # filename is the standard sha256sum convention: `sha256sum -c`
+        # resolves it relative to the current working directory, so the
+        # check works on any machine as long as it is run from the
+        # directory containing the bundle.
+        recorded_name = Path(output_path).name
+        atomic_write_text(sha256_path, f"{disk_digest}  {recorded_name}\n")
+        logger.info(
+            "[BUNDLE] Verification: cd %s && sha256sum -c %s",
+            str(Path(output_path).resolve().parent), Path(sha256_path).name,
+        )
 
     class _TracePairingError(RuntimeError):
         """R7-1: la traza no empareja con el bundle sellado (case_id/veredicto).

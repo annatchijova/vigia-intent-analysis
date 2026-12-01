@@ -1835,34 +1835,6 @@ del blindaje de score de B-075.
 
 ---
 
-## B-251 — El sidecar `.sha256` de Mode 1 sella una ruta absoluta local: rompe la verificación entre máquinas y filtra el usuario local
-
-| Campo | Valor |
-|-------|-------|
-| **Estado** | ABIERTO |
-| **Severidad** | P2 — rompe el chequeo de integridad que L-019b documenta como autoritativo para estos bundles, en cualquier máquina que no sea la que lo produjo |
-| **Archivo** | `vigia_agent.py` (`abs_output_path = str(Path(output_path).resolve())`) |
-| **Detectado en** | Sesión 2026-11-30, 594 bundles de Mode 1 (reconocimiento `fracture-frontend`) |
-
-### Descripción
-
-590 de 594 sidecars `.sha256` de Mode 1 fallan `sha256sum -c` en una máquina
-distinta de la que los generó, aunque el contenido coincide en 592 de 592 —
-lo único que falla es la ruta registrada. L-019b documenta `sha256sum -c`
-como el chequeo de integridad para estos bundles; en la práctica ese chequeo
-falla por construcción en cualquier máquina que no sea la productora. Efecto
-colateral: el sidecar incrusta el `$HOME` del usuario que lo generó
-(`/home/<usuario>/...`) dentro de un artefacto forense pensado para viajar.
-
-### Decisión pendiente
-
-Registrar una ruta relativa a una raíz declarada (o solo el nombre de
-archivo) en vez de la ruta absoluta resuelta, o documentar explícitamente que
-el sidecar es de una sola máquina y debe regenerarse antes de verificarse en
-otra.
-
----
-
 ## B-252 — La integridad del camino principal de Mode 1 es sin clave y su audit trail no está encadenado
 
 | Campo | Valor |
