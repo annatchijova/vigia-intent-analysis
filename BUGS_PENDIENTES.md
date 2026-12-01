@@ -1696,6 +1696,47 @@ forzar `ABSTAIN`, no una opinión LLM.
 
 ---
 
+## Nota de triage (2026-12-01) — por qué B-248, B-249, B-250 y B-255 siguen sin atacar
+
+Después de resolver B-251/B-252/B-253 (todos mecánicos: sellar una ruta
+relativa, agregar cadena+HMAC con una primitiva ya existente), se evaluó
+seguir con los cuatro restantes y se decidió **no** tocarlos todavía. Razón
+explícita del usuario: "si son decisiones de diseño complejas no. Hay que
+estudiar el código y es sensible y pequeño error puede meter lío en más de
+100k LOC python. Si es relativamente sencillo, sí."
+
+- **B-248** (gate de Grice: mover el detector sin arrastrar MCP, separar
+  rate-limit de autoridad de veredicto, sellar disclosure) vive en
+  `sift_orchestrator.py::_resolve_hypothesis`, que ya produjo B-075, B-127 y
+  B-170/L-063 — no es una zona tranquila del código. Decisión de diseño real
+  (dónde vive el detector), no un fix mecánico.
+- **B-249** (agregar `caie_fractures_source` a `resolve_meta`) *parece* una
+  línea, pero vive en la misma función de alta mortalidad de bugs sutiles
+  del repo. Verificar que un campo nuevo no rompe algún consumidor downstream
+  (narrativa, UI, tests que asumen exactamente 5 keys en `resolve_meta`)
+  exige el mismo estudio cuidadoso que una decisión de diseño, aunque el
+  diff sea chico.
+- **B-250** (qué redactar del bundle para revisión ciega) es una decisión de
+  política de producto — no hay "código correcto" sin definir primero qué
+  es "revisión ciega" en el engine.
+- **B-255** (reason code huérfano `R3_CALIBRATED` en un bundle de demo) es
+  investigación, no un fix de código — sigue "causa no rastreada".
+
+**Contexto adicional que pesa en esta decisión:** `vigia-repo` fue postulado
+a un programa de financiación de Mozilla; Mozilla pidió más presencia de IA
+en la propuesta, así que se está reevaluando y `vigia-repo` va a tener
+cambios "radicales" pronto. Mantener sincronizados `fracture` y
+`fracture-comercial` es fácil; `vigia-repo` va a divergir con módulos nuevos
+que pueden introducir bugs distintos o volver innecesario arreglar lo
+actual si un módulo se reemplaza entero. Falta decidir si conviene resolver
+los bugs de `vigia-repo` antes de esos cambios o esperar y re-triagear
+después — decisión diferida unas semanas (el usuario tiene varios proyectos
+en paralelo). El próximo paso de investigación, en lugar de seguir esta
+lista, es retomar pruebas con casos forenses reales *raw* (no normalizados
+a JSON) y flujos más intensos del pipeline.
+
+---
+
 ## B-248 — Gate de Grice en camino de testimonio: el veredicto depende de qué dependencias opcionales están instaladas y del ritmo de llamadas, sin sellar la degradación
 
 | Campo | Valor |

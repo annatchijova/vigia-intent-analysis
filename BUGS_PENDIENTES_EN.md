@@ -1408,6 +1408,46 @@ deterministic barrier that can force `ABSTAIN`, not an LLM opinion.
 
 ---
 
+## Triage note (2026-12-01) — why B-248, B-249, B-250 and B-255 remain untouched
+
+After resolving B-251/B-252/B-253 (all mechanical: seal a relative path,
+add chaining+HMAC with an existing primitive), continuing with the four
+remaining ones was evaluated and deliberately dropped for now. User's
+explicit reasoning: "if these are complex design decisions, no. The code
+needs to be studied, it's sensitive, and a small mistake can cause trouble
+in a 100k+ LOC Python codebase. If it's relatively simple, yes."
+
+- **B-248** (Grice gate: move the detector without dragging in MCP,
+  decouple rate-limit from verdict authority, seal disclosure) lives in
+  `sift_orchestrator.py::_resolve_hypothesis`, which already produced
+  B-075, B-127 and B-170/L-063 — not a quiet corner of the code. A real
+  architecture decision (where the detector lives), not a mechanical fix.
+- **B-249** (add `caie_fractures_source` to `resolve_meta`) *looks* like
+  one line, but lives in the same high-subtle-bug-mortality function.
+  Verifying a new field doesn't break some downstream consumer (narrative,
+  UI, tests assuming exactly 5 keys in `resolve_meta`) takes the same
+  careful study as a design decision, even if the diff is small.
+- **B-250** (what to redact from the bundle for blind review) is a product
+  policy decision — there is no "correct code" without first defining what
+  "blind review" means in the engine.
+- **B-255** (orphaned `R3_CALIBRATED` reason code in a demo bundle) is
+  investigation, not a code fix — still "cause not traced."
+
+**Additional context weighing on this decision:** `vigia-repo` was
+postulated for a Mozilla funding program; Mozilla asked for more AI
+presence in the proposal, so it is being re-evaluated and `vigia-repo` is
+expected to get "radical" changes soon. Keeping `fracture` and
+`fracture-comercial` in sync is easy; `vigia-repo` is about to diverge with
+new modules that may introduce different bugs or make fixing the current
+ones moot if a module gets replaced outright. Whether to resolve
+`vigia-repo`'s bugs before those changes land, or wait and re-triage
+afterward, remains undecided — deferred a few weeks (the user is juggling
+several projects in parallel). The next research step, instead of
+continuing down this list, is resuming tests with real *raw* forensic
+cases (not JSON-normalized) and more intensive pipeline flows.
+
+---
+
 ## B-248 — Testimony-path Grice gate: verdict depends on which optional dependencies are installed and on call rate, with no sealed disclosure of the degradation
 
 | Field | Value |
