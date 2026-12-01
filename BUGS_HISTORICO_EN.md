@@ -11427,3 +11427,67 @@ actual variation that leaked into the sealed field). Confirms
 across both runs. Red-first verified: fails against the code without the
 fix (`AssertionError: evidence_path is still absolute`) and passes with
 it. Full suite: 2501 passed, 0 failed.
+
+---
+
+## B-252 — Mode 1's main-path integrity was unkeyed and its audit trail was unchained [RESOLVED — minimal hardening, Claude 2026-12-01]
+
+| Field | Value |
+|-------|-------|
+| **Status** | RESOLVED (minimal hardening; full v2 schema adoption deferred to B-256) |
+| **Severity** | P1 |
+| **File** | `vigia_agent.py::AgentAuditTrail` |
+| **Detected in** | Session 2026-11-30 (`fracture-frontend` reconnaissance), verified against this repo's code |
+
+### Description
+
+Mode 1's sidecar was a bare SHA-256 with no HMAC (see B-251, already
+resolved), and each `audit_trail` entry carried its own hash but no
+`prev_hash`. Anyone with local write access could edit, delete, or reorder
+`audit_trail` entries and recompute the hashes undetected, because the
+outer `bundle_digest` covering the whole bundle is also an unkeyed
+SHA-256: an attacker could edit anything (entries included) and simply
+recompute `bundle_digest` and the sidecar.
+
+### Decision taken (two paths evaluated, see B-256 for the deferred one)
+
+Two paths were evaluated (user asked this session). The **minimal
+hardening** was chosen: add `prev_hash`/`entry_hash`/`entry_hmac` to
+`AgentAuditTrail`'s own schema, using the same primitives
+(`compute_entry_hash`, `compute_entry_hmac`, `resolve_hmac_key`,
+`GENESIS_HASH`) `vigia.core.hash_chain` exposes and `ToolExecutionLogChain`
+uses internally — without adopting the class or its fixed
+`tool`/`target`/`result_summary` schema. The full path (wire
+`ToolExecutionLogChain` as-is, expose `bundle["tool_execution_log"]`) was
+dropped for this session because it breaks `vigia_command_center.py` and
+`vigia/ui/normalizer.py`, which read `action`/`note` from the current
+schema — see B-256, deliberately deferred work, not an unresolved gap.
+
+### Fix applied
+
+- Every `audit_trail.entries` entry now seals `prev_hash` (chained from
+  `GENESIS_HASH`), `entry_hash` (replaces the old unchained
+  `entry_sha256` — nothing else in the repo read that field, verified
+  before renaming it), and, when `VIGIA_HMAC_KEY`/`VIGIA_HMAC_KEY_FILE` is
+  configured, `entry_hmac`.
+- The bundle seals `audit_trail_tip_sha256`/`audit_trail_tip_hmac` as
+  siblings of `audit_trail` — same R3-5 principle as EBS v1's
+  tool_execution_log: anchors the tail outside the array an attacker
+  would truncate. (Note: Mode 1's outer `bundle_digest` already hashes
+  the whole bundle, so a plain truncation is already detectable without
+  this; what the tip HMAC adds is that reconstructing that tail requires
+  the key — without it, an attacker can freely recompute
+  `bundle_digest`/the sidecar, but not a valid `audit_trail_tip_hmac`.)
+- Without a key configured, the mode stays hash-only (documented, not an
+  error) — `entry_hmac`/`audit_trail_tip_hmac` simply do not appear.
+
+### Validation
+
+`tests/test_b252_audit_trail_hmac_chain.py` (new, 3 tests): confirms every
+`entry_hash` is reproducible with the shared primitives, that `prev_hash`
+chains correctly from `GENESIS_HASH`, that the sealed tip matches the last
+entry, that forging an entry without the key cannot produce a valid
+`entry_hmac`, and that the no-key mode still works without error.
+Red-first verified: all 3 fail against the code without the fix
+(`KeyError: 'prev_hash'`, then `assert False` in the no-key mode) and pass
+with it. Full suite: 2504 passed, 0 failed.

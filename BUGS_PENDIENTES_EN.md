@@ -1544,28 +1544,40 @@ scoring blind.
 
 ---
 
-## B-252 — Mode 1's main-path integrity is unkeyed and its audit trail is unchained
+## B-256 — Deferred work: migrate `AgentAuditTrail` (Mode 1) to the full `ToolExecutionLogChain` v2 schema
 
 | Field | Value |
 |-------|-------|
-| **Status** | OPEN |
-| **Severity** | P1 — directly contradicts the HMAC-chained v2 format `CLAUDE.md` §9 requires for the tool execution log, which this path does not use |
-| **File** | `vigia_agent.py` (main path), `audit_trail` construction |
-| **Detected in** | Session 2026-11-30 (`fracture-frontend` reconnaissance), verified against this repo's code |
+| **Status** | OPEN — deliberately deferred, not blocking |
+| **Severity** | P3 — uniformity/external-verifiability improvement, not an integrity gap (that is already closed by B-252) |
+| **File** | `vigia_agent.py::AgentAuditTrail`, `vigia/vigia_command_center.py`, `vigia/ui/normalizer.py` |
+| **Detected in** | Session 2026-12-01, while resolving B-252 |
 
 ### Description
 
-Mode 1's sidecar is a bare SHA-256 with no HMAC, and each `audit_trail` entry
-carries its own hash but no `prev_hash`. Anyone with local write access can
-edit, delete, or reorder `audit_trail` entries and recompute the hashes
-undetected. Not found documented in `KNOWN_LIMITATIONS.md` or this file
-before this session.
+B-252 closed the real integrity gap (no HMAC, no chain) with a minimal
+hardening: `prev_hash`/`entry_hash`/`entry_hmac` were added to
+`AgentAuditTrail`'s own schema (`action`/`iteration`/`note`/
+`inputs_summary`/`outputs_summary`), using the same primitives
+(`compute_entry_hash`, `compute_entry_hmac`) `ToolExecutionLogChain` uses
+internally, without adopting the class or its fixed schema.
+
+The full option — wiring `ToolExecutionLogChain` as-is and exposing
+`bundle["tool_execution_log"]`, verifiable by the standalone
+`verify_tool_log.py` the same way EBS v1 bundles are — was evaluated and
+dropped for this session: the v2 schema has no `action`/`iteration`/`note`
+fields, and `vigia/vigia_command_center.py:437` (`a["note"]`) and
+`vigia/ui/normalizer.py:374-376` (`action`, `note`) read them today for
+display. Migrating would require adapting those two consumers as well.
 
 ### Pending decision
 
-Wire `vigia.core.tool_log_chain.ToolExecutionLogChain` into Mode 1's main
-`audit_trail` writer, and require `VIGIA_HMAC_KEY` for the sidecar the same
-way `bundle_builder.seal()` already requires it for EBS v1.
+Evaluate with more time whether it is worth it: (a) migrate
+`AgentAuditTrail` to the full v2 schema and update
+`vigia_command_center.py`/`normalizer.py` to read `tool`/`target`/
+`result_summary` instead of `action`/`note`, or (b) keep Mode 1's own
+schema (already chained+HMAC-keyed since B-252) as a legitimate,
+documented variant distinct from EBS v1, with no further work.
 
 ---
 

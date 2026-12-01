@@ -1835,28 +1835,39 @@ del blindaje de score de B-075.
 
 ---
 
-## B-252 — La integridad del camino principal de Mode 1 es sin clave y su audit trail no está encadenado
+## B-256 — Trabajo diferido: migrar `AgentAuditTrail` (Mode 1) al esquema `ToolExecutionLogChain` v2 completo
 
 | Campo | Valor |
 |-------|-------|
-| **Estado** | ABIERTO |
-| **Severidad** | P1 — contradice directamente el formato v2 con HMAC que `CLAUDE.md` §9 exige para el tool execution log, y que este camino no usa |
-| **Archivo** | `vigia_agent.py` (camino principal), construcción de `audit_trail` |
-| **Detectado en** | Sesión 2026-11-30 (reconocimiento `fracture-frontend`), verificado contra el código de este repo |
+| **Estado** | ABIERTO — diferido a propósito, no bloqueante |
+| **Severidad** | P3 — mejora de uniformidad/verificabilidad externa, no un gap de integridad (eso ya lo cierra B-252) |
+| **Archivo** | `vigia_agent.py::AgentAuditTrail`, `vigia/vigia_command_center.py`, `vigia/ui/normalizer.py` |
+| **Detectado en** | Sesión 2026-12-01, al resolver B-252 |
 
 ### Descripción
 
-El sidecar de Mode 1 es un SHA-256 sin HMAC, y cada entrada de `audit_trail`
-lleva un hash propio pero sin `prev_hash`. Cualquiera con acceso de escritura
-local puede editar, borrar o reordenar entradas de `audit_trail` y recalcular
-los hashes sin que nada lo detecte. No encontré esto documentado en
-`KNOWN_LIMITATIONS.md` ni en este archivo antes de esta sesión.
+B-252 cerró el gap real de integridad (sin HMAC, sin cadena) con un hardening
+mínimo: se agregaron `prev_hash`/`entry_hash`/`entry_hmac` al esquema propio
+de `AgentAuditTrail` (`action`/`iteration`/`note`/`inputs_summary`/
+`outputs_summary`), usando las mismas primitivas (`compute_entry_hash`,
+`compute_entry_hmac`) que `ToolExecutionLogChain`, sin adoptar la clase ni su
+esquema fijo.
+
+La opción completa — cablear `ToolExecutionLogChain` tal cual y exponer
+`bundle["tool_execution_log"]`, verificable por el `verify_tool_log.py`
+standalone igual que los bundles EBS v1 — se evaluó y se descartó para esta
+sesión: el esquema v2 no tiene campos `action`/`iteration`/`note`, y
+`vigia/vigia_command_center.py:437` (`a["note"]`) y
+`vigia/ui/normalizer.py:374-376` (`action`, `note`) los leen hoy para
+mostrarlos. Migrar requeriría adaptar esos dos consumidores también.
 
 ### Decisión pendiente
 
-Cablear `vigia.core.tool_log_chain.ToolExecutionLogChain` en el escritor
-principal de `audit_trail` de Mode 1, y exigir `VIGIA_HMAC_KEY` para el
-sidecar de la misma forma que `bundle_builder.seal()` ya lo exige para EBS v1.
+Evaluar con más tiempo si vale la pena: (a) migrar `AgentAuditTrail` al
+esquema v2 completo y actualizar `vigia_command_center.py`/`normalizer.py`
+para leer `tool`/`target`/`result_summary` en vez de `action`/`note`, o (b)
+mantener el esquema propio de Mode 1 (ya con cadena+HMAC desde B-252) como
+una variante legítima y documentada, distinta de EBS v1, sin más trabajo.
 
 ---
 

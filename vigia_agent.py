@@ -51,6 +51,12 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from vigia.core.runtime_fingerprint import runtime_execution_fingerprint
+from vigia.core.hash_chain import (
+    GENESIS_HASH,
+    compute_entry_hash,
+    compute_entry_hmac,
+    resolve_hmac_key,
+)
 
 # ── Forensic logging ─────────────────────────────────────────────────────────
 logging.basicConfig(
@@ -396,14 +402,25 @@ def _seal_evidence_path(evidence_path: Path) -> str:
 class AgentAuditTrail:
     """
     Immutable record of all agent actions.
-    Each entry has ISO 8601 timestamp, action, inputs, outputs and SHA-256.
-    Auditors can trace any finding back to the tool that produced it.
+    Each entry has ISO 8601 timestamp, action, inputs, outputs and a
+    chained, optionally HMAC-keyed hash (B-252). Auditors can trace any
+    finding back to the tool that produced it.
     """
 
     def __init__(self, case_id: str):
         self.case_id = case_id
         self.entries: List[Dict[str, Any]] = []
         self.start_time = _utcnow()
+        # B-252: chain state, same primitives as vigia.core.tool_log_chain
+        # (ToolExecutionLogChain) uses for the EBS v1 tool_execution_log.
+        # Kept as a hand-rolled chain over AgentAuditTrail's own schema
+        # (action/iteration/note/inputs_summary/outputs_summary) rather than
+        # switching to ToolExecutionLogChain's fixed tool/target/result_summary
+        # schema, which would drop fields vigia_command_center.py and
+        # vigia/ui/normalizer.py read today. See BUGS_PENDIENTES.md for the
+        # deferred full-schema migration this leaves open.
+        self._prev_hash = GENESIS_HASH
+        self._hmac_key = resolve_hmac_key()
 
     def log(
         self,
@@ -414,9 +431,10 @@ class AgentAuditTrail:
         iteration: int = 0,
         note: str = "",
     ) -> str:
-        """Records an action. Returns the SHA-256 of the entry."""
+        """Records an action. Returns the entry_hash."""
+        seq = len(self.entries) + 1
         entry = {
-            "seq": len(self.entries) + 1,
+            "seq": seq,
             "timestamp": _utcnow(),
             "case_id": self.case_id,
             "iteration": iteration,
@@ -425,13 +443,39 @@ class AgentAuditTrail:
             "inputs_summary": _summarize(inputs),
             "outputs_summary": _summarize(outputs),
             "note": note,
+            "prev_hash": self._prev_hash,
         }
-        # SHA-256 of the entry for integrity
-        entry_bytes = json.dumps(entry, sort_keys=True, ensure_ascii=True).encode()
-        entry["entry_sha256"] = hashlib.sha256(entry_bytes).hexdigest()
+        # B-252: chained, HMAC-keyed hash — same algorithm as the v2
+        # tool_execution_log chain (compute_entry_hash/compute_entry_hmac),
+        # applied to this entry's own payload. Without the HMAC key, an
+        # attacker with write access could edit/reorder/delete entries and
+        # recompute the (unkeyed) bundle_digest to match; entry_hmac
+        # requires VIGIA_HMAC_KEY, which the attacker is not assumed to have.
+        payload = {k: v for k, v in entry.items() if k not in ("seq", "prev_hash")}
+        entry_hash = compute_entry_hash(seq, self._prev_hash, payload)
+        entry["entry_hash"] = entry_hash
+        if self._hmac_key:
+            entry["entry_hmac"] = compute_entry_hmac(self._hmac_key, entry_hash)
+        self._prev_hash = entry_hash
         self.entries.append(entry)
         logger.info("[%s] iter=%d tool=%s — %s", action, iteration, tool, note or "OK")
-        return entry["entry_sha256"]
+        return entry["entry_hash"]
+
+    @property
+    def tip_hash(self) -> str:
+        """entry_hash of the last entry — anchors the tail (R3-5): deleting
+        entries strictly after the last one leaves the remaining chain
+        internally consistent on its own, so this must be read as a
+        sibling of audit_trail, not trusted from inside the truncatable
+        entries list itself."""
+        return self._prev_hash
+
+    @property
+    def tip_hmac(self) -> Optional[str]:
+        """HMAC-SHA256(VIGIA_HMAC_KEY, tip_hash) — None without a key."""
+        if not self._hmac_key:
+            return None
+        return compute_entry_hmac(self._hmac_key, self._prev_hash)
 
     def log_contradiction(
         self,
@@ -1540,6 +1584,13 @@ class VIGIAAgent:
             "pipeline_results": results,
             "narrative": narrative,
             "audit_trail": self.audit.export(),
+            # B-252: tail anchor, same R3-5 principle as the EBS v1
+            # tool_execution_log chain — truncating the last N entries of
+            # audit_trail leaves what remains internally consistent on its
+            # own; these siblings let a verifier with VIGIA_HMAC_KEY notice
+            # a shorter trail than the keyed tip actually attests to.
+            "audit_trail_tip_sha256": self.audit.tip_hash,
+            "audit_trail_tip_hmac": self.audit.tip_hmac,
             "sans_compliance": {
                 # FIX P1-5: real verifications instead of hardcoded True flags
                 "self_correction": self.iteration > 0 or len(self.corrections_applied) > 0,
