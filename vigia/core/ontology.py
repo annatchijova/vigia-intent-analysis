@@ -24,7 +24,7 @@
 #     never implemented, and an imprecise definition of ARCHIVED.
 #
 # Integration, defect repair and determinism hardening:
-#     Claude (Anthropic). See docs/EPISTEMIC_KERNEL.md for the full record of
+#     Claude (Anthropic). See docs/vigia-before/docs/EPISTEMIC_KERNEL.md for the full record of
 #     what was changed on integration and why, including the two defects that
 #     prevented the original files from importing or running at all.
 #
@@ -220,7 +220,7 @@ class TemporalWindow:
     the coverage is the *result* of assessing an event against that interval.
     In the pre-integration revision both carried the same name in the same
     module, so the dataclass shadowed the enum and `assess()` raised
-    AttributeError on every call. See docs/EPISTEMIC_KERNEL.md (defect D-1).
+    AttributeError on every call. See docs/vigia-before/docs/EPISTEMIC_KERNEL.md (defect D-1).
     """
     valid_from: Optional[datetime] = None
     valid_until: Optional[datetime] = None
@@ -247,7 +247,7 @@ class ClaimContext:
     admissible prerequisites of a forensic claim are domain facts that belong
     to the human maintainer's ontology, not to this engine. Enumerating them
     here would be inventing the taxonomy rather than representing it. Tracked
-    as an open design question in docs/EPISTEMIC_KERNEL.md.
+    as an open design question in docs/vigia-before/docs/EPISTEMIC_KERNEL.md.
     """
     platform: Optional[str] = None
     version: Optional[str] = None

@@ -1342,7 +1342,7 @@ def t99():
 
 
 def test_ebs_v1_integration_all_checks_passed():
-    """U-1 (docs/PATTERN_HUNT_20260718.md): real pytest gate.
+    """U-1 (docs/vigia-before/docs/PATTERN_HUNT_20260718.md): real pytest gate.
 
     The @test(...) decorators above run each check AT IMPORT and swallow any
     AssertionError into the module-level FAILED list, which was consulted ONLY

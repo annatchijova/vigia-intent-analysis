@@ -20,7 +20,7 @@ SUSPICION de B-076) — el motor calculaba bien, solo el sellado colapsaba;
 (3) batch ciego Claude Code + Cronos (46 casos) confirmó SUSPICION. Los 3
 expuestos (expected=INTENT, motor=SUSPICION — pasaban por accidente del
 colapso) quedan como fallos honestos pendientes de revisión de datos
-(conversión sub-tipificada, ver docs/B097_ROOT_CAUSE_ANALYSIS.md).
+(conversión sub-tipificada, ver docs/vigia-before/docs/B097_ROOT_CAUSE_ANALYSIS.md).
 
 Estos tests son ahora la GUARDA DE REGRESIÓN del fix aplicado (eran
 sentinelas xfail(strict=True) mientras estuvo NO APLICADO).
@@ -42,8 +42,8 @@ REPO = Path(__file__).resolve().parent.parent
 # el motor ahora abstiene honestamente y la precondición hyp==SUSPICION_DETECTED
 # dejó de valer (re-investigado, ver BUGS_PENDIENTES.md B-171).
 REAL_CASES = [
-    "data/cases/consolidated_canonical/VIGIA-CAN-014.json",
-    "data/cases/VIGIA-BREAK-013.json",
+    "cases/corpus/consolidated_canonical/VIGIA-CAN-014.json",
+    "cases/corpus/VIGIA-BREAK-013.json",
 ]
 
 

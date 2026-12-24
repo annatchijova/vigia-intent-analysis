@@ -63,8 +63,9 @@ for _candidate in [
 # ---------------------------------------------------------------------------
 _CASE_SEARCH_DIRS = [
     _SCRIPT_DIR,
-    os.path.join(_SCRIPT_DIR, "cases"),
-    os.path.join(_SCRIPT_DIR, "data", "cases"),
+    os.path.join(_SCRIPT_DIR, "cases", "corpus"),
+    os.path.join(_SCRIPT_DIR, "cases", "input"),
+    os.path.join(_SCRIPT_DIR, "cases", "blind"),
     os.path.join(_SCRIPT_DIR, "vigia_prod"),
     "/mnt/project",
 ]
@@ -414,8 +415,8 @@ Ejemplos:
                         help="Archivo de caso forense (default: case_001_temporal.json)")
     parser.add_argument("--all-cases", action="store_true",
                         help="Ejecutar todos los casos disponibles")
-    parser.add_argument("--output", "-o", default="./vigia_output",
-                        help="Directorio de salida (default: ./vigia_output)")
+    parser.add_argument("--output", "-o", default="./results/runtime",
+                        help="Output directory (default: ./results/runtime)")
     parser.add_argument("--ollama", metavar="MODEL", default=None,
                         help="Modelo Ollama para narrativa post-sellado (ej: llama3.2)")
     parser.add_argument("--no-verify", action="store_true",

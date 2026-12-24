@@ -7,7 +7,7 @@ mechanically-fixed call would be rejected by the add_artifact whitelist
 (CAIE_INVALID_EVIDENCE_TYPE). Option 1 (route the fractures into the case
 stream) requires the profiles to exist first.
 
-Calibration decided per docs/PROPUESTA_B136_CAIE_WIRING_20260717.md, by
+Calibration decided per docs/vigia-before/docs/PROPUESTA_B136_CAIE_WIRING_20260717.md, by
 analogy with the existing scale (the same method B-066 used for the mobile
 band). All three are document-domain, not device-domain, so their B-070
 epistemic role is CONTEXTUAL: they inform the malice composite but are NOT

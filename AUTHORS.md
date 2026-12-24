@@ -46,7 +46,7 @@ and originally implemented by **Kimi**, reviewed by **ChatGPT**, and integrated
 into the repository by **Claude** (defect repair, determinism hardening, regression
 suite). The record of who contributed what, which eight defects were repaired on
 integration, and which design questions were deliberately left open rather than
-guessed, is in [`docs/EPISTEMIC_KERNEL.md`](./docs/EPISTEMIC_KERNEL.md).
+guessed, is in [`docs/vigia-before/docs/EPISTEMIC_KERNEL.md`](./docs/vigia-before/docs/EPISTEMIC_KERNEL.md).
 
 ---
 

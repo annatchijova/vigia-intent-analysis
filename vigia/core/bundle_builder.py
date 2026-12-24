@@ -534,7 +534,7 @@ class BundleBuilder:
         - Archivos temporales del SO (*.tmp, *.swp, *~, .DS_Store)
         - Logs y archivos de cobertura (*.log, .coverage)
 
-        V-1 (docs/PATTERN_HUNT_20260718.md, 2026-07-18): la caminata cubre el
+        V-1 (docs/vigia-before/docs/PATTERN_HUNT_20260718.md, 2026-07-18): la caminata cubre el
         árbol vigia/ (_ROOT), pero los módulos de decisión que viven en la RAÍZ
         del repo — vigia_scorer.py, vigia_agent.py, sift_orchestrator.py, los
         mismos tres que pyproject.toml declara como "the sealed verdict

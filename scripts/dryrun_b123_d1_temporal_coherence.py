@@ -4,7 +4,7 @@ B-123 D1 dry-run — dos candidatas para `temporal_coherence`, SIN cablear.
 
 El CCS (vigia/core/causal_closure.py) espera `temporal_coherence: Fraction
 ∈ [0,1]`. Este script mide sobre el corpus las dos opciones de método del
-informe de excavación (docs/B123_EXCAVATION_20260723.md §5-D1), para que
+informe de excavación (docs/vigia-before/docs/B123_EXCAVATION_20260723.md §5-D1), para que
 la decisión de doctrina se tome con distribuciones reales y no a ciegas.
 
 Ambas opciones comparten la base doctrinal ya sellada del scorer:

@@ -1,7 +1,7 @@
 """
 tests/characterization/test_verdict_authority_inputs.py
 =======================================================
-CHARACTERIZATION test for the T cluster (docs/PATTERN_HUNT_20260718.md).
+CHARACTERIZATION test for the T cluster (docs/vigia-before/docs/PATTERN_HUNT_20260718.md).
 Generated 2026-07-18. This test DOES NOT JUDGE — it PINS the current behavior
 of the verdict-authority inputs the deterministic core trusts verbatim from the
 case JSON, so the doctrine decision (Anna's) is made against data, and any

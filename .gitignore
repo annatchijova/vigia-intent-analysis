@@ -28,8 +28,8 @@ Thumbs.db
 .aider*
 .env
 
-# Output y release
-vigia_output/
+# Output and release
+results/runtime/
 vigia_final.zip
 *.zip
 
@@ -48,8 +48,8 @@ data/logs/
 __pycache__/
 *.pyc
 
-# Casos sintéticos deprecados — no commitear
-.deprecated/
+# Deprecated synthetic cases — do not commit
+cases/legacy/
 .vigia_experimental/
 vigia/core/carnegie_education_detector.py
 
@@ -63,9 +63,8 @@ casosfinal.md
 # Outputs de auditoría C3 fallidos — sin valor forense
 c3_audit_*.json
 
-# Directorio cases/ raíz — duplicado de data/cases/, versiones legacy
-/cases/
-.deprecated/
+# Runtime audit logs inside the consolidated case tree
+cases/**/security_audit.log
 
 # Archivos de trabajo temporales
 vigia_batch_*.py

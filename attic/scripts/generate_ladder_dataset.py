@@ -14,7 +14,7 @@ El campo `agree` replica la doctrina del comparador batch (run_all_agent):
   - alias BENIGN→NOISE,
   - expected=UNKNOWN acepta cualquier veredicto,
   - sobre-severidad MALICE-donde-INTENT es acierto (decisión de Anna,
-    2026-07-05 — docs/FASE2_DATASET_CALIBRACION.md §4 opción (a));
+    2026-07-05 — docs/vigia-before/docs/FASE2_DATASET_CALIBRACION.md §4 opción (a));
     la sub-severidad NO se acepta.
 
 Determinista: mismo corpus + mismo código → mismo dataset (los umbrales se

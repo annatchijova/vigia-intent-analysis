@@ -142,7 +142,7 @@ class SignalQualityGate:
         # `bash_history`, ...) — la conversión nunca lo mapeó a
         # evidence_type, y sin este eslabón 16 casos MALICE reales
         # aparecían como mono-herramienta (clase C1 de
-        # docs/B116_CONDITION4_DESIGN.md). Mismo nivel epistémico que
+        # docs/vigia-before/docs/B116_CONDITION4_DESIGN.md). Mismo nivel epistémico que
         # evidence_type: declaración del examinador sobre el canal.
         for field in ("tool_name", "source_tool", "evidence_type", "type"):
             value = getattr(signal, field, None)

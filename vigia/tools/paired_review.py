@@ -9,7 +9,7 @@ calling analyst/LLM in Mode 2, OUTSIDE the decision loop (CLAUDE.md
 invariant 3). The output carries ZERO verdict authority and says so in
 its own caveats — every join key is examiner-authored input (L-004).
 
-Kimi's audit trap (docs/VEREDICTO_KIMI_L029_20260717.md §6): case_origin
+Kimi's audit trap (docs/vigia-before/docs/VEREDICTO_KIMI_L029_20260717.md §6): case_origin
 lives at artifacts[].metadata.case_origin — top-level case_origin is None
 in every KIWI file. Reading it from top-level silently groups the whole
 corpus under None.

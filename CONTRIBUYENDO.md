@@ -14,7 +14,7 @@ scoring. Si estás haciendo un fork de este repositorio, portando el kernel de
 entropía a otro lenguaje, o construyendo una herramienta que reclame compatibilidad
 con VIGÍA, **debés leer P2 antes de escribir una sola línea de código de scoring**.
 
-La especificación completa está en `docs/protocols/P2/SPEC.md`. Los vectores
+La especificación completa está en `docs/vigia-before/docs/protocols/P2/SPEC.md`. Los vectores
 canónicos están en `canonical_vectors_p2.json`, acompañados de
 `canonical_vectors_p2.sha256`. El SHA-256 del archivo de vectores es normativo:
 cualquier modificación — incluyendo espacios en blanco — invalida la huella digital
@@ -235,7 +235,7 @@ Para vulnerabilidades de seguridad, leé [`SECURITY.md`](./SECURITY.md) primero.
 ### Enviando contribuciones de casos
 
 Los casos nuevos deben seguir el esquema canónico de casos. Mirá
-[`data/cases/`](./data/cases/) para ejemplos y la definición de esquema en
+[`cases/corpus/`](./cases/corpus/) para ejemplos y la definición de esquema en
 [`fsv_schema.json`](./fsv_schema.json).
 
 Cada caso enviado debe incluir:

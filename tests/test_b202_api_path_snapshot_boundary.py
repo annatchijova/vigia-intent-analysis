@@ -14,7 +14,7 @@ from vigia.api_payload import MAX_CASE_JSON_BYTES
 
 def _oversized_case_repo(tmp_path: Path) -> Path:
     repo = tmp_path / "repo"
-    case_dir = repo / "data" / "cases"
+    case_dir = repo / "cases" / "corpus"
     case_dir.mkdir(parents=True)
     (case_dir / "oversized.json").write_bytes(
         b'{"case_id":"oversized","padding":"'
@@ -35,7 +35,7 @@ def test_snapshot_rejects_oversized_fixture_before_creating_a_tempfile(
     monkeypatch.setattr(case_paths.tempfile, "NamedTemporaryFile", must_not_create_tempfile)
 
     with pytest.raises(case_paths.CasePathError, match="byte API limit"):
-        with case_paths.snapshot_case_file(repo, "data/cases/oversized.json"):
+        with case_paths.snapshot_case_file(repo, "cases/corpus/oversized.json"):
             pytest.fail("an oversized repository case must not be snapshotted")
 
 
@@ -53,7 +53,7 @@ def test_snapshot_removes_partial_temp_if_opened_case_grows_beyond_limit(
     tmp_path, monkeypatch
 ):
     repo = _oversized_case_repo(tmp_path)
-    allowed = repo / "data" / "cases" / "allowed.json"
+    allowed = repo / "cases" / "corpus" / "allowed.json"
     allowed.write_text('{"case_id":"allowed"}', encoding="utf-8")
     grown = tmp_path / "grown-after-open.json"
     grown.write_bytes(b"x" * (MAX_CASE_JSON_BYTES + 1))
@@ -75,7 +75,7 @@ def test_snapshot_removes_partial_temp_if_opened_case_grows_beyond_limit(
     monkeypatch.setattr(case_paths.tempfile, "NamedTemporaryFile", tracked_tempfile)
 
     with pytest.raises(case_paths.CasePathError, match="byte API limit"):
-        with case_paths.snapshot_case_file(repo, "data/cases/allowed.json"):
+        with case_paths.snapshot_case_file(repo, "cases/corpus/allowed.json"):
             pytest.fail("a post-open oversized case must not be snapshotted")
 
     assert created

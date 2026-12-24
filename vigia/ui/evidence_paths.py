@@ -22,9 +22,7 @@ from pathlib import Path
 # and anything outside the checkout.
 EVIDENCE_ROOT_PARTS = (
     ("cases",),
-    ("data", "cases"),
     ("evidence",),
-    ("blind_cases_for_mcp",),
     ("results", "input"),
 )
 

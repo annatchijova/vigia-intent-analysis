@@ -8,7 +8,7 @@ Distingue dos clases que hoy son indistinguibles para el analista humano:
                              confinadas al canal físico D3; por doctrina (ii)
                              no puede escalar sin segunda fuente (D2/D4/D5).
 
-Regla exacta (diseño, docs/B052_P2_DESIGN.md §10):
+Regla exacta (diseño, docs/vigia-before/docs/B052_P2_DESIGN.md §10):
   cond2 := ruta mobile-only (reasoner NOT_RUN_MOBILE_SINGLE_SOURCE)
            AND >=1 señal analizada (los marcadores unanalyzed no cuentan)
            AND TODAS las señales analizadas resuelven dominio D3

@@ -310,6 +310,6 @@ def verify_bundle_tool_log(
             "tool_execution_log puede truncarse (últimas entradas borradas) "
             "sin que la cadena interna lo detecte — la linkage solo prueba "
             "consistencia de lo que quedó, no completitud. Ver R3-5 en "
-            "docs/REDTEAM_ROUND3_EMERGENT.md."
+            "docs/vigia-before/docs/REDTEAM_ROUND3_EMERGENT.md."
         )
     return report

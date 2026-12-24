@@ -12,27 +12,27 @@ from pathlib import Path
 # Import CAIE
 from vigia.tools.caie import CrossArtifactIncongruenceEngine, Artifact
 
-CASES_DIR = Path("data/cases/consolidated_canonical")
+CASES_DIR = Path("cases/corpus/consolidated_canonical")
 
 # Known-pending canonical cases (post M1/M2, 2026-07-12).
 # These verdicts at the CAIE-tool layer were previously sustained by fossil
 # TCV fractures fired from free-text substring matching and B-115-broken
 # metadata timestamps (metadata.*_time authored ~90 days off the coherent
-# top-level timeline — see docs/FOSSIL_HUNT_20260711_PASS2.md section 3), or
+# top-level timeline — see docs/vigia-before/docs/FOSSIL_HUNT_20260711_PASS2.md section 3), or
 # by the FALSE_FLAG_PATTERN catch-all on mis-typed artifacts (subgroup C,
-# docs/D5_RETIPADO_SUBGRUPO_C_20260712.md). Each entry is xfail with its
+# docs/vigia-before/docs/D5_RETIPADO_SUBGRUPO_C_20260712.md). Each entry is xfail with its
 # pending remediation; when the underlying data is repaired (B-115 decision
 # D-2) or the case is re-scored (raw-inversion session), the case flips to
 # XPASS and must be removed from this map.
 _B115 = ("CAIE-layer verdict was sustained by fossil TCV on B-115-broken "
          "metadata timestamps; pending data repair decision D-2")
-# Re-scoring session outcome (2026-07-12, docs/RESCORING_SESSION_SCOPE_20260712.md):
+# Re-scoring session outcome (2026-07-12, docs/vigia-before/docs/RESCORING_SESSION_SCOPE_20260712.md):
 # case_090 and case_026 were retyped+re-scored per the rubric and now seal
 # MALICE at the MOTOR layer on clean composite (0.4359 / 0.4233, zero
 # fractures). They still read NOISE at the CAIE-TOOL layer (composite ~0.095
 # vs the 0.5/0.2 Noisy-OR thresholds) — that residue is the D-G mode
 # divergence (fusion scale, not data): see
-# docs/SCORER_ARCHITECTURE_DOSSIER_20260712.md D-G. case_024 was resolved as
+# docs/vigia-before/docs/SCORER_ARCHITECTURE_DOSSIER_20260712.md D-G. case_024 was resolved as
 # honest SUSPICION (no re-score; CAN-026 criterion applies, expected_verdict
 # relabel decision pending).
 _MODE_DIVERGENCE = ("data repaired (retype+rubric 2026-07-12): motor seals "
@@ -44,7 +44,7 @@ KNOWN_PENDING = {
     # case_004_incompetencia_armamentizada and case_012_camuflaje_simbiotico
     # were removed from this list on 2026-07-12: the new canonical TTP
     # detectors (DEFENSE_EVASION_ARTIFACT / PROCESS_INJECTION_ANTIFORENSIC,
-    # docs/CASE_RECOVERY_20260712.md) now fire on their real attack signal, so
+    # docs/vigia-before/docs/CASE_RECOVERY_20260712.md) now fire on their real attack signal, so
     # they seal MALICE at the motor layer and SUSPICION at the CAIE-tool layer
     # (both accepted for MALICE-expected). They pass; they must NOT be xfail.
     #
@@ -110,7 +110,7 @@ def canonical_case_params():
 
     Además, pasar un iterable no-Collection a parametrize está deprecado:
     pytest lo señala con PytestRemovedIn10Warning y dejará de funcionar en
-    pytest 10. Detectado al montar mutation testing (docs/MUTATION_TESTING.md).
+    pytest 10. Detectado al montar mutation testing (docs/vigia-before/docs/MUTATION_TESTING.md).
     """
     params = []
     for case in load_canonical_cases():

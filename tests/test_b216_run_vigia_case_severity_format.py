@@ -6,12 +6,12 @@ fracture_type/severity schema. run_case() had no guard, so any OWL case
 crashed the demo runner with TypeError before printing a verdict.
 
 Confirmed empirically against the live corpus (2026-07-26) before fixing:
-101 caie_fractures across data/cases/**/*.json and cases/**/*.json, 95 carry
+101 caie_fractures across cases/corpus/**/*.json and cases/**/*.json, 95 carry
 a numeric severity, 6 (all in the two OWL cases) carry only type/description.
 
 Fix: fracture_type falls back to the legacy `type` field, and severity
 renders "N/A" (not a fabricated 0.00) when absent -- per this repo's own
-honest-degradation doctrine (docs/ENGINEERING_DISCIPLINE.md 5.3: never emit
+honest-degradation doctrine (docs/vigia-before/docs/ENGINEERING_DISCIPLINE.md 5.3: never emit
 a result that looks correct when correctness cannot be guaranteed).
 """
 
@@ -38,12 +38,12 @@ def _run_capturing_stdout(case_path: str) -> str:
 
 class TestSeverityNoneDoesNotCrash:
     def test_owl_nexus5_case_renders_without_crashing(self):
-        out = _run_capturing_stdout(str(REPO / "data/cases/VIGIA-OWL-2019-COMPLETE.json"))
+        out = _run_capturing_stdout(str(REPO / "cases/corpus/VIGIA-OWL-2019-COMPLETE.json"))
         assert "severity=N/A" in out
         assert "VERDICT" in out
 
     def test_owl_nexus5_short_case_renders_without_crashing(self):
-        out = _run_capturing_stdout(str(REPO / "data/cases/OWL-NEXUS5-CASE.json"))
+        out = _run_capturing_stdout(str(REPO / "cases/corpus/OWL-NEXUS5-CASE.json"))
         assert "severity=N/A" in out
 
 
@@ -56,6 +56,6 @@ class TestSeverityWithValueStillRendersCorrectly:
 
 class TestFractureTypeFallback:
     def test_legacy_type_field_used_when_fracture_type_absent(self):
-        out = _run_capturing_stdout(str(REPO / "data/cases/VIGIA-OWL-2019-COMPLETE.json"))
+        out = _run_capturing_stdout(str(REPO / "cases/corpus/VIGIA-OWL-2019-COMPLETE.json"))
         assert "[compartmentalization]" in out
         assert "[None]" not in out

@@ -1,7 +1,7 @@
 """
 Test Round 4 — boundary conditions del scorer.
 
-Origen: scripts/redteam_round4_boundaries.py + docs/REDTEAM_ROUND4_BOUNDARIES.md.
+Origen: scripts/redteam_round4_boundaries.py + docs/vigia-before/docs/REDTEAM_ROUND4_BOUNDARIES.md.
 
 Cubre los fixes implementados:
   R4-1  best-prefix decay O(n^2) -> O(n) (bit-identico; candidatos {1,2,3,4,n}).
@@ -84,7 +84,7 @@ class TestR41BestPrefixBitIdentical:
     # los snapshots pre-R4-3 {10: 0.3393, 50: 0.8741, 100: 0.9842}. La
     # convergencia 50 -> 100 (mismo score) es la asintota de la cola
     # geometrica: un flood de un solo tipo ya no crece sin limite
-    # (docs/BASELINE_TRIPLE_CASTIGO.md). Si cambian, regresiono la etapa 1
+    # (docs/vigia-before/docs/BASELINE_TRIPLE_CASTIGO.md). Si cambian, regresiono la etapa 1
     # (R4-1) o la saturacion (R4-3).
     # Updated 0.1861/0.1866/0.1866 -> 0.1862/0.1867/0.1867 by the
     # float-elimination fix (CLAUDE.md §5.2 / deterministic-core skill): the

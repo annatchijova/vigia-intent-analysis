@@ -7,7 +7,7 @@ scorer ya aplica su propio Daubert Corroboration Gate, y el check de
 uniformidad del gate contradice la doctrina B-171 (STATISTICAL_UNIFORMITY
 como señal de fabricación). El gate se cablea como WARN: evalúa, deja
 constancia en el resultado del scorer, y NUNCA toca veredicto, score ni
-confidence. Ver docs/B116_CONDITION4_DESIGN.md §4.
+confidence. Ver docs/vigia-before/docs/B116_CONDITION4_DESIGN.md §4.
 
 Este módulo NO participa del path de decisión. Sus floats son material de
 narrativa/observabilidad, no de scoring (invariante 4 del CLAUDE.md intacto).

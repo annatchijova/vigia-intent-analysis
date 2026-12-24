@@ -1,7 +1,7 @@
 """
 tests/test_trust_fusion_disclosure.py
 =====================================
-S-1 (docs/PATTERN_HUNT_20260718.md, 2026-07-18): trust_fusion.py reproduced the
+S-1 (docs/vigia-before/docs/PATTERN_HUNT_20260718.md, 2026-07-18): trust_fusion.py reproduced the
 two silent-omission triggers already patched in CAIE/bridge (ac48177: present-
 but-unparseable timestamp coerced to now(); ad7e41f: non-dict metadata dropped)
 plus the H-10 shape (artifact skipped without a counter), all reaching the live

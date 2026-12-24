@@ -131,7 +131,7 @@ _D_ONE: decimal.Decimal = decimal.Decimal("1")
 # Domain classification layer
 # ---------------------------
 
-# R4-3 (docs/TAXA_DOMINIOS_RECOLECCION.md, taxonomía v2 validada por el
+# R4-3 (docs/vigia-before/docs/TAXA_DOMINIOS_RECOLECCION.md, taxonomía v2 validada por el
 # colectivo con CR-001..004 de Kimi): dominios de RECOLECCIÓN por modo de
 # fabricación compartido — si un solo acto del atacante puede producir dos
 # artefactos, su corroboración mutua vale menos que la de dos dominios
@@ -171,7 +171,7 @@ _DOMAIN_MAP: dict = {
     "timestamp_precision":          ("filesystem_metadata", "D3"),
     "prefetch":                     ("filesystem_metadata", "D3"),
     # B-092 — banda mobile de EVIDENCE_PROFILES (TAXA no la censó: ausente de
-    # data/cases). Registros locales en disco escritos por apps en user-space,
+    # cases/corpus). Registros locales en disco escritos por apps en user-space,
     # fabricables editando el archivo (un loop inserta N filas en el SQLite):
     # canal D3, no D1 (el contenido no define el dominio) ni D5 (sin costo
     # por-artefacto). location_data: cache local del dispositivo; si un caso
@@ -400,7 +400,7 @@ EVIDENCE_PROFILES: Final[dict[str, EvidenceProfile]] = {
     "location_data":        EvidenceProfile(0.30, 0.30, "Location history (GPS/Takeout) -- consistent forgery vs cell towers is hard"),
     "contact_data":         EvidenceProfile(0.60, 0.20, "contacts2.db -- trivially editable with root; value is structural (empty/unknown-sender)"),
 
-    # B-136 (docs/PROPUESTA_B136_CAIE_WIRING_20260717.md): document-domain
+    # B-136 (docs/vigia-before/docs/PROPUESTA_B136_CAIE_WIRING_20260717.md): document-domain
     # types used by the three orphan CAIE injection sites (adversarial_nlp,
     # entanglement, temporal_forensics_redteam). Calibrated by analogy with
     # the existing scale — the same method B-066 used for the mobile band.
@@ -1539,8 +1539,8 @@ class CrossArtifactIncongruenceEngine:
                      ("log_entry", "memory_process") and "socket" in str(a.metadata).lower()]
 
         # Rule 1: marker-class discrimination (M2)
-        # Ref: docs/M2_DISCRIMINATORS_DESIGN_20260711.md and
-        # docs/FOSSIL_HUNT_20260711.md (mechanism M2, F-07..F-28).
+        # Ref: docs/vigia-before/docs/M2_DISCRIMINATORS_DESIGN_20260711.md and
+        # docs/vigia-before/docs/FOSSIL_HUNT_20260711.md (mechanism M2, F-07..F-28).
         #
         # The pre-M2 rule collapsed every high-scoring cultural_marker with
         # weak memory corroboration into one theory — "cultural evidence
@@ -1901,7 +1901,7 @@ class CrossArtifactIncongruenceEngine:
         # Effect-before-cause: a network event precedes the process that
         # supposedly caused it.
         #
-        # M1 (docs/FOSSIL_HUNT_20260711.md): structured-fields-only TCV.
+        # M1 (docs/vigia-before/docs/FOSSIL_HUNT_20260711.md): structured-fields-only TCV.
         # A pair qualifies only when BOTH event times are asserted as
         # structured metadata: network_log_time for the network event and
         # process_creation_time for the process. Two former branches are
@@ -1933,7 +1933,7 @@ class CrossArtifactIncongruenceEngine:
         def _range_guard_tcv(dt: "datetime", ts_str: str, artifact_tool: str,
                              field: str) -> "datetime | None":
             """
-            R3-1 (docs/REDTEAM_ROUND3_EMERGENT.md): guard de RANGO ABSOLUTO.
+            R3-1 (docs/vigia-before/docs/REDTEAM_ROUND3_EMERGENT.md): guard de RANGO ABSOLUTO.
 
             _parse_ts_tcv aceptaba cualquier fecha ISO sintacticamente valida.
             La regla TCV compara net_time < proc_time sin cota, asi que un
@@ -2232,7 +2232,7 @@ class CrossArtifactIncongruenceEngine:
         # spoofability=0.05 — el MFT ID es inalterable en user-space.
         mft_artifacts = [a for a in self._artifacts if a.evidence_type == "mft_entry"
                          or a.metadata.get("mft_entry_number") is not None]
-        # S-3 (docs/PATTERN_HUNT_20260718.md, 2026-07-18): parse mft_entry_number
+        # S-3 (docs/vigia-before/docs/PATTERN_HUNT_20260718.md, 2026-07-18): parse mft_entry_number
         # SAFELY. `int(a.metadata.get("mft_entry_number", 0))` had two silent
         # failure modes: (a) a missing number defaulted to entry 0, so two such
         # artifacts collapsed to 0 and `curr > prev` was never true — the
@@ -2441,7 +2441,7 @@ class CrossArtifactIncongruenceEngine:
                     ))
 
         # ===================================================================
-        # CANONICAL TTP DETECTORS (2026-07-12, docs/CASE_RECOVERY_20260712.md)
+        # CANONICAL TTP DETECTORS (2026-07-12, docs/vigia-before/docs/CASE_RECOVERY_20260712.md)
         # Structured-metadata detectors for three canonical anti-forensic /
         # masquerade IoIs that the engine previously produced no fracture for
         # (all real cases with genuine multi-domain evidence stalled at
@@ -2911,7 +2911,7 @@ class CrossArtifactIncongruenceEngine:
             # Calcular coverage_ratio aproximado basado en capas observadas
             #
             # KNOWN GAP (investigated, only partially fixed here -- see
-            # docs/CDL_COVERAGE_RATIO_GAP.md for the full writeup): this is
+            # docs/vigia-before/docs/CDL_COVERAGE_RATIO_GAP.md for the full writeup): this is
             # the same "count distinct labels, not weight/membership" defect
             # class as the independent_sources bug fixed earlier in this
             # branch, in a sibling mechanism. Two confirmed problems:

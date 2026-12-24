@@ -2,7 +2,7 @@
 Contrato: los `argvalues` de @pytest.mark.parametrize deben ser re-iterables.
 
 Fósil que este contrato cierra (detectado 2026-08-01 al montar mutation
-testing, docs/MUTATION_TESTING.md):
+testing, docs/vigia-before/docs/MUTATION_TESTING.md):
 
 `tests/caie/test_canonical_cases.py` pasaba un GENERADOR a
 @pytest.mark.parametrize:

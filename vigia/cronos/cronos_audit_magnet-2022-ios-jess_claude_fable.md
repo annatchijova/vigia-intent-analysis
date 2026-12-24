@@ -19,7 +19,7 @@
 
 Resolve and seal case VIGIA-MAGNET-2022-iOS-JESS (Magnet CTF 2022 iPhone 8, owner
 Patrick Bentley) through the deterministic EBS pipeline so the 8.2 GB GrayKey zip
-can be freed; produce report, sealed bundle and amicus in vigia/results with
+can be freed; produce report, sealed bundle and amicus in results/legacy-vigia-package with
 _claude_fable suffix.
 
 ---
@@ -78,7 +78,7 @@ verdict is ABSTAIN rather than SUSPICION/INTENT.
 victim ambiguity, temporal order favors victim; neither corroborated. No target,
 no offense artifact, identity unresolved. Deterministic seal reproducible
 (decision_hash `aa91ab1e6fef84d91366d439228b9468ca753aeeab3d978ccbbb7c972ad323a5`,
-verify_ebs_v1 PASS Level 2). Trio sealed in vigia/results with _claude_fable
+verify_ebs_v1 PASS Level 2). Trio sealed in results/legacy-vigia-package with _claude_fable
 suffix. Path to resolution: ow.ly link content, encrypted-app outbound artifacts,
 Jess/Bentley identity.
 

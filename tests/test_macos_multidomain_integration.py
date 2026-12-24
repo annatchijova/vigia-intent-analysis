@@ -1,7 +1,7 @@
 """
 Test de integración multi-dominio del engine macOS.
 
-Objetivo (precondición B-052-P2, docs/B052_P2_DESIGN.md §8.3): demostrar, con
+Objetivo (precondición B-052-P2, docs/vigia-before/docs/B052_P2_DESIGN.md §8.3): demostrar, con
 un fixture sintético rico, que los parsers implementados esta sesión (Safari
 history + Safari plists satélite + FSEvents + Spotlight + persistencia plist)
 COMPONEN evidencia con MÚLTIPLES corr_groups distintos.

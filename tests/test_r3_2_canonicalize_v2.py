@@ -1,7 +1,7 @@
 """
 Test R3-2 — canonicalization v2 cierra las colisiones de tipo.
 
-Origen: docs/REDTEAM_ROUND3_EMERGENT.md (R3-2, CONFIRMADO POR INDUCCION sobre
+Origen: docs/vigia-before/docs/REDTEAM_ROUND3_EMERGENT.md (R3-2, CONFIRMADO POR INDUCCION sobre
 1d84c84). Script: scripts/redteam_round3_emergent.py R3-2.
 
 Defecto (v1): _canonicalize dejaba strings SIN escapar, colisionando a traves

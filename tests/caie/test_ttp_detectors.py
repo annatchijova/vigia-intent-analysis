@@ -1,7 +1,7 @@
 """
 Regression tests for the canonical TTP detectors (2026-07-12).
 
-Ref: docs/CASE_RECOVERY_20260712.md. Three structured-metadata fracture
+Ref: docs/vigia-before/docs/CASE_RECOVERY_20260712.md. Three structured-metadata fracture
 detectors for masquerade / defense-evasion / injection IoIs, plus the
 scorer-side intake-abstain gate. Each keys only on structured metadata
 (never free text, never annotation fields) and is FP-safe corpus-wide.

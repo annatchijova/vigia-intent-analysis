@@ -1,7 +1,7 @@
 """
 Test R3-4 — validación de orden causal en el verificador de la cadena.
 
-Origen: docs/REDTEAM_ROUND3_EMERGENT.md (R3-4). El verificador v2 validaba seq
+Origen: docs/vigia-before/docs/REDTEAM_ROUND3_EMERGENT.md (R3-4). El verificador v2 validaba seq
 monotónico + integridad de contenido + linkage, pero NUNCA el orden/rango de
 los timestamps: una cadena con timestamps hacia atrás, en 1970 y con evento
 duplicado sellaba y verificaba como CHAIN VERIFIED.

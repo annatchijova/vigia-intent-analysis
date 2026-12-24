@@ -42,7 +42,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 # Standalone scripts (stdlib-only, __main__-guarded) loaded by file path.
 #
-# V-5 (docs/PATTERN_HUNT_20260718.md, 2026-07-18): the three test-dir copies of
+# V-5 (docs/vigia-before/docs/PATTERN_HUNT_20260718.md, 2026-07-18): the three test-dir copies of
 # the verifier (tests/forensics/verify_ebs_v1.py, tests/integration/verify_ebs.py,
 # tests/verify_ebs_v1_parcheado.py) were DELETED, not kept in lockstep. This
 # file only guarded their _canonicalize; the rest of each copy rotted (the
@@ -223,5 +223,5 @@ class TestRetiredCopiesStayDeleted:
             assert rel in _SCRIPT_COPIES.values(), (
                 f"{rel} reappeared WITHOUT re-registering in _SCRIPT_COPIES — "
                 "an unguarded verifier copy can drift silently (V-5, "
-                "docs/PATTERN_HUNT_20260718.md). Delete it or register it."
+                "docs/vigia-before/docs/PATTERN_HUNT_20260718.md). Delete it or register it."
             )

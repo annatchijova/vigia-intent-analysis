@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 clean_thinking_artifacts.py
-Removes Kimi thinking-artifact lines from docs_merged/ markdown files.
+Removes Kimi thinking-artifact lines from docs/vigia-before/docs-merged/ markdown files.
 
 Usage:
     python3 clean_thinking_artifacts.py            # preview only (no changes)
@@ -12,7 +12,7 @@ import sys
 import hashlib
 from pathlib import Path
 
-DOCS_DIR = Path("/home/labestiadevigia/vigia-repo/docs_merged")
+DOCS_DIR = Path("/home/labestiadevigia/vigia-repo/docs/vigia-before/docs-merged")
 
 # Lines whose stripped content starts with any of these are removed.
 # Order matters: more specific first to avoid redundant checks.

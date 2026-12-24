@@ -2,13 +2,13 @@
 """
 Migración del corpus sintético — inyección de señales computadas (opción 2).
 
-Para cada caso bajo data/cases/**/*.json SIN campo `signals` ni `evidence`:
+Para cada caso bajo cases/corpus/**/*.json SIN campo `signals` ni `evidence`:
   - si existe su bundle en results/agent_batch/{case_id}_agent_bundle.json,
     extrae `pipeline_results.signals` y lo inyecta en el JSON del caso como
     campo `signals`, más un campo `_migration_note` con fecha y fuente;
   - si NO existe bundle, lo etiqueta `corpus_type: "narrative_legacy"` para
     distinguirlo en el comparador — con una excepción: los fixtures de
-    data/cases/red-team/ NO se etiquetan (son fixtures EBS red-team de
+    cases/corpus/red-team/ NO se etiquetan (son fixtures EBS red-team de
     2026-07-04 deliberadamente fuera del universo del runner, no casos
     narrativos legacy; etiquetarlos introduciría metadata falsa).
 
@@ -50,7 +50,7 @@ sys.path.insert(0, str(REPO))
 
 from run_all_agent import SKIP_STEMS  # noqa: E402
 
-CASES_ROOT = REPO / "data" / "cases"
+CASES_ROOT = REPO / "cases" / "corpus"
 BUNDLES_DIR = REPO / "results" / "agent_batch"
 MIGRATION_DATE = "2026-07-06"
 

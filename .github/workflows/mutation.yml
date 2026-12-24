@@ -2,10 +2,10 @@ name: VIGÍA Mutation Testing
 
 # NO corre en push/PR: un barrido de mutación son N ejecuciones de la suite
 # (una por mutante) — trabajo de horas, no un check de pre-merge. Semanal +
-# manual. Ver docs/MUTATION_TESTING.md §6 (Coste).
+# manual. Ver docs/vigia-before/docs/MUTATION_TESTING.md §6 (Coste).
 #
 # UN JOB POR MÓDULO, EN PARALELO. No es una preferencia de estilo: con el
-# ritmo medido (19,5 mutantes/min, 4 CPU — docs/MUTATION_BASELINE.md §1) los
+# ritmo medido (19,5 mutantes/min, 4 CPU — docs/vigia-before/docs/MUTATION_BASELINE.md §1) los
 # 8 módulos en un solo job suman ~359 min, y el tope DURO de un job en GitHub
 # Actions es 360 min. Un job único no cabe: se cancelaría a mitad y dejaría
 # un resultado parcial, que es justo lo que la línea base rechaza como
@@ -75,7 +75,7 @@ jobs:
       - name: Acotar el barrido a este módulo
         # `mutmut run <patrón>` NO acota nada (comprobado: ejecuta los 7.043
         # igual). El único mecanismo que funciona es only_mutate en la config
-        # — docs/MUTATION_BASELINE.md §6.
+        # — docs/vigia-before/docs/MUTATION_BASELINE.md §6.
         run: |
           python - <<'PY'
           import os, re, pathlib

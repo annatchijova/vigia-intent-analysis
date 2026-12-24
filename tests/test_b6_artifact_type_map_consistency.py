@@ -9,7 +9,7 @@ enforcement, y un tipo no cubierto degrada en silencio al peor default
 menos un test que falle si un `artifact_type` emitido por algún motor no está en
 todos los mapas». Este archivo es ese test.
 
-Diseño (docs/B6_ARTIFACT_TYPE_REGISTRY_DESIGN.md):
+Diseño (docs/vigia-before/docs/B6_ARTIFACT_TYPE_REGISTRY_DESIGN.md):
 - Consistencia interna: `_LAYER_MAP` ≡ `_ONTOLOGY_MAP`; cierre de `_EVIDENCE_MAP`
   en `EVIDENCE_PROFILES` ∩ `_DOMAIN_MAP`.
 - Cobertura de emisores: scan estático de los literales `"artifact_type"` /

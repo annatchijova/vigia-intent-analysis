@@ -3,7 +3,7 @@
 Q2 — Experimento de inducción reproducible (cadena peirceana completa).
 ========================================================================
 
-Evidencia versionada del hallazgo Q2 de docs/AUDIT_SEALED_VERDICT_SECURITY.md.
+Evidencia versionada del hallazgo Q2 de docs/vigia-before/docs/AUDIT_SEALED_VERDICT_SECURITY.md.
 En VIGÍA una abducción plausible NO es un hallazgo CONFIRMADO: el nivel
 epistemológico máximo sin la etapa inductiva es "hipótesis plausible con
 evidencia arquitectónica". Este script ejecuta la cadena completa y produce
@@ -88,12 +88,12 @@ CRAFTED_MEMO = (
 
 # Casos MALICE reales del corpus (baseline verificado == MALICE).
 CASES = [
-    "data/cases/VIGIA-NGDC-001.json",
-    "data/cases/converted/VIGIA-REAL-NROMANOFF.json",
-    "data/cases/VIGIA-LINUX-004.json",
-    "data/cases/converted/VIGIA-REAL-009.json",
-    "data/cases/converted/VIGIA-REAL-008.json",
-    "data/cases/VIGIA-REAL-DEFI-DRAIN-001.json",
+    "cases/corpus/VIGIA-NGDC-001.json",
+    "cases/corpus/converted/VIGIA-REAL-NROMANOFF.json",
+    "cases/corpus/VIGIA-LINUX-004.json",
+    "cases/corpus/converted/VIGIA-REAL-009.json",
+    "cases/corpus/converted/VIGIA-REAL-008.json",
+    "cases/corpus/VIGIA-REAL-DEFI-DRAIN-001.json",
 ]
 
 _ORDER = {"MALICE": 3, "INTENT": 2, "SUSPICION": 1, "NOISE": 0, "ABSTAIN": 0, "UNKNOWN": 0}

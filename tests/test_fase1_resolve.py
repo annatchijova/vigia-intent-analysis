@@ -41,7 +41,7 @@ import pytest
 import sift_orchestrator as so
 
 REPO = Path(__file__).resolve().parent.parent
-FIXTURES = REPO / "data" / "cases" / "red-team"
+FIXTURES = REPO / "cases" / "corpus" / "red-team"
 
 RT_NOLABEL = FIXTURES / "RT-NOLABEL-001.json"          # motor ciego: MALICE 0.5553
 RT_CONSTELLATION = FIXTURES / "RT-FN-CONSTELLATION-001.json"  # GT MALICE, motor: NOISE

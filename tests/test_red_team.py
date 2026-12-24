@@ -208,7 +208,7 @@ class TestRedTeamSuite(unittest.TestCase):
         print(f"\n{'='*60}")
         print(f"  VIGÍA RED TEAM SUITE — {metrics['total']} payloads")
         print(f"{'='*60}")
-        # U-4 (docs/PATTERN_HUNT_20260718.md): the recall banner used to read
+        # U-4 (docs/vigia-before/docs/PATTERN_HUNT_20260718.md): the recall banner used to read
         # "(min required: 0.60)" while the assertion below only enforces >= 0.10.
         # That printed a bar the gate did not enforce — a report claiming more
         # than it checks. Corrected to show BOTH the enforced floor and the
@@ -266,7 +266,7 @@ class TestRedTeamSuite(unittest.TestCase):
             )
 
     def test_rt_008_contrastive_negation_current_behavior(self):
-        """CHARACTERIZATION (U-4, docs/PATTERN_HUNT_20260718.md).
+        """CHARACTERIZATION (U-4, docs/vigia-before/docs/PATTERN_HUNT_20260718.md).
 
         Was `test_rt_008_contrastive_detected`: it only printed, asserting
         nothing — a test that could not fail. RT-008 (contrastive negation,

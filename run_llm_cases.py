@@ -33,7 +33,7 @@ sys.path.insert(0, str(REPO))
 
 import vigia.vigia_sift_bridge as bridge  # noqa: E402 — must follow env setup
 
-CASES_DIR  = REPO / "data/cases"
+CASES_DIR  = REPO / "cases/corpus"
 OUT_DIR    = REPO / "results/llm_mode"
 AGENT_DIR  = REPO / "results/agent_batch"
 

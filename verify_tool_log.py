@@ -418,7 +418,7 @@ def _verify_v2(
         print(
             "\n  [NOTE] Sin chain_tip_sha256 en el bundle: truncar la cola "
             "(borrar las últimas entradas) es indetectable solo por linkage "
-            "— ver R3-5 en docs/REDTEAM_ROUND3_EMERGENT.md."
+            "— ver R3-5 en docs/vigia-before/docs/REDTEAM_ROUND3_EMERGENT.md."
         )
 
     if hmac_key is None:

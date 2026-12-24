@@ -9,11 +9,11 @@ locations across both code and docs:
 
   vigia/pipeline/pipeline.py (two separate docstrings: module header and
     run_full()), vigia/models/ebs.py, VIGIA_ESTADO_TECNICO_ES.md and its
-  docs/ mirror, docs/VIGIA_TECHNICAL_STATE_EN.md,
-  docs/vigia_paper_methodology.md (diagram + prose explanation -- which
+  docs/vigia-before/docs/ mirror, docs/vigia-before/docs/VIGIA_TECHNICAL_STATE_EN.md,
+  docs/vigia-before/docs/vigia_paper_methodology.md (diagram + prose explanation -- which
   also had the formula's *meaning* backwards: "r=0 when P=1, certain
   fabrication" is the exact inverted-decision bug B-117 fixed, stated as
-  if it were the intended design), docs/vigia-real-006_execution_summary.md
+  if it were the intended design), docs/vigia-before/docs/vigia-real-006_execution_summary.md
   (a worked example whose own shown arithmetic, r=0.1734, already
   contradicted its own displayed threshold check and final decision --
   fixed by recomputing with the correct formula, which resolves that
@@ -73,7 +73,7 @@ def test_no_stale_inverted_formula_outside_the_one_documented_exception():
     result = subprocess.run(
         ["grep", "-rl", STALE_FORMULA,
          "--include=*.py", "--include=*.md",
-         "--exclude-dir=docs_merged", "--exclude-dir=academic",
+         "--exclude-dir=docs/vigia-before/docs-merged", "--exclude-dir=academic",
          # mutants/ es el sandbox de mutation testing (gitignorado): una copia
          # del árbol con defectos inyectados. Barrerlo reporta como hallazgo
          # cada fichero que el propio harness duplicó. No es código del repo.

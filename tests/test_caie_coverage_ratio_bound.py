@@ -14,7 +14,7 @@ ratio). The deeper gap -- coverage_ratio not actually validating that
 observed labels are members of total_expected_layers, because nothing in
 this codebase ever sets metadata["layer"] and no evidence_type string is a
 member of total_expected_layers -- is investigated and documented in
-docs/CDL_COVERAGE_RATIO_GAP.md but deliberately not fixed here: it needs a
+docs/vigia-before/docs/CDL_COVERAGE_RATIO_GAP.md but deliberately not fixed here: it needs a
 reviewed evidence_type -> layer taxonomy validated against the full
 canonical corpus, not a quick patch (the same discipline the
 independent_sources fix required after a first naive attempt broke a real

@@ -4,7 +4,7 @@ vigia/core/reasoning/abduction.py).
 
 Architecture by Kimi (Moonshot AI); design review by ChatGPT (OpenAI);
 integration and defect repair by Claude (Anthropic). See
-docs/EPISTEMIC_KERNEL.md for the full record.
+docs/vigia-before/docs/EPISTEMIC_KERNEL.md for the full record.
 
 Each test in the DEFECTS section pins one failure that was present in the
 pre-integration revision. They are written so that reverting the fix makes

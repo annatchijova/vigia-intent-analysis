@@ -16,10 +16,10 @@ Dos garantías:
 Universo de definición (tres niveles, reflejo de la práctica real del repo):
   a. Headings h2-h4 de KNOWN_LIMITATIONS.md, BUGS_PENDIENTES.md,
      BUGS_PENDIENTES_EN.md, BUGS_HISTORICO.md, BUGS_HISTORICO_EN.md y
-     docs/*.md — tolera los formatos históricos `### [RESOLVED] L-019 — ...`,
+     docs/vigia-before/docs/*.md — tolera los formatos históricos `### [RESOLVED] L-019 — ...`,
      `### B-032 [FIXED] — ...` y los dossiers de auditoría que son registro
      canónico de bandas enteras (B-057..B-061 viven en
-     docs/AUDITORIA_INVARIANTES_ASIMETRIAS_20260703.md).
+     docs/vigia-before/docs/AUDITORIA_INVARIANTES_ASIMETRIAS_20260703.md).
   b. Filas de índice "entry retired" (L-013 es un hueco documentado).
   c. Sub-IDs con letra (B-041a, L-037a): definidos si su padre tiene
      heading — la práctica del repo los define dentro del cuerpo del padre.
@@ -35,6 +35,7 @@ from collections import defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+ARCHIVED_DOCS = REPO / "docs" / "vigia-before" / "docs"
 
 REGISTRY_FILES = (
     "KNOWN_LIMITATIONS.md",
@@ -60,7 +61,7 @@ def _read(path: Path) -> str:
 
 def _defined_ids() -> set[str]:
     defined: set[str] = set()
-    sources = [REPO / f for f in REGISTRY_FILES] + sorted((REPO / "docs").glob("*.md"))
+    sources = [REPO / f for f in REGISTRY_FILES] + sorted(ARCHIVED_DOCS.glob("*.md"))
     for src in sources:
         text = _read(src)
         for heading in _HEADING_RE.findall(text):
@@ -72,7 +73,7 @@ def _defined_ids() -> set[str]:
 def _reference_surfaces() -> list[Path]:
     surfaces: list[Path] = []
     surfaces += sorted(REPO.glob("*.md"))
-    surfaces += sorted((REPO / "docs").glob("*.md"))
+    surfaces += sorted(ARCHIVED_DOCS.glob("*.md"))
     surfaces += sorted(REPO.glob("*.py"))
     surfaces += sorted((REPO / "vigia").rglob("*.py"))
     surfaces += sorted((REPO / "tests").rglob("*.py"))

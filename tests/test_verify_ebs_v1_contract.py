@@ -2,7 +2,7 @@
 tests/test_verify_ebs_v1_contract.py
 ====================================
 Contract guard for the INDEPENDENT verifier (forensics/verify_ebs_v1.py) —
-V-3 / V-4 / V-5 of docs/PATTERN_HUNT_20260718.md (2026-07-18).
+V-3 / V-4 / V-5 of docs/vigia-before/docs/PATTERN_HUNT_20260718.md (2026-07-18).
 
 Why this file exists as a REAL pytest module: the historical verifier checks
 lived in tests/integration/test_ebs_v1_integration.py, whose homegrown @test

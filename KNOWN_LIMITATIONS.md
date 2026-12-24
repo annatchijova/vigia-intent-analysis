@@ -794,18 +794,18 @@ heterogeneous evidence.
 
 > **Superseded 2026-07-05 (B-075) — read before citing any number below.**
 > The "Agent mode" and "LLM-assisted mode" figures here predate the fix
-> documented in `docs/ACCURACY.md`'s metric-change note: the JSON-corpus batch
+> documented in `docs/vigia-before/docs/ACCURACY.md`'s metric-change note: the JSON-corpus batch
 > path (`run_all_agent.py`) was reproducing each case's `expected_verdict`
 > label instead of deriving the verdict from evidence (label leak, P2-C) —
 > with the label stripped, that path detected **zero** malicious cases. The
 > "134/136 (98.5%)" and "31/34 (91%)" numbers below measure label
 > reproduction, not detection, and are retained only as historical record —
-> same status as the superseded "129/129" table in `docs/ACCURACY.md`. **Also
+> same status as the superseded "129/129" table in `docs/vigia-before/docs/ACCURACY.md`. **Also
 > note:** neither number below is "Claude's accuracy" — every sealed verdict,
 > in every mode, is produced and gated by the deterministic engine
 > (`vigia_scorer.py`); the LLM proposes a candidate, it does not decide (see
 > `CLAUDE.md`'s Refutation Protocol). For the current, label-blind,
-> gate-explained numbers, use `docs/ACCURACY.md` and `docs/ACCURACY_ES.md`,
+> gate-explained numbers, use `docs/vigia-before/docs/ACCURACY.md` and `docs/vigia-before/docs/ACCURACY_ES.md`,
 > not this section.
 
 Two operational modes produce materially different accuracy profiles.
@@ -1306,8 +1306,8 @@ honeypot access log) + zero-contact claim, penalty 3/5 — recorded, not
 applied.
 
 **F0 update (2026-07-17, signed batch — dossier
-`docs/PROPUESTA_L029_DARVO_20260717.md` + independent audit
-`docs/VEREDICTO_KIMI_L029_20260717.md`):** the multi-agent investigation
+`docs/vigia-before/docs/PROPUESTA_L029_DARVO_20260717.md` + independent audit
+`docs/vigia-before/docs/VEREDICTO_KIMI_L029_20260717.md`):** the multi-agent investigation
 plus adversarial audit confirmed the three open items' direction (no verdict
 effect from description keywords; no `false_flag` verdict rung; pairing as
 architecture without verdict authority) and corrected the B-140 record:
@@ -1887,7 +1887,7 @@ value over a single evtx.
 **Affects:** `requirements-ci.txt`, and every test module that imports
 `vigia.vigia_sift_bridge` at module scope (11 as of 2026-08-12) |
 **Status:** documented CI limitation (Fase 0, finding S-1 of
-`docs/PLAN_ABDUCTIVO_PENDIENTES_20260705.md`); scope and consequence
+`docs/vigia-before/docs/PLAN_ABDUCTIVO_PENDIENTES_20260705.md`); scope and consequence
 corrected 2026-08-12 — see "Correction" below
 
 **Description:** the `mcp` package (required by the two e2e/adversarial test
@@ -1999,7 +1999,7 @@ cleanup away from breaking Modes 2 and 5 silently.
 **Affects:** `vigia_scorer.py` | **Status:** [RESOLVED] 2026-07-07, POST HACKATHON —
 commits `433d61a` (audit), `f85f171` (fixes), `1d84c84` (doctrine). Tracked as **B-081**.
 **Severity:** P1
-**Document:** `docs/REDTEAM_ROUND2_MONOTONICITY.md`
+**Document:** `docs/vigia-before/docs/REDTEAM_ROUND2_MONOTONICITY.md`
 
 **Description:** Red-Team Round 2 confirmed two monotonicity violations in the
 composite scorer:
@@ -2037,7 +2037,7 @@ fixed. This is documented as a doctrine decision, not a metric massage.
 **Affects:** `vigia/core/canonicalize.py`, seal/verify path | **Status:** [RESOLVED]
 2026-07-07, POST HACKATHON — commit `b981803` (R3-2). Tracked as **B-082**.
 **Severity:** P1 — seal integrity
-**Document:** `docs/REDTEAM_ROUND3_EMERGENT.md`
+**Document:** `docs/vigia-before/docs/REDTEAM_ROUND3_EMERGENT.md`
 
 **Description:** the v1 canonical form used to compute the bundle hash did not
 disambiguate values that serialise to the same string across distinct types. A boolean
@@ -2076,7 +2076,7 @@ sealed evidence.
 **Affects:** `vigia/core/tool_log_chain.py`, `verify_tool_log.py` |
 **Status:** [RESOLVED] 2026-07-07, POST HACKATHON — commit `0d5abc2` (R3-5).
 **Severity:** Low–Medium
-**Document:** `docs/REDTEAM_ROUND3_EMERGENT.md`
+**Document:** `docs/vigia-before/docs/REDTEAM_ROUND3_EMERGENT.md`
 
 **Description:** the v2 tool-execution-log hash chain makes every field of every entry
 tamper-evident, and `prev_hash` linkage catches an entry deleted, inserted, or reordered
@@ -2114,7 +2114,7 @@ silently amputated does not meet chain-of-custody completeness under Daubert.
 **Status:** [DOCUMENTED] 2026-07-07, POST HACKATHON — recorded for a calibration-doctrine
 decision, deliberately **not** silently patched. Tracked as **R4-3**.
 **Severity:** Medium — invariant/semantic
-**Document:** `docs/REDTEAM_ROUND4_BOUNDARIES.md`
+**Document:** `docs/vigia-before/docs/REDTEAM_ROUND4_BOUNDARIES.md`
 
 **Description:** a flood of the *single most spoofable* evidence class saturates the
 Noisy-OR composite to MALICE, even though every source is `log_entry` — the class an
@@ -2152,7 +2152,7 @@ it without a calibration corpus would trade one uncalibrated behavior for anothe
 already does internally), and/or require the B-068 corroboration to rest on at least one
 low-spoofability class before MALICE.
 
-**Round 4 siblings (same audit, `docs/REDTEAM_ROUND4_BOUNDARIES.md`):** R4-1 (same-type
+**Round 4 siblings (same audit, `docs/vigia-before/docs/REDTEAM_ROUND4_BOUNDARIES.md`):** R4-1 (same-type
 flood was O(n²) in the M2-1 best-prefix decay → **FIXED**, O(n), bit-identical over 20 000
 random cases), R4-2 (no scorer-level artifact cap; per-artifact CAIE instantiation
 dominates cost — documented recommendation), R4-4 (`None`/non-dict `case` crashed with
@@ -2176,7 +2176,7 @@ close (measured, recorded in the B-092 entry): `location_data` (spoofability 0.3
 on the `<=0.30` boundary) still opens the hard-mass gate branch (4× raw 0.85 →
 MALICE), and a D3+D4 mix (`web_search`+`social_media`) still opens the
 cross-domain branch — both calibration-doctrine questions, not regressions. See
-B-092 and `docs/MACOS_MODULES_DESIGN.md` §9.1-b.
+B-092 and `docs/vigia-before/docs/MACOS_MODULES_DESIGN.md` §9.1-b.
 
 ---
 
@@ -2184,7 +2184,7 @@ B-092 and `docs/MACOS_MODULES_DESIGN.md` §9.1-b.
 
 **Affects:** `vigia/core/ebs_v1.py`, `vigia/core/signal_contract.py` (`SignalOutput`) |
 **Status:** [RESOLVED] 2026-07-07, POST HACKATHON — commit `15e858d`. Tracked as
-**B-083 / B-083b** (from the P0-001 `float()` census, `docs/AUDIT_P0001_FLOAT_CENSUS.md`).
+**B-083 / B-083b** (from the P0-001 `float()` census, `docs/vigia-before/docs/AUDIT_P0001_FLOAT_CENSUS.md`).
 **Severity:** P2 → security-relevant (silent maximum-severity injection)
 
 **Description:** the `SignalOutput` clip/clamp logic silently converted non-finite inputs
@@ -2219,7 +2219,7 @@ finding with no evidentiary basis.
 
 ## L-067 — §9.4-LIM: SUSPICION is the doctrinal ceiling for macOS/mobile D3-only cases (sealed decision, pure option (ii))
 
-**Sealed 2026-07-10 (collective + Anna's signature; see `docs/B052_P2_DESIGN.md` §10).**
+**Sealed 2026-07-10 (collective + Anna's signature; see `docs/vigia-before/docs/B052_P2_DESIGN.md` §10).**
 
 **Numbering note (2026-07-23, L-029/L-051 and B-093/B-106 precedent):** this
 entry was originally recorded as **L-051**, colliding with "Formal
@@ -2247,7 +2247,7 @@ sources at once.
   `suspicion_class = D3_RICH_NO_TRIANGULATION` distinguishes, within the
   bundle, the "strong evidence confined to D3, manual triangulation urgent"
   SUSPICION from the generic (weak evidence) SUSPICION. Exact rule and
-  tests in `docs/B052_P2_DESIGN.md` §10.2.
+  tests in `docs/vigia-before/docs/B052_P2_DESIGN.md` §10.2.
 - **Ceiling ENFORCED (signed and applied 2026-07-10):** when the
   D3-rich-without-triangulation condition is met, the shim declares
   `abduction.verdict_ceiling = "SUSPICION"` and `classify_agent_verdict`
@@ -3102,7 +3102,7 @@ declared SU claim cannot add to a live CAIE fracture boost.
 **Mode affected:** all modes (`vigia_scorer._vigia_score` epc_factor path; CAIE `add_artifact` len<2 decay).**
 **Discovered:** 2026-07-18 pattern hunt (T-3), characterized in `tests/characterization/test_verdict_authority_inputs.py`.
 **Severity class:** integrity/contract gap (P2-class, sibling of L-062).
-**Layering question answered (2026-08-09, `docs/DEEPSEEK_AUDIT_20260809.md`):** no,
+**Layering question answered (2026-08-09, `docs/vigia-before/docs/DEEPSEEK_AUDIT_20260809.md`):** no,
 this is not verified in another layer. `ChainOfCustody`
 (`vigia/core/chain_of_custody.py`) exists and is threaded through the SIFT
 analyzers, but always as `Optional[...] = None`, and nothing connects an
@@ -3199,13 +3199,13 @@ not a side effect of an integration commit.
 **Open design questions inside the layer** — residual free-string typing in
 `ClaimContext.prerequisites`, prose-primary `Hypothesis.statement` where a
 causal structure belongs, and the absence of an `AssessmentMatrix` builder —
-are recorded in `docs/EPISTEMIC_KERNEL.md` rather than answered by guesswork.
+are recorded in `docs/vigia-before/docs/EPISTEMIC_KERNEL.md` rather than answered by guesswork.
 Each involves inventing taxonomy that belongs to the human maintainer.
 
 **Attribution:** architecture by Kimi (Moonshot AI), design review by ChatGPT
 (OpenAI), integration and defect repair by Claude (Anthropic). Eight defects
 were repaired on integration (D-1..D-8), two of which prevented the modules from
-importing or running at all; see `docs/EPISTEMIC_KERNEL.md`.
+importing or running at all; see `docs/vigia-before/docs/EPISTEMIC_KERNEL.md`.
 
 ---
 
@@ -3397,7 +3397,7 @@ B-092 residual ("a D3+D4 mix still opens the cross-domain branch").
 **Severity:** Medium — invariant/semantic (verdict-path)
 **Origin:** external audit (DeepSeek), verified against live code. The finding **as
 stated** was refuted; a different mechanism was confirmed — see "Refuted as stated".
-**Document:** `docs/DEEPSEEK_AUDIT_20260809.md` (Finding 2).
+**Document:** `docs/vigia-before/docs/DEEPSEEK_AUDIT_20260809.md` (Finding 2).
 
 **Description:** the cross-domain branch opens on
 `_n_domains >= 2 AND (_n_gate_arts >= 4 OR len(_gate_types) >= 3)`. `_n_domains`
@@ -3477,7 +3477,7 @@ authority). **Extends L-054**, whose protective rationale does not cover this pa
 **Severity:** Medium-High — verdict-path, false-negative direction
 **Origin:** external audit (DeepSeek), verified against live code. The **attack
 mechanism as stated was refuted**; a simpler and stronger one was confirmed.
-**Document:** `docs/DEEPSEEK_AUDIT_20260809.md` (Finding 5).
+**Document:** `docs/vigia-before/docs/DEEPSEEK_AUDIT_20260809.md` (Finding 5).
 
 **Description:** `_semantic_role(a)` reads `semantic_role` straight from the case
 JSON (default `incriminatory`). Artifacts declared `exculpatory` are removed from
@@ -3540,7 +3540,7 @@ requires the full corpus gate.
 zero corpus incidence, but the scorer was corrected before relying on that absence.
 **Severity:** Low — exactness/boundary, anti-conservative direction
 **Origin:** external audit (DeepSeek). **Direction of the finding was inverted.**
-**Document:** `docs/DEEPSEEK_AUDIT_20260809.md` (Finding 4).
+**Document:** `docs/vigia-before/docs/DEEPSEEK_AUDIT_20260809.md` (Finding 4).
 
 **Description:** the ladder evaluates `final_score > Fraction(33, 100)` (likewise
 `10/100`, `8/100`, and the `0.65` single-artifact cap). `final_score` is a float

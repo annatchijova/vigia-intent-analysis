@@ -16,7 +16,7 @@ are forking this repository, porting the entropy kernel to another language,
 or building a tool that claims VIGÍA compatibility, **you must read P2 before
 writing a single line of scoring code.**
 
-The full specification is at `docs/protocols/P2/SPEC.md`. The canonical
+The full specification is at `docs/vigia-before/docs/protocols/P2/SPEC.md`. The canonical
 vectors are at `canonical_vectors_p2.json`, accompanied by
 `canonical_vectors_p2.sha256`. The SHA-256 of the vectors file is normative:
 any modification — including whitespace — invalidates the fingerprint and the
@@ -240,7 +240,7 @@ For security vulnerabilities, read [`SECURITY.md`](./SECURITY.md) first.
 ### Submitting Case Contributions
 
 New cases must follow the canonical case schema. See
-[`data/cases/`](./data/cases/) for examples and the schema definition in
+[`cases/corpus/`](./cases/corpus/) for examples and the schema definition in
 [`fsv_schema.json`](./fsv_schema.json).
 
 Each submitted case must include:
@@ -273,7 +273,7 @@ before opening issues about verdict counts.
    threshold check without pinning its exact cut-off point verifies nothing:
    `base_score = 0.9` passes whether the threshold is `0.5` or `0.8`. Pin the
    boundary itself. Mutation testing measures this and runs weekly — see
-   `docs/MUTATION_RUNBOOK.md`. If you add a module to `[tool.mutmut]`
+   `docs/vigia-before/docs/MUTATION_RUNBOOK.md`. If you add a module to `[tool.mutmut]`
    `only_mutate`, add it to the CI matrix in
    `.github/workflows/mutation.yml` too; a contract test enforces the pair.
 8. Repository-sweep tests (those that `grep -r .` or `rglob` the tree) must

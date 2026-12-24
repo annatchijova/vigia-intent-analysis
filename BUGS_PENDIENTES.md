@@ -224,7 +224,7 @@ Observar el patron en un segundo expediente judicial independiente (distinto a M
 > señales débiles bajo baseline agrupada (5, indistinguible hasta resolver
 > C1), C3 tensión doctrinal mono-canal vs diversidad (6, cf. L-067, ex-L-051). El
 > gate sigue SIN cablear. Camino al desbloqueo, gates pre-registrados y
-> decisiones pendientes de Anna: `docs/B116_CONDITION4_DESIGN.md`.
+> decisiones pendientes de Anna: `docs/vigia-before/docs/B116_CONDITION4_DESIGN.md`.
 >
 > **Update 2026-07-22 bis (excavación refutó C1/C2 — MALICE degradados
 > 27 → 7, todos doctrinales):** la serie REAL/SRL declara su canal en el
@@ -269,7 +269,7 @@ Observar el patron en un segundo expediente judicial independiente (distinto a M
 > de reportar — un "205 WARN uniforme" sospechoso se verificó contra el
 > campo real antes de confiarlo. Script:
 > `scripts/dryrun_b116_shadow_refresh.py`. Detalle en
-> `docs/B116_CONDITION4_DESIGN.md` §7. No cambia el estado (sigue
+> `docs/vigia-before/docs/B116_CONDITION4_DESIGN.md` §7. No cambia el estado (sigue
 > CABLEADO COMO SOMBRA); es evidencia de que el contrato no se degradó,
 > no una promoción.
 
@@ -283,7 +283,7 @@ Observar el patron en un segundo expediente judicial independiente (distinto a M
 
 | Campo | Valor |
 |-------|-------|
-| **Estado** | CABLEADO COMO SOMBRA (WARN) — 2026-07-22, decisión de Anna; 0-flips re-confirmado 2026-07-31 sobre 205 casos post-B-215/B-220/B-224. El gate evalúa y anexa `signal_quality_shadow` al resultado del scorer con CERO autoridad de veredicto. Condición 4 reducida a decisión doctrinal ya tomada. Ver los updates cronológicos abajo y `docs/B116_CONDITION4_DESIGN.md` §5-bis/§7. (Estado previo: POSPUESTO — bloqueado por desajuste de interfaz y calidad de datos.) |
+| **Estado** | CABLEADO COMO SOMBRA (WARN) — 2026-07-22, decisión de Anna; 0-flips re-confirmado 2026-07-31 sobre 205 casos post-B-215/B-220/B-224. El gate evalúa y anexa `signal_quality_shadow` al resultado del scorer con CERO autoridad de veredicto. Condición 4 reducida a decisión doctrinal ya tomada. Ver los updates cronológicos abajo y `docs/vigia-before/docs/B116_CONDITION4_DESIGN.md` §5-bis/§7. (Estado previo: POSPUESTO — bloqueado por desajuste de interfaz y calidad de datos.) |
 | **Severidad** | P2 (gate-level architectural gap — el mecanismo ahora observa en sombra; promoción a autoridad requiere nueva corrida 0-flips + firma) |
 | **Archivo** | `vigia/signal_quality_gate.py` AND `vigia/core/signal_quality_gate.py` (identical duplicates) |
 | **Detectado en** | Sesión 2026-07-14, dry-run script `scripts/dryrun_signal_quality_gate.py` |
@@ -434,7 +434,7 @@ forensic value once the interface is resolved.
 | **Severidad** | P2 (Daubert gate — prevents MALICE verdicts without causal coherence) |
 | **Archivos** | `vigia/core/causal_closure.py`, `vigia/patterns/adversarial_silence.py`, `vigia/temporal/coherence_validator.py`, `vigia/core/explainable_governance.py` |
 | **Test existente** | `tests/test_audit_gates.py` (pasa en aislamiento) |
-| **Detectado en** | Module archaeology audit 2026-07-14 (`docs/module_archaeology.html`) |
+| **Detectado en** | Module archaeology audit 2026-07-14 (`docs/vigia-before/docs/module_archaeology.html`) |
 
 ### Description
 
@@ -505,7 +505,7 @@ The gate can be wired when ALL of the following are met:
 
 ### Update 2026-07-23 — excavación completa + H-04 resuelto + productores caracterizados
 
-Excavación triple contra código vivo (`docs/B123_EXCAVATION_20260723.md`):
+Excavación triple contra código vivo (`docs/vigia-before/docs/B123_EXCAVATION_20260723.md`):
 el acoplamiento productores→CCS es SOLO documental (docstrings, cero
 imports); `vigia_artifact_graph` (float no-determinista declarado) y
 `vigia_counter_fact` (int) quedan descalificados como fuentes CCS;
@@ -579,7 +579,7 @@ es la respuesta correcta y cablear el gate sólo la propagaría a todo el corpus
 |-------|-------|
 | **Estado** | POSPUESTO — same blocking pattern as B-123 (cadena de productores huérfanos) |
 | **Severidad** | P2 (governance gates not firing — safety mechanisms exist but are disconnected) |
-| **Detectado en** | Module archaeology audit 2026-07-14 (`docs/module_archaeology.html`) |
+| **Detectado en** | Module archaeology audit 2026-07-14 (`docs/vigia-before/docs/module_archaeology.html`) |
 
 ### The 6 files
 
@@ -1640,7 +1640,7 @@ cuando `x` ya es `Fraction`).
   dead code (no la llama nadie en este archivo) en esta sesión, pero vale
   una segunda confirmación.
 - Mutation score de `vigia_scorer.py` tras el cambio — no se corrió `mutmut`
-  en esta sesión (ver `docs/MUTATION_RUNBOOK.md`); el precedente de
+  en esta sesión (ver `docs/vigia-before/docs/MUTATION_RUNBOOK.md`); el precedente de
   `collapse_decision.py` (77.94% cobertura, 13.8% mutation score) es la
   razón concreta para no asumir que "los tests pasan" equivale a "el camino
   de veredicto está verificado".

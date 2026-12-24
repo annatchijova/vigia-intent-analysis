@@ -85,8 +85,8 @@ echo "[OK] Sintaxis verificada"
 
 echo "[*] Verificando vectores canónicos P2..."
 EXPECTED="f7276a524a46149a2811d52f9e5072d2a281df227f9d46d084a651d6420cf4ce"
-if [ -f "docs/protocols/P2/canonical_vectors_p2.json" ]; then
-    ACTUAL=$(sha256sum docs/protocols/P2/canonical_vectors_p2.json | cut -d' ' -f1)
+if [ -f "docs/vigia-before/docs/protocols/P2/canonical_vectors_p2.json" ]; then
+    ACTUAL=$(sha256sum docs/vigia-before/docs/protocols/P2/canonical_vectors_p2.json | cut -d' ' -f1)
     if [ "$ACTUAL" = "$EXPECTED" ]; then
         echo "[OK] canonical_vectors_p2.json: hash verificado"
     else
@@ -95,7 +95,7 @@ if [ -f "docs/protocols/P2/canonical_vectors_p2.json" ]; then
         echo "       Actual:   $ACTUAL"
     fi
 else
-    echo "[WARN] docs/protocols/P2/canonical_vectors_p2.json no encontrado"
+    echo "[WARN] docs/vigia-before/docs/protocols/P2/canonical_vectors_p2.json no encontrado"
 fi
 
 echo ""

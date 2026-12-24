@@ -10,7 +10,7 @@
 #   VIGIA_HOST      shared fallback, also read by the Mode 5 API. A
 #                   non-loopback value from either is REFUSED unless
 #                   VIGIA_UI_ALLOW_REMOTE=1 — see R9-1 in
-#                   docs/REDTEAM_ROUND9_EXPOSURE.md
+#                   docs/vigia-before/docs/REDTEAM_ROUND9_EXPOSURE.md
 #   VIGIA_UI_PORT   port           (default 8010; Mode 5 API uses 8000)
 #   VIGIA_UI_MAX_JOBS  concurrent Mode 1 investigations (default 1)
 set -euo pipefail

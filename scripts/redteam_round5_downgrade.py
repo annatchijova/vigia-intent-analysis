@@ -2,7 +2,7 @@
 """
 Red Team Round 5 — degradacion de esquema del tool_execution_log.
 
-Reproduce, con antes/despues medible, los vectores de docs/REDTEAM_ROUND5_DOWNGRADE.md
+Reproduce, con antes/despues medible, los vectores de docs/vigia-before/docs/REDTEAM_ROUND5_DOWNGRADE.md
 contra `verify_tool_log.py` (el verificador standalone de terceros).
 
 Modelo de amenaza: el atacante REESCRIBE el bundle JSON despues del sellado.

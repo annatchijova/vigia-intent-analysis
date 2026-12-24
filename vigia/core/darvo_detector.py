@@ -8,8 +8,8 @@ estructurada con trazabilidad Daubert, SIN efecto en veredicto. El efecto
 sobre veredicto y el veredicto relacional false_flag siguen siendo
 decisiones de doctrina (KNOWN_LIMITATIONS L-029).
 
-F0 (2026-07-17, tanda firmada — dossier docs/PROPUESTA_L029_DARVO_20260717.md
-+ auditoría docs/VEREDICTO_KIMI_L029_20260717.md):
+F0 (2026-07-17, tanda firmada — dossier docs/vigia-before/docs/PROPUESTA_L029_DARVO_20260717.md
++ auditoría docs/vigia-before/docs/VEREDICTO_KIMI_L029_20260717.md):
   - Matching con word-boundaries: el substring desnudo acuñó el falso
     positivo ELI ('no contact' matcheaba dentro de "no contacts database" —
     un plural inglés) y hacía que 'log' disparara sobre cada "logs".

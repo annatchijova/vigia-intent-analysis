@@ -66,7 +66,7 @@ def test_attestation_covers_more_than_the_pipeline_package():
 
 
 def test_attestation_covers_root_decision_modules(monkeypatch):
-    """V-1 (docs/PATTERN_HUNT_20260718.md): the three root decision-path
+    """V-1 (docs/vigia-before/docs/PATTERN_HUNT_20260718.md): the three root decision-path
     modules (vigia_scorer.py, vigia_agent.py, sift_orchestrator.py) live
     OUTSIDE the vigia/ walk. Before 2026-07-18 they were unattested — changing
     the scoring core at the repo root left engine_attestation_hash identical.

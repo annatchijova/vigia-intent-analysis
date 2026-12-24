@@ -127,7 +127,7 @@ class BrowserForensicsEngine:
         db + -wal/-shm/-journal a un working dir efímero y abre la COPIA.
         La evidencia nunca se toca Y el WAL no-checkpointeado SÍ se lee —
         immutable=1 lo ignoraba (mismo FN cuantificado en Safari/tuck-2019:
-        hasta el 100% de la señal invisible; docs/SAFARI_WAL_FIX_ANALYSIS.md).
+        hasta el 100% de la señal invisible; docs/vigia-before/docs/SAFARI_WAL_FIX_ANALYSIS.md).
         """
         p = Path(profile_path).resolve()
         suspicious: List[Dict[str, Any]] = []

@@ -1,7 +1,7 @@
 """
 M1 regression tests — TCV fires on structured fields only.
 
-Ref: docs/FOSSIL_HUNT_20260711.md (mechanism M1). The TCV rule must:
+Ref: docs/vigia-before/docs/FOSSIL_HUNT_20260711.md (mechanism M1). The TCV rule must:
   - fire when BOTH structured event times exist and net < proc;
   - NOT fire from free-text description matching ("network", or "red" as a
     substring of words like "registered"/"flickered"/"credentials");

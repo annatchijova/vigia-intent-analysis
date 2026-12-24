@@ -277,7 +277,7 @@ def _mobile_suspicion_class(mobile_signals: List[Dict[str, Any]],
                                    doctrina (ii) el motor no puede escalar sin
                                    una segunda fuente independiente (D2/D4/D5).
 
-    Regla exacta (docs/B052_P2_DESIGN.md §10):
+    Regla exacta (docs/vigia-before/docs/B052_P2_DESIGN.md §10):
       cond2 := >=1 señal analizada (unanalyzed no cuenta)
                AND todas las analizadas resuelven dominio D3
                    (evidence_type|artifact_type → _EVIDENCE_MAP → _DOMAIN_MAP)
@@ -1286,7 +1286,7 @@ class SIFTOrchestrator:
         # "motor"  → resolve(): la hipótesis sale del scorer canónico SIN la
         #            etiqueta (label-blind, ver _resolve_hypothesis). DEFAULT
         #            desde la decisión de doctrina de Anna (opción (a), flip
-        #            2026-07-05 — docs/FASE1_RESOLVE_EBS.md §5): el corpus
+        #            2026-07-05 — docs/vigia-before/docs/FASE1_RESOLVE_EBS.md §5): el corpus
         #            pasa a medir detección real (143/199 honesto), no
         #            reproducción de etiqueta (199/199 eco).
         # "legacy" → comportamiento histórico: la etiqueta determina la

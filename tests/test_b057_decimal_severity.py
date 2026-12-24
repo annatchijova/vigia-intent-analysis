@@ -25,7 +25,7 @@ class TestB057DecimalSeverity:
         # El caso real que reprodujo el bug: CAIE vivo emite fracturas
         # maliciosas con severity Decimal.
         from vigia_scorer import _vigia_score
-        case = json.loads((REPO / "data/cases/VIGIA-BREAK-016.json").read_text())
+        case = json.loads((REPO / "cases/corpus/VIGIA-BREAK-016.json").read_text())
         result = _vigia_score(case)  # pre-fix: TypeError Decimal*float
         assert result["verdict"] == "MALICE"
         assert result["verdict"] == case.get("expected_verdict"), (

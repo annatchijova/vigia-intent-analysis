@@ -7,7 +7,7 @@ Usage:
     python3 run_all_agent.py                          # todos los casos
     python3 run_all_agent.py --filter VIGIA-FN        # solo FN
     python3 run_all_agent.py --filter VIGIA-BREAK     # solo BREAK
-    python3 run_all_agent.py --dir data/cases/benign  # un subdirectorio
+    python3 run_all_agent.py --dir cases/corpus/benign  # un subdirectorio
 """
 
 import argparse
@@ -24,11 +24,11 @@ from vigia.core.runtime_fingerprint import runtime_execution_fingerprint
 # ── Configuración ─────────────────────────────────────────────────────────────
 REPO         = Path(__file__).parent
 CASES_DIRS   = [
-    REPO / "data/cases",
-    REPO / "data/cases/converted",
-    REPO / "data/cases/benign",
-    REPO / "data/cases/consolidated_canonical",
-    REPO / "data/cases/legacy",
+    REPO / "cases/corpus",
+    REPO / "cases/corpus/converted",
+    REPO / "cases/corpus/benign",
+    REPO / "cases/corpus/consolidated_canonical",
+    REPO / "cases/corpus/legacy",
 ]
 OUTPUT_DIR   = REPO / "results" / "agent_batch"
 AGENT        = REPO / "vigia_agent.py"
@@ -47,7 +47,7 @@ CYA  = "\033[96m"; RST = "\033[0m";  BLD = "\033[1m"
 
 def check_label_consistency(dirs: list[Path] | None = None) -> list[dict]:
     """
-    R3-3 (docs/REDTEAM_ROUND3_EMERGENT.md): guard de fuente-unica-de-verdad.
+    R3-3 (docs/vigia-before/docs/REDTEAM_ROUND3_EMERGENT.md): guard de fuente-unica-de-verdad.
 
     El runner deduplica casos por stem tomando el primer directorio de
     CASES_DIRS, asi que una copia sombra de un caso en CUALQUIER otra carpeta
@@ -58,7 +58,7 @@ def check_label_consistency(dirs: list[Path] | None = None) -> list[dict]:
     las carpetas y devuelve las divergencias de expected_verdict. main() aborta
     fuerte si la lista no esta vacia.
 
-    Censo COMPLETO (no solo data/cases vs converted): cierra todos los shadows,
+    Censo COMPLETO (no solo cases/corpus vs converted): cierra todos los shadows,
     no un par especifico de carpetas.
     """
     dirs = dirs if dirs is not None else CASES_DIRS
@@ -296,13 +296,13 @@ def main():
                              "bundle sellado (default: bundle existente gana)")
     args = parser.parse_args()
 
-    # R3-3: fail-loud si data/cases/ y data/cases/converted/ discrepan en la
+    # R3-3: fail-loud si cases/corpus/ y cases/corpus/converted/ discrepan en la
     # etiqueta de un mismo stem — el runner usaria una y descartaria la otra en
     # silencio (bug del shadow de VIGIA-FP-001, Ronda 2.1).
     conflicts = check_label_consistency()
     if conflicts:
-        print(f"{RED}{BLD}[R3-3] ETIQUETAS DIVERGENTES entre data/cases/ y "
-              f"data/cases/converted/ — fuente de verdad ambigua:{RST}")
+        print(f"{RED}{BLD}[R3-3] ETIQUETAS DIVERGENTES entre cases/corpus/ y "
+              f"cases/corpus/converted/ — fuente de verdad ambigua:{RST}")
         for c in conflicts:
             print(f"  {c['stem']}: {c['labels']}")
         print(f"{RED}Reconcilie las copias antes de correr el corpus "
@@ -360,7 +360,7 @@ def main():
             # sellado pre-B-075, era del label leak P2-C). El censo de
             # procedencia se imprime en el resumen: un PASS sostenido por un
             # bundle pre-B-075/legacy mide reproducción de etiqueta, no
-            # detección (docs/FASE1_RESOLVE_EBS.md).
+            # detección (docs/vigia-before/docs/FASE1_RESOLVE_EBS.md).
             cached = False
             cache_mode = None
             cache_invalidation = None

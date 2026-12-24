@@ -4,7 +4,7 @@ The VIGIA-REAL-*/SRL-* series (the project's most validated corpus)
 declares its acquisition channel in a `type` field (`registry`,
 `network_flow`, `bash_history`, ...) that the conversion never mapped to
 `evidence_type`. Without this link, 16 real MALICE cases looked
-mono-tool to the gate (class C1 of docs/B116_CONDITION4_DESIGN.md).
+mono-tool to the gate (class C1 of docs/vigia-before/docs/B116_CONDITION4_DESIGN.md).
 The gate remains UNWIRED — this guards the pending capability only.
 """
 from __future__ import annotations

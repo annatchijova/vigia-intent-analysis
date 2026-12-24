@@ -9,7 +9,7 @@ desde aquí — excepto los verificadores stdlib-only (verify_ebs_v1.py y copias
 que mantienen su propia copia por diseño, EN LOCKSTEP (test_canonicalize_
 lockstep.py lo verifica para v2 y para el fallback v1).
 
-Esquema v2 (DEFAULT — sellos nuevos; R3-2, docs/REDTEAM_ROUND3_EMERGENT.md):
+Esquema v2 (DEFAULT — sellos nuevos; R3-2, docs/vigia-before/docs/REDTEAM_ROUND3_EMERGENT.md):
   bool     → "true" / "false"
   int      → "N:int"
   float    → "N.NNNNNNNN" (8 decimales fijos)
@@ -52,7 +52,7 @@ from typing import Any
 import unicodedata
 from fractions import Fraction
 
-# v2 (R3-2, docs/REDTEAM_ROUND3_EMERGENT.md) es el esquema DEFAULT para sellos
+# v2 (R3-2, docs/vigia-before/docs/REDTEAM_ROUND3_EMERGENT.md) es el esquema DEFAULT para sellos
 # nuevos. v1 se conserva para verificar bundles historicos (todos los de
 # results/ se sellaron bajo v1). Los verificadores prueban v2 y caen a v1.
 CANONICALIZE_VERSION: str = "2"

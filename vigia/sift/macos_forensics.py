@@ -6,7 +6,7 @@ Parses SQLite databases (Safari History.db, QuarantineEventsV2), plist files
 (LaunchAgents/LaunchDaemons, login items, SystemVersion, nvram), and app
 bundle artifacts from macOS disk-image mounts or logical extractions.
 KnowledgeC.db, TCC.db and FSEvents are NOT parsed yet — marked TODO in
-analyze() (see also docs/MACOS_MODULES_DESIGN.md).
+analyze() (see also docs/vigia-before/docs/MACOS_MODULES_DESIGN.md).
 
 Architecture: deterministic Fraction arithmetic throughout verdict path.
 No floats in scoring. LLM never touches verdict.
@@ -453,7 +453,7 @@ class MacOSForensicsAnalyzer:
         """Open SQLite evidence via safe_sqlite_connect (B-071 → _sql_utils):
         copies the db + -wal/-shm/-journal family to an ephemeral working dir
         and opens the COPY, so non-checkpointed WAL rows ARE read (immutable=1
-        ignored them — the FN quantified in docs/SAFARI_WAL_FIX_ANALYSIS.md).
+        ignored them — the FN quantified in docs/vigia-before/docs/SAFARI_WAL_FIX_ANALYSIS.md).
         Never writes to evidence, never creates an empty DB on a missing path."""
         return safe_sqlite_connect(db_path, "MACOS", logger)
 

@@ -74,7 +74,7 @@ GAMMA_TYPES = {
     if apply_artifact_reliability(Fraction(1, 1), t) < Fraction(1, 1)
 }
 
-RED_TEAM_DIR = _ROOT / "data" / "cases" / "red-team"
+RED_TEAM_DIR = _ROOT / "cases" / "corpus" / "red-team"
 
 # Verdicts que cuentan como ground-truth etiquetado (BENIGN se alia a NOISE
 # igual que en el comparador batch; UNKNOWN es etiqueta débil pero real).

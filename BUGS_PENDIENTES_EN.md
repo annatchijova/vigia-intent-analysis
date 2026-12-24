@@ -211,7 +211,7 @@ Observe the pattern in a second independent judicial case file (other than MPF77
 > on 202 corpus cases. Re-verified 2026-07-31 against the current
 > pipeline/corpus (post B-215/B-220/B-224, 205 cases): still 0 flips,
 > 120 QUALITY_OK / 85 WARN (`scripts/dryrun_b116_shadow_refresh.py`,
-> `docs/B116_CONDITION4_DESIGN.md` §7). The "Status: POSTPONED" line
+> `docs/vigia-before/docs/B116_CONDITION4_DESIGN.md` §7). The "Status: POSTPONED" line
 > below is stale as of this note -- see the Spanish file for the current
 > "CABLEADO COMO SOMBRA" status. Full EN translation of the intervening
 > history has not been done; flagged here rather than left silently wrong.
@@ -1353,7 +1353,7 @@ needed no change: it already converted its input to `Fraction` correctly
   confirmed dead code (no caller in this file) this session, but a second
   confirmation is worthwhile.
 - Mutation score of `vigia_scorer.py` after the change — `mutmut` was not
-  run this session (see `docs/MUTATION_RUNBOOK.md`); the `collapse_decision.py`
+  run this session (see `docs/vigia-before/docs/MUTATION_RUNBOOK.md`); the `collapse_decision.py`
   precedent (77.94% coverage, 13.8% mutation score) is the concrete reason
   not to assume "tests pass" means "the verdict path is verified."
 - Adversarial review per CLAUDE.md §6 (Multi-AI adversarial audit) — this

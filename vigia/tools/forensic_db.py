@@ -13,7 +13,7 @@ SECURITY FEATURES
 - File locking via fcntl (DeepSeek)
 - WAL mode + límite de tamaño 500MB (Qwen Memory Paranoia)
 - Anti-envenenamiento: rechaza actualizaciones si MCP > 2.5
-- Trigger SQLite para mantener ventana deslizante de 20 docs/emisor
+- Trigger SQLite para mantener ventana deslizante de 20 docs/vigia-before/docs/emisor
 - Permisos de archivo: 0o640 (owner+group read, world none)
 
 Importado por:

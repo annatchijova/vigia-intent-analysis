@@ -4,7 +4,7 @@ ya no puede moldear scores con la etiqueta, y el corpus convertido quedó
 regenerado sin la reducción persistida.
 
 Pre-fix: convert_case() leía expected_verdict y, para NOISE/BENIGN, escribía
-A DISCO raw_score×0.25 + prior_trust=0.3 (data/cases/converted/VIGIA-BEN-*).
+A DISCO raw_score×0.25 + prior_trust=0.3 (cases/corpus/converted/VIGIA-BEN-*).
 La fuga sobrevivía a todos los fixes runtime (B-075, fix P1) porque vivía en
 los datos: el run "ciego" acertaba los 15 BEN porque el conversor conocía la
 respuesta. Medido en AUDITORIA_FUGA_INDIRECTA (Addendum 1-2).
@@ -81,7 +81,7 @@ class TestCorpusRegenerated:
     """Los 15 archivos del corpus ya no portan la reducción persistida."""
 
     def test_no_ben_file_carries_reduction_fingerprint(self):
-        files = sorted(glob.glob(str(REPO / "data/cases/converted/VIGIA-BEN-*.json")))
+        files = sorted(glob.glob(str(REPO / "cases/corpus/converted/VIGIA-BEN-*.json")))
         assert len(files) == 15
         for f in files:
             case = json.loads(Path(f).read_text(encoding="utf-8"))
@@ -93,7 +93,7 @@ class TestCorpusRegenerated:
         """El campo `signals` (metadata derivada, inerte para scoring) quedó
         recomputado con la fórmula del adaptador: z = raw × prior."""
         from fractions import Fraction
-        for f in sorted(glob.glob(str(REPO / "data/cases/converted/VIGIA-BEN-*.json"))):
+        for f in sorted(glob.glob(str(REPO / "cases/corpus/converted/VIGIA-BEN-*.json"))):
             case = json.loads(Path(f).read_text(encoding="utf-8"))
             if not isinstance(case.get("signals"), list):
                 continue
@@ -118,7 +118,7 @@ class TestCorpusRegenerated:
         documental apartada, jamás scores reducidos por la etiqueta."""
         from vigia_scorer import _vigia_score, _normalize_case
 
-        case = json.loads((REPO / "data/cases/converted/VIGIA-BEN-001.json")
+        case = json.loads((REPO / "cases/corpus/converted/VIGIA-BEN-001.json")
                           .read_text(encoding="utf-8"))
         # 1) sin huella de reducción en los datos (el invariante de TANDA 4)
         for a in case["artifacts"]:

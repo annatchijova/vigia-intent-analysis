@@ -1,6 +1,6 @@
 """
 Browser forensics — visibilidad del WAL no-checkpointeado (fix B-071 aplicado
-a browser_forensics; diseñado en docs/SAFARI_WAL_FIX_ANALYSIS.md §5.2).
+a browser_forensics; diseñado en docs/vigia-before/docs/SAFARI_WAL_FIX_ANALYSIS.md §5.2).
 
 El FN cuantificado en tuck-2019 (macOS Safari): una History en modo WAL con
 rows solo en el `-wal` era invisible para `mode=ro&immutable=1` — hasta el

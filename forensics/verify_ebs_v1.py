@@ -321,7 +321,7 @@ def _check_decision_hash(bundle: Dict) -> Tuple[bool, str]:
     (espejo exacto del sellado: bundle_builder.seal() hace
     `decision_hash = _sha256_dict(decision_dict)`).
 
-    V-3 (docs/PATTERN_HUNT_20260718.md, 2026-07-18): este hash se sellaba en
+    V-3 (docs/vigia-before/docs/PATTERN_HUNT_20260718.md, 2026-07-18): este hash se sellaba en
     CADA bundle como uno de los cuatro hashes de contenido del IntegrityBlock,
     pero ningun verificador lo re-derivaba — garbage de 64 hex en
     integrity.decision_hash pasaba todos los checks. El CONTENIDO de
@@ -545,7 +545,7 @@ def _check_decision_coherence(bundle: Dict) -> Tuple[bool, str]:
 # ---------------------------------------------------------------------------
 
 def _check_engine_attestation(bundle: Dict) -> Tuple[bool, str]:
-    """R4 — presencia + formato SOLAMENTE (V-4, docs/PATTERN_HUNT_20260718.md).
+    """R4 — presencia + formato SOLAMENTE (V-4, docs/vigia-before/docs/PATTERN_HUNT_20260718.md).
 
     Este verificador es stdlib-only por diseño: no puede re-derivar el hash
     del motor sin el arbol fuente pinneado + manifiesto de dependencias. Un
@@ -659,7 +659,7 @@ def verify_bundle(
     # WARNING, no ERROR: un log sin anclar no prueba que el bundle este
     # alterado, pero tampoco puede presentarse como respaldado por el sello.
     # Promoverlo a ERROR es una decision para cuando todos los productores
-    # pasen tool_log_tip a seal() — ver docs/REDTEAM_ROUND6_PERIMETER.md.
+    # pasen tool_log_tip a seal() — ver docs/vigia-before/docs/REDTEAM_ROUND6_PERIMETER.md.
     result.add("R1_SEAL_SCOPE", ok_pf, msg_pf,
                severity="WARNING" if not ok_pf else "INFO")
 

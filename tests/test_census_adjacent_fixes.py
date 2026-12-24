@@ -1,6 +1,6 @@
 """
 Regresión de los fixes adyacentes del censo P0-001
-(docs/AUDIT_P0001_FLOAT_CENSUS.md §3.1, §5.1, §5.3, §5.4).
+(docs/vigia-before/docs/AUDIT_P0001_FLOAT_CENSUS.md §3.1, §5.1, §5.3, §5.4).
 
 Cada valor de test fue elegido por búsqueda exhaustiva para DIVERGIR entre el
 patrón viejo (float intermedio) y el nuevo (aritmética exacta): estos tests

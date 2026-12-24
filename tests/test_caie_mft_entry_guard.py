@@ -1,7 +1,7 @@
 """
 tests/test_caie_mft_entry_guard.py
 ==================================
-S-3 (docs/PATTERN_HUNT_20260718.md, 2026-07-18): the MFT_ENTRY_ANOMALY rule
+S-3 (docs/vigia-before/docs/PATTERN_HUNT_20260718.md, 2026-07-18): the MFT_ENTRY_ANOMALY rule
 coerced mft_entry_number with a bare `int(a.metadata.get("mft_entry_number",
 0))`, which had two silent failure modes:
 

@@ -25,7 +25,7 @@ def api_module(request):
 
 def _fixture_repo(tmp_path: Path) -> tuple[Path, Path]:
     repo = tmp_path / "repo"
-    case_dir = repo / "data" / "cases"
+    case_dir = repo / "cases" / "corpus"
     case_dir.mkdir(parents=True)
     allowed = case_dir / "allowed.json"
     allowed.write_text('{"case_id": "fixture", "artifacts": []}')
@@ -45,14 +45,14 @@ def test_analyze_path_accepts_regular_json_case_inside_declared_roots(
     _install_inert_pipeline(monkeypatch, api_module)
 
     result = api_module.analyze_by_path(
-        api_module.CasePath(case_path="data/cases/allowed.json")
+        api_module.CasePath(case_path="cases/corpus/allowed.json")
     )
 
     assert result["verdict"] == "NOISE"
     assert result["case"] == allowed.name
 
 
-@pytest.mark.parametrize("requested", ["../outside.json", "data/cases/../allowed.json"])
+@pytest.mark.parametrize("requested", ["../outside.json", "cases/corpus/../allowed.json"])
 def test_analyze_path_rejects_parent_traversal(tmp_path, monkeypatch, api_module, requested):
     repo, _ = _fixture_repo(tmp_path)
     monkeypatch.setattr(api_module, "REPO", repo)
@@ -97,9 +97,9 @@ def test_analyze_path_rejects_symlink_directory_and_wrong_extension(
     _install_inert_pipeline(monkeypatch, api_module)
 
     for requested in (
-        "data/cases/linked.json",
-        "data/cases/directory.json",
-        "data/cases/wrong-extension.txt",
+        "cases/corpus/linked.json",
+        "cases/corpus/directory.json",
+        "cases/corpus/wrong-extension.txt",
     ):
         with pytest.raises(HTTPException) as error:
             api_module.analyze_by_path(api_module.CasePath(case_path=requested))
@@ -127,7 +127,7 @@ def test_analyze_path_rejects_symlink_swapped_after_initial_validation(
 
     with pytest.raises(HTTPException) as error:
         api_module.analyze_by_path(
-            api_module.CasePath(case_path="data/cases/allowed.json")
+            api_module.CasePath(case_path="cases/corpus/allowed.json")
         )
 
     assert error.value.status_code == 404
@@ -182,7 +182,7 @@ def test_api_does_not_return_pipeline_exception_detail_to_client(
 
     for invoke in (
         lambda: api_module.analyze_by_path(
-            api_module.CasePath(case_path="data/cases/allowed.json")
+            api_module.CasePath(case_path="cases/corpus/allowed.json")
         ),
         lambda: api_module.analyze_by_json(
             api_module.CasePayload(case_data={"artifacts": []})

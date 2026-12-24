@@ -196,7 +196,7 @@ GAP_MAP: Dict[str, List[str]] = {
 # ---------------------------------------------------------------------------
 
 # Confusable mapping Unicode TR#39 — subconjunto forense relevante
-# Fuente: https://www.unicode.org/reports/tr39/#Confusable_Detection
+# Source: https://www.unicode.org/reports/tr39/#Confusable_Detection
 # Esta lista cubre los homoglifos usados en SymbolExplosionMutator v1.0.
 #
 # B5+B6 fix (auditoría Doc5, 2026-05-18):

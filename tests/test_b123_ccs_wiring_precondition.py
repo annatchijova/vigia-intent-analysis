@@ -39,7 +39,7 @@ _CCS_DIMENSIONS = (
 
 def _corpus_cases() -> list[dict]:
     cases: list[dict] = []
-    for pattern in ("data/cases/**/*.json", "cases/*.json"):
+    for pattern in ("cases/corpus/**/*.json", "cases/*.json"):
         for path in REPO.glob(pattern):
             try:
                 loaded = json.loads(path.read_text(encoding="utf-8"))

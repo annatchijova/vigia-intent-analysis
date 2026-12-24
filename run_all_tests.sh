@@ -4,7 +4,7 @@ echo "Running all VIGIA tests (85 tests + 186 cases)"
 echo "=========================================="
 
 echo ""
-# V-2 (docs/PATTERN_HUNT_20260718.md): this wrapper ran `pytest tests/`,
+# V-2 (docs/vigia-before/docs/PATTERN_HUNT_20260718.md): this wrapper ran `pytest tests/`,
 # silently dropping vigia/tests/ (and collecting tests/integration, the
 # standalone runner). Now matches the authoritative full-suite command in
 # CLAUDE.md: tests/ + vigia/tests/, integration ignored.

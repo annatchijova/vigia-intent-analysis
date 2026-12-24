@@ -16,7 +16,7 @@ from vigia_scorer import _vigia_score
 
 
 def _case(n):
-    return json.load(open(f"data/cases/VIGIA-NGDC-{n}.json"))
+    return json.load(open(f"cases/corpus/VIGIA-NGDC-{n}.json"))
 
 
 class TestB068NGDCRegression:

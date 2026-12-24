@@ -96,7 +96,7 @@ class TestLabelBlindNormalization:
         """Regresión sobre el corpus real: BEN-001 (el caso medido en la auditoría)."""
         import json
 
-        path = REPO / "data/cases/benign/VIGIA-BEN-001.json"
+        path = REPO / "cases/corpus/benign/VIGIA-BEN-001.json"
         if not path.exists():
             pytest.skip("corpus BEN no presente")
         from vigia_scorer import _vigia_score, _normalize_case

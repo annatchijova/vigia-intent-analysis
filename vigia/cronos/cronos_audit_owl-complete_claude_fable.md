@@ -18,7 +18,7 @@
 ## Objective
 
 Create the complete OWL corpus case (Nexus5 + HD1 combined) as
-data/cases/VIGIA-OWL-2019-COMPLETE.json, validate the schema, score through the
+cases/corpus/VIGIA-OWL-2019-COMPLETE.json, validate the schema, score through the
 deterministic pipeline, seal, and verify with verify_ebs_v1 so nothing is missing.
 
 ---
@@ -31,7 +31,7 @@ Trace opened for agent `vigia-claude-fable`, case VIGIA-OWL-2019-COMPLETE.
 
 ### 2. Tool call — build + normalize + validate + score + verify
 
-Built data/cases/VIGIA-OWL-2019-COMPLETE.json (30 artifacts = 22 Nexus5 reused +
+Built cases/corpus/VIGIA-OWL-2019-COMPLETE.json (30 artifacts = 22 Nexus5 reused +
 8 HD1 recovered this session: same-account Pidgin, birdtrader owl listings, owl
 husbandry PDFs, Pidgin prefetch run_count 7, logging-enabled-but-absent event, 6
 deleted owl files). validate_case_schema OK. VigiaPipeline.run_full: decision
@@ -58,7 +58,7 @@ contradictions, chain_ok=true.
 
 ## Decision
 
-**Complete OWL corpus case created and verified: data/cases/VIGIA-OWL-2019-COMPLETE.json
+**Complete OWL corpus case created and verified: cases/corpus/VIGIA-OWL-2019-COMPLETE.json
 (30 artifacts). Emitted verdict INTENT.** Two independent devices (Nexus 5 phone +
 HD1 companion computer), same subject Sarah McAvoy, satisfy two-source corroboration
 and lift the L-051 single-device ceiling that had capped OWL-NEXUS5 at SUSPICION.

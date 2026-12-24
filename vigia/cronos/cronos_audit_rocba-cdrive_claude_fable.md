@@ -20,7 +20,7 @@
 Forensic intentionality investigation of disk image
 /home/labestiadevigia/Downloads/REVISAR/rocba-cdrive.e01 (case ROCBA-CDRIVE)
 using VIGIA MCP tools in Claude Code mode; produce English report, sealed
-bundle and amicus curiae in vigia/results with _claude_fable suffix.
+bundle and amicus curiae in results/legacy-vigia-package with _claude_fable suffix.
 
 ---
 
@@ -99,7 +99,7 @@ cannot fully exclude a third party in fredr's session).
 
 ### 11. Deliverables sealed (2026-07-23T02:00 UTC)
 
-Sealed bundle written to vigia/results/ROCBA-CDRIVE_bundle_claude_fable.json
+Sealed bundle written to results/legacy-vigia-package/ROCBA-CDRIVE_bundle_claude_fable.json
 (seal 2e7de4de576247ef3e3b2878f6a9f1cfaefcce34891429ebda71910fcfcf1859; canonical
 v2; determinism check PASS across 3 seals). Tool execution log v2 (9 entries)
 verified by verify_tool_log.py: CHAIN VERIFIED, tail anchor matches, timeline

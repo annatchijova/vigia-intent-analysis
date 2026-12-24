@@ -20,7 +20,7 @@
 Resolve and seal case VIGIA-OWL-2019-NEXUS5 (Project OWL illegal owl trade,
 subject Sarah McAvoy, LGE Nexus 5 Android image) through the deterministic EBS
 pipeline so the 30 GB raw can be freed; produce report, sealed bundle and amicus
-in vigia/results with _claude_fable suffix.
+in results/legacy-vigia-package with _claude_fable suffix.
 
 ---
 
@@ -81,7 +81,7 @@ L-051/§9.4-LIM caps at SUSPICION (single device/channel, no independent
 triangulation; purchase confirmation expected on the un-imaged HP companion).
 CAIE structural NOISE (0.0586). Completed transaction NOT proven. Deterministic
 seal reproducible (decision_hash `1fc5282832ebba458857717f938fa8b95de918edf45c3d0802dc71ce225264e3`,
-verify_ebs_v1 PASS Level 2). Trio sealed in vigia/results with _claude_fable
+verify_ebs_v1 PASS Level 2). Trio sealed in results/legacy-vigia-package with _claude_fable
 suffix. Recommend imaging the HP companion to resolve completion.
 
 ---

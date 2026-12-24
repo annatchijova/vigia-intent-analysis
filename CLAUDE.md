@@ -447,7 +447,7 @@ runs weekly (`.github/workflows/mutation.yml`, one job per module). Do not read
 a coverage percentage as evidence that the verdict path is verified: the first
 baseline found `vigia/collapse_decision.py` at 77.94% line coverage and 13.8%
 mutation score — the MALICE threshold could be moved to an unreachable value
-with no test failing. Operation and troubleshooting: `docs/MUTATION_RUNBOOK.md`.
+with no test failing. Operation and troubleshooting: `docs/vigia-before/docs/MUTATION_RUNBOOK.md`.
 
 To confirm the deterministic verdict end-to-end without any LLM, run Mode 1 on a
 sample case and verify the sealed bundle:
@@ -469,9 +469,9 @@ rather than duplicating their content here:
 | `INSTALL.md` | Setup and installation guide (English; `INSTALL_ES.md` for Spanish). |
 | `KNOWN_LIMITATIONS.md` | Documented limitations L-001..L-058 — required reading for Daubert scope. |
 | `SECURITY.md` | Security policy and hardening notes. |
-| `docs/EPISTEMIC_KERNEL.md` | The epistemic kernel (`vigia/core/ontology.py`, `vigia/core/reasoning/abduction.py`) — attribution, repaired defects, and open design questions. **Not part of the verdict path:** it generates hypotheses and emits no verdict, score, or sealed output. Nothing in the scoring pipeline imports it, and a regression test enforces that. Irrelevant to running an investigation; required reading before refactoring those two modules. |
-| `docs/ENGINEERING_DISCIPLINE.md` | Development-discipline guide for any agent working *on* this code (abductive method, git hygiene, surgical patching, determinism invariants). Distinct from this runtime manual — that file governs the engineer, this one governs VIGÍA's investigative behavior. Do not conflate them. |
-| `docs/MUTATION_RUNBOOK.md` | **Start here for anything mutation-testing related.** Self-contained operations and failure guide: how the weekly sweep runs, how to read it, how to scope it locally, and every failure mode seen with its diagnosis. Links to `docs/MUTATION_TESTING.md` (method, scope and why it is narrow) and `docs/MUTATION_BASELINE.md` (measured scores and survivor triage). Required reading before changing `[tool.mutmut]`, the test selection, or `.github/workflows/mutation.yml` — several exclusions there look arbitrary and are not. |
+| `docs/vigia-before/docs/EPISTEMIC_KERNEL.md` | The epistemic kernel (`vigia/core/ontology.py`, `vigia/core/reasoning/abduction.py`) — attribution, repaired defects, and open design questions. **Not part of the verdict path:** it generates hypotheses and emits no verdict, score, or sealed output. Nothing in the scoring pipeline imports it, and a regression test enforces that. Irrelevant to running an investigation; required reading before refactoring those two modules. |
+| `docs/vigia-before/docs/ENGINEERING_DISCIPLINE.md` | Development-discipline guide for any agent working *on* this code (abductive method, git hygiene, surgical patching, determinism invariants). Distinct from this runtime manual — that file governs the engineer, this one governs VIGÍA's investigative behavior. Do not conflate them. |
+| `docs/vigia-before/docs/MUTATION_RUNBOOK.md` | **Start here for anything mutation-testing related.** Self-contained operations and failure guide: how the weekly sweep runs, how to read it, how to scope it locally, and every failure mode seen with its diagnosis. Links to `docs/vigia-before/docs/MUTATION_TESTING.md` (method, scope and why it is narrow) and `docs/vigia-before/docs/MUTATION_BASELINE.md` (measured scores and survivor triage). Required reading before changing `[tool.mutmut]`, the test selection, or `.github/workflows/mutation.yml` — several exclusions there look arbitrary and are not. |
 
 ---
 
@@ -622,7 +622,7 @@ Truncating the log then breaks the comparison against the tip, and recomputing
 the tip to hide that breaks `bundle_hash`. A bundle carrying a
 `tool_execution_log` with no sealed `chain_tip_sha256` is reported by
 `forensics/verify_ebs_v1.py` as `R1_SEAL_SCOPE` WARNING — the seal does not
-back that audit trail. See `docs/REDTEAM_ROUND6_PERIMETER.md`.
+back that audit trail. See `docs/vigia-before/docs/REDTEAM_ROUND6_PERIMETER.md`.
 
 `chain_tip_sha256` alone catches an attacker who truncates the tail without
 also updating it; it does NOT catch one who updates both (a bare SHA-256 is

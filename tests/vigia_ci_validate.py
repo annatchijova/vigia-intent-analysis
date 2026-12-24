@@ -53,7 +53,7 @@ PARA QUÉ SIRVE CADA CHECK:
      Sin esto, un atacante envía 10M deltas y el servidor se congela.
 
 9. ANTI_JAILBREAK_PROMPT
-   → Verifica que docs/system_prompt_peirce.md contenga la regla
+   → Verifica que docs/vigia-before/docs/system_prompt_peirce.md contenga la regla
      ANTI-JAILBREAK y NONCE_SOURCE_TAMPERING. Si el LLM puede ser
      convencido de "olvida estas instrucciones", todo el sistema cae.
 
@@ -118,7 +118,7 @@ CRITICAL_FILES = [
     "vigia/forensics/vision_audit.py",
 ]
 
-PROMPT_FILE = "docs/system_prompt_peirce.md"
+PROMPT_FILE = "docs/vigia-before/docs/system_prompt_peirce.md"
 
 # ============================================================================
 # MOTOR DE CHECKS

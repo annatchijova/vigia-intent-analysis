@@ -22,8 +22,8 @@ Específico para el formato de Anna: #### Caso NNN: "Nombre" – Subtítulo
 Uso:
     python3 convert_md_cases.py
 
-Genera: data/cases/consolidated/VIGIA-SYN-NNN.json
-        data/cases/consolidated/_index.json
+Genera: cases/corpus/consolidated/VIGIA-SYN-NNN.json
+        cases/corpus/consolidated/_index.json
 """
 
 import hashlib
@@ -42,7 +42,7 @@ MD_SOURCES = [
     "casosfinal.md",
 ]
 
-OUTPUT_DIR = "data/cases/consolidated"
+OUTPUT_DIR = "cases/corpus/consolidated"
 
 # ── Parser ─────────────────────────────────────────────────────────────────
 

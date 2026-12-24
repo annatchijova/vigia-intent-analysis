@@ -1,7 +1,7 @@
 """Bundle normalizer for the VIGÍA web UI.
 
-The corpus under ``results/``, ``cases/`` and ``vigia/results/`` holds three
-incompatible bundle families (documented in ``docs/EXECUTION_MODES.md``):
+The corpus under ``results/``, ``cases/`` and ``results/legacy-vigia-package/`` holds three
+incompatible bundle families (documented in ``docs/vigia-before/docs/EXECUTION_MODES.md``):
 
 - ``ebs_v1``            — sealed EBS v1 pipeline bundle (``bundle_version``,
                           ``evidence_graph``, ``decision_trace``, ``integrity``).
@@ -17,7 +17,7 @@ Invariants honored here:
 - Verdicts are copied verbatim from the bundle — never computed, never
   reconciled. When a bundle carries more than one verdict-bearing field
   (e.g. EBS v1 sealed ``decision_trace.decision`` vs ``caie_analysis.verdict``,
-  see docs/VIGIA_TECHNICAL_STATE_EN.md §12.3), ALL are emitted and a
+  see docs/vigia-before/docs/VIGIA_TECHNICAL_STATE_EN.md §12.3), ALL are emitted and a
   ``verdict_disagreement`` flag is set when they differ.
 - Serialized Fractions ``{"__fraction__": true, "num": N, "den": D}`` are
   rendered as the exact string ``"N/D"``. They are never converted to float:

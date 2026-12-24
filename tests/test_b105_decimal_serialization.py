@@ -86,7 +86,7 @@ class TestNarrativePoisoningSeverityIsSerializable:
 
 class TestBreak016EndToEnd:
     def test_previously_crashing_case_seals(self):
-        case = os.path.join(REPO_ROOT, "data", "cases", "VIGIA-BREAK-016.json")
+        case = os.path.join(REPO_ROOT, "cases", "corpus", "VIGIA-BREAK-016.json")
         if not os.path.isfile(case):
             pytest.skip("corpus case not present")
         # The agent's PathGuard rejects output paths outside its working

@@ -20,8 +20,8 @@ sus 617 bundles sellados, sus 11 rondas de red-team y su compromiso de
 mantenimiento activo, bajo un nombre nuevo: **FRACTURE**
 ([github.com/annatchijova/fracture](https://github.com/annatchijova/fracture)).
 Su README original está preservado tal cual en
-[`docs/README_FRACTURE_LEGACY_ES.md`](./docs/README_FRACTURE_LEGACY_ES.md)
-([EN](./docs/README_FRACTURE_LEGACY_EN.md)), para que nada de ese trabajo se
+[`docs/vigia-before/docs/README_FRACTURE_LEGACY_ES.md`](./docs/vigia-before/docs/README_FRACTURE_LEGACY_ES.md)
+([EN](./docs/vigia-before/docs/README_FRACTURE_LEGACY_EN.md)), para que nada de ese trabajo se
 pierda ni se reescriba.
 
 **Este repositorio (`vigia-intent-analysis`) pasa a ser la nueva VIGÍA.**
@@ -40,7 +40,7 @@ pegarle una etiqueta al motor viejo. Esa reescritura es lo que este
 repositorio es ahora, y es para lo que es la financiación. El relato completo
 y detallado de esta decisión —el ecosistema en el que se inserta, las
 restricciones de honestidad que me puse, y en qué difieren exactamente los dos
-sistemas— está en [`docs/MOZILLA_PROPOSAL_EN.md`](./docs/MOZILLA_PROPOSAL_EN.md).
+sistemas— está en [`docs/vigia-before/docs/MOZILLA_PROPOSAL_EN.md`](./docs/vigia-before/docs/MOZILLA_PROPOSAL_EN.md).
 
 ---
 
@@ -136,15 +136,15 @@ en sí mismo una forma de overclaim:
   encontramos un caso así. Eso no es una garantía de que no exista; es una
   afirmación honesta de lo que se chequeó hasta ahora y lo que no.
 - Metodología completa y desglose por dominio en
-  [`docs/ACCURACY_ES.md`](./docs/ACCURACY_ES.md).
+  [`docs/vigia-before/docs/ACCURACY_ES.md`](./docs/vigia-before/docs/ACCURACY_ES.md).
 - Casos reales de **Digital Corpora** (M57-Jean, Nitroba, Lone Wolf, Tuck
   2019) y datasets NPS, documentados en
-  [`docs/digital_corpora_complete_report.md`](./docs/digital_corpora_complete_report.md).
+  [`docs/vigia-before/docs/digital_corpora_complete_report.md`](./docs/vigia-before/docs/digital_corpora_complete_report.md).
 - El corpus adversarial propio de VIGÍA —los casos BREAK, KIWI, de falso
   positivo y falso negativo construidos específicamente para intentar romper
-  el sistema— vive hoy en este repositorio bajo `data/cases/` y se está
-  consolidando en su propia carpeta de nivel superior, `CORPUS-CASES/`, para
-  que sea fácil de encontrar y correr de forma independiente del resto.
+  el sistema— está consolidado en [`cases/corpus/`](./cases/corpus/). Las
+  copias ciegas de evaluación están al lado, en
+  [`cases/blind/`](./cases/blind/).
 - Elegí cualquier caso sellado y verificalo bit a bit, de forma independiente
   del código de VIGÍA:
   ```bash
@@ -276,7 +276,7 @@ trabajo — este repositorio, a partir de esta tanda de documentación, es esa
 reescritura en curso, y la financiación es lo que hace posible terminarla. El
 relato completo, sin recortar —el ecosistema en el que se inserta, qué está
 confirmado versus en verificación, y la diferencia honesta entre VIGÍA y
-FRACTURE— está en [`docs/MOZILLA_PROPOSAL_EN.md`](./docs/MOZILLA_PROPOSAL_EN.md).
+FRACTURE— está en [`docs/vigia-before/docs/MOZILLA_PROPOSAL_EN.md`](./docs/vigia-before/docs/MOZILLA_PROPOSAL_EN.md).
 
 ---
 

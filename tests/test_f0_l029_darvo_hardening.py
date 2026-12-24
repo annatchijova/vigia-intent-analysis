@@ -1,8 +1,8 @@
 """
 F0 (L-029 signed batch) — DARVO hardening: word-boundary matching, dead
 pipeline channel retired, B-141 signal conversion fixed. Tests written RED
-first against the dossier + Kimi's audit findings (docs/
-PROPUESTA_L029_DARVO_20260717.md, docs/VEREDICTO_KIMI_L029_20260717.md).
+first against the dossier + Kimi's audit findings (docs/vigia-before/docs/
+PROPUESTA_L029_DARVO_20260717.md, docs/vigia-before/docs/VEREDICTO_KIMI_L029_20260717.md).
 
 Contract under test:
 
@@ -47,7 +47,7 @@ REPO = Path(__file__).resolve().parent.parent
 
 
 def _load_artifacts(case_file):
-    return json.loads((REPO / "data" / "cases" / case_file).read_text(
+    return json.loads((REPO / "cases" / "corpus" / case_file).read_text(
         encoding="utf-8"))["artifacts"]
 
 

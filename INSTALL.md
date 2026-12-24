@@ -114,7 +114,7 @@ mkdir -p evidence
 
 ```bash
 mkdir -p vigia/data
-cp docs/system_prompt_peirce.md vigia/data/system_prompt_peirce.md
+cp docs/vigia-before/docs/system_prompt_peirce.md vigia/data/system_prompt_peirce.md
 chmod 640 vigia/data/system_prompt_peirce.md
 ```
 
@@ -197,7 +197,7 @@ export $(grep -v '^#' .env | xargs)
 python3 run_case.py
 ```
 
-Demo cases are in `data/cases/`. The `run_case.py` script in the root points
+Demo cases are in `cases/corpus/`. The `run_case.py` script in the root points
 to the active case — edit it to switch cases.
 
 ---
@@ -344,8 +344,8 @@ Key properties:
   pure SHA-256 sidecar check.
 - **Mode 1 launcher.** The Investigate view runs
   `python3 vigia_agent.py --evidence … --case-id …` on evidence confined to
-  allowlisted roots (`cases/`, `data/cases/`, `evidence/`,
-  `blind_cases_for_mcp/`, `results/input/`). Sealed bundles land in
+  allowlisted roots (`cases/`, `cases/corpus/`, `evidence/`,
+  `cases/blind/`, `results/input/`). Sealed bundles land in
   `results/webui/` with a job-id suffix so re-runs never overwrite a sealed
   bundle. Finished jobs show exit code, its documented label, and the
   bundle's `agent_verdict` side by side.
@@ -366,7 +366,7 @@ Configuration: `VIGIA_UI_HOST` (default `127.0.0.1`), `VIGIA_UI_PORT`
 > endpoint that launches `vigia_agent.py`. The UI therefore **refuses to start**
 > on a non-loopback address unless `VIGIA_UI_ALLOW_REMOTE=1` says you meant it.
 > To expose the API while keeping the UI local, set `VIGIA_UI_HOST=127.0.0.1`.
-> See `docs/REDTEAM_ROUND9_EXPOSURE.md`.
+> See `docs/vigia-before/docs/REDTEAM_ROUND9_EXPOSURE.md`.
 
 ---
 

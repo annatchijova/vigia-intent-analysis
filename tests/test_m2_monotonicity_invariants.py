@@ -1,7 +1,7 @@
 """
 Tests M2-1 / M2-2 — invariantes de monotonicidad (Red-Team Round 2).
 
-Origen: docs/REDTEAM_ROUND2_MONOTONICITY.md (auditoría 2026-07-07, ambos
+Origen: docs/vigia-before/docs/REDTEAM_ROUND2_MONOTONICITY.md (auditoría 2026-07-07, ambos
 CONFIRMADOS POR INDUCCIÓN sobre e78d94b). Script reproducible:
 scripts/redteam_round2_monotonicity.py.
 

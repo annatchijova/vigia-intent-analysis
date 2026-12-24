@@ -25,7 +25,7 @@ class CaseSnapshotLimitError(CasePathError):
     """A valid repository case exceeds the declared API snapshot budget."""
 
 
-_CASE_ROOT_PARTS = (("cases",), ("data", "cases"))
+_CASE_ROOT_PARTS = (("cases",),)
 
 
 def _require_snapshot_size_within_limit(metadata: os.stat_result) -> None:
@@ -79,7 +79,7 @@ def _parse_case_request(requested: str) -> tuple[Path, tuple[str, ...], tuple[st
 
 
 def resolve_case_path(repo: os.PathLike[str] | str, requested: str) -> Path:
-    """Return one regular ``.json`` case below ``cases/`` or ``data/cases/``.
+    """Return one regular ``.json`` case below ``cases/`` or ``cases/corpus/``.
 
     The function rejects instead of repairing traversal syntax.  This keeps the
     selected on-disk object and its stated acquisition path unambiguous.

@@ -2,7 +2,7 @@
 Regression — the EFFECT_BEFORE_CAUSE hard gate coerces severity through
 _sev_float instead of comparing raw JSON against a float.
 
-Ref: docs/SCORER_ARCHITECTURE_DOSSIER_20260712.md D-E. The hard gate is the
+Ref: docs/vigia-before/docs/SCORER_ARCHITECTURE_DOSSIER_20260712.md D-E. The hard gate is the
 highest-authority branch (unconditional MALICE), yet it read examiner-supplied
 severity directly: a string ("high") or None crashed the whole scorer on the
 `>= 0.9` comparison. After the fix, a malformed severity is treated as 0.0 and

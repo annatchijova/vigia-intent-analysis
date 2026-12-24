@@ -65,8 +65,8 @@ documented architectural boundary, not a real evidence disagreement.** FLARE-On
 agent=MALICE(JSON)/ABSTAIN(raw) vs analyst INTENT; OWL agent=ABSTAIN (integrity
 gate) vs analyst INTENT (run_full bypasses the gate); JESS agent=SUSPICION vs
 analyst ABSTAIN (adjacent). Documented in
-vigia/results/MODE1-vs-MODE2_crosscheck_claude_fable.md; agent bundles in
-vigia/results/mode1_crosscheck/.
+results/legacy-vigia-package/MODE1-vs-MODE2_crosscheck_claude_fable.md; agent bundles in
+results/legacy-vigia-package/mode1_crosscheck/.
 
 ---
 

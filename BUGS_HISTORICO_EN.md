@@ -20,7 +20,7 @@ Format: one block per bug, with its forensic impact and the fix applied.
 | **Severity** | P2 — orphaned processes over the evidence after a timeout or shutdown |
 | **File** | `vigia/ui/jobs.py` |
 | **Found in** | Red Team Round 11, session 2026-09-11 |
-| **Report** | `docs/REDTEAM_ROUND11_PROCESS_TREE.md` (R11-1) |
+| **Report** | `docs/vigia-before/docs/REDTEAM_ROUND11_PROCESS_TREE.md` (R11-1) |
 
 ### Description
 
@@ -62,7 +62,7 @@ which would have led to discarding the correct fix. The cause was the oracle:
 | **Severity** | P1 — launcher denial with no attacker, through normal operation |
 | **File** | `vigia/ui/jobs.py` |
 | **Found in** | Red Team Round 11, session 2026-09-11 |
-| **Report** | `docs/REDTEAM_ROUND11_PROCESS_TREE.md` (R11-2) |
+| **Report** | `docs/vigia-before/docs/REDTEAM_ROUND11_PROCESS_TREE.md` (R11-2) |
 
 ### Description
 
@@ -108,7 +108,7 @@ code) and `scripts/redteam_round11_process_tree.py`.
 | **Severity** | P3 — an invented value in the view, not reaching the seal path |
 | **Files** | `vigia/ui/normalizer.py`, `vigia/core/planner_adapter.py` |
 | **Found in** | Red Team Round 10 (recommendation 2), fixed 2026-09-11 |
-| **Report** | `docs/REDTEAM_ROUND10_RENDER_TYPES.md` (R10-4) |
+| **Report** | `docs/vigia-before/docs/REDTEAM_ROUND10_RENDER_TYPES.md` (R10-4) |
 
 ### Description
 
@@ -179,7 +179,7 @@ served `app.js`, and two tests pinning that canonicalization distinguishes
 | **Severity** | P2 — the tab fails to render, with the cause misattributed |
 | **Files** | `vigia/ui/normalizer.py`, `vigia/ui/static/app.js`, `vigia/ui/static/i18n.js` |
 | **Found in** | Red Team Round 10, session 2026-09-11 |
-| **Report** | `docs/REDTEAM_ROUND10_RENDER_TYPES.md` (R10-1, R10-2) |
+| **Report** | `docs/vigia-before/docs/REDTEAM_ROUND10_RENDER_TYPES.md` (R10-1, R10-2) |
 
 ### Description
 
@@ -250,7 +250,7 @@ against the previous checkout).
 | **Severity** | P1 — an unauthenticated service with a subprocess launcher, exposed to the network |
 | **Files** | `vigia/ui/__main__.py`, `launch_vigia_ui.sh`, `INSTALL.md`, `INSTALL_ES.md` |
 | **Found in** | Red Team Round 9, session 2026-09-11 |
-| **Report** | `docs/REDTEAM_ROUND9_EXPOSURE.md` (R9-1) |
+| **Report** | `docs/vigia-before/docs/REDTEAM_ROUND9_EXPOSURE.md` (R9-1) |
 
 ### Description
 
@@ -321,7 +321,7 @@ server.
 | **Severity** | P2 — secret exposure to a local user |
 | **File** | `vigia/ui/verify.py` |
 | **Found in** | Red Team Round 8, session 2026-09-11 |
-| **Report** | `docs/REDTEAM_ROUND8_UI.md` (R8-1) |
+| **Report** | `docs/vigia-before/docs/REDTEAM_ROUND8_UI.md` (R8-1) |
 
 ### Description
 
@@ -366,7 +366,7 @@ an insecure behaviour is precisely what keeps it from being noticed.
 | **Severity** | P2 |
 | **Files** | `vigia/ui/verify.py`, `vigia/ui/server.py`, `vigia/ui/static/app.js`, `vigia/ui/static/i18n.js` |
 | **Found in** | Red Team Round 8, session 2026-09-11 |
-| **Report** | `docs/REDTEAM_ROUND8_UI.md` (R8-2) |
+| **Report** | `docs/vigia-before/docs/REDTEAM_ROUND8_UI.md` (R8-2) |
 
 ### Description
 
@@ -406,7 +406,7 @@ for the verification.
 | **Severity** | P1 — process evidence attributable to the wrong case |
 | **Files** | `verify_tool_log.py`, `vigia_agent.py` |
 | **Found in** | Red Team Round 7, session 2026-09-11 |
-| **Report** | `docs/REDTEAM_ROUND7_PAIRING.md` (R7-1) |
+| **Report** | `docs/vigia-before/docs/REDTEAM_ROUND7_PAIRING.md` (R7-1) |
 
 ### Description
 
@@ -424,7 +424,7 @@ file.
 The trace lives outside the bundle digest — a sibling artifact with its own
 integrity — so its chain can be intact and still explain a different case.
 
-Measured on real artifacts in `vigia/results/mode1_crosscheck/`: the JESS-M1
+Measured on real artifacts in `results/legacy-vigia-package/mode1_crosscheck/`: the JESS-M1
 trace (SUSPICION) presented alongside the FLAREON-2017-M1 bundle (MALICE)
 returned `CHAIN VERIFIED`, exit 0, `Timeline: PLAUSIBLE`. One case's reasoning,
 presented as the explanation for another case's MALICE verdict, passed every
@@ -462,7 +462,7 @@ the 35 bundles carrying a `tool_execution_log`.
 | **Severity** | P1 — two VIGÍA components disagreeing about the same file |
 | **Files** | `forensics/verify_ebs_v1.py`, `vigia/core/bundle_builder.py`, `vigia/forensics/vigia_chain_of_custody.py` |
 | **Found in** | Red Team Round 6, session 2026-09-11 |
-| **Report** | `docs/REDTEAM_ROUND6_PERIMETER.md` (R6-1) |
+| **Report** | `docs/vigia-before/docs/REDTEAM_ROUND6_PERIMETER.md` (R6-1) |
 
 ### Description
 
@@ -502,7 +502,7 @@ and where each part's authenticity comes from instead.
 | **Severity** | P2 |
 | **File** | `vigia/core/bundle_builder.py` (`seal`) |
 | **Found in** | Red Team Round 6, session 2026-09-11 |
-| **Report** | `docs/REDTEAM_ROUND6_PERIMETER.md` (R6-2) |
+| **Report** | `docs/vigia-before/docs/REDTEAM_ROUND6_PERIMETER.md` (R6-2) |
 
 ### Description
 
@@ -539,7 +539,7 @@ passing `tool_log_tip`.
 | **Severity** | P3 |
 | **File** | `verify_tool_log.py` (`verify_chain`) |
 | **Found in** | Red Team Round 6, session 2026-09-11 |
-| **Report** | `docs/REDTEAM_ROUND6_PERIMETER.md` (R6-3) |
+| **Report** | `docs/vigia-before/docs/REDTEAM_ROUND6_PERIMETER.md` (R6-3) |
 
 ### Description
 
@@ -565,7 +565,7 @@ With the tip sealed (B-232) the absence is detectable: if the bundle declares
 | **File** | `verify_tool_log.py` |
 | **Original line** | 314 (`version = "2" if log[0].get("entry_hash") else "1"`) |
 | **Found in** | Red Team Round 5, session 2026-09-11 |
-| **Report** | `docs/REDTEAM_ROUND5_DOWNGRADE.md` (R5-1) |
+| **Report** | `docs/vigia-before/docs/REDTEAM_ROUND5_DOWNGRADE.md` (R5-1) |
 
 ### Description
 
@@ -621,7 +621,7 @@ changes across the 35 real bundles in the repository.
 | **Severity** | P2 |
 | **File** | `verify_tool_log.py` (`_verify_v2`) |
 | **Found in** | Red Team Round 5, session 2026-09-11 |
-| **Report** | `docs/REDTEAM_ROUND5_DOWNGRADE.md` (R5-2) |
+| **Report** | `docs/vigia-before/docs/REDTEAM_ROUND5_DOWNGRADE.md` (R5-2) |
 
 ### Description
 
@@ -654,7 +654,7 @@ a missing anchor stays a `[NOTE]` with exit 0.
 | **Severity** | P3 — hygiene |
 | **File** | `verify_tool_log.py` (`verify_chain`) |
 | **Found in** | Red Team Round 5, session 2026-09-11 |
-| **Report** | `docs/REDTEAM_ROUND5_DOWNGRADE.md` (R5-3) |
+| **Report** | `docs/vigia-before/docs/REDTEAM_ROUND5_DOWNGRADE.md` (R5-3) |
 
 ### Description
 
@@ -902,14 +902,14 @@ files = (
 )
 ```
 
-Case files reside in `data/cases/converted/` under the repo root.
+Case files reside in `cases/corpus/converted/` under the repo root.
 With the hardcoded path, the script found 0 cases unless run from `scripts/`
 with JSONs manually copied in. Output models were also saved to `scripts/models/`
 instead of `models/` at the repo root.
 
 ### Fix applied
 
-Added `--data` flag (default `data/cases/converted`) and `repo_root` as base:
+Added `--data` flag (default `cases/corpus/converted`) and `repo_root` as base:
 
 ```python
 repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -2892,7 +2892,7 @@ any future reviewer who asks the same question.
 |-------|-------|
 | **Status** | RESOLVED — the shield lives in `vigia_scorer.py` and is covered by `tests/test_r4_boundaries.py` |
 | **File** | `vigia_scorer.py` (`effective_trusts` block, `# B-031` comment) |
-| **Detected** | 2026-06-29 band (evolution cited in `docs/PROPUESTA_TANDA_B.md` and `docs/REDTEAM_ROUND4_BOUNDARIES.md`) |
+| **Detected** | 2026-06-29 band (evolution cited in `docs/vigia-before/docs/PROPUESTA_TANDA_B.md` and `docs/vigia-before/docs/REDTEAM_ROUND4_BOUNDARIES.md`) |
 
 **Provenance note:** entry RECONSTRUCTED on 2026-07-23 by the referential
 integrity contract (`tests/test_registry_integrity.py`): the ID was cited
@@ -3035,7 +3035,7 @@ stale because the fix was recorded under L-037b without closing B-040.
 
 | Field | Value |
 |-------|-------|
-| **Status** | SUPERSEDED — this original diagnosis was WRONG. `docs/AUDITORIA_PIPELINE_ROBUSTEZ.md`-adjacent audit (2026-06-30) found CAIE DOES run inside `sift_orchestrator.py` and IS returned in `results["caie"]`. See the corrected "B-041 — CAIE output not surfaced in vigia_agent.py narrative [PARTIAL FIX]" entry further down this file for the real bugs (B-041a, fixed; B-041b, deferred — tracked in the summary table and `KNOWN_LIMITATIONS.md`). Left in place, not deleted, per this tracker's own auditability convention — a duplicate ID that sat as `[PENDING]` next to its own correction is itself a documentation defect worth a visible trail. |
+| **Status** | SUPERSEDED — this original diagnosis was WRONG. `docs/vigia-before/docs/AUDITORIA_PIPELINE_ROBUSTEZ.md`-adjacent audit (2026-06-30) found CAIE DOES run inside `sift_orchestrator.py` and IS returned in `results["caie"]`. See the corrected "B-041 — CAIE output not surfaced in vigia_agent.py narrative [PARTIAL FIX]" entry further down this file for the real bugs (B-041a, fixed; B-041b, deferred — tracked in the summary table and `KNOWN_LIMITATIONS.md`). Left in place, not deleted, per this tracker's own auditability convention — a duplicate ID that sat as `[PENDING]` next to its own correction is itself a documentation defect worth a visible trail. |
 | **Severity** | P1 (as originally filed — see corrected entry for the real severity split) |
 | **Detected** | Session 2026-06-29 |
 
@@ -3905,7 +3905,7 @@ Clamp the argument to `±LOG_LR_EXP_CAP = 700.0` before `math.exp`:
 
 | Field | Value |
 |-------|-------|
-| **Status** | P1 (honest narrative) FIXED — 2026-07-03; **P2 CLOSED 2026-07-10 — NOT ADOPTED per sealed decision §9.4 (pure option (ii), collective + Anna's signature)**: the logical-domain split manufactures corroboration — all macOS domains are D3, the same physical channel. SUSPICION is the doctrinal ceiling for D3-only cases (**L-067 / §9.4-LIM**, ex-L-051). The split implementation remains as historical record on branch `claude/b052-p2-domain-signals-xk5ecq` (`c5c8d38`+`a74d360`, **DO NOT MERGE**); `densidad_causal_D3` discarded by pre-registered experiment (r=0.9185, fail-closed grey zone). Implemented mitigation: `suspicion_class` (GENERIC \| D3_RICH_NO_TRIANGULATION) in narrative + pipeline_meta, text only (`docs/B052_P2_DESIGN.md` §10; 12 tests). |
+| **Status** | P1 (honest narrative) FIXED — 2026-07-03; **P2 CLOSED 2026-07-10 — NOT ADOPTED per sealed decision §9.4 (pure option (ii), collective + Anna's signature)**: the logical-domain split manufactures corroboration — all macOS domains are D3, the same physical channel. SUSPICION is the doctrinal ceiling for D3-only cases (**L-067 / §9.4-LIM**, ex-L-051). The split implementation remains as historical record on branch `claude/b052-p2-domain-signals-xk5ecq` (`c5c8d38`+`a74d360`, **DO NOT MERGE**); `densidad_causal_D3` discarded by pre-registered experiment (r=0.9185, fail-closed grey zone). Implemented mitigation: `suspicion_class` (GENERIC \| D3_RICH_NO_TRIANGULATION) in narrative + pipeline_meta, text only (`docs/vigia-before/docs/B052_P2_DESIGN.md` §10; 12 tests). |
 | **Severity** | MEDIUM — the v2 engine's Peircean narrative is unreachable for mobile evidence by design |
 | **Files** | `sift_orchestrator.py` (shim, mobile-only route); P2: `vigia/sift/{macos,ios,android,google_takeout}_forensics.py` |
 | **Detected** | `AUDITORIA_MACOS_NARRATIVA.md` (2026-07-03) |
@@ -3988,7 +3988,7 @@ pre-gate verdict as provenance.
 
 ### Corpus impact
 
-**Zero.** No case in `data/cases/` or `cases/` carries `grice_*` fields
+**Zero.** No case in `cases/corpus/` or `cases/` carries `grice_*` fields
 (measured). The only real consumer is the live injection in
 `sift_orchestrator`, which now emits the marker.
 
@@ -4009,7 +4009,7 @@ drift, not B-225; it is noted in the test itself.
 | **Status** | RESOLVED 2026-08-09 |
 | **Severity** | Low — requires the owning uid (`_PURGATORY_DIR` is `0o700`), so there is no remote attacker without prior local access. The violated property (sealing the written inode, not a resolvable name) is still Daubert-relevant: a post-rename path-based chmod can apply the mode to a different file than the one written. |
 | **File** | `vigia/vigia_sift_bridge.py` (`_quarantine_malformed_evidence`) |
-| **Detected in** | External audit (DeepSeek), verified against live code — `docs/DEEPSEEK_AUDIT_20260809.md` (Finding 1). The TOCTOU mechanism as stated by the audit (symlink race between `mkstemp()` and opening the FD) was REFUTED — `mkstemp()` returns `(fd, path)` from one syscall with `O_CREAT\|O_EXCL`, so no such window can exist. The real residual was found while verifying that premise. |
+| **Detected in** | External audit (DeepSeek), verified against live code — `docs/vigia-before/docs/DEEPSEEK_AUDIT_20260809.md` (Finding 1). The TOCTOU mechanism as stated by the audit (symlink race between `mkstemp()` and opening the FD) was REFUTED — `mkstemp()` returns `(fd, path)` from one syscall with `O_CREAT\|O_EXCL`, so no such window can exist. The real residual was found while verifying that premise. |
 | **Tests** | `tests/test_purgatory_fd_sealing.py` (15) |
 
 ### Description
@@ -4855,7 +4855,7 @@ invariance, legacy pin, FN honesty, B-027 guard).
 **Comparative (B-069 gate):** legacy 199/199 (label echo, 0 blind detections)
 vs motor 143/199 honest with a distribution identical to the audit's blind
 motor; ~41/56 disagreements are adjacent-severity. Detail and decision matrix:
-`docs/FASE1_RESOLVE_EBS.md`.
+`docs/vigia-before/docs/FASE1_RESOLVE_EBS.md`.
 
 ### Closure (flip 2026-07-05)
 
@@ -4868,7 +4868,7 @@ B-027/B-058 tests exercising its contracts are pinned to
 (fail-honest — it can never reactivate the leak). Claims updated in
 README.md/README_ES.md with a metric-change note; `SUBMISSION_COMPLIANCE.md`
 intentionally untouched. Before/after comparison sealed in
-`docs/FASE1_RESOLVE_EBS.md` §4-§5.
+`docs/vigia-before/docs/FASE1_RESOLVE_EBS.md` §4-§5.
 
 ---
 
@@ -4898,7 +4898,7 @@ always passes). Expected collateral: zero.
   MALICE→SUSPICION: still a fail, one rung closer).
 
 Sibling experiments measured and NOT applied (documented in
-`docs/FASE2_DATASET_CALIBRACION.md`): E2 (INTENT rung via CAIE fractures —
+`docs/vigia-before/docs/FASE2_DATASET_CALIBRACION.md`): E2 (INTENT rung via CAIE fractures —
 refuted: would break 49 correct MALICE cases) and E3 (NOISE with <3
 artifacts → ABSTAIN — refuted: net ≈ +1 with doctrinal cost). The ladder's
 structural INTENT gap and the ABSTAIN/L-012 label review remain open
@@ -4913,7 +4913,7 @@ decisions (doc §4 and §5).
 | **Status** | RESOLVED — POST HACKATHON (2026-07-06), commit `ffe5693` |
 | **Severity** | P1 — continuation of A1/P2-C (PLAN_ABDUCTIVO Fase 1): with the expected_verdict leak closed (B-075), the agent had no semantic signal of its own |
 | **File** | `vigia_scorer.py`, `vigia/vigia_sift_bridge.py` |
-| **Document** | `docs/FASE2_EVIDENCIA_EXCULPATORIA.md` |
+| **Document** | `docs/vigia-before/docs/FASE2_EVIDENCIA_EXCULPATORIA.md` |
 
 **Description:** after closing B-075 (resolve() as default motor), the blind
 measurement exposed the real gap: the pipeline did not distinguish the semantic
@@ -4952,7 +4952,7 @@ from the Fase 2 investigation.
 | **Status** | RESOLVED — POST HACKATHON (2026-07-06), commit `0daf5a9` |
 | **Severity** | P1 — an overinterpretation filter that crashes must not let the case through |
 | **File** | `vigia/core/eco_check.py`, `vigia_scorer.py` |
-| **Document** | `docs/AUDIT_SEALED_VERDICT_SECURITY.md` (finding Q2) |
+| **Document** | `docs/vigia-before/docs/AUDIT_SEALED_VERDICT_SECURITY.md` (finding Q2) |
 
 **Description:** the Eco filter ("too perfect" evidence detection) degraded
 fail-open on internal exception. Now fail-closed + external review corrections
@@ -4967,7 +4967,7 @@ to the patch. Suite green.
 | **Status** | RESOLVED — POST HACKATHON (2026-07-06/07), commits `dce9040`, `606469d` |
 | **Severity** | P1 — pre-L-023 pattern (direct open("w")) on the primary custody artifact |
 | **File** | `vigia_agent.py`, `vigia/core/atomic_io.py`, `vigia/models/ebs.py:847` and `:1174` |
-| **Document** | `docs/AUDIT_SEALED_VERDICT_SECURITY.md` (finding Q4) |
+| **Document** | `docs/vigia-before/docs/AUDIT_SEALED_VERDICT_SECURITY.md` (finding Q4) |
 
 **Description:** (a) the Mode 1 sealed bundle was written with direct
 `Path.write_text` — now routed through `atomic_io` (mkstemp+fsync+os.replace+
@@ -4989,7 +4989,7 @@ no production consumers; the pipeline uses core/ebs_v1 + core/bundle_builder).
 | **Status** | RESOLVED — POST HACKATHON (2026-07-07), commits `433d61a` (audit), `f85f171` (fixes), `1d84c84` (doctrine) |
 | **Severity** | P1 — adding inculpatory evidence could LOWER the score (non-monotonicity) |
 | **File** | `vigia_scorer.py` |
-| **Document** | `docs/REDTEAM_ROUND2_MONOTONICITY.md` |
+| **Document** | `docs/vigia-before/docs/REDTEAM_ROUND2_MONOTONICITY.md` |
 
 **Description:** Red-Team Round 2 confirmed two monotonicity violations (M2-1,
 M2-2). Fixes implemented behind a comparative gate: corpus 165→163 (+1 fix,
@@ -5007,7 +5007,7 @@ relabel of those 3 labels → corpus **166/199**.
 | **Status** | RESOLVED — POST HACKATHON (2026-07-07), commits `03f6c10` (audit), `22f6edc`, `b981803`, `e0e7be0` |
 | **Severity** | P1/P2 — seal and ground-truth integrity |
 | **File** | `vigia/tools/caie.py`, `vigia/core/canonicalize.py`, `vigia/core/hash_chain.py`, `verify_tool_log.py`, runner |
-| **Document** | `docs/REDTEAM_ROUND3_EMERGENT.md` |
+| **Document** | `docs/vigia-before/docs/REDTEAM_ROUND3_EMERGENT.md` |
 
 **Description and fixes:**
 - **R3-1:** temporal range guard in TCV (`22f6edc`).
@@ -5019,7 +5019,7 @@ relabel of those 3 labels → corpus **166/199**.
   directory precedence (`22f6edc`). Physical corpus deduplication remains
   pending (Group D).
   - **R3-3b (full census, 2026-07-07):** the original guard only compared
-    `data/cases/` against `converted/`. Full census over all 5 CASES_DIRS:
+    `cases/corpus/` against `converted/`. Full census over all 5 CASES_DIRS:
     62 duplicated stems, **1 live divergence** —
     `case_008_multi_source_fraud_demo` SUSPICION (canonical, doctrinal relabel
     `cdeb32f` documented in `_notes`) vs MALICE (`legacy/`, never received the
@@ -5064,7 +5064,7 @@ relabel of those 3 labels → corpus **166/199**.
 | **Status** | RESOLVED — POST HACKATHON (2026-07-07), commits `b620385` (census), `15e858d` (fixes) |
 | **Severity** | P2 — precision and Fraction-pure doctrine; no site violated determinism |
 | **File** | `vigia/sift/android_forensics.py`, `vigia/sift/_math_utils.py`, `vigia/inference/abductive_reasoner.py` |
-| **Document** | `docs/AUDIT_P0001_FLOAT_CENSUS.md` |
+| **Document** | `docs/vigia-before/docs/AUDIT_P0001_FLOAT_CENSUS.md` |
 
 **Description:** exhaustive census of the 37 `float()` call sites in the 12
 scoring-path modules (10 Windows SIFT + iOS + Android). Verdict: 36/37 are the
@@ -5113,7 +5113,7 @@ found by exhaustive search). Suite green, corpus 166/199, 0 flips.
 |-------|-------|
 | **Status** | RESOLVED — POST HACKATHON (2026-07-06), commits `b3246c9`, `f1e3f75`, `b43a8af`, `b31c4c5`, `c865da9` |
 | **Severity** | P1 — indirect label leakage and broken ladders |
-| **Document** | `docs/AUDITORIA_FUGA_INDIRECTA.md` |
+| **Document** | `docs/vigia-before/docs/AUDITORIA_FUGA_INDIRECTA.md` |
 
 **Description (one entry per tanda):**
 - **TANDA 1 / B-059** (`f1e3f75`): ENFSI scale unified in
@@ -5286,7 +5286,7 @@ agent_verdict), C1/C2 from the P0-001 census.
 | **Status** | RESOLVED (see header) — historical note: had no tracker ID until 2026-07-08 |
 | **Severity** | P2 |
 | **File** | `vigia_agent.py:936-942` |
-| **Detected** | `docs/AUDITORIA_PIPELINE_ROBUSTEZ.md` §3.1, finding **N13** (2026-07-03) |
+| **Detected** | `docs/vigia-before/docs/AUDITORIA_PIPELINE_ROBUSTEZ.md` §3.1, finding **N13** (2026-07-03) |
 
 **Description:** `sans_compliance.accuracy_validation` requires the key `tool`
 on every signal to compute its compliance flag. The shim adapters (vol3,
@@ -5327,7 +5327,7 @@ n_unanalyzed and n_total.
 | **Status** | RESOLVED (see header) — historical note: had no tracker ID until 2026-07-08 |
 | **Severity** | P2 |
 | **File** | `vigia/sift:267-275` |
-| **Detected** | `docs/AUDITORIA_PIPELINE_ROBUSTEZ.md` §3.1, finding **N14** (2026-07-03) |
+| **Detected** | `docs/vigia-before/docs/AUDITORIA_PIPELINE_ROBUSTEZ.md` §3.1, finding **N14** (2026-07-03) |
 
 **Description:** `_to_signal_safe` catches any exception raised by
 `to_signal()` and returns `None` with a log entry — nothing else. The signal
@@ -5340,7 +5340,7 @@ but at the result→signal conversion step instead of the engine step.
 disappears from the bundle exactly as if it had never existed — no trace in
 the narrative, no trace in the unanalyzed-artifact count. This is a silent
 coverage gap of the same shape N7/N8 were fixed for (Tanda 1/F7 in
-`docs/AUDITORIA_PIPELINE_ROBUSTEZ.md`) — F7 covered engine-level crashes and
+`docs/vigia-before/docs/AUDITORIA_PIPELINE_ROBUSTEZ.md`) — F7 covered engine-level crashes and
 PathGuard rejections; this conversion-level path was not included in that fix.
 
 **Fix path:** on `to_signal()` exception, emit a synthetic `*_UNANALYZED`
@@ -5394,7 +5394,7 @@ cases: 0 flips across verdict/score/n_primary/n_unanalyzed/n_total.
 | **Status** | RESOLVED (see header) — historical note: had no tracker ID until 2026-07-08. Explicitly marked "⏳ abierto" (open) in the source audit's own status table, item **P2-E** |
 | **Severity** | P2 |
 | **File** | `sift_orchestrator.py` — `UNIFIED_TIMELINE` engine wiring |
-| **Detected** | `docs/AUDITORIA_PIPELINE_ROBUSTEZ.md` §3.2 |
+| **Detected** | `docs/vigia-before/docs/AUDITORIA_PIPELINE_ROBUSTEZ.md` §3.2 |
 
 **Description:** the `UNIFIED_TIMELINE` engine emits a derived signal
 regardless of whether it actually found any timestamped events
@@ -5415,7 +5415,7 @@ current `signal_class` tagging to confirm whether F5 already closed this or
 whether the empty-timeline case specifically still leaks through.
 
 **Fix path:** re-run the N4/F5 reproduction from
-`docs/AUDITORIA_PIPELINE_ROBUSTEZ.md` §1 against current HEAD with a
+`docs/vigia-before/docs/AUDITORIA_PIPELINE_ROBUSTEZ.md` §1 against current HEAD with a
 zero-timestamp case. If the derived tag already excludes it, close as
 RESOLVED-by-F5 and update this entry. If not, gate `UNIFIED_TIMELINE` signal
 emission on `timestamps>0`, or ensure the `derived` tag is applied here too.
@@ -5473,7 +5473,7 @@ without metadata; the fix only covers the failure case).
 | **Status** | RESOLVED — POST HACKATHON (2026-07-07) |
 | **Severity** | P1 — 95 irrelevant logs bought MALICE (same-channel volume drowning) |
 | **File** | `vigia_scorer.py` (stage 2 + B-068 gate v2), `vigia/tools/caie.py` (classify_domain v2 revived) |
-| **Antecedents** | docs/TAXA_DOMINIOS_RECOLECCION.md (taxonomy v2, CR-001..004); docs/BASELINE_TRIPLE_CASTIGO.md (pre-fix curves) |
+| **Antecedents** | docs/vigia-before/docs/TAXA_DOMINIOS_RECOLECCION.md (taxonomy v2, CR-001..004); docs/vigia-before/docs/BASELINE_TRIPLE_CASTIGO.md (pre-fix curves) |
 | **Design** | Approved by the collective (6 models): Noisy-OR assumes independence; 100 same-type logs are not 100 sources |
 
 **Final architecture (4 comparative runs — the B-069 gate rejected 3 intermediate designs):**
@@ -5525,7 +5525,7 @@ lesson: the head was CALIBRATED; only the tail was the defect.
 | **Status** | RESOLVED — 2026-07-09, red test first, suite 1065 passed, corpus comparative 166/199 → 166/199 with 0 flips (structurally neutral, see below) |
 | **Severity** | P1 — false-negative class: up to 100% of a browser profile's signal can live only in a non-checkpointed `-wal` |
 | **File** | `vigia/sift/browser_forensics.py` (`_connect_ro` → `_connect_evidence` via `safe_sqlite_connect`, B-071 helper) |
-| **Detected** | `docs/SAFARI_WAL_FIX_ANALYSIS.md` §5.2 — audit of the Safari WAL finding located the surviving legacy connection here |
+| **Detected** | `docs/vigia-before/docs/SAFARI_WAL_FIX_ANALYSIS.md` §5.2 — audit of the Safari WAL finding located the surviving legacy connection here |
 | **Restore tag** | `pre-b071-browser-wal-20260709-202353` |
 
 ### Description
@@ -5575,7 +5575,7 @@ last module on the legacy connection.
 | **Status** | RESOLVED — POST HACKATHON (2026-07-09), applied with comparative gate (B-069 pattern) |
 | **Severity** | P2 — the BREAK-014 drowning vector (L-049) remained open for the mobile path |
 | **File** | `vigia/tools/caie.py` (`_DOMAIN_MAP`), `tests/test_r4_3_domain_saturation.py` |
-| **Background** | `docs/MACOS_MODULES_DESIGN.md` §9.1-b (where the gap was detected and the mapping reasoned); `docs/TAXA_DOMINIOS_RECOLECCION.md` (census ran over `data/cases/`, where the mobile band never appears — "no type left in UNKNOWN" held only for the corpus) |
+| **Background** | `docs/vigia-before/docs/MACOS_MODULES_DESIGN.md` §9.1-b (where the gap was detected and the mapping reasoned); `docs/vigia-before/docs/TAXA_DOMINIOS_RECOLECCION.md` (census ran over `cases/corpus/`, where the mobile band never appears — "no type left in UNKNOWN" held only for the corpus) |
 | **Detection** | Remapping the macOS module design against TAXA v2: the 8 calibrated mobile types in `EVIDENCE_PROFILES` (`chat_message`, `sms`, `call_log`, `web_search`, `app_data`, `social_media`, `location_data`, `contact_data`) classified as `UNKNOWN:<type>` / band `UNKNOWN` |
 
 **Measured pre-fix consequences (both):**
@@ -5703,7 +5703,7 @@ current corpus (all cases go through the JSON motor path) — not verified.
 | **Status** | RESOLVED — 2026-07-10 (closes Grupo B item B10, recommendation B-058) |
 | **Severity** | P2 |
 | **File** | `run_all_agent.py` (`extract_verdict_from_bundle`); `run_llm_cases.py` (`_fallback_verdict`) |
-| **Detected in** | `docs/PLAN_ABDUCTIVO_PENDIENTES_20260705.md` §Grupo B, item B10 |
+| **Detected in** | `docs/vigia-before/docs/PLAN_ABDUCTIVO_PENDIENTES_20260705.md` §Grupo B, item B10 |
 
 **Description:** both corpus comparators derived a sealed bundle's verdict by
 reading `pipeline_results.abduction.best_hypothesis` (or the audit_trail
@@ -5750,7 +5750,7 @@ artifact) whose 12 tests ran twice.
 | **Status** | RESOLVED — 2026-07-10 (closes Grupo B item B6; enforcement of the B-060 coupling) |
 | **Severity** | P2 |
 | **File** | `vigia/core/forensic_adapter.py` (`_LAYER_MAP`, `_ONTOLOGY_MAP`) |
-| **Detected in** | B6 — type-map consistency test (`docs/B6_ARTIFACT_TYPE_REGISTRY_DESIGN.md`) |
+| **Detected in** | B6 — type-map consistency test (`docs/vigia-before/docs/B6_ARTIFACT_TYPE_REGISTRY_DESIGN.md`) |
 
 **Description:** the `EventLogCorrelator` emits a **primary** signal with
 `metadata["artifact_type"] = "windows_event_log"`
@@ -5801,7 +5801,7 @@ namespaces remain); closes the silent drift.
 | **Status** | APPLIED — 2026-07-10 with Anna's signature (triple independent-source validation), after the pre-registered gate (`fixed>=1 AND broken==0`) initially rejected the change with fixed=30 / broken=3 and the fix was reverted in that first session. The `xfail(strict=True)` sentinels in `tests/test_b097_motor_suspicion_verdict.py` became normal regression guards. See the "UPDATE 2026-07-10" block below; the rejection record is preserved as audit history. |
 | **Severity** | P1 (corpus metric and verdict semantics) — documented negative result |
 | **File** | `vigia_agent.py` (`classify_agent_verdict`) — edited and reverted |
-| **Detected in** | Recorded observation in `docs/B052_P2_DESIGN.md` §10.1 (§9.4-LIM enforcement session) |
+| **Detected in** | Recorded observation in `docs/vigia-before/docs/B052_P2_DESIGN.md` §10.1 (§9.4-LIM enforcement session) |
 | **Restore tag** | `pre-session-20260710-141412` |
 
 ### Root cause (investigated case by case, 33/33 uniform)
@@ -5881,7 +5881,7 @@ consumers of specific codes). The xfail sentinels became regular regression
 guards. R4-1 invariant explicitly verified post-fix: bit-identical snapshots
 intact. The 3 exposed cases (TIMELINE/JESS/JESS-KEYCHAIN, passing by accident
 of the collapse) remain as honest failures pending data fixes (under-typed
-conversion, docs/B097_ROOT_CAUSE_ANALYSIS.md §5b).
+conversion, docs/vigia-before/docs/B097_ROOT_CAUSE_ANALYSIS.md §5b).
 
 ### Blind-batch divergences (46 cases) — pending manual review, NOT actioned
 
@@ -6031,7 +6031,7 @@ results produced with the saturated estimator (see L-054).
 | **File** | `vigia_agent.py` |
 | **Function** | `_generate_narrative()` (B-065 alert floor) |
 | **Fix commit** | "POST HACKATHON: INDETERMINATE alert for ABSTAIN verdicts + startup dep-drift warning (B-100, B-101)" |
-| **Detected in** | Pipeline audit 2026-07-10 (item 5); `docs/AUDIT_NARRATIVAS_20260702.md` (PARTIAL HIDDEN FAILURE) |
+| **Detected in** | Pipeline audit 2026-07-10 (item 5); `docs/vigia-before/docs/AUDIT_NARRATIVAS_20260702.md` (PARTIAL HIDDEN FAILURE) |
 
 ### Description
 
@@ -6471,7 +6471,7 @@ from legitimate ones.
 | **File** | `vigia/core/risk_bounded_layer.py` |
 | **Function** | `RiskBoundedDecisionLayer.compute_risk()` |
 | **Fix commit** | `f8c9f9f1` |
-| **Detected in** | Module archaeology audit 2026-07-14 (`docs/module_archaeology.html`) |
+| **Detected in** | Module archaeology audit 2026-07-14 (`docs/vigia-before/docs/module_archaeology.html`) |
 
 ### Description
 
@@ -6521,12 +6521,12 @@ places:
 
 `vigia/pipeline/pipeline.py` (two separate docstrings: the module header and
 `run_full()`), `vigia/models/ebs.py`, `VIGIA_ESTADO_TECNICO_ES.md` and its
-`docs/` mirror, `docs/VIGIA_TECHNICAL_STATE_EN.md`,
-`docs/vigia_paper_methodology.md` (the layer diagram AND the prose
+`docs/vigia-before/docs/` mirror, `docs/vigia-before/docs/VIGIA_TECHNICAL_STATE_EN.md`,
+`docs/vigia-before/docs/vigia_paper_methodology.md` (the layer diagram AND the prose
 explanation, which additionally had the formula's *meaning* backwards:
 "r = 0 when P = 1, certain fabrication" is exactly the inverted-decision bug
 B-117 fixed, described there as if it were the intended design),
-`docs/vigia-real-006_execution_summary.md` (a worked example whose own
+`docs/vigia-before/docs/vigia-real-006_execution_summary.md` (a worked example whose own
 shown arithmetic, `r=0.1734`, already contradicted its own displayed
 threshold check -- "REJECT > 0.35? No" -- AND its stated final decision --
 "REJECT" --; fixed by recomputing with the real formula, which also
@@ -6594,7 +6594,7 @@ from `vigia.core` would silently get the wrong module. Regression guard
 | **Status** | RESOLVED |
 | **Severity** | P2 (fail-open stub — silent false-negative if wired by accident) |
 | **File** | `vigia/core/vigia_core_semiotic_detector.py` (DELETED) |
-| **Detected in** | Module archaeology audit 2026-07-14 (`docs/module_archaeology.html`) |
+| **Detected in** | Module archaeology audit 2026-07-14 (`docs/vigia-before/docs/module_archaeology.html`) |
 
 ### Description
 
@@ -6617,7 +6617,7 @@ semiotic detection (fail-open, no error). Deleted — same criterion as B-118.
 | **Status** | RESOLVED |
 | **Severity** | P1 (false verification PASS from `pip install -e .` entry point) |
 | **File** | `vigia/cli.py` |
-| **Detected in** | Module archaeology audit 2026-07-14 (`docs/module_archaeology.html`) |
+| **Detected in** | Module archaeology audit 2026-07-14 (`docs/vigia-before/docs/module_archaeology.html`) |
 
 ### Description
 
@@ -6942,7 +6942,7 @@ log was a false assertion in the audit trail — artifacts accepted into an
 engine that was thrown away. The mechanical kwargs fix was refuted: it
 converts honest failure into false success (vision_audit proved that mode).
 
-### Fix (two phases, calibration in docs/PROPUESTA_B136_CAIE_WIRING_20260717.md)
+### Fix (two phases, calibration in docs/vigia-before/docs/PROPUESTA_B136_CAIE_WIRING_20260717.md)
 
 Phase 1: EVIDENCE_PROFILES entries — linguistic_forensics (0.60/0.18),
 batch_forensics (0.45/0.22), temporal_fraud (0.55/0.20), calibrated by
@@ -7174,7 +7174,7 @@ firings. F0 introduced word-boundary matching (B-142): the honest census is
 **exactly 4 annotated = KIWI-001/003/004/005, i.e. ONE expediente
 (MPF7779408) + 2 declared copies — real N=1**. ELI's B-097 divergence
 (blind Claude INTENT vs SUSPICION label) concerns evasion intent, not DARVO
-— independent issues. See `docs/PROPUESTA_L029_DARVO_20260717.md` §1 and
+— independent issues. See `docs/vigia-before/docs/PROPUESTA_L029_DARVO_20260717.md` §1 and
 B-142.
 
 ---
@@ -7186,7 +7186,7 @@ B-142.
 | **Status** | RESOLVED — F0 (2026-07-17, signed batch): `_signals_from_dicts` helper without the nonexistent `description` kwarg; tested in BOTH deployments (pydantic in-process + dataclass via subprocess with pydantic masked, Kimi's audit addition §1) in `tests/test_f0_l029_darvo_hardening.py` |
 | **Severity** | P1 — the `run_vigia` path executes the pipeline with ZERO signals in the dataclass deployment |
 | **File** | `vigia/pipeline/pipeline.py:1382-1392` |
-| **Detected in** | L-029 abductive investigation (`docs/PROPUESTA_L029_DARVO_20260717.md` §6) |
+| **Detected in** | L-029 abductive investigation (`docs/vigia-before/docs/PROPUESTA_L029_DARVO_20260717.md` §6) |
 
 `run_vigia`'s dict→SignalOutput conversion passes `description=d.get("description")`,
 but `SignalOutput` only has `tool_name, signal_id, value, z_score, confidence,
@@ -7203,7 +7203,7 @@ survives but `description` is silently discarded. Fix pending (red test first).
 |-------|-------|
 | **Status** | RESOLVED — F0 (2026-07-17, signed batch): pipeline penalty channel RETIRED (not narrowed) + word-boundary matching correcting the ELI FP + false in-code comment corrected. Schema tripwire in `tests/test_f0_l029_darvo_hardening.py` (if `SignalOutput` ever gains `description`/`evidence_type`, the test fails and forces re-evaluating the decision). Post-F0 census: exactly 4 annotated (KIWI-001/003/004/005) |
 | **Severity** | P2 — B-140 record integrity + latent surface in the pipeline decision path |
-| **Files** | `vigia/core/darvo_detector.py`, `vigia/pipeline/pipeline.py:629-630`, `data/cases/VIGIA-REAL-MAGNET-2021-IOS-ELI.json` |
+| **Files** | `vigia/core/darvo_detector.py`, `vigia/pipeline/pipeline.py:629-630`, `cases/corpus/VIGIA-REAL-MAGNET-2021-IOS-ELI.json` |
 
 Three execution-verified facts: (1) the pipeline `adjust_consistency_score`
 channel is dead code at runtime — real `SignalOutput` objects carry no
@@ -7294,9 +7294,9 @@ session); 0-flip gate shared with F1.
 
 | Field | Value |
 |-------|-------|
-| **Status** | PARTIALLY RESOLVED — the 3 **active** case-source copies (`data/cases/{,converted/,legacy/}`) were corrected 2026-07-12 (`cf8a37c5`, `3f3a271f`). Extended census 2026-07-19 (point 4) found **4 non-active carriers** still `MALICE`; `data/vigia_forensic_cases.json` (the one live un-dated source) was then relabeled to `SUSPICION` (2026-07-19). **3 non-consumer carriers remain `MALICE` by decision:** `cases/input/VIGIA-REAL-007.json` (`OUTSIDE_ALLOWLIST`) and 2 dated calibration snapshots (frozen offline calibration inputs — editing them would break B-076 reproducibility). None feed the published metric (all outside `CASES_DIRS`). |
+| **Status** | PARTIALLY RESOLVED — the 3 **active** case-source copies (`cases/corpus/{,converted/,legacy/}`) were corrected 2026-07-12 (`cf8a37c5`, `3f3a271f`). Extended census 2026-07-19 (point 4) found **4 non-active carriers** still `MALICE`; `data/vigia_forensic_cases.json` (the one live un-dated source) was then relabeled to `SUSPICION` (2026-07-19). **3 non-consumer carriers remain `MALICE` by decision:** `cases/input/VIGIA-REAL-007.json` (`OUTSIDE_ALLOWLIST`) and 2 dated calibration snapshots (frozen offline calibration inputs — editing them would break B-076 reproducibility). None feed the published metric (all outside `CASES_DIRS`). |
 | **Severity** | P2 — ground-truth **label** integrity. Classified separately from a scoring-engine defect: no site in `vigia_scorer.py` ever produced an incorrect verdict against this evidence. |
-| **File** | `data/cases/VIGIA-REAL-007.json`, `data/cases/converted/VIGIA-REAL-007.json`, `data/cases/legacy/VIGIA-REAL-007.json`, `cases/input/VIGIA-REAL-007.json` (4 tracked copies of the case, per the R3-3/R3-3b/R3-3c shadow-copy pattern) |
+| **File** | `cases/corpus/VIGIA-REAL-007.json`, `cases/corpus/converted/VIGIA-REAL-007.json`, `cases/corpus/legacy/VIGIA-REAL-007.json`, `cases/input/VIGIA-REAL-007.json` (4 tracked copies of the case, per the R3-3/R3-3b/R3-3c shadow-copy pattern) |
 | **Detected in** | Git-history archaeology requested by @annatchijova, 2026-07-18 — full `git log -p --follow` trace of `expected_verdict` across all 4 copies, all branches, after unshallowing the clone (`git fetch --unshallow`; the shallow clone in the working session only exposed one squashed commit). |
 
 **Claim under investigation:** the case was reported as having `expected_verdict:
@@ -7310,14 +7310,14 @@ directly evidenced):**
 1. **No corruption commit exists in this repo's tracked history.** `MALICE`
    is present at the *first* commit that introduces each copy:
    - `f4e8946d` (2026-04-28 23:48:59 -0300, "data: agregar 71 casos SYN + 15
-     casos BEN al corpus") creates `data/cases/VIGIA-REAL-007.json` fresh
+     casos BEN al corpus") creates `cases/corpus/VIGIA-REAL-007.json` fresh
      (61 insertions, 0 deletions) with `"expected_verdict": "MALICE"` already
      present. (Note: the commit message describes SYN/BEN cases; it also
      silently added this REAL case — a minor commit-message/content mismatch,
      not itself evidence of tampering.)
-   - `4016b39b` (2026-05-18) creates `data/cases/converted/VIGIA-REAL-007.json`
+   - `4016b39b` (2026-05-18) creates `cases/corpus/converted/VIGIA-REAL-007.json`
      via `scripts/convert_legacy_cases.py`, already `MALICE`.
-   - `05956f77` (2026-05-19) creates `data/cases/legacy/VIGIA-REAL-007.json`
+   - `05956f77` (2026-05-19) creates `cases/corpus/legacy/VIGIA-REAL-007.json`
      (`_consolidation.consolidated_at: 2026-04-28T05:51:15Z`, matching the
      `f4e8946d` source), already `MALICE`.
    - `bde03ae2` (2026-05-02) is the commit that introduces the ur-source,
@@ -7329,7 +7329,7 @@ directly evidenced):**
      repo's git history — it did not happen as an in-repo edit event, and
      cannot be forensically reconstructed further from this codebase alone.
    - **Correction to the original claim:** "restaurado hace días" is only
-     accurate for `data/cases/{,converted/,legacy/}VIGIA-REAL-007.json`. It
+     accurate for `cases/corpus/{,converted/,legacy/}VIGIA-REAL-007.json`. It
      does not describe an act of *restoring* a prior SUSPICION value — the
      git record shows a *first-time correction* of a label that was `MALICE`
      from the moment each copy entered this repository.
@@ -7337,7 +7337,7 @@ directly evidenced):**
 2. **The correction (2026-07-12) was a deliberate, documented, single-author
    relabel — not an unsupervised write.**
    - `cf8a37c5447f60a64bd69f597aff28101965115f` (Anna Tchijova, 2026-07-12
-     20:14:03 -0300): `data/cases/VIGIA-REAL-007.json`
+     20:14:03 -0300): `cases/corpus/VIGIA-REAL-007.json`
      ```
      -  "expected_verdict": "MALICE",
      +  "expected_verdict": "SUSPICION",
@@ -7351,8 +7351,8 @@ directly evidenced):**
      published corpus metrics 167/199 → 174/199.
    - `3f3a271f12d64bbd26c4687a9390e92e167920da` (Anna Tchijova, 2026-07-12
      23:05:51 -0300): same `MALICE → SUSPICION` diff applied to
-     `data/cases/converted/VIGIA-REAL-007.json` and
-     `data/cases/legacy/VIGIA-REAL-007.json`, inside a much larger commit
+     `cases/corpus/converted/VIGIA-REAL-007.json` and
+     `cases/corpus/legacy/VIGIA-REAL-007.json`, inside a much larger commit
      that regenerated all 199 agent bundles post-M1/M2/M3/Rule-16. Commit
      message: *"Also syncs Nitroba MALICE->SUSPICION relabel in converted/
      and legacy/ copies (missed in the original relabel commit)."* Every
@@ -7368,7 +7368,7 @@ directly evidenced):**
    cases/input/"), never touched by either relabel commit. Confirmed by
    direct read as of this audit (2026-07-18): line 95,
    `"expected_verdict": "MALICE"`. Per
-   `docs/AUDITORIA_FALSOS_NEGATIVOS_MODO_AGENTE.md:149,486`, `cases/input/`
+   `docs/vigia-before/docs/AUDITORIA_FALSOS_NEGATIVOS_MODO_AGENTE.md:149,486`, `cases/input/`
    is flagged `OUTSIDE_ALLOWLIST` by PathGuard — it is not consumed by the
    active scoring/corpus pipeline, so this residual does **not** affect any
    published metric. It is a live inconsistency, not currently fixed (this
@@ -7396,7 +7396,7 @@ directly evidenced):**
 
    **Refutation — does any of this flip the published corpus metric? No.** The
    active case set the deterministic runner reads is `CASES_DIRS`
-   (`run_all_agent.py:22-28`: `data/cases`, `converted`, `benign`,
+   (`run_all_agent.py:22-28`: `cases/corpus`, `converted`, `benign`,
    `consolidated_canonical`, `legacy`). None of the four residual carriers is in
    it. The R3-3 shadow-copy guard (`check_label_consistency`) scans only
    `CASES_DIRS`, so it passes — the three active copies agree on `SUSPICION` — and
@@ -7774,7 +7774,7 @@ no request authentication and the default bind was `0.0.0.0` (CORS is not auth).
 
 **Applied repair:** `vigia/api_case_paths.py` centralizes the boundary used by
 both wrappers. It accepts only regular, non-symlink `.json` files below
-`cases/` or `data/cases/`, and rejects absolute paths, `..`, directories,
+`cases/` or `cases/corpus/`, and rejects absolute paths, `..`, directories,
 wrong extensions, and escapes without disclosing the local path. Both modes
 now bind to `127.0.0.1` by default and validate/normalize a file-backed case
 before scoring. Fifteen API regressions cover the vectors and the allowed case.
@@ -7854,7 +7854,7 @@ regular in-root file.
 | **Detected by** | Codex audit, 2026-07-21. |
 
 Without `VIGIA_REPO`, the module uses `Path(__file__).parent` —
-`checkout/vigia/` — while it looks for `data/cases`, `cases`,
+`checkout/vigia/` — while it looks for `cases/corpus`, `cases`,
 `scripts/vigia_ask.sh`, and `forensics/verify_ebs_v1.py` at the checkout root.
 `python -m vigia.vigia_api` is therefore incomplete unless the operator knows
 to configure the environment variable.
@@ -8397,7 +8397,7 @@ fracture, not with a JSON boost.
 |-------|-------|
 | **Limitation mitigated** | Authority portion of `L-062`: a JSON `EFFECT_BEFORE_CAUSE` claim can no longer trigger the categorical gate on its own. The H-01 clock tolerance remains open. |
 | **Severity** | P2 verdict integrity/authority, with scope across all modes that call the deterministic scorer. |
-| **File** | `vigia_scorer.py`, `tests/test_b172_hard_temporal_pair_validation.py`, `tests/characterization/test_temporal_gate_curve.py`, `KNOWN_LIMITATIONS.md`, `docs/CODEX_AUDIT_2026-07-21.md`. |
+| **File** | `vigia_scorer.py`, `tests/test_b172_hard_temporal_pair_validation.py`, `tests/characterization/test_temporal_gate_curve.py`, `KNOWN_LIMITATIONS.md`, `docs/vigia-before/docs/CODEX_AUDIT_2026-07-21.md`. |
 | **Detected by** | Audit of verdict-authority inputs and the L-062/H-01 temporal characterization curve. |
 
 The historical gate evaluated only the declaration
@@ -9160,7 +9160,7 @@ permission model.
 **Reproduced observation:** `resolve_case_path()` already rejected absolute
 paths, traversal, and symlinks that existed during its inspection. However, it
 returned a `Path` and the pipeline opened it later by name. In a controlled
-temporary directory, `data/cases/allowed.json` was authorized, that leaf was
+temporary directory, `cases/corpus/allowed.json` was authorized, that leaf was
 replaced with a symlink to `outside/case.json`, and an ordinary `open()` read
 the external JSON. Induction confirms a pathname race; it does not assert
 exfiltration of an arbitrary secret, because the pipeline requires case-shaped
@@ -9168,7 +9168,7 @@ JSON and exposure depends on the narration and deployment configuration.
 
 **Fix applied:** `snapshot_case_file()` keeps the lexical and regular-file
 validation, but its authoritative open starts from a repository descriptor and
-walks `data/cases` or `cases` component by component using `dir_fd`,
+walks `cases/corpus` or `cases` component by component using `dir_fd`,
 `O_DIRECTORY`, and `O_NOFOLLOW`. A leaf or directory symlink that appears after
 validation fails closed. The already-bound file descriptor is copied to a
 private temporary file with `fsync`; both the deterministic pipeline and the
@@ -9236,7 +9236,7 @@ must have their own acquisition provenance to serve as evidence.
 | Field | Value |
 |-------|-------|
 | **Severity** | P2 corpus governance: the backlog attributed a `SUSPICION` to a missing capability, which invited tweaking the scorer to force a conclusion the current evidence does not corroborate. |
-| **Files** | `BUGS_PENDIENTES.md`, `docs/XFAIL_REDUCTION_STRATEGY_20260717.md`; observation in the sealed bundle `results/agent_batch/VIGIA-FN-003_agent_bundle.json`. |
+| **Files** | `BUGS_PENDIENTES.md`, `docs/vigia-before/docs/XFAIL_REDUCTION_STRATEGY_20260717.md`; observation in the sealed bundle `results/agent_batch/VIGIA-FN-003_agent_bundle.json`. |
 | **Mode** | Deterministic agent / EBS engine. |
 | **Principle affected** | A verdict lower than a scenario's label does not prove absence of detection. The failure taxonomy must distinguish detector, corroboration gate, and historical expectation. |
 
@@ -9309,7 +9309,7 @@ evidence before starting another run.
 | Field | Value |
 |-------|-------|
 | **Severity** | P2 epistemological and verifiability: the product claimed that identical input produced the same `bundle_hash`, even though that hash deliberately identifies distinct custody artifacts. It did not alter the verdict, nor was it scorer nondeterminism. |
-| **Files** | `vigia/core/ebs_v1.py`, `vigia/core/bundle_builder.py`, `vigia/pipeline/pipeline.py`, `forensics/verify_ebs_v1.py`, `tests/test_b198_analysis_fingerprint.py`, `README.md`, both copies of `VIGIA_ESTADO_TECNICO_ES.md`, `docs/ENGINEERING_DISCIPLINE.md`; `vigia/models/ebs.py` is explicitly labeled a legacy path, not a replay contract. |
+| **Files** | `vigia/core/ebs_v1.py`, `vigia/core/bundle_builder.py`, `vigia/pipeline/pipeline.py`, `forensics/verify_ebs_v1.py`, `tests/test_b198_analysis_fingerprint.py`, `README.md`, both copies of `VIGIA_ESTADO_TECNICO_ES.md`, `docs/vigia-before/docs/ENGINEERING_DISCIPLINE.md`; `vigia/models/ebs.py` is explicitly labeled a legacy path, not a replay contract. |
 | **Mode** | EBS v1 pipeline, `run_vigia()` API/CLI, and stdlib-only verifier. |
 | **Principle affected** | Determinism does not mean erasing identity or time from a chain of custody. The two properties must have distinct names, scopes, and verifiers. |
 
@@ -9479,7 +9479,7 @@ to the corpus, but explicit and verifiable instead of implicit and unbounded.
 | **Principle affected** | Confining a pathname and sealing the snapshot prevents evidence substitution, but does not bound its cost. The same boundary must preserve provenance and availability. |
 
 **Reproduced observation:** `snapshot_case_file()` safely opened the
-descriptor of a regular JSON under `cases/` or `data/cases/` and then copied
+descriptor of a regular JSON under `cases/` or `cases/corpus/` and then copied
 it in full with `copyfileobj()`. A fixture of more than 1 MiB inside an
 allowed root reached `NamedTemporaryFile`; thus a traversal/symlink protection
 did not prevent an unbounded temporary copy. The largest versioned fixture
@@ -9516,7 +9516,7 @@ being truncated or reinterpreted by the API.
 | **Principle affected** | An API may hide local path details without turning a declared, verifiable policy into a false assertion of nonexistence. |
 
 **Reproduced observation:** after B-202, a regular, allowed
-`data/cases/oversized.json` was rejected before the pipeline and temporary
+`cases/corpus/oversized.json` was rejected before the pipeline and temporary
 file, but both wrappers caught every `CasePathError` and returned
 `404 Caso no encontrado`. The same status and text are correctly used for
 traversal, symlinks, and files that do not exist, but did not describe the
@@ -9610,8 +9610,8 @@ integration) green before the merge.
 
 | Field | Value |
 |-------|-------|
-| **Severity** | P1 evidence-completeness: the message the scenario itself was designed to test (`L-041`, discovered 2026-06-30) never reached `data/cases/OWL-NEXUS5-CASE.json` — no semantic-extractor or normalization fix can see it if the artifact is not in the file Mode 1 reads. |
-| **Files** | `data/cases/OWL-NEXUS5-CASE.json`, `vigia/pipeline/vigia_integration_bridge.py` (`_LEGACY_TYPE_TO_EVIDENCE`), `tests/test_b206_owl_sms_artifact_present.py`. |
+| **Severity** | P1 evidence-completeness: the message the scenario itself was designed to test (`L-041`, discovered 2026-06-30) never reached `cases/corpus/OWL-NEXUS5-CASE.json` — no semantic-extractor or normalization fix can see it if the artifact is not in the file Mode 1 reads. |
+| **Files** | `cases/corpus/OWL-NEXUS5-CASE.json`, `vigia/pipeline/vigia_integration_bridge.py` (`_LEGACY_TYPE_TO_EVIDENCE`), `tests/test_b206_owl_sms_artifact_present.py`. |
 | **Mode** | Affects only the reading of this specific case JSON via `_analyze_ebs_json`. |
 | **Detected by** | Continuation of the B-160/B-163/L-041 investigation (OWL-NEXUS5 bundle NOISE → ABSTAIN), 2026-07-22 session. |
 
@@ -9643,7 +9643,7 @@ preserved as `artifact_id` by the existing B-162 mechanism — no need to touch
 that logic.
 
 **Semantic-extractor scope (measured, not attacked this session):** running
-`normalize_case_schema` against the 265 JSON in `data/cases/**`, a single case
+`normalize_case_schema` against the 265 JSON in `cases/corpus/**`, a single case
 (this one) has legacy artifacts without a semantic extractor
 (`structured_content_without_semantic_extractor`) — the original 20, and now
 also the 2 new SMS (still contributing no real score beyond the
@@ -9683,12 +9683,12 @@ state of the codex branch), 0 failed.
 | **Detected by** | Direct continuation of B-206/L-041, 2026-07-22 session. |
 
 **Why it was NOT wired:** this repo's explicit precedent for calibrating any new
-scorer parameter or rule is L-033 (event-log gamma, `docs/A3_EXPERIMENT_DESIGN.md`):
+scorer parameter or rule is L-033 (event-log gamma, `docs/vigia-before/docs/A3_EXPERIMENT_DESIGN.md`):
 it requires **≥20 signals, ≥3 cases per polarity, both polarities represented**,
 with 5 gates (signal-level, corpus A/B, invariants, LOCO stability, diagnostic).
 L-033 itself remains `NOT APPLIED` for not reaching that minimum with 7 signals
 of a single polarity. Measured for this candidate: **1/265 cases** of the corpus
-(`data/cases/**`) has legacy artifacts with rich `content` without a semantic
+(`cases/corpus/**`) has legacy artifacts with rich `content` without a semantic
 extractor (B-160), and **zero** are known-negative cases for this content class.
 Wiring a keyword/regex rule to the scorer with a single positive case and zero
 real negatives would be exactly the error L-033 already blocked — and L-041
@@ -10232,11 +10232,11 @@ states, documenting that the fix preserves those invariants).
 
 ### Verification before the fix (Firstness/Secondness)
 
-Before touching code, the full corpus was surveyed (`data/cases/**/*.json` +
+Before touching code, the full corpus was surveyed (`cases/corpus/**/*.json` +
 `cases/**/*.json`, 293 files scanned): 101 `caie_fractures` total, 95 with a
 numeric `severity` and 6 (the two OWL cases) with only `type`/`description`.
 Reproduced live: `python3 tests/run_vigia_case.py
-data/cases/VIGIA-OWL-2019-COMPLETE.json` ends in the exact documented
+cases/corpus/VIGIA-OWL-2019-COMPLETE.json` ends in the exact documented
 `TypeError`, after printing the verdict — confirms the bug is real and
 exactly where reported, not a stale finding.
 
@@ -10247,7 +10247,7 @@ the legacy schema) and `severity_str = f"{severity:.2f}" if severity is not
 None else "N/A"`. `"N/A"` was chosen over the originally proposed
 `f.get('severity') or 0`: a fabricated 0.00 would look like real data and
 violate this repo's own honest-degradation doctrine
-(`docs/ENGINEERING_DISCIPLINE.md` §5.3 — "never emit a result that looks
+(`docs/vigia-before/docs/ENGINEERING_DISCIPLINE.md` §5.3 — "never emit a result that looks
 correct when correctness cannot be guaranteed"); `N/A` makes explicit that
 that fracture carries no measured severity.
 
@@ -10255,7 +10255,7 @@ that fracture carries no measured severity.
 
 - Re-run against all 101 fractures in the full corpus (a verification
   script, not just the two OWL cases): 0 crashes.
-- `python3 tests/run_vigia_case.py data/cases/VIGIA-OWL-2019-COMPLETE.json`
+- `python3 tests/run_vigia_case.py cases/corpus/VIGIA-OWL-2019-COMPLETE.json`
   and `.../OWL-NEXUS5-CASE.json`: run to completion, `severity=N/A` on the
   6 severity-less fractures, verdict prints normally.
 - `cases/input/VIGIA-BREAK-012.json` (a case with real `severity`): still
@@ -10723,7 +10723,7 @@ Zero production-code changes, zero verdict impact.
 Aiming the guard at the real subpackage fixes the abort, but introduces a new
 risk: with mcp 2.x installed, all eleven bridge modules would skip silently. A
 genuinely broken install would look like a wall of green skips — exactly the
-dishonest degradation §5.3 of `docs/ENGINEERING_DISCIPLINE.md` forbids. The two
+dishonest degradation §5.3 of `docs/vigia-before/docs/ENGINEERING_DISCIPLINE.md` forbids. The two
 states are not the same failure and must not produce the same outcome:
 
 - `mcp` **absent** → skip. The expected state of the minimal environment (L-045).
@@ -11153,7 +11153,7 @@ fix requires deciding jointly:
 - (e) The honest alternative if scoring must not be touched: document the
   inertness in `KNOWN_LIMITATIONS.md` and adjust `--help` / `CLAUDE.md` so
   Mode-1 self-correction is not presented as active. Under the honest-degradation
-  doctrine (§5.3 of `docs/ENGINEERING_DISCIPLINE.md`), declaring an inert
+  doctrine (§5.3 of `docs/vigia-before/docs/ENGINEERING_DISCIPLINE.md`), declaring an inert
   capability is worse than declaring an absent one.
 
 Worth noting too: `ContradictionDetector`'s docstring enumerates 5 contradiction

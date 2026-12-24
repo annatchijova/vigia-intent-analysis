@@ -27,17 +27,17 @@ from datetime import datetime, timezone
 # Ajustar si el repo tiene otras rutas (coincide con las CASES_DIRS de
 # check_label_consistency / run_all_agent.py).
 CASES_DIRS = [
-    "data/cases",
-    "data/cases/converted",
-    "data/cases/benign",
-    "data/cases/consolidated_canonical",
-    "data/cases/legacy",
-    "data/cases/red-team",
+    "cases/corpus",
+    "cases/corpus/converted",
+    "cases/corpus/benign",
+    "cases/corpus/consolidated_canonical",
+    "cases/corpus/legacy",
+    "cases/corpus/red-team",
     "cases",
     "results/agent_batch",  # algunos casos solo existen como *_agent_bundle.json
 ]
 
-OUT_DIR = Path("blind_cases_for_mcp")
+OUT_DIR = Path("cases/blind")
 
 # Los 30 sin ningún material LLM previo (prioridad real de la investigación)
 CASOS_SIN_MATERIAL_LLM = [

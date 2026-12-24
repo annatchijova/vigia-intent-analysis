@@ -7,7 +7,7 @@ ever calling detect_fractures(): a structural no-op, with misleading success
 logs (CAIE_ARTIFACT_INJECTED / ENTANGLEMENT_CAIE_INJECTED) and, in three of
 the four, kwargs that raise TypeError against the real wrapper signature.
 
-Option 1 contract (docs/PROPUESTA_B136_CAIE_WIRING_20260717.md): each tool
+Option 1 contract (docs/vigia-before/docs/PROPUESTA_B136_CAIE_WIRING_20260717.md): each tool
 BUILDS case-ready artifact dicts and EXPOSES them in its own result under
 "caie_artifacts"; the case assembler incorporates them into the case's
 artifact stream, where the scorer consumes them with the B-136 profiles and

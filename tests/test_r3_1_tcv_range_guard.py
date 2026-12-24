@@ -1,7 +1,7 @@
 """
 Test R3-1 — guard de rango absoluto en la regla TCV del CAIE.
 
-Origen: docs/REDTEAM_ROUND3_EMERGENT.md (R3-1, CONFIRMADO POR INDUCCION sobre
+Origen: docs/vigia-before/docs/REDTEAM_ROUND3_EMERGENT.md (R3-1, CONFIRMADO POR INDUCCION sobre
 1d84c84). Script: scripts/redteam_round3_emergent.py R3-1.
 
 Defecto: _parse_ts_tcv parseaba cualquier fecha ISO valida sin validar rango

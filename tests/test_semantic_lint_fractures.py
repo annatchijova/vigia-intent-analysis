@@ -2,7 +2,7 @@
 Semantic lint — a sealed fracture theory must not contradict the case's own
 declared ground truth.
 
-Ref: docs/M2_DISCRIMINATORS_DESIGN_20260711.md section 2.4. This converts the
+Ref: docs/vigia-before/docs/M2_DISCRIMINATORS_DESIGN_20260711.md section 2.4. This converts the
 FOSSIL HUNT's strongest signal (a fracture whose interpretation asserts the
 inverse of the case's peirce_chain/notes — MAGNET-2020, FN-001, the A-group)
 into a permanent corpus-wide regression: for every case in the canonical
@@ -25,11 +25,11 @@ logging.disable(logging.CRITICAL)
 REPO = Path(__file__).resolve().parents[1]
 
 CASES_DIRS = [
-    REPO / "data/cases",
-    REPO / "data/cases/converted",
-    REPO / "data/cases/benign",
-    REPO / "data/cases/consolidated_canonical",
-    REPO / "data/cases/legacy",
+    REPO / "cases/corpus",
+    REPO / "cases/corpus/converted",
+    REPO / "cases/corpus/benign",
+    REPO / "cases/corpus/consolidated_canonical",
+    REPO / "cases/corpus/legacy",
 ]
 
 # A fracture asserting any of these seals a planting/misdirection theory.

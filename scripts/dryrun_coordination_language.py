@@ -29,11 +29,11 @@ sys.path.insert(0, str(REPO))
 from vigia.tools.coordination_language import detect_coordination_handoff  # noqa: E402
 
 CASES_DIRS = [
-    REPO / "data/cases",
-    REPO / "data/cases/converted",
-    REPO / "data/cases/benign",
-    REPO / "data/cases/consolidated_canonical",
-    REPO / "data/cases/legacy",
+    REPO / "cases/corpus",
+    REPO / "cases/corpus/converted",
+    REPO / "cases/corpus/benign",
+    REPO / "cases/corpus/consolidated_canonical",
+    REPO / "cases/corpus/legacy",
 ]
 SKIP_STEMS = {
     "_index", "dataset", "calibration", "covariance", "correlation",

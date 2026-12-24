@@ -1,7 +1,7 @@
 """
 CollapseDecisionLayer — fronteras de decisión y textos centinela.
 
-Origen: primera línea base de mutation testing (docs/MUTATION_BASELINE.md).
+Origen: primera línea base de mutation testing (docs/vigia-before/docs/MUTATION_BASELINE.md).
 `vigia/collapse_decision.py` puntuaba 4 mutantes muertos de 29 — **13,8%** —
 con 77,94% de cobertura de línea. Es la demostración de manual de la
 diferencia entre las dos métricas: las líneas se ejecutaban, el

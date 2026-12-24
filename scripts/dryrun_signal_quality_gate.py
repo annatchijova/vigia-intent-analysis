@@ -34,11 +34,11 @@ from vigia.core.signal_quality_gate import SignalQualityGate  # noqa: E402
 # Same precedence and skip list as run_all_agent.py (single source of truth
 # for what counts as a corpus case).
 CASES_DIRS = [
-    REPO / "data/cases",
-    REPO / "data/cases/converted",
-    REPO / "data/cases/benign",
-    REPO / "data/cases/consolidated_canonical",
-    REPO / "data/cases/legacy",
+    REPO / "cases/corpus",
+    REPO / "cases/corpus/converted",
+    REPO / "cases/corpus/benign",
+    REPO / "cases/corpus/consolidated_canonical",
+    REPO / "cases/corpus/legacy",
 ]
 SKIP_STEMS = {
     "_index", "dataset", "calibration", "covariance", "correlation",

@@ -2,7 +2,7 @@
 Invariant-4 regression — fracture boost/penalty accumulation is emission-order
 invariant and bit-compatible with the historical per-term float values.
 
-Ref: docs/SCORER_ARCHITECTURE_DOSSIER_20260712.md D-E. The pre-fix accumulator
+Ref: docs/vigia-before/docs/SCORER_ARCHITECTURE_DOSSIER_20260712.md D-E. The pre-fix accumulator
 (plain float `+=`) made the sealed verdict depend on fracture EMISSION ORDER:
 a constructed reproduction through the real engine flipped UNKNOWN<->SUSPICION
 at a rounding cliff from order alone (2 real-engine flips; 0 after the fix).

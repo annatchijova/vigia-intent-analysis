@@ -4,7 +4,7 @@ B-100: an ABSTAIN verdict (pipeline error, unanalyzed artifacts, insufficient
 signals) closed its narrative with an assessed-looking "LOW (per-signal
 magnitude)" alert. Five sealed corpus bundles paired
 best_hypothesis=PIPELINE_ERROR with a LOW alert (the FALLO_OCULTO PARCIAL of
-docs/AUDIT_NARRATIVAS_20260702.md). The alert must read INDETERMINATE and the
+docs/vigia-before/docs/AUDIT_NARRATIVAS_20260702.md). The alert must read INDETERMINATE and the
 reconciliation line must not claim "hypothesis-level aggregation" when
 nothing was aggregated.
 

@@ -17,7 +17,7 @@ La reasoning trace vive FUERA del digest del bundle — es un archivo hermano co
 integridad propia — asi que su cadena puede estar perfectamente intacta y aun
 asi explicar OTRO caso: nada dentro de la cadena dice a que bundle pertenece.
 
-Medido sobre artefactos reales de `vigia/results/mode1_crosscheck/`: la traza de
+Medido sobre artefactos reales de `results/legacy-vigia-package/mode1_crosscheck/`: la traza de
 JESS-M1 (veredicto SUSPICION) presentada junto al bundle de FLAREON-2017-M1
 (veredicto MALICE) daba "CHAIN VERIFIED", exit 0, "Timeline: PLAUSIBLE". Un
 perito que corriera los comandos documentados verificaba los dos artefactos como

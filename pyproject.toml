@@ -97,7 +97,7 @@ exclude = ["*__pycache__*", "*.pyc", "tests*", "data*", "docs*"]
 # ---------------------------------------------------------------------------
 
 [tool.pytest.ini_options]
-# V-2 (docs/PATTERN_HUNT_20260718.md, 2026-07-18): testpaths was ["tests"],
+# V-2 (docs/vigia-before/docs/PATTERN_HUNT_20260718.md, 2026-07-18): testpaths was ["tests"],
 # so a bare `pytest` and the coverage config silently dropped vigia/tests/
 # (test_b047_correlation_groups.py, test_lr_calibrator_serialization.py) —
 # only the full CLAUDE.md command line reached them. Both suites are now in
@@ -141,7 +141,7 @@ exclude_lines = [
 # ---------------------------------------------------------------------------
 # Mutation testing (mutmut) — mide si la suite DETECTA cambios de lógica,
 # no si los ejecuta. Cobertura de línea responde "¿se ejecutó?"; el mutation
-# score responde "¿se verificó?". Ver docs/MUTATION_TESTING.md.
+# score responde "¿se verificó?". Ver docs/vigia-before/docs/MUTATION_TESTING.md.
 #
 # ALCANCE DELIBERADO: solo la ruta de veredicto sellado. Mutar módulos con
 # ~0% de cobertura no enseña nada que la cobertura no diga ya más barato —
@@ -239,7 +239,7 @@ pytest_add_cli_args_test_selection = [
     # faltaba instalar `fastmcp`, declarado en requirements.txt, que resuelve
     # el import. Con requirements.txt completo colectan y pasan.) Su
     # exclusión es un CAVEAT declarado del score, no una omisión silenciosa —
-    # docs/MUTATION_TESTING.md §Limitaciones.
+    # docs/vigia-before/docs/MUTATION_TESTING.md §Limitaciones.
     "--ignore=tests/e2e",
     "--ignore=tests/test_b122_universal_tool_invoked_audit.py",
     "--ignore=tests/test_b164_mcp_mount_root.py",
@@ -252,7 +252,7 @@ pytest_add_cli_args_test_selection = [
     # que estos tests leen artefactos del harness y fallan por una razón que
     # no es la lógica bajo prueba. No pueden matar un mutante de
     # only_mutate — no invocan ese código — luego excluirlos no altera el
-    # score. Ver docs/MUTATION_TESTING.md §"Tests invisibles a la mutación".
+    # score. Ver docs/vigia-before/docs/MUTATION_TESTING.md §"Tests invisibles a la mutación".
     "--ignore=tests/test_m3_scorer_caie_parity.py",
     "--ignore=tests/test_registry_integrity.py",
     "--ignore=tests/test_requirements_ci_contract.py",
@@ -268,7 +268,7 @@ pytest_add_cli_args_test_selection = [
     # Se excluye porque bloquea la fase stats (mutmut corre con -x y aborta
     # el barrido entero), y porque LRCalibrator NO está en only_mutate: este
     # módulo no puede matar ningún mutante del alcance, luego excluirlo no
-    # altera el score. Registrado en docs/MUTATION_TESTING.md §5.
+    # altera el score. Registrado en docs/vigia-before/docs/MUTATION_TESTING.md §5.
     "--ignore=vigia/tests/test_lr_calibrator_serialization.py",
     # El propio contrato de esta configuración. Lee pyproject.toml y
     # .gitignore para validar el ALCANCE declarado del barrido — dentro de

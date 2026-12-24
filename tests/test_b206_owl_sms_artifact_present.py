@@ -4,7 +4,7 @@ The case's own legacy taxonomy had no ``sms`` entry, and the coordination SMS
 that L-041 documents ("Sarah, the delivery is today 7 tonight the
 confirmation will come later through pidgin", from evidence/owl-2019-nexus5-
 quick/Agent Data/mmssms.db, sms._id=6/5) had never been added to
-data/cases/OWL-NEXUS5-CASE.json's 20 artifacts. Fixing the semantic-extractor
+cases/corpus/OWL-NEXUS5-CASE.json's 20 artifacts. Fixing the semantic-extractor
 gap or the historical NOISE bug could never surface this specific message
 because it was simply absent from the file Mode 1 reads. This guards both
 the taxonomy mapping and the artifact's presence so neither regresses.
@@ -18,7 +18,7 @@ from pathlib import Path
 from vigia.pipeline.vigia_integration_bridge import _LEGACY_TYPE_TO_EVIDENCE, normalize_case_schema
 
 REPO = Path(__file__).resolve().parent.parent
-CASE_PATH = REPO / "data" / "cases" / "OWL-NEXUS5-CASE.json"
+CASE_PATH = REPO / "cases" / "corpus" / "OWL-NEXUS5-CASE.json"
 
 
 class TestLegacySmsTaxonomy:

@@ -10,7 +10,7 @@ cada fase: SESSION_START → VISIBLE_VARIABLES → MCP_TOOL_CALL → FORENSIC_FI
 
 Uso (caso individual):
     python3 -m vigia.cli.generate_execution_log \\
-        --case data/cases/VIGIA-REAL-006.json \\
+        --case cases/corpus/VIGIA-REAL-006.json \\
         --output data/logs/VIGIA-REAL-006_execution.jsonl
 
 Uso (batch sobre dataset):

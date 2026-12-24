@@ -1,7 +1,7 @@
 """
 M2 regression tests — marker-class discriminators for Rule 1.
 
-Ref: docs/M2_DISCRIMINATORS_DESIGN_20260711.md and docs/FOSSIL_HUNT_20260711.md
+Ref: docs/vigia-before/docs/M2_DISCRIMINATORS_DESIGN_20260711.md and docs/vigia-before/docs/FOSSIL_HUNT_20260711.md
 (mechanism M2, F-07..F-28). The invariants:
 
   - config-only cultural markers NEVER produce a fracture, without requiring

@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 load_dotenv(override=True)
 from vigia.vigia_sift_bridge import reason_with_llm
 
-artifacts = json.load(open('data/cases/vigia_input_defcon_nist.json'))
+artifacts = json.load(open('cases/corpus/vigia_input_defcon_nist.json'))
 evidence = json.dumps(artifacts, ensure_ascii=False, indent=2)
 result = asyncio.run(reason_with_llm(
     evidence,

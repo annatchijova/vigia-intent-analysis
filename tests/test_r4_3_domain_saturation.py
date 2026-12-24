@@ -2,9 +2,9 @@
 R4-3 — saturación por dominio de recolección en el scorer EBS.
 
 Diseño aprobado (colectivo, 6 modelos) sobre dos investigaciones previas:
-- docs/TAXA_DOMINIOS_RECOLECCION.md (taxonomía v2, CR-001..004 de Kimi):
+- docs/vigia-before/docs/TAXA_DOMINIOS_RECOLECCION.md (taxonomía v2, CR-001..004 de Kimi):
   5 dominios por MODO DE FABRICACIÓN compartido + sub-bandas D1/D5 + D0.
-- docs/BASELINE_TRIPLE_CASTIGO.md: el path EBS tenía CERO atenuación de
+- docs/vigia-before/docs/BASELINE_TRIPLE_CASTIGO.md: el path EBS tenía CERO atenuación de
   redundancia — 95 logs irrelevantes (raw 0.05) movían BREAK-014 de
   SUSPICION 0.2324 a MALICE 0.3867 (dos bandas), y 50 logs de nada
   fabricaban SUSPICION. FRS (path V4) satura perfecto pero el motor no lo
@@ -143,7 +143,7 @@ class TestBreak014Acceptance:
     @pytest.fixture(scope="class")
     @classmethod
     def case(cls):
-        return json.load(open("data/cases/VIGIA-BREAK-014.json"))
+        return json.load(open("cases/corpus/VIGIA-BREAK-014.json"))
 
     def test_verdict_is_suspicion(self, case):
         r = _score(case)

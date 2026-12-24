@@ -1,7 +1,7 @@
 """
 Test R3-3 — consistencia de etiquetas entre TODAS las carpetas de casos.
 
-Origen: docs/REDTEAM_ROUND3_EMERGENT.md (R3-3). El runner deduplica por stem
+Origen: docs/vigia-before/docs/REDTEAM_ROUND3_EMERGENT.md (R3-3). El runner deduplica por stem
 tomando el primer directorio de CASES_DIRS; una copia sombra en CUALQUIER
 carpeta (converted/, legacy/, consolidated_canonical/, benign/) con
 expected_verdict divergente quedaba muerta y podia voltear la metrica en
@@ -35,8 +35,8 @@ def test_real_corpus_has_no_divergent_labels():
 
 def test_amb_cases_reconciled_to_noise():
     for stem in ("VIGIA-AMB-001", "VIGIA-AMB-002"):
-        a = json.load(open(f"data/cases/{stem}.json"))
-        b = json.load(open(f"data/cases/converted/{stem}.json"))
+        a = json.load(open(f"cases/corpus/{stem}.json"))
+        b = json.load(open(f"cases/corpus/converted/{stem}.json"))
         assert a["expected_verdict"] == b["expected_verdict"] == "NOISE", (
             f"{stem}: labels no reconciliadas "
             f"({a['expected_verdict']} vs {b['expected_verdict']})"
@@ -44,11 +44,11 @@ def test_amb_cases_reconciled_to_noise():
 
 
 def test_case_008_legacy_shadow_reconciled():
-    """El shadow legacy/ de case_008 (data/cases SUSPICION vs legacy MALICE)
+    """El shadow legacy/ de case_008 (cases/corpus SUSPICION vs legacy MALICE)
     quedaba fuera del alcance converted-only original; el censo completo lo
     cierra."""
-    a = json.load(open("data/cases/case_008_multi_source_fraud_demo.json"))
-    b = json.load(open("data/cases/legacy/case_008_multi_source_fraud_demo.json"))
+    a = json.load(open("cases/corpus/case_008_multi_source_fraud_demo.json"))
+    b = json.load(open("cases/corpus/legacy/case_008_multi_source_fraud_demo.json"))
     assert a["expected_verdict"] == b["expected_verdict"] == "SUSPICION"
 
 

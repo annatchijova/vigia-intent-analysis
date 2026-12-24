@@ -261,7 +261,7 @@ def _case_with_one_malformed_artifact() -> dict:
 
 
 def test_rejected_artifact_is_surfaced_in_verdict():
-    """H-10 — RESOLVED (S-2, docs/PATTERN_HUNT_20260718.md, 2026-07-18).
+    """H-10 — RESOLVED (S-2, docs/vigia-before/docs/PATTERN_HUNT_20260718.md, 2026-07-18).
 
     Was xfail: a malformed artifact was dropped in the scorer's CAIE wiring
     with `except Exception: log + continue`, no counter in the result, and

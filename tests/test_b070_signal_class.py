@@ -29,7 +29,7 @@ from vigia_scorer import _vigia_score
 
 
 def _case(name):
-    p = glob.glob(f"data/cases/**/{name}.json", recursive=True)[0]
+    p = glob.glob(f"cases/corpus/**/{name}.json", recursive=True)[0]
     return json.load(open(p))
 
 

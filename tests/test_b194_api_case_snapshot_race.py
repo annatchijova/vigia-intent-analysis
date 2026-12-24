@@ -19,7 +19,7 @@ import vigia.api_case_paths as case_paths
 
 def _case_repo(tmp_path: Path) -> tuple[Path, Path]:
     repo = tmp_path / "repo"
-    case_root = repo / "data" / "cases"
+    case_root = repo / "cases" / "corpus"
     case_root.mkdir(parents=True)
     (case_root / "allowed.json").write_text(
         '{"case_id":"allowed","artifacts":[]}', encoding="utf-8"
@@ -44,7 +44,7 @@ def test_snapshot_refuses_leaf_swapped_to_symlink_after_path_validation(
     monkeypatch.setattr(case_paths, "resolve_case_path", replace_after_resolution)
 
     with pytest.raises(case_paths.CasePathError):
-        with case_paths.snapshot_case_file(repo, "data/cases/allowed.json"):
+        with case_paths.snapshot_case_file(repo, "cases/corpus/allowed.json"):
             pytest.fail("a symlink substituted after validation must never open")
 
 
@@ -69,16 +69,16 @@ def test_snapshot_refuses_case_root_swapped_to_symlink_after_path_validation(
     monkeypatch.setattr(case_paths, "resolve_case_path", replace_after_resolution)
 
     with pytest.raises(case_paths.CasePathError):
-        with case_paths.snapshot_case_file(repo, "data/cases/allowed.json"):
+        with case_paths.snapshot_case_file(repo, "cases/corpus/allowed.json"):
             pytest.fail("a directory symlink substituted after validation must never open")
 
 
 def test_snapshot_preserves_regular_case_bytes_in_private_temporary_file(tmp_path):
     repo, _ = _case_repo(tmp_path)
 
-    with case_paths.snapshot_case_file(repo, "data/cases/allowed.json") as snapshot:
+    with case_paths.snapshot_case_file(repo, "cases/corpus/allowed.json") as snapshot:
         assert snapshot.suffix == ".json"
-        assert snapshot.parent != repo / "data" / "cases"
+        assert snapshot.parent != repo / "cases" / "corpus"
         assert json.loads(snapshot.read_text(encoding="utf-8"))["case_id"] == "allowed"
 
     assert not snapshot.exists()

@@ -29,7 +29,7 @@
 #     the causal content as prose rather than structure.
 #
 # Integration, defect repair and determinism hardening:
-#     Claude (Anthropic). See docs/EPISTEMIC_KERNEL.md.
+#     Claude (Anthropic). See docs/vigia-before/docs/EPISTEMIC_KERNEL.md.
 #
 # Separations that must survive any refactor of this file:
 #     authority != evidence
@@ -231,7 +231,7 @@ class AbductivePattern:
     Field order note: `causal_template` is required and therefore precedes the
     defaulted fields. In the pre-integration revision it followed two
     defaulted fields, which is a TypeError at class-definition time — the
-    module could not be imported at all. See docs/EPISTEMIC_KERNEL.md (D-2).
+    module could not be imported at all. See docs/vigia-before/docs/EPISTEMIC_KERNEL.md (D-2).
     """
     pattern_id: str
     observation_kind: ObservationKind
@@ -263,7 +263,7 @@ class Hypothesis:
     machine will eventually need a causal structure (cause / condition /
     effect nodes) with the prose derived from it rather than primary. That is
     a design decision for the maintainer, not a repair to make in passing; it
-    is recorded as an open question in docs/EPISTEMIC_KERNEL.md.
+    is recorded as an open question in docs/vigia-before/docs/EPISTEMIC_KERNEL.md.
     """
     hypo_id: str
     statement: str

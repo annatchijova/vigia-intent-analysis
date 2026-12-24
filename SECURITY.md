@@ -355,8 +355,8 @@ the same B-XXX number, and remain as permanent audit trail. Confirmed
 production incidents (BUG-EML-001) are tracked the same way.
 
 Additional red-team audits, adversarial robustness reports, and architectural
-dossiers are available under `docs/` -- including multi-model adversarial
+dossiers are available under `docs/vigia-before/docs/` -- including multi-model adversarial
 reviews (DeepSeek, Kimi, Gemini, Claude), scorer architecture analysis,
 dataset calibration records, and the module archaeology report
-(`docs/module_archaeology.html`) that identified 31 high-risk orphaned
+(`docs/vigia-before/docs/module_archaeology.html`) that identified 31 high-risk orphaned
 modules in the July 2026 audit.

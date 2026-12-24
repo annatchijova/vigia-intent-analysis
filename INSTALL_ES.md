@@ -95,7 +95,7 @@ mkdir -p evidence
 
 ```bash
 mkdir -p vigia/data
-cp docs/system_prompt_peirce.md vigia/data/system_prompt_peirce.md
+cp docs/vigia-before/docs/system_prompt_peirce.md vigia/data/system_prompt_peirce.md
 chmod 640 vigia/data/system_prompt_peirce.md
 ```
 
@@ -167,7 +167,7 @@ export $(grep -v '^#' .env | xargs)
 python3 run_case.py
 ```
 
-Los casos de demo están en `data/cases/`. El script `run_case.py` en la raíz
+Los casos de demo están en `cases/corpus/`. El script `run_case.py` en la raíz
 apunta al caso activo — editarlo para cambiar de caso.
 
 ---
@@ -316,8 +316,8 @@ Propiedades clave:
   comprobación pura del sidecar SHA-256.
 - **Lanzador Modo 1.** La vista Investigate ejecuta
   `python3 vigia_agent.py --evidence … --case-id …` con evidencia confinada
-  a raíces permitidas (`cases/`, `data/cases/`, `evidence/`,
-  `blind_cases_for_mcp/`, `results/input/`). Los bundles sellados van a
+  a raíces permitidas (`cases/`, `cases/corpus/`, `evidence/`,
+  `cases/blind/`, `results/input/`). Los bundles sellados van a
   `results/webui/` con sufijo de job para que una re-ejecución nunca
   sobrescriba un bundle sellado. Al terminar se muestran exit code, su
   etiqueta documentada y el `agent_verdict` del bundle, lado a lado.
@@ -340,14 +340,14 @@ Configuración: `VIGIA_UI_HOST` (por defecto `127.0.0.1`), `VIGIA_UI_PORT`
 > niega a arrancar** en una dirección no-loopback salvo que
 > `VIGIA_UI_ALLOW_REMOTE=1` indique que fue deliberado. Para exponer la API
 > manteniendo la UI local: `VIGIA_UI_HOST=127.0.0.1`.
-> Ver `docs/REDTEAM_ROUND9_EXPOSURE.md`.
+> Ver `docs/vigia-before/docs/REDTEAM_ROUND9_EXPOSURE.md`.
 
 ---
 
 ## 12. Integración con Claude Code
 
 Claude Code puede llamar a VIGÍA directamente como herramienta MCP.
-Ver `docs/claude_code_integration.md` para la configuración completa.
+Ver `docs/vigia-before/docs/claude_code_integration.md` para la configuración completa.
 
 Inicio rápido:
 ```bash

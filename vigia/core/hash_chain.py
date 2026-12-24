@@ -58,7 +58,7 @@ from vigia.core.canonicalize import (
 CHAIN_SCHEMA_VERSION: str = "2"
 GENESIS_HASH: str = "0" * 64
 
-# R3-4 (docs/REDTEAM_ROUND3_EMERGENT.md): ventana forense plausible para los
+# R3-4 (docs/vigia-before/docs/REDTEAM_ROUND3_EMERGENT.md): ventana forense plausible para los
 # timestamps de la cadena. MISMOS limites FIJOS que la regla TCV (R3-1) — un
 # timestamp fuera de rango (1970 epoch / 1601 FILETIME / 2099) es implausible.
 # Limites fijos (no now()) para reproducibilidad; techo 2038 = overflow epoch
@@ -216,7 +216,7 @@ class ChainVerification:
     tampered_content: List[Dict[str, Any]] = field(default_factory=list)
     hmac_failures: List[Dict[str, Any]] = field(default_factory=list)
     hmac_checked: bool = False
-    # R3-5 (docs/REDTEAM_ROUND3_EMERGENT.md): tail-truncation anchor. Deleting
+    # R3-5 (docs/vigia-before/docs/REDTEAM_ROUND3_EMERGENT.md): tail-truncation anchor. Deleting
     # or appending entries AFTER the last verified link leaves the remaining
     # chain internally consistent — nothing downstream notices. expected_tip
     # (chain_tip_sha256) is an externally-recorded anchor for the last

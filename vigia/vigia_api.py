@@ -156,9 +156,9 @@ def health():
 def list_cases():
     """Lista casos disponibles por categoría."""
     cats = {
-        "real":    sorted((REPO / "data/cases").glob("VIGIA-REAL-*.json")),
-        "syn":     sorted((REPO / "data/cases").glob("VIGIA-SYN-*.json")),
-        "benign":  sorted((REPO / "data/cases").glob("VIGIA-BEN-*.json")),
+        "real":    sorted((REPO / "cases/corpus").glob("VIGIA-REAL-*.json")),
+        "syn":     sorted((REPO / "cases/corpus").glob("VIGIA-SYN-*.json")),
+        "benign":  sorted((REPO / "cases/corpus").glob("VIGIA-BEN-*.json")),
         "demo":    sorted((REPO / "cases").glob("case_0*.json")),
     }
     return {k: [p.name for p in v] for k, v in cats.items()}
@@ -166,7 +166,7 @@ def list_cases():
 
 @app.post("/analyze/path")
 def analyze_by_path(payload: CasePath):
-    """Analiza un caso forense VIGÍA dado su path relativo al repo (ej: data/cases/VIGIA-REAL-001.json). USAR ESTE ENDPOINT para analizar casos existentes."""
+    """Analiza un caso forense VIGÍA dado su path relativo al repo (ej: cases/corpus/VIGIA-REAL-001.json). USAR ESTE ENDPOINT para analizar casos existentes."""
     try:
         with snapshot_case_file(REPO, payload.case_path) as case_snapshot:
             pipeline = _run_pipeline(case_snapshot)

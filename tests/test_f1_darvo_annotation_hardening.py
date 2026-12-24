@@ -34,7 +34,7 @@ REPO = Path(__file__).resolve().parent.parent
 
 def _kiwi001_artifacts():
     return json.loads(
-        (REPO / "data" / "cases" / "VIGIA_KIWI_001.json").read_text(
+        (REPO / "cases" / "corpus" / "VIGIA_KIWI_001.json").read_text(
             encoding="utf-8")
     )["artifacts"]
 

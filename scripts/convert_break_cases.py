@@ -235,7 +235,7 @@ def convert_case(case: dict) -> dict:
     }
 
 def main():
-    input_file = Path("data/cases/VIGIA_BREAK_001-010.json")
+    input_file = Path("cases/corpus/VIGIA_BREAK_001-010.json")
     output_dir = Path("cases")
     
     if not input_file.exists():

@@ -45,7 +45,7 @@ def main():
         total += 1
 
         case = None
-        for cp in [f"data/cases/converted/{cid}.json", f"data/cases/{cid}.json"]:
+        for cp in [f"cases/corpus/converted/{cid}.json", f"cases/corpus/{cid}.json"]:
             try:
                 with open(cp) as f:
                     case = json.load(f)

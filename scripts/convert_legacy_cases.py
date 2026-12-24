@@ -156,7 +156,7 @@ def convert_case(case: dict, *, legacy_benign_reduction: bool = False) -> dict:
     # exactamente cuando la respuesta esperada era benigna — y este script la
     # PERSISTÍA en los archivos del corpus canónico. La fuga sobrevivía al
     # fix runtime de B-075/fix-P1 porque vivía en los datos: un run "ciego"
-    # sobre data/cases/converted/ acertaba los 15 BEN no por detección sino
+    # sobre cases/corpus/converted/ acertaba los 15 BEN no por detección sino
     # porque el conversor ya conocía la respuesta. Retenida SOLO tras opt-in
     # explícito para reproducir el corpus histórico pre-fix; nunca para
     # generar datos de evaluación nuevos.
@@ -194,10 +194,10 @@ def convert_case(case: dict, *, legacy_benign_reduction: bool = False) -> dict:
 def main():
     # Directorios con casos legacy
     input_dirs = [
-        Path("data/cases/benign"),
-        Path("data/cases"),  # VIGIA-REAL-* en raíz
+        Path("cases/corpus/benign"),
+        Path("cases/corpus"),  # VIGIA-REAL-* en raíz
     ]
-    output_dir = Path("data/cases/converted")
+    output_dir = Path("cases/corpus/converted")
     output_dir.mkdir(exist_ok=True)
 
     converted = []
@@ -213,7 +213,7 @@ def main():
             if case_file.stem.startswith("_"):
                 continue
             # Saltar si ya está en consolidated_canonical
-            canonical_check = Path("data/cases/consolidated_canonical") / case_file.name
+            canonical_check = Path("cases/corpus/consolidated_canonical") / case_file.name
             if canonical_check.exists():
                 continue
 

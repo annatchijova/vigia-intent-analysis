@@ -168,7 +168,7 @@ def main():
     parser = argparse.ArgumentParser(description="Calibración empírica LRCalibrator VIGÍA")
     parser.add_argument("--out", default="models/calibrated_lr.json",
                         help="Ruta de salida del calibrador (JSON)")
-    parser.add_argument("--data", default="data/cases/converted",
+    parser.add_argument("--data", default="cases/corpus/converted",
                         help="Directorio raíz del corpus de calibración")
     parser.add_argument("--seed", type=int, default=42,
                         help="Semilla para reproducibilidad")

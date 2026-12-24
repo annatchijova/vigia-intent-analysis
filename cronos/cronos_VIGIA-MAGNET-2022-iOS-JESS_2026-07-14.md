@@ -27,7 +27,7 @@ Investigacion forense iOS — VIGIA-MAGNET-2022-iOS-JESS (iPhone 8, Magnet CTF 2
 `forensic_adapter.py` lineas 251-257: `base_trust` ya NO es 1.0 fijo. Se propaga `artifact_reliability` desde metadata del motor SIFT via `Fraction`. Fix aplicado en L-037b (Tanda B). Para ios_forensics.py: `ARTIFACT_RELIABILITY = Fraction(70, 100)` — el modulo lo declara correctamente. CONFIRMADO en este run: bundle muestra `"artifact_reliability": "7/10"`.
 
 ### ios_forensics.py — WIRING AL PIPELINE
-`vigia_agent.py` lineas 1612-1614: auto-detection por `_IOS_MARKER_FILES`. `sift_orchestrator.py` linea 776: `iOSForensicsAnalyzer` instanciada y llamada. WIRING REAL Y FUNCIONAL. PERO: run anterior (bundle de junio 2026) corrio contra `data/cases/converted/VIGIA-MAGNET-2022-iOS-JESS.json` (JSON curado), NO contra evidencia raw — ios_forensics.py NUNCA fue invocada en ese run.
+`vigia_agent.py` lineas 1612-1614: auto-detection por `_IOS_MARKER_FILES`. `sift_orchestrator.py` linea 776: `iOSForensicsAnalyzer` instanciada y llamada. WIRING REAL Y FUNCIONAL. PERO: run anterior (bundle de junio 2026) corrio contra `cases/corpus/converted/VIGIA-MAGNET-2022-iOS-JESS.json` (JSON curado), NO contra evidencia raw — ios_forensics.py NUNCA fue invocada en ese run.
 
 ### BUG NUEVO DESCUBIERTO: B-048 + knowledgeC.db
 `knowledgeC.db` esta en `_MACOS_MARKER_FILES` pero NO en `_IOS_MARKER_FILES`. Al extraer este archivo a un directorio de evidencia iOS, el guarda B-048 dispara macOS engine con precedencia, saltando ios_forensics.py completamente. Workaround: separar knowledgeC.db a directorio separado. Requiere documentacion en KNOWN_LIMITATIONS.md y evaluacion de fix (agregar knowledgeC.db a _IOS_MARKER_FILES — necesita dry-run corpus).

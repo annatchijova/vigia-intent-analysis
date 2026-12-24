@@ -159,13 +159,13 @@ def convert_case(case: dict) -> dict:
         "expected_mitre_ttps": expected_mitre,
         "peirce_chain": peirce_chain,
         "extra_metadata": extra_metadata,
-        "demo_command": f"python tests/run_vigia_case.py data/cases/consolidated/{case_id}.json",
+        "demo_command": f"python tests/run_vigia_case.py cases/corpus/consolidated/{case_id}.json",
         "demo_quote": description[:200],
     }
 
 def main():
-    input_dir = Path("data/cases/consolidated")
-    output_dir = Path("data/cases/consolidated_canonical")
+    input_dir = Path("cases/corpus/consolidated")
+    output_dir = Path("cases/corpus/consolidated_canonical")
     output_dir.mkdir(exist_ok=True)
     
     syn_files = sorted(input_dir.glob("VIGIA-SYN-*.json"))

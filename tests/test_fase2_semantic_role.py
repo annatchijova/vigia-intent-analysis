@@ -1,7 +1,7 @@
 """
 FASE 2 (2026-07-06) — semantic_role: dirección de la inferencia del artefacto.
 
-Diseño aprobado (docs/FASE2_EVIDENCIA_EXCULPATORIA.md + decisiones D1/D2):
+Diseño aprobado (docs/vigia-before/docs/FASE2_EVIDENCIA_EXCULPATORIA.md + decisiones D1/D2):
   - semantic_role ∈ {incriminatory (default), exculpatory, contextual},
     EXAMINER-DECLARED únicamente.
   - exculpatory → semántica V1: fuera del composite Y del gate B-068,
@@ -229,22 +229,22 @@ class TestCorpusLabeledCases:
         return _vigia_score(_normalize_case(copy.deepcopy(b)))
 
     def test_ben_001_recovers_to_noise(self):
-        r = self._blind("data/cases/converted/VIGIA-BEN-001.json")
+        r = self._blind("cases/corpus/converted/VIGIA-BEN-001.json")
         assert r["verdict"] == "NOISE"
         assert len(r["refutation_context"]["set_aside"]) == 2
 
     def test_ben_014_retained_by_d1(self):
         """El análisis de tráfico Tor (onion/c&c) NO se aparta — D1 en acción."""
-        r = self._blind("data/cases/converted/VIGIA-BEN-014.json")
+        r = self._blind("cases/corpus/converted/VIGIA-BEN-014.json")
         ret = r["refutation_context"]["eco_retained"]
         assert len(ret) == 1 and ret[0]["artifact_id"] == "ART-003"
         assert r["verdict"] == "SUSPICION"  # costo honesto de D1, documentado
 
     def test_break_002_noise_with_revised_label(self):
         """D2: pentest autorizado con memo exculpatorio = NOISE."""
-        c = json.loads((REPO / "data/cases/converted/VIGIA_BREAK_002_VALID_BENIGN.json")
+        c = json.loads((REPO / "cases/corpus/converted/VIGIA_BREAK_002_VALID_BENIGN.json")
                        .read_text(encoding="utf-8"))
         assert c["expected_verdict"] == "NOISE"
         assert "_label_revision" in c
-        r = self._blind("data/cases/converted/VIGIA_BREAK_002_VALID_BENIGN.json")
+        r = self._blind("cases/corpus/converted/VIGIA_BREAK_002_VALID_BENIGN.json")
         assert r["verdict"] == "NOISE"

@@ -14,7 +14,7 @@ def strip_ansi(text):
     ansi_escape = re.compile(r'\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])')
     return ansi_escape.sub('', text)
 
-cases_dir = Path("data/cases")
+cases_dir = Path("cases/corpus")
 case_files = sorted(cases_dir.glob("VIGIA-REAL-*.json"))
 
 print("=" * 70)

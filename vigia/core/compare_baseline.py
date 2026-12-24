@@ -35,7 +35,7 @@ VERDICT_ORDER = {"MALICE": 2, "SUSPICION": 1, "NOISE": 0}
 
 
 def _fmt_sev(value) -> str:
-    """S-4 (docs/PATTERN_HUNT_20260718.md): format a severity for display
+    """S-4 (docs/vigia-before/docs/PATTERN_HUNT_20260718.md): format a severity for display
     without crashing on the real malformed inputs this corpus carries.
     `f"{v:.2f}"` raised TypeError on severity=None and ValueError on a string
     severity ("alto", "nan" — the B-057 class). Display-only, but a comparator

@@ -7,9 +7,9 @@ Consolida casos forenses de múltiples fuentes en formato canónico VIGÍA.
 Fuentes soportadas:
   1. Markdown narrativo (casos sintéticos: casos.md, nuevoscasos.md, casosfinal.md, etc.)
   2. JSON estructurado (output de Kimi Agent, datasets públicos)
-  3. JSON legacy (casos ya existentes en data/cases/)
+  3. JSON legacy (casos ya existentes en cases/corpus/)
 
-Output: data/cases/consolidated/ con IDs canónicos + _index.json
+Output: cases/corpus/consolidated/ con IDs canónicos + _index.json
 
 Formato canónico VIGÍA v1.0:
   {
@@ -24,8 +24,8 @@ Formato canónico VIGÍA v1.0:
 Uso:
     python3 vigia/pipeline/consolidate_cases.py \\
         --md-sources casos.md nuevoscasos.md casosfinal.md casos2.md casoscasos.md \\
-        --json-sources data/cases/ \\
-        --output data/cases/consolidated/ \\
+        --json-sources cases/corpus/ \\
+        --output cases/corpus/consolidated/ \\
         --validate
 
 Autor: Colectivo VIGÍA (diseño Kimi, implementación Claude)

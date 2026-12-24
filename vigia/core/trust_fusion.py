@@ -423,7 +423,7 @@ def create_artifact_from_caie_result(
 ) -> TemporalArtifact:
     """Construye un TemporalArtifact desde un dict de resultado.
 
-    S-1 (docs/PATTERN_HUNT_20260718.md, 2026-07-18): este motor reproducía los
+    S-1 (docs/vigia-before/docs/PATTERN_HUNT_20260718.md, 2026-07-18): este motor reproducía los
     dos triggers de omisión silenciosa ya parchados en CAIE/bridge (ac48177 /
     ad7e41f) sin ninguno de sus disclosures — un timestamp presente-pero-
     imparseable se coercionaba a `now()` (peor que descartar: fabrica proximidad

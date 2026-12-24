@@ -4,11 +4,11 @@ tests/run_all_cases.py
 VIGÍA — Runs the full case suite and reports results.
 
 Usage:
-    python tests/run_all_cases.py --cases-dir data/cases/consolidated_canonical
-    python tests/run_all_cases.py --cases-dir data/cases
-    python tests/run_all_cases.py --cases-dir data/cases/benign
-    python tests/run_all_cases.py --cases-dir data/cases --filter VIGIA-REAL
-    python tests/run_all_cases.py --cases-dir data/cases --filter VIGIA-BREAK
+    python tests/run_all_cases.py --cases-dir cases/corpus/consolidated_canonical
+    python tests/run_all_cases.py --cases-dir cases/corpus
+    python tests/run_all_cases.py --cases-dir cases/corpus/benign
+    python tests/run_all_cases.py --cases-dir cases/corpus --filter VIGIA-REAL
+    python tests/run_all_cases.py --cases-dir cases/corpus --filter VIGIA-BREAK
 
 SANS FIND EVIL Hackathon 2026
 """

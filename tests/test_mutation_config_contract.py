@@ -21,7 +21,7 @@ variantes vistas al montarlo:
      riesgo que el benchmark tests/unit/test_m4_floor.py, que .gitignore ya
      trata igual por la misma razón.
 
-Ver docs/MUTATION_TESTING.md. Este test NO ejecuta mutmut — valida su contrato.
+Ver docs/vigia-before/docs/MUTATION_TESTING.md. Este test NO ejecuta mutmut — valida su contrato.
 """
 
 from __future__ import annotations
@@ -55,7 +55,7 @@ def _mutmut_config() -> dict:
     except KeyError:  # pragma: no cover - el propio test lo reporta
         pytest.fail(
             "pyproject.toml no tiene sección [tool.mutmut]. La infraestructura "
-            "de mutation testing se documenta en docs/MUTATION_TESTING.md; si "
+            "de mutation testing se documenta en docs/vigia-before/docs/MUTATION_TESTING.md; si "
             "se retira deliberadamente, retirar también este contrato y el "
             "workflow .github/workflows/mutation.yml."
         )
@@ -86,7 +86,7 @@ def test_only_mutate_covers_the_sealed_verdict_scorer():
 
     Guarda de alcance, no de estilo: acotar el barrido a módulos periféricos
     y reportar un score alto sería exactamente la métrica-teatro que
-    docs/MUTATION_TESTING.md §4 previene.
+    docs/vigia-before/docs/MUTATION_TESTING.md §4 previene.
     """
     only_mutate = CONFIG.get("only_mutate", [])
     assert "vigia_scorer.py" in only_mutate, (
@@ -133,20 +133,20 @@ def test_ignored_test_modules_still_exist():
     """Variante 3: una exclusión que apunta a un fichero renombrado no excluye nada.
 
     Cada `--ignore=` de la selección está justificado en
-    docs/MUTATION_TESTING.md §5 (tests meta-repo que inspeccionan fuente, y
+    docs/vigia-before/docs/MUTATION_TESTING.md §5 (tests meta-repo que inspeccionan fuente, y
     módulos que importan el bridge MCP). Si el fichero se renombra, la
     exclusión deja de aplicar y el barrido aborta al colectar.
     """
     selection = CONFIG.get("pytest_add_cli_args_test_selection", [])
     ignored = [a.split("=", 1)[1] for a in selection if a.startswith("--ignore=")]
-    assert ignored, "sin --ignore= en la selección: revisar docs/MUTATION_TESTING.md §5"
+    assert ignored, "sin --ignore= en la selección: revisar docs/vigia-before/docs/MUTATION_TESTING.md §5"
 
     missing = [p for p in ignored if not (REPO / p).exists()]
     assert not missing, (
         f"--ignore= apunta a rutas inexistentes: {missing}. La exclusión ya no "
         f"aplica; si el módulo se renombró, actualizar pyproject.toml, y si se "
         f"borró, retirar el --ignore y su justificación en "
-        f"docs/MUTATION_TESTING.md §5."
+        f"docs/vigia-before/docs/MUTATION_TESTING.md §5."
     )
 
 
@@ -198,7 +198,7 @@ def test_ci_matrix_covers_every_module_in_only_mutate():
 def test_ci_job_timeout_stays_under_the_github_hard_limit():
     """El tope duro de un job en GitHub Actions es 360 min: un timeout mayor
     no protege de nada — el job muere igual y deja un barrido a medias, que
-    es exactamente lo que docs/MUTATION_BASELINE.md §1 descarta como
+    es exactamente lo que docs/vigia-before/docs/MUTATION_BASELINE.md §1 descarta como
     medición válida."""
     yaml = pytest.importorskip("yaml")
 
@@ -233,23 +233,23 @@ def test_the_runbook_and_its_cross_references_survive():
     # afirmando algo que ya no es cierto.
     missing = []
     for stem, why in docs.items():
-        for name in (f"docs/{stem}.md", f"docs/{stem}_ES.md"):
+        for name in (f"docs/vigia-before/docs/{stem}.md", f"docs/vigia-before/docs/{stem}_ES.md"):
             if not (REPO / name).is_file():
                 missing.append(f"{name} ({why})")
     assert not missing, f"faltan documentos de mutation testing: {missing}"
 
     # Cada versión debe enlazar a la otra, o el par existe pero no se navega.
     for stem in docs:
-        en = (REPO / f"docs/{stem}.md").read_text(encoding="utf-8")
-        es = (REPO / f"docs/{stem}_ES.md").read_text(encoding="utf-8")
-        assert f"{stem}_ES.md" in en, f"docs/{stem}.md no enlaza su versión ES"
-        assert f"{stem}.md" in es, f"docs/{stem}_ES.md no enlaza su versión EN"
+        en = (REPO / f"docs/vigia-before/docs/{stem}.md").read_text(encoding="utf-8")
+        es = (REPO / f"docs/vigia-before/docs/{stem}_ES.md").read_text(encoding="utf-8")
+        assert f"{stem}_ES.md" in en, f"docs/vigia-before/docs/{stem}.md no enlaza su versión ES"
+        assert f"{stem}.md" in es, f"docs/vigia-before/docs/{stem}_ES.md no enlaza su versión EN"
 
     # Los manuales de entrada deben apuntar al runbook, o nadie lo encuentra.
     for manual in ("CLAUDE.md", "CONTRIBUTING.md"):
         text = (REPO / manual).read_text(encoding="utf-8")
         assert "MUTATION_RUNBOOK.md" in text, (
-            f"{manual} ya no referencia docs/MUTATION_RUNBOOK.md. Sin ese "
+            f"{manual} ya no referencia docs/vigia-before/docs/MUTATION_RUNBOOK.md. Sin ese "
             f"puntero, el runbook existe pero es invisible para quien llega "
             f"sin contexto."
         )

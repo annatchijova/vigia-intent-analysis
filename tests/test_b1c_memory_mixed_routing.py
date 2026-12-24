@@ -161,7 +161,7 @@ class TestEscalationAndHonesty:
                             _vol3_ok("Windows profile identified"))
         kwargs = _build_orchestrator_kwargs(dummy_dir, {})
         result = so.SIFTOrchestrator("T-B1C-JSON").analyze(**kwargs)
-        # U-5 (docs/PATTERN_HUNT_20260718.md): this asserted NOTHING — the call
+        # U-5 (docs/vigia-before/docs/PATTERN_HUNT_20260718.md): this asserted NOTHING — the call
         # was `json.dumps(result, default=str)` with no assert, so it could never
         # fail. Investigated 2026-07-18: `default=str` is NOT masking a bug — it
         # is the system's actual serialization contract. The orchestrator works

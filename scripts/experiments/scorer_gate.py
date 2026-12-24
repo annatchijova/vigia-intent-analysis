@@ -3,7 +3,7 @@
 scorer_gate.py — harness de exploración por ablación de fracturas sobre el motor
 REAL (`_vigia_score`), con diff narrativo.
 
-Origen: FOSSIL HUNT 2026-07-11 (docs/FOSSIL_HUNT_20260711.md). Materializa el
+Origen: FOSSIL HUNT 2026-07-11 (docs/vigia-before/docs/FOSSIL_HUNT_20260711.md). Materializa el
 harness de scratchpad usado en la cacería para que sea reproducible por terceros.
 
 SOLO LECTURA. No escribe en el repo, no modifica casos, no toca el motor: la
@@ -12,7 +12,7 @@ tapar una fractura y volver a preguntar al scorer, sin tocar el composite).
 
 Uso:
   # Baseline + fracturas de un caso
-  python3 scripts/experiments/scorer_gate.py data/cases/VIGIA-FN-001.json
+  python3 scripts/experiments/scorer_gate.py cases/corpus/VIGIA-FN-001.json
 
   # Ablación de un tipo (todas sus instancias) con diff narrativo
   python3 scripts/experiments/scorer_gate.py CASE.json \

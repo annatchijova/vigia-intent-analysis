@@ -9,7 +9,7 @@ mirror the original repo layout.
 Retired the empirical-calibration exploration that was never wired into the
 deterministic decision path (VIGÍA runs uncalibrated `z²/2` by design; the
 signal-quality gate is SHADOW/WARN). Full assessment and per-file evidence:
-`docs/CALIBRATION_ARCHAEOLOGY_20260723.md`.
+`docs/vigia-before/docs/CALIBRATION_ARCHAEOLOGY_20260723.md`.
 
 Moved (each had zero test/CI/live references — verified before moving):
 - `data/calibration_dataset.json` — early Bayes-derived calibration dataset; its

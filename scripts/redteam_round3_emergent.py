@@ -138,8 +138,8 @@ def r3_2_canonicalize():
 # ---------------------------------------------------------------------------
 def r3_3_shadowing():
     hr("R3-3  Duplicate case shadowing — divergent labels across case dirs")
-    CASES_DIRS = ["data/cases", "data/cases/converted", "data/cases/benign",
-                  "data/cases/consolidated_canonical", "data/cases/legacy"]
+    CASES_DIRS = ["cases/corpus", "cases/corpus/converted", "cases/corpus/benign",
+                  "cases/corpus/consolidated_canonical", "cases/corpus/legacy"]
     SKIP = {"_index", "dataset", "calibration", "covariance", "correlation",
             "vigia_forensic_cases", "vigia_60_cases", "vigia_cases_canonical",
             "vigia_input_defcon", "fsv_schema", "phonetic_dict"}

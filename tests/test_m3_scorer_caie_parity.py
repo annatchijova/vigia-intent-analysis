@@ -2,7 +2,7 @@
 M3 parity test — the scorer's fracture-type map must match the live CAIE
 catalogue.
 
-Ref: docs/FOSSIL_HUNT_20260711_PASS2.md §2 (M3). The fossil this prevents:
+Ref: docs/vigia-before/docs/FOSSIL_HUNT_20260711_PASS2.md §2 (M3). The fossil this prevents:
 caie.py evolves its fracture catalogue while the scorer's weight map ossifies,
 leaving Daubert-strong fracture types score-inert (FALSE_FLAG_ATTRIBUTION_
 MISMATCH, LOG_VS_MEMORY, TIMESTAMP_PRECISION_ANOMALY weighed zero) and

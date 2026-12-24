@@ -20,7 +20,7 @@ def test_analyze_path_reports_declared_size_rejection_not_not_found(
 ):
     module = importlib.import_module(wrapper)
     repo = tmp_path / "repo"
-    case_dir = repo / "data" / "cases"
+    case_dir = repo / "cases" / "corpus"
     case_dir.mkdir(parents=True)
     (case_dir / "oversized.json").write_bytes(
         b'{"case_id":"oversized","padding":"'
@@ -36,7 +36,7 @@ def test_analyze_path_reports_declared_size_rejection_not_not_found(
 
     with pytest.raises(HTTPException) as error:
         module.analyze_by_path(
-            module.CasePath(case_path="data/cases/oversized.json")
+            module.CasePath(case_path="cases/corpus/oversized.json")
         )
 
     assert error.value.status_code == 422

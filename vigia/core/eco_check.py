@@ -6,7 +6,7 @@ demasiados, alguien los plantó (Malice by Distraction). Este módulo contiene
 la lógica pura del detector — extraída del tool MCP
 `detect_eco_overinterpretation` (vigia_sift_bridge) para que el scorer
 determinista pueda consumir EXACTAMENTE el mismo criterio sin depender del
-bridge asíncrono (FASE 2 / D1, docs/FASE2_EVIDENCIA_EXCULPATORIA.md §4.5):
+bridge asíncrono (FASE 2 / D1, docs/vigia-before/docs/FASE2_EVIDENCIA_EXCULPATORIA.md §4.5):
 
     D1 — barra de corroboración mínima: los artefactos exculpatorios pasan
     por el filtro Eco ANTES de ser apartados del composite. Documentación
