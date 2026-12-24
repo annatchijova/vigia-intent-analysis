@@ -1639,3 +1639,114 @@ confirm whether the resulting coherent trace should replace this one, or
 investigate the field's exact origin (deeper git blame, or the authors of
 commit `c21a8191`) before using this bundle as a canonical example of
 anything.
+
+---
+
+## B-257 — Mode 2 "blind" cases contain the answer, and the results cite it
+
+| Field | Value |
+|-------|-------|
+| **Status** | OPEN — needs a decision on published metrics |
+| **Severity** | P1 — invalidates these cases as an independent contrast |
+| **Files** | `make_blind_cases.py`, `blind_cases_for_mcp/`, `results/*_claude.json` |
+| **Detected in** | Session 2026-12-24, RACCOON pass. Same class as B-250. |
+
+### Observed
+
+`make_blind_cases.py` removes five top-level keys and leaves others:
+`metadata.original_verdict` (13 files, matching the hidden verdict 13 of 13),
+`_expected_verdict_correction_note`, `peirce_expected`, `expected_confidence`,
+`confidence_expected`, `ground_truth`, and free-text notes reading
+"expected_verdict: MALICE→SUSPICION". `_manifest.json`, holding every answer,
+sits in the same directory.
+
+Of the 46 manifest cases with a `results/<case>_claude.json`, 35 cite one of
+those fields. In three (ASCIISTUDIO, PAGINA-WEB-PAPA, WEDLM) the note says the
+analysis yields NOISE and issues ABSTAIN citing the case note, which declares
+ABSTAIN correct, together with the `n_signals<3` gate that note describes.
+NOISE and BENIGN are counted as equal in the table.
+
+| Blind file content | Matches expected |
+|---|---|
+| Verdict stated literally | 21 of 22 |
+| Hints only (expected confidence or reasoning) | 18 of 19 |
+| No leak | 0 of 5 |
+
+### Limits
+
+The five leak-free cases are all real public images (M57, Magnet), harder and
+with possibly debatable labels: the table shows association and does not
+measure how much the leak contributed. DEMO-008 and LINUX-005 disagreed
+despite the leak. Whether those runs read the blind file or the original was
+not established. Mode 1 is unaffected; it does not use these files.
+
+### Pending decision
+
+1. Generate from an allowlist of fields, not a denylist, and move the manifest
+   out of the directory.
+2. Re-run in fresh sessions before using them as a contrast.
+3. Review the Mode 2 "100%" in `docs/ACCURACY.md`: five results disagree with
+   the manifest's expected verdict on public images. Which side is right in
+   each case is still to be determined.
+
+---
+
+## B-258 — `autonomous_investigation` cannot run: two chained crashes and no caller
+
+| Field | Value |
+|-------|-------|
+| **Status** | OPEN |
+| **Severity** | P2 — documented capability that does not run; no sealed verdict affected |
+| **File** | `vigia/tools/vigia_planner.py` |
+| **Detected in** | Session 2026-12-24, GUTS pass, run in a worktree with the LLM stubbed |
+
+### Observed
+
+1. `AttributeError`: line 1869 reads `CONFIG.forensic_lock`, a field
+   `vigia/config.py` does not define and, per `git log -S`, never did.
+2. With that bypassed, `ValueError: Circular reference detected`: the loop adds
+   `_all_steps = steps` to the same `result` that `steps` already contains, and
+   `_build_kwargs` passes it to `json.dumps`.
+
+No caller of `register_investigate_tool` was found in the repo.
+`docs/DAUBERT_JUDICIAL.md:90` documents `make investigate MODE=explain`, but
+there is no Makefile. Follows on from B-213, which repaired only the import.
+
+### Pending decision
+
+Repair it and test it end to end, or retire it and correct the documentation.
+If repaired, settle B-259 first: the loop accumulates `infer_intent`'s verdict
+and feeds it tool output as user messages.
+
+---
+
+## B-259 — `infer_intent` condemns whoever quotes VIGÍA's own vocabulary
+
+| Field | Value |
+|-------|-------|
+| **Status** | OPEN — needs a decision on the dictionary |
+| **Severity** | P2 — false MALICE in an exposed MCP tool |
+| **Files** | `phonetic_dict.json`, `vigia/vigia_sift_bridge.py` (`infer_intent`) |
+| **Detected in** | Session 2026-12-24, GUTS pass |
+
+### Observed
+
+The phonetic map includes 39 labels from VIGÍA's own taxonomy (section
+`behavioral_signatures`), plus 5 configuration keys from
+`document_forgery_indicators` (`ela_sensitivity`, etc.). The labels tested add
+15 each as `RUSSIAN_PHONETIC_EVASION`. A message quoting five (`ASTROTURFING`,
+`TIMESTOMPING`, `ALERT_FATIGUE`, `SOUL_THEFT`, `PANIC_PAYLOAD`) scores 75 and
+gets MALICE; the same prose without labels scores 0 and gets NOISE. Pasting a
+VIGÍA report may be enough. Separately, `server` and `sniffer` are deliberate
+entries: "Can you restart the server?" adds 15, though it stays NOISE.
+
+### Limits
+
+No path to a sealed verdict was found: the only internal consumer found is the
+planner, which does not currently run (B-258). The bridge's 17 literal
+interpretations contain no labels.
+
+### Pending decision
+
+Exclude the two taxonomy sections from the phonetic map, or give them their own
+signal type without evasion weight.

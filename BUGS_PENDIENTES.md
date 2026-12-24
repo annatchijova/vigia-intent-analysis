@@ -2053,3 +2053,114 @@ Regenerar `VIGIA-REAL-SRL-DMZ-FTP_bundle.json` con el pipeline vigente y
 confirmar si la traza coherente resultante reemplaza a esta, o investigar el
 origen exacto del campo (git blame más profundo, o los autores del commit
 `c21a8191`) antes de usar este bundle como ejemplo canónico de nada.
+
+---
+
+## B-257 — Los casos "ciegos" de Mode 2 contienen la respuesta, y los resultados la citan
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | ABIERTO — requiere decisión sobre las métricas publicadas |
+| **Severidad** | P1 — invalida estos casos como contraste independiente |
+| **Archivos** | `make_blind_cases.py`, `blind_cases_for_mcp/`, `results/*_claude.json` |
+| **Detectado en** | Sesión 2026-12-24, pasada RACCOON. Misma clase que B-250. |
+
+### Observado
+
+`make_blind_cases.py` borra cinco claves de primer nivel y deja otras:
+`metadata.original_verdict` (13 archivos, coincide 13 de 13 con el veredicto
+oculto), `_expected_verdict_correction_note`, `peirce_expected`,
+`expected_confidence`, `confidence_expected`, `ground_truth` y notas libres
+que dicen "expected_verdict: MALICE→SUSPICION". `_manifest.json`, con todas
+las respuestas, está en el mismo directorio.
+
+De los 46 casos del manifiesto con `results/<caso>_claude.json`, 35 citan uno
+de esos campos. En tres (ASCIISTUDIO, PAGINA-WEB-PAPA, WEDLM) la nota dice que
+el análisis da NOISE y emite ABSTAIN citando la nota del caso, que declara
+correcto ABSTAIN, junto con el gate `n_signals<3` que esa nota describe.
+NOISE y BENIGN se cuentan como iguales en la tabla.
+
+| Contenido del archivo ciego | Coincide con el esperado |
+|---|---|
+| Veredicto escrito literalmente | 21 de 22 |
+| Solo pistas (confianza o razonamiento esperado) | 18 de 19 |
+| Sin filtración | 0 de 5 |
+
+### Límites
+
+Los cinco casos sin filtración son todos imágenes públicas reales (M57,
+Magnet), más difíciles y con etiquetas quizá discutibles: la tabla muestra
+asociación, no mide cuánto aportó la filtración. En DEMO-008 y LINUX-005 el
+resultado discrepó pese a tenerla. No se comprobó si esas corridas leyeron el
+archivo ciego o el original. No afecta a Mode 1, que no usa estos archivos.
+
+### Decisión pendiente
+
+1. Generar con lista de campos permitidos, no prohibidos, y mover el
+   manifiesto fuera del directorio.
+2. Re-correr en sesiones nuevas antes de usarlos como contraste.
+3. Revisar en `docs/ACCURACY.md` el "100%" de Mode 2: cinco resultados
+   discrepan del veredicto esperado del manifiesto en imágenes públicas. Falta
+   determinar cuál de los dos es el correcto en cada caso.
+
+---
+
+## B-258 — `autonomous_investigation` no puede ejecutarse: dos caídas en cadena y ningún llamador
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | ABIERTO |
+| **Severidad** | P2 — capacidad documentada que no corre; no afecta veredictos sellados |
+| **Archivo** | `vigia/tools/vigia_planner.py` |
+| **Detectado en** | Sesión 2026-12-24, pasada GUTS, corrido en un worktree con el LLM reemplazado por un stub |
+
+### Observado
+
+1. `AttributeError`: la línea 1869 lee `CONFIG.forensic_lock`, campo que
+   `vigia/config.py` no define ni definió nunca según `git log -S`.
+2. Salteado eso, `ValueError: Circular reference detected`: el loop agrega
+   `_all_steps = steps` al mismo `result` que `steps` ya contiene, y
+   `_build_kwargs` lo pasa a `json.dumps`.
+
+No se encontró llamador de `register_investigate_tool` en el repo.
+`docs/DAUBERT_JUDICIAL.md:90` documenta `make investigate MODE=explain`, pero
+no hay Makefile. Continúa la línea de B-213, que reparó solo el import.
+
+### Decisión pendiente
+
+Reparar y testear de punta a punta, o retirarlo y corregir la documentación.
+Si se repara, resolver antes B-259: el loop acumula el veredicto de
+`infer_intent` y le pasa salida de herramientas como mensajes de usuario.
+
+---
+
+## B-259 — `infer_intent` condena a quien cita el vocabulario de VIGÍA
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | ABIERTO — requiere decisión sobre el diccionario |
+| **Severidad** | P2 — falso MALICE en una herramienta MCP expuesta |
+| **Archivos** | `phonetic_dict.json`, `vigia/vigia_sift_bridge.py` (`infer_intent`) |
+| **Detectado en** | Sesión 2026-12-24, pasada GUTS |
+
+### Observado
+
+El mapa fonético incluye 39 etiquetas de la taxonomía propia (sección
+`behavioral_signatures`), más 5 claves de configuración de
+`document_forgery_indicators` (`ela_sensitivity`, etc.). Las etiquetas
+probadas suman 15 cada una como `RUSSIAN_PHONETIC_EVASION`. Un mensaje que cita cinco (`ASTROTURFING`,
+`TIMESTOMPING`, `ALERT_FATIGUE`, `SOUL_THEFT`, `PANIC_PAYLOAD`) da 75 y
+MALICE; la misma prosa sin etiquetas da 0 y NOISE. Pegar un informe de VIGÍA
+puede bastar. Aparte, `server` y `sniffer` son entradas deliberadas: "Can you
+restart the server?" suma 15, aunque sigue en NOISE.
+
+### Límites
+
+No se encontró camino a un veredicto sellado: el único consumidor interno
+hallado es el planner, que hoy no corre (B-258). Las 17 interpretaciones
+literales del bridge no contienen etiquetas.
+
+### Decisión pendiente
+
+Excluir del mapa fonético las dos secciones de taxonomía, o darles un tipo de
+señal propio sin peso de evasión.
