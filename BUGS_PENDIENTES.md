@@ -1694,6 +1694,39 @@ telemetría/auditoría, Kassandra, control de transporte y límites de entrada.
 Para el fork AI, CAIE debe seguir siendo una barrera determinista capaz de
 forzar `ABSTAIN`, no una opinión LLM.
 
+### Hipótesis de trabajo (rama `claude/hypotheses-b243-b248-b249-b250`, 2026-12-24)
+
+**H1 (abducción).** `_SKIP_SECTIONS` fue escrito contra un esquema anterior
+que usaba la clave `_metadata`; cuando el JSON real migró a `_meta` (ambos
+`phonetic_dict.json` de la raíz y de `data/` ya usan `_meta` hoy, confirmado
+por lectura directa), el loader quedó desincronizado sin que nadie lo
+notara porque el fallo es silencioso (entradas espurias, no una excepción).
+`homoglyph_patterns` nunca tuvo motivo para estar en `_SKIP_SECTIONS` — ya
+tiene su propio branch dedicado en la línea 163, que el `continue` de la
+línea 161 vuelve inalcanzable.
+
+**Predicción (deducción).** Si H1 es correcta, el único cambio necesario es
+`_SKIP_SECTIONS = frozenset({"_meta"})` (sacar `"_metadata"`, sacar
+`"homoglyph_patterns"`). Con ese cambio: `PHONETIC_MAP` deja de contener
+`version`/`sections`; `HOMOGLYPH_NOTES` deja de estar vacío y contiene la
+`а` cirílica (U+0430); `get_stats()["homoglyph_notes"] > 0`; y
+`len(PHONETIC_MAP)` cae al número de entradas fonéticas reales (sin el
+ruido de `_meta`). Nada más en el loader necesita tocarse — las otras tres
+ramas (`if not isinstance(section, dict)`, extracción de `entries`,
+umbral HIGH RISK) no participan de esta causa.
+
+**Falsificador.** Si tras el cambio `get_stats()["homoglyph_notes"]`
+sigue en 0, o `version`/`sections` siguen apareciendo en `PHONETIC_MAP`,
+H1 queda refutada y hay una segunda causa no identificada (por ejemplo,
+otro llamador que reconstruye `_SKIP_SECTIONS` por su cuenta, o un tercer
+`phonetic_dict*.json` con un esquema distinto a los dos ya inspeccionados).
+
+**Plan si se confirma:** el fix de una línea arriba, más los 4 tests de
+regresión que esta misma entrada ya especifica (sección "Regresión
+requerida antes del fix"), cargando el JSON real, no un fixture sintético
+— el bug nunca se habría visto en un fixture que ya asumiera el esquema
+correcto.
+
 ---
 
 ## Nota de triage (2026-12-01) — por qué B-248, B-249, B-250 y B-255 siguen sin atacar
@@ -1798,6 +1831,51 @@ veredicto del rate limit: una llamada `RATE_LIMITED` no puede sellar
 (`grice_gate_status: ok | skipped_missing_dependency | rate_limited`) para que
 el bundle reporte honestamente si el gate corrió.
 
+### Hipótesis de trabajo (rama `claude/hypotheses-b243-b248-b249-b250`, 2026-12-24)
+
+**H1 — import frágil (abducción).** El `except Exception` de
+`sift_orchestrator.py` alrededor del import de `audit_grice_maxims` trata
+"la dependencia opcional no está instalada" igual que "el detector corrió
+y no hubo nada que reportar" — son dos eventos epistémicamente distintos
+que el código colapsa en uno. La causa raíz no es el `except` en sí (atrapar
+la excepción es correcto, el entorno puede legítimamente no tener `mcp`),
+sino que no existe un tercer estado entre "corrió" y "silencio" para que el
+bundle lo distinga.
+
+**Predicción.** Si H1 es correcta, extraer el detector puro de Grice a un
+módulo sin dependencia de `vigia_sift_bridge.py` (sin tocar su lógica) no
+cambia ningún veredicto existente — solo cambia si el gate *puede* correr
+en un entorno sin `mcp`/`psutil`. El riesgo real a predecir y verificar:
+¿cuántos casos del corpus actual darían un veredicto distinto si Grice
+corriera siempre en vez de depender de qué está instalado? Eso exige un
+dry-run comparativo (Grice forzado a correr vs. Grice como está hoy) antes
+de decidir si extraer el módulo es solo higiene o cambia resultados.
+
+**H2 — rate limit mal etiquetado (abducción independiente de H1).** El
+rate limiter y el campo de proveniencia (`grice_source`) son dos
+mecanismos escritos sin que uno conozca al otro: el limiter nunca fue
+diseñado pensando en que su resultado se usa como etiqueta de
+confiabilidad del dato.
+
+**Predicción.** Si H2 es correcta, el fix es puramente de enrutamiento de
+valores — hacer que la rama `RATE_LIMITED` escriba
+`grice_source="rate_limited"` (o el nuevo `grice_gate_status`) en vez de
+`"live_grice"` — sin tocar el límite de 30/min ni la lógica de Grice. Debe
+poder probarse de forma determinista: forzar 31 llamadas en un test y
+verificar que la 31ª no hereda `live_grice`.
+
+**Falsificador de ambas.** Si al forzar Grice a correr siempre el corpus
+no cambia ningún veredicto (L-058/`agent_batch` re-medido), entonces el
+riesgo documentado como P1 ("cambia el veredicto sellado sin dejar
+rastro") es teórico, no medido, y la severidad real debería bajar hasta
+que se observe un caso concreto — paralelo exacto al propio patrón que
+B-123/B-124 ya aplican ("cablear sin datos reales sería cosmético").
+
+**Decisión que sigue siendo de Anna, no de diseño de código:** el
+vocabulario compartido de `*_gate_status` entre este bug y B-249 (ver
+abajo) — conviene decidirlo una sola vez, no dos veces con nombres
+distintos.
+
 ---
 
 ## B-249 — CAIE no disponible baja MALICE a SUSPICION sin dejar rastro — variante no cubierta por B-170/L-063
@@ -1845,6 +1923,46 @@ bundle sellado (mismo patrón quirúrgico que B-170, extendido al caso sin
 declaración JSON). Definir qué puede reclamar el "modo standalone" sobre su
 propio veredicto cuando CAIE no corrió.
 
+### Hipótesis de trabajo (rama `claude/hypotheses-b243-b248-b249-b250`, 2026-12-24)
+
+**H1 (abducción, confirmada por lectura de código).** `resolve_meta` en
+`sift_orchestrator.py:1213-1219` es un dict literal de 5 claves fijas
+(`selection_function`, `motor_verdict`, `motor_score`, `motor_confidence`,
+`motor_reason`) construido a partir de `motor` (el dict que devuelve
+`vigia_scorer._vigia_score`). `caie_fractures_source` ya existe en `motor`
+— el scorer ya lo calcula — pero no está en esa lista de 5, así que nunca
+llega a `resolve_meta` ni al bundle. No es un bug de cómputo: el dato
+correcto existe en memoria un frame de llamada antes de donde se pierde.
+
+**Predicción.** Si H1 es correcta, agregar una sexta clave
+(`"caie_fractures_source": motor.get("caie_fractures_source", "unknown")`)
+a ese dict literal es suficiente para que el dato llegue al bundle sellado
+— sin tocar `_vigia_score`, sin tocar el ladder de decisión, sin cambiar
+ningún veredicto existente (es un campo de disclosure, no de autoridad).
+Verificable re-corriendo los 10 casos de la sesión 2026-11-30 con el import
+de CAIE fallando a propósito y confirmando que `caie_fractures_source` en
+el bundle dice `json_fallback` exactamente en esos 3 casos
+(REAL-009/KIWI-004/KIWI-005) que hoy bajan de MALICE a SUSPICION en
+silencio.
+
+**Falsificador.** Si tras agregar la clave el bundle sigue sin mostrar el
+campo, `motor` no es el mismo dict en todos los caminos de `resolve()` (por
+ejemplo, el camino `except Exception` de la línea 1195 lo deja en `{}`
+antes de llegar a `resolve_meta` — en ese caso la clave simplemente
+faltaría con `.get(..., "unknown")`, lo cual es el comportamiento honesto
+correcto, no una refutación).
+
+**La pregunta real no es de código.** "Definir qué puede reclamar el modo
+standalone" es una decisión de doctrina, no un fix: ¿debería el modo
+standalone (CAIE ausente, sin declaración JSON) comportarse como B-170
+—capar a ABSTAIN cuando el disclosure muestra `json_fallback`— o es
+aceptable que dé un veredicto más débil siempre que quede *declarado* en
+el bundle? B-170 solo capea cuando el JSON *declara* una fractura
+reconocida; extender ese capeo a todo caso sin declaración sería un cambio
+de comportamiento mucho más amplio (afecta cualquier corrida en modo
+standalone, no solo las que ya mencionan una fractura) y debería medirse
+contra el corpus completo antes de decidirse, no asumirse.
+
 ---
 
 ## B-250 — `expected_verdict` queda sellado en `pipeline_meta`: filtra la respuesta de una revisión ciega
@@ -1873,6 +1991,44 @@ Remover o redactar `expected_verdict`/etiquetas solo-de-oráculo del bundle
 sellado/exportado para consumidores de revisión ciega (del lado del servidor,
 según la regla de visibilidad que `CASE_MODEL.md` ya propone), independiente
 del blindaje de score de B-075.
+
+### Hipótesis de trabajo (rama `claude/hypotheses-b243-b248-b249-b250`, 2026-12-24)
+
+**H1 (abducción, confirmada por lectura de código) — revisada tras leer
+`sift_orchestrator.py:1342-1354`.** `pipeline_meta["expected_verdict"] =
+expected` (línea 1350) no es un descuido: el comentario adyacente dice
+explícitamente "Passthrough para tooling de evaluación... En modo motor
+NUNCA participa del scoring", con la invariancia label-flip como prueba
+(`tests/test_fase1_resolve.py::TestLabelFlipInvariance`). El campo está
+ahí **a propósito**, para que scripts internos de evaluación puedan
+comparar `expected_verdict` contra el veredicto emitido sin tener que
+volver a cruzar contra el dataset de origen.
+
+**Esto cambia la hipótesis de dónde está el bug.** No es que alguien
+olvidó sacar el campo — es que el mismo campo sirve a dos consumidores
+con necesidades opuestas: tooling interno de evaluación (necesita el
+campo) y revisor ciego externo (no debe verlo). Construir
+`pipeline_meta` sin el campo rompería al primero; dejarlo como está
+filtra al segundo.
+
+**Predicción.** Si H1 revisada es correcta, el fix correcto no toca
+`sift_orchestrator.py` en absoluto — toca el punto donde el bundle se
+*sirve* a un consumidor de revisión ciega (el lado servidor que
+`CASE_MODEL.md` ya especifica), redactando `pipeline_meta.expected_verdict`
+ahí. El bundle que el pipeline produce y persiste internamente queda
+intacto (sigue sirviendo al tooling de evaluación); solo la copia que
+sale hacia revisión ciega queda sin el campo.
+
+**Falsificador.** Si existe algún consumidor de revisión ciega que lee el
+bundle *directamente* del almacenamiento interno (sin pasar por el punto
+de exportación que `CASE_MODEL.md` describe), la redacción en el borde no
+alcanza y el fix tendría que ser más invasivo — por ejemplo, dos
+variantes persistidas del bundle, o un campo separado fuera de
+`pipeline_meta` que sí pueda excluirse selectivamente al serializar. Antes
+de implementar, vale la pena confirmar en `fracture-frontend` cuántos
+caminos de lectura de bundle existen hoy para revisión ciega — si es uno
+solo (el caso que parece, por `CASE_MODEL.md`), la redacción en el borde
+alcanza; si son varios, no.
 
 ---
 
