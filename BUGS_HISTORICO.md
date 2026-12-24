@@ -12073,3 +12073,182 @@ clave no puede producir un `entry_hmac` válido, y que el modo sin clave
 sigue funcionando sin error. Rojo-primero verificado: las 3 fallan contra
 el código sin el fix (`KeyError: 'prev_hash'`, luego `assert False` en el
 modo sin clave) y pasan con él. Suite completa: 2504 passed, 0 failed.
+
+---
+
+## B-243 — El loader fonético no respeta `_meta` y vuelve inalcanzable `homoglyph_patterns` [RESUELTO — Claude 2026-12-24]
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | RESUELTO — Claude 2026-12-24 |
+| **Severidad** | P2 — contrato roto del mapa y pérdida silenciosa de señales de homoglifos |
+| **Archivos** | `phonetic_dict.json`, `vigia/phonetic_loader.py` |
+| **Detectado en** | Sesión 2026-11-18. Hallazgo externo verificado contra los archivos vivos. |
+
+### Observación y contraste con el contrato
+
+El JSON real usa `_meta`, pero `_SKIP_SECTIONS` solo ignora `_metadata` y
+`homoglyph_patterns`. Al cargar `phonetic_dict.json` desde la raíz, el loader
+aplana `_meta` como si fuera una sección de patrones: `version` y `sections`
+terminan en `PHONETIC_MAP` (la clave `description` se filtra por otra regla).
+La corrida observada produce 81 entradas en lugar de las 79 entradas fonéticas
+esperadas y `get_stats()` reporta `_meta` entre las secciones.
+
+Además, `homoglyph_patterns` está incluido en `_SKIP_SECTIONS`. El `continue`
+ocurre antes del bloque que construye `HOMOGLYPH_NOTES`, por lo que ese bloque
+es inalcanzable y la tabla de homoglifos del JSON se pierde. La corrida real
+deja `HOMOGLYPH_NOTES` vacío y `get_stats()["homoglyph_notes"] == 0`, incluida
+la entrada de la `а` cirílica.
+
+### Regresión requerida antes del fix
+
+Agregar un test que cargue el JSON real y compruebe que:
+
+1. `version`, `description` y `sections` no aparecen en `PHONETIC_MAP`.
+2. `HOMOGLYPH_NOTES` contiene la `а` cirílica (`U+0430`) y no está vacío.
+3. `get_stats()["homoglyph_notes"] > 0`.
+4. `len(PHONETIC_MAP)` coincide con el número esperado de entradas de las
+   secciones fonéticas, sin metadatos ni la tabla de referencia de homoglifos.
+
+### Contexto arquitectónico preservado
+
+Este registro no propone reemplazar la arquitectura existente: `SemioticDetectorV2`
+ya produce señales semánticas duras; CAIE ya modela independencia, procedencia,
+correlación artificial y evidencia no analizada; `sift_orchestrator` ya degrada
+artefactos no analizables a `ABSTAIN`; y el bridge ya concentra MCP, sandbox,
+telemetría/auditoría, Kassandra, control de transporte y límites de entrada.
+Para el fork AI, CAIE debe seguir siendo una barrera determinista capaz de
+forzar `ABSTAIN`, no una opinión LLM.
+
+### Hipótesis de trabajo (rama `claude/hypotheses-b243-b248-b249-b250`, 2026-12-24)
+
+**H1 (abducción).** `_SKIP_SECTIONS` fue escrito contra un esquema anterior
+que usaba la clave `_metadata`; cuando el JSON real migró a `_meta` (ambos
+`phonetic_dict.json` de la raíz y de `data/` ya usan `_meta` hoy, confirmado
+por lectura directa), el loader quedó desincronizado sin que nadie lo
+notara porque el fallo es silencioso (entradas espurias, no una excepción).
+`homoglyph_patterns` nunca tuvo motivo para estar en `_SKIP_SECTIONS` — ya
+tiene su propio branch dedicado en la línea 163, que el `continue` de la
+línea 161 vuelve inalcanzable.
+
+**Predicción (deducción).** Si H1 es correcta, el único cambio necesario es
+`_SKIP_SECTIONS = frozenset({"_meta"})` (sacar `"_metadata"`, sacar
+`"homoglyph_patterns"`). Con ese cambio: `PHONETIC_MAP` deja de contener
+`version`/`sections`; `HOMOGLYPH_NOTES` deja de estar vacío y contiene la
+`а` cirílica (U+0430); `get_stats()["homoglyph_notes"] > 0`; y
+`len(PHONETIC_MAP)` cae al número de entradas fonéticas reales (sin el
+ruido de `_meta`). Nada más en el loader necesita tocarse — las otras tres
+ramas (`if not isinstance(section, dict)`, extracción de `entries`,
+umbral HIGH RISK) no participan de esta causa.
+
+**Falsificador.** Si tras el cambio `get_stats()["homoglyph_notes"]`
+sigue en 0, o `version`/`sections` siguen apareciendo en `PHONETIC_MAP`,
+H1 queda refutada y hay una segunda causa no identificada (por ejemplo,
+otro llamador que reconstruye `_SKIP_SECTIONS` por su cuenta, o un tercer
+`phonetic_dict*.json` con un esquema distinto a los dos ya inspeccionados).
+
+**Plan si se confirma:** el fix de una línea arriba, más los 4 tests de
+regresión que esta misma entrada ya especifica (sección "Regresión
+requerida antes del fix"), cargando el JSON real, no un fixture sintético
+— el bug nunca se habría visto en un fixture que ya asumiera el esquema
+correcto.
+
+### Resolución (2026-12-24) — H1 refutada en parte
+
+La predicción "una línea alcanza" era falsa. Había tres causas encadenadas,
+y cada una ocultaba a la siguiente:
+
+1. `_SKIP_SECTIONS` tenía `_metadata` en vez de `_meta`, y además
+   `homoglyph_patterns` (lo que H1 describía).
+2. El branch de homoglifos iteraba la sección directamente, pero los datos
+   reales están anidados bajo `entries`.
+3. Las 21 claves del JSON eran `"\\u0430"` (seis caracteres ASCII), no el
+   escape JSON `"\u0430"`: ninguna podía coincidir con un carácter cirílico.
+
+Además, la fila "Cyrillic Ve" apuntaba a U+0392 (Beta griega); ahora apunta a
+U+0412. Se corrigieron `phonetic_dict.json` y `data/phonetic_dict.json`
+(`data/` no está en la cascada del loader).
+
+**El impacto estaba subestimado.** No era solo un mapa con dos claves de más:
+`infer_intent` reportaba las palabras comunes "version" y "sections" como
+`RUSSIAN_PHONETIC_EVASION`, +15 cada una.
+
+**Verificación:** `tests/test_b243_phonetic_loader_sections.py`, 13 tests; sin
+el fix fallan 8.
+
+---
+
+## B-257 — Los casos "ciegos" de Mode 2 contienen la respuesta, y los resultados la citan [RESUELTO — Claude 2026-12-24]
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | RESUELTO — generador corregido el 2026-12-24; la re-corrida y las métricas publicadas siguen en B-260 |
+| **Severidad** | P1 — invalida estos casos como contraste independiente |
+| **Archivos** | `make_blind_cases.py`, `cases/blind/`, `results/*_claude.json` |
+| **Detectado en** | Sesión 2026-12-24, pasada RACCOON. Misma clase que B-250. |
+
+### Observado
+
+`make_blind_cases.py` borra cinco claves de primer nivel y deja otras:
+`metadata.original_verdict` (13 archivos, coincide 13 de 13 con el veredicto
+oculto), `_expected_verdict_correction_note`, `peirce_expected`,
+`expected_confidence`, `confidence_expected`, `ground_truth` y notas libres
+que dicen "expected_verdict: MALICE→SUSPICION". `_manifest.json`, con todas
+las respuestas, está en el mismo directorio.
+
+De los 46 casos del manifiesto con `results/<caso>_claude.json`, 35 citan uno
+de esos campos. En tres (ASCIISTUDIO, PAGINA-WEB-PAPA, WEDLM) la nota dice que
+el análisis da NOISE y emite ABSTAIN citando la nota del caso, que declara
+correcto ABSTAIN, junto con el gate `n_signals<3` que esa nota describe.
+NOISE y BENIGN se cuentan como iguales en la tabla.
+
+| Contenido del archivo ciego | Coincide con el esperado |
+|---|---|
+| Veredicto escrito literalmente | 21 de 22 |
+| Solo pistas (confianza o razonamiento esperado) | 18 de 19 |
+| Sin filtración | 0 de 5 |
+
+### Límites
+
+Los cinco casos sin filtración son todos imágenes públicas reales (M57,
+Magnet), más difíciles y con etiquetas quizá discutibles: la tabla muestra
+asociación, no mide cuánto aportó la filtración. En DEMO-008 y LINUX-005 el
+resultado discrepó pese a tenerla. No se comprobó si esas corridas leyeron el
+archivo ciego o el original. No afecta a Mode 1, que no usa estos archivos.
+
+Los archivos ciegos de KIWI-006 y KIWI-007 (fuera del manifiesto) no contienen
+ninguno de los campos filtrados que se buscaron. KIWI-001 a 005 no tienen
+archivo ciego y no se evaluaron.
+
+### Corregido (2026-12-24)
+
+- `make_blind_cases.py` copia solo los nombres listados en
+  `blind_case_fields.json`; cualquier otro campo se descarta. A nivel de caso
+  sobrevive únicamente `artifacts`.
+- Los ids de caso y de artefacto son opacos: `FP-*`, `VIGIA-BEN-*` y
+  `VIGIA_BREAK_006_PERFECT_ATTACK` nombraban la clase.
+- Una oración con lenguaje de veredicto se retiene y queda anotada en la
+  clave. Solo hizo falta en un caso: NGDC-003.
+- También sale `raw_score`. La media por caso va de 0,02 a 0,33 en seis de los
+  ocho casos NOISE, y promedia 0,69 en los SUSPICION.
+- La clave pasó a `blind_key/manifest.json`, fuera de las raíces de evidencia.
+- La carpeta tiene 52 casos. Se excluyó VIGIA-AI-001: las descripciones de sus
+  artefactos argumentan el veredicto en prosa. Su informe de contraste todavía
+  cita el archivo retirado, que sigue en el historial de git.
+- `tests/test_b257_blind_cases.py` regenera la carpeta y la compara con la
+  commiteada, así que un archivo sobrante rompe la suite.
+
+Límites del arreglo: los originales con sus etiquetas siguen en `cases/corpus`,
+así que un contraste real tiene que correrse fuera del repo (`--out`). Algunas
+descripciones todavía interpretan la evidencia ("the malicious binary", "clean
+system state"); el filtro solo detecta lenguaje de veredicto. Las imágenes
+públicas pueden reconocerse por su contenido. Los resultados anteriores a esta
+fecha usaron los archivos viejos.
+
+### Resto abierto
+
+La re-corrida y la revisión del "100%" publicado se siguen en B-260
+(`BUGS_PENDIENTES.md`). Este cierre cubre el generador, no los resultados
+obtenidos con los archivos viejos.
+
+---

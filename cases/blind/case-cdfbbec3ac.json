@@ -1,0 +1,36 @@
+{
+  "case_id": "case-cdfbbec3ac",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "kernel_structure",
+      "description": "windows.pslist returns 0 processes. windows.psscan finds 20 processes including chrome.exe, slack.exe, WINWORD.EXE, iexplore.exe. Delta confirms EPROCESS doubly-linked list manipulation — rootkit unlinked all processes from the active process list.",
+      "source_tool": "volatility",
+      "timestamp": "2020-04-20T23:17:00Z",
+      "metadata": {
+        "pslist_count": 0,
+        "psscan_count": 20
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "memory_process",
+      "description": "iexplore.exe PID 4480 running as Wow64=True (32-bit process on 64-bit OS). Classic technique to evade 64-bit memory scanners and AV. Parent: chrome.exe PID 3384. Spawned at 23:18:35Z.",
+      "source_tool": "volatility",
+      "timestamp": "2020-04-20T23:18:35Z",
+      "metadata": {
+        "pid": 4480,
+        "wow64": true
+      }
+    },
+    {
+      "artifact_id": "artifact-03",
+      "evidence_type": "memory_process",
+      "description": "FTK Imager.exe PID 4332 active during memory capture — confirms forensic acquisition in progress. Chrome connecting to 172.253.63.188:443 (Google) and 13.35.82.x:443 (CloudFront/AWS). No malicious C2 detected in netscan.",
+      "source_tool": "volatility",
+      "timestamp": "2020-04-20T23:19:17Z",
+      "metadata": {}
+    }
+  ]
+}

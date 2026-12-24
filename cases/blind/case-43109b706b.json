@@ -1,0 +1,56 @@
+{
+  "case_id": "case-43109b706b",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "cultural_marker",
+      "source_tool": "infer_intent",
+      "timestamp": "2026-04-10T12:00:00Z",
+      "description": "Cyrillic filenames: 'отчет_финансы.docx', 'резюме.pdf', 'фото_отпуск.jpg'. Keyboard layout: RU. Timezone: UTC+3. Language confidence: 0.89. Organic user files with normal creation dates, document properties, and compilation history.",
+      "metadata": {
+        "cyrillic_filenames": 3,
+        "keyboard_layout_detected": "RU",
+        "timezone_offset": "+03:00",
+        "language_confidence": 0.89
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "memory_process",
+      "source_tool": "list_processes",
+      "timestamp": "2026-04-10T12:00:10Z",
+      "description": "Memory: No process injection. No kernel anomalies. No hollowed processes. Clean system state.",
+      "metadata": {
+        "injections_detected": 0,
+        "kernel_anomalies": 0,
+        "hollowed_processes": 0
+      }
+    },
+    {
+      "artifact_id": "artifact-03",
+      "evidence_type": "lsass_session",
+      "source_tool": "list_processes",
+      "timestamp": "2026-04-10T12:00:12Z",
+      "description": "LSASS: No credential dumping. Normal session count (2). No anomalous access patterns.",
+      "metadata": {
+        "sessions": 2,
+        "anomalies": 0,
+        "credential_dumping_detected": false
+      }
+    },
+    {
+      "artifact_id": "artifact-04",
+      "evidence_type": "mft_entry",
+      "source_tool": "analyze_mft",
+      "timestamp": "2026-04-10T12:00:15Z",
+      "description": "MFT: All timestamps consistent. No timestomp. No $SI/$FN discrepancy. Volume creation 2023-09-10. Files created organically over months. No backdating.",
+      "metadata": {
+        "timestomp_detected": false,
+        "mft_inconsistency": false,
+        "backdating_detected": false,
+        "mft_si_modified_after_fn": false
+      }
+    }
+  ]
+}

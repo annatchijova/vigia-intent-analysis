@@ -1,0 +1,34 @@
+{
+  "case_id": "case-623cb36b1e",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "log_entry",
+      "source_tool": "read_evidence",
+      "timestamp": "2026-04-10T11:00:00Z",
+      "description": "50 log entries: AuthFailure events, 2.000s intervals, entropy=3.145 each",
+      "metadata": {
+        "count": 50,
+        "interval_seconds_mean": 2.0,
+        "interval_seconds_std": 0.001,
+        "entropy_mean": 3.145,
+        "entropy_std": 0.002,
+        "source_ips": [
+          "192.168.1.100"
+        ]
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "memory_process",
+      "source_tool": "list_processes",
+      "timestamp": "2026-04-10T11:01:40Z",
+      "description": "Memory scan: NO brute force tool running. No network socket matching log source.",
+      "metadata": {
+        "active_network_sockets": [],
+        "related_process": null
+      }
+    }
+  ]
+}

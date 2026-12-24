@@ -1,0 +1,46 @@
+{
+  "case_id": "case-ec80f8578d",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "log_entry",
+      "source_tool": "sift_azure_ad",
+      "timestamp": "2026-06-15T09:30:00Z",
+      "description": "Successful login by marketing_user",
+      "metadata": {
+        "user": "marketing_user@corp.com",
+        "source_ip": "190.12.88.7",
+        "mfa": "approved",
+        "location": "Buenos Aires"
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "memory_process",
+      "source_tool": "sift_netflow",
+      "timestamp": "2026-06-15T14:00:00Z",
+      "description": "Google Drive connection with 500MB uploaded from marketing_user workstation",
+      "metadata": {
+        "source_ip": "10.0.4.22",
+        "dest_ip": "142.250.185.78",
+        "bytes": 524288000,
+        "tool": "rclone",
+        "user": "marketing_user"
+      }
+    },
+    {
+      "artifact_id": "artifact-03",
+      "evidence_type": "log_entry",
+      "source_tool": "sift_hr_system",
+      "timestamp": "2026-06-14T00:00:00Z",
+      "description": "marketing_user registered vacation from 2026-06-15 to 2026-06-30",
+      "metadata": {
+        "user": "marketing_user",
+        "pto_start": "2026-06-15",
+        "pto_end": "2026-06-30",
+        "approved_by": "manager_marketing"
+      }
+    }
+  ]
+}

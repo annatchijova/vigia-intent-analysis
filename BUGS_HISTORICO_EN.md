@@ -11491,3 +11491,146 @@ entry, that forging an entry without the key cannot produce a valid
 Red-first verified: all 3 fail against the code without the fix
 (`KeyError: 'prev_hash'`, then `assert False` in the no-key mode) and pass
 with it. Full suite: 2504 passed, 0 failed.
+
+---
+
+## B-243 — The phonetic loader mishandles `_meta` and makes `homoglyph_patterns` unreachable [RESOLVED — Claude 2026-12-24]
+
+| Field | Value |
+|-------|-------|
+| **Status** | RESOLVED — Claude 2026-12-24 |
+| **Severity** | P2 — map contract violation and silent loss of homoglyph signals |
+| **Files** | `phonetic_dict.json`, `vigia/phonetic_loader.py` |
+| **Detected in** | Session 2026-11-18. External finding verified against the live files. |
+
+### Observation and contract comparison
+
+The real JSON uses `_meta`, but `_SKIP_SECTIONS` ignores only `_metadata` and
+`homoglyph_patterns`. When the root `phonetic_dict.json` is loaded, the loader
+flattens `_meta` as if it were a pattern section: `version` and `sections` enter
+`PHONETIC_MAP` (`description` is filtered by a separate rule). The observed run
+produces 81 entries instead of the expected 79 phonetic entries, and
+`get_stats()` reports `_meta` as a section.
+
+In addition, `homoglyph_patterns` is included in `_SKIP_SECTIONS`. The `continue`
+runs before the block that builds `HOMOGLYPH_NOTES`, making that block
+unreachable and discarding the homoglyph table from the JSON. The real run leaves
+`HOMOGLYPH_NOTES` empty and reports `get_stats()["homoglyph_notes"] == 0`,
+including the Cyrillic `а` entry.
+
+### Required regression before fixing
+
+Add a test that loads the real JSON and asserts that:
+
+1. `version`, `description`, and `sections` are absent from `PHONETIC_MAP`.
+2. `HOMOGLYPH_NOTES` contains Cyrillic `а` (`U+0430`) and is not empty.
+3. `get_stats()["homoglyph_notes"] > 0`.
+4. `len(PHONETIC_MAP)` matches the expected number of entries from the phonetic
+   sections, excluding metadata and the homoglyph reference table.
+
+### Preserved architectural context
+
+This entry does not propose replacing the existing architecture: `SemioticDetectorV2`
+already produces hard semantic signals; CAIE already models independence,
+provenance, artificial correlation, and unanalyzed evidence;
+`sift_orchestrator` already degrades unanalyzable artifacts to `ABSTAIN`; and the
+bridge already concentrates MCP, sandboxing, telemetry/auditing, Kassandra,
+transport control, and input limits. For the AI fork, CAIE should remain a
+deterministic barrier that can force `ABSTAIN`, not an LLM opinion.
+
+### Resolution (2026-12-24)
+
+The working hypothesis (a one-line change to `_SKIP_SECTIONS`) was partly
+refuted. There were three chained causes, each hiding the next:
+
+1. `_SKIP_SECTIONS` held `_metadata` instead of `_meta`, plus
+   `homoglyph_patterns`.
+2. The homoglyph branch iterated the section directly, but the real data is
+   nested under `entries`.
+3. All 21 JSON keys were double-escaped (six ASCII characters), not the JSON
+   escape, so none could match a Cyrillic character.
+
+The "Cyrillic Ve" row also pointed at U+0392 (Greek Beta); it now points at
+U+0412. Both `phonetic_dict.json` and `data/phonetic_dict.json` were corrected
+(`data/` is not in the loader's cascade).
+
+**The impact was understated.** `infer_intent` reported the ordinary words
+"version" and "sections" as `RUSSIAN_PHONETIC_EVASION`, +15 each.
+
+**Verification:** `tests/test_b243_phonetic_loader_sections.py`, 13 tests; 8
+fail without the fix.
+
+---
+
+## B-257 — Mode 2 "blind" cases contain the answer, and the results cite it [RESOLVED — Claude 2026-12-24]
+
+| Field | Value |
+|-------|-------|
+| **Status** | RESOLVED — generator fixed 2026-12-24; the re-run and the published metrics continue in B-260 |
+| **Severity** | P1 — invalidates these cases as an independent contrast |
+| **Files** | `make_blind_cases.py`, `cases/blind/`, `results/*_claude.json` |
+| **Detected in** | Session 2026-12-24, RACCOON pass. Same class as B-250. |
+
+### Observed
+
+`make_blind_cases.py` removes five top-level keys and leaves others:
+`metadata.original_verdict` (13 files, matching the hidden verdict 13 of 13),
+`_expected_verdict_correction_note`, `peirce_expected`, `expected_confidence`,
+`confidence_expected`, `ground_truth`, and free-text notes reading
+"expected_verdict: MALICE→SUSPICION". `_manifest.json`, holding every answer,
+sits in the same directory.
+
+Of the 46 manifest cases with a `results/<case>_claude.json`, 35 cite one of
+those fields. In three (ASCIISTUDIO, PAGINA-WEB-PAPA, WEDLM) the note says the
+analysis yields NOISE and issues ABSTAIN citing the case note, which declares
+ABSTAIN correct, together with the `n_signals<3` gate that note describes.
+NOISE and BENIGN are counted as equal in the table.
+
+| Blind file content | Matches expected |
+|---|---|
+| Verdict stated literally | 21 of 22 |
+| Hints only (expected confidence or reasoning) | 18 of 19 |
+| No leak | 0 of 5 |
+
+### Limits
+
+The five leak-free cases are all real public images (M57, Magnet), harder and
+with possibly debatable labels: the table shows association and does not
+measure how much the leak contributed. DEMO-008 and LINUX-005 disagreed
+despite the leak. Whether those runs read the blind file or the original was
+not established. Mode 1 is unaffected; it does not use these files.
+
+The blind files for KIWI-006 and KIWI-007 (outside the manifest) contain none
+of the leaked fields searched for. KIWI-001 to 005 have no blind file and were
+not assessed.
+
+### Fixed (2026-12-24)
+
+- `make_blind_cases.py` copies only the names in `blind_case_fields.json`; any
+  other field is dropped. At case level only `artifacts` survives.
+- Case and artifact ids are opaque: `FP-*`, `VIGIA-BEN-*` and
+  `VIGIA_BREAK_006_PERFECT_ATTACK` named the class.
+- A sentence containing verdict wording is withheld and recorded in the key.
+  One case needed it: NGDC-003.
+- `raw_score` is out as well. The per-case mean is 0.02 to 0.33 in six of the
+  eight NOISE cases, and averages 0.69 over the SUSPICION cases.
+- The key moved to `blind_key/manifest.json`, outside the evidence roots.
+- The folder holds 52 cases. VIGIA-AI-001 was excluded: its artifact
+  descriptions argue the verdict in prose. Its cross-check report still cites
+  the removed file, which remains in git history.
+- `tests/test_b257_blind_cases.py` regenerates the folder and compares it with
+  the committed one, so a leftover file fails the suite.
+
+Limits of the fix: the originals with their labels stay in `cases/corpus`, so a
+real contrast must run outside the repository (`--out`). Some descriptions
+still interpret the evidence ("the malicious binary", "clean system state");
+the filter only catches verdict wording. Public images may be recognizable
+from their content. Results prior to this date used the old files.
+
+### Still open
+
+The re-run and the review of the published "100%" are tracked in B-260
+(`BUGS_PENDIENTES_EN.md`). This closure covers the generator, not the results
+obtained with the old files.
+
+---

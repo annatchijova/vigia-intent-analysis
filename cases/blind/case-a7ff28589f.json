@@ -1,0 +1,42 @@
+{
+  "case_id": "case-a7ff28589f",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "cultural_marker",
+      "source_tool": "infer_intent",
+      "timestamp": "2026-04-10T12:00:00Z",
+      "description": "Cyrillic filename: 'отчет_финансы.docx'. Keyboard layout: RU. Timezone: UTC+3. Comments in Russian. Native developer configuration.",
+      "metadata": {
+        "cyrillic_filenames": 3,
+        "keyboard_layout_detected": "RU",
+        "timezone_offset": "+03:00",
+        "language_confidence": 0.91
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "memory_process",
+      "source_tool": "list_processes",
+      "timestamp": "2026-04-10T12:00:10Z",
+      "description": "Memory: No process injection. No kernel anomalies. Clean system state.",
+      "metadata": {
+        "injections_detected": 0,
+        "kernel_anomalies": 0,
+        "suspicious_handles": 0
+      }
+    },
+    {
+      "artifact_id": "artifact-03",
+      "evidence_type": "lsass_session",
+      "source_tool": "list_processes",
+      "timestamp": "2026-04-10T12:00:12Z",
+      "description": "LSASS: No credential dumping. Normal session count.",
+      "metadata": {
+        "sessions": 2,
+        "anomalies": 0
+      }
+    }
+  ]
+}

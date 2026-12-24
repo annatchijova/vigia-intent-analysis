@@ -122,7 +122,8 @@ conflating them is itself a form of overclaiming:
   false positives). This is the deterministic scorer running alone, without
   the agent's reasoning layer.
 - **Claude Code / MCP, LLM-assisted investigation (Domain A)** — **100% of
-  verdicts correct on every investigation run to date**, evaluated per case,
+  verdicts correct on every investigation run to date** (**under review**: see B-260 in
+  [`docs/vigia-before/docs/ACCURACY.md`](docs/vigia-before/docs/ACCURACY.md)), evaluated per case,
   not as a corpus-wide figure. This is the mode the AI-protagonist rewrite
   actually builds on. If a case's signal falls into something VIGÍA doesn't
   contemplate, the architecture is designed to degrade to `ABSTAIN` rather

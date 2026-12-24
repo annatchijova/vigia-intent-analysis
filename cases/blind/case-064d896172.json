@@ -1,0 +1,57 @@
+{
+  "case_id": "case-064d896172",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "file_hash",
+      "source_tool": "generate_forensic_hash",
+      "timestamp": "2026-06-28T16:39:02.487000Z",
+      "description": "Sony Ericsson T630 image memory dumps. Both files 12582912 bytes. File date 2004-09-25. Zip container SHA-256 verified at intake. Two distinct hash values confirm files are different despite identical size.",
+      "metadata": {
+        "device": "Sony Ericsson T630",
+        "file_images_bin": "images.bin — active state (SHA-256: b6b904...)",
+        "file_deleted_bin": "images-deleted.bin — forensic recovery (SHA-256: c0be14...)",
+        "file_date": "2004-09-25",
+        "size_bytes": 12582912
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "file_timestamp",
+      "source_tool": "search_pattern",
+      "timestamp": "2026-06-28T16:43:00Z",
+      "description": "Binary comparison (cmp -l) of both files: IDENTICAL for bytes 0–8388609 (first 8MB, device firmware). First divergence at byte 8388610. images.bin byte 8388610: value 0x2E (46 decimal). images-deleted.bin byte 8388610: value 0x2D (45 decimal). Subsequent bytes in images-deleted.bin contain dense non-null image data. Count of non-null bytes in images-deleted.bin second 8MB partition: 3,863,179 bytes. images.bin second 8MB: header 1f260300 followed by near-zero content (user data wiped). The 8MB boundary is a clean firmware/userdata partition split, consistent with T630 flash memory layout.",
+      "metadata": {
+        "first_divergence_offset": 8388610,
+        "firmware_partition_size": 8388608,
+        "images_bin_user_section": "header 1f26 0300 + zeroed (wiped)",
+        "deleted_bin_user_section": "header 1f25 0400 + 3863179 non-null bytes (recovered images)",
+        "partition_split": "Clean 8MB boundary — standard T630 flash layout"
+      }
+    },
+    {
+      "artifact_id": "artifact-03",
+      "evidence_type": "document_visual",
+      "source_tool": "audit_image_metadata",
+      "timestamp": "2026-06-28T16:44:00Z",
+      "description": "Recovered image data in images-deleted.bin: binary pattern starting at offset 8388608 is 16-bit RGB565 format image data, consistent with Sony Ericsson T630's internal picture format. Hex sample: 1f25 0400 da7c 3474 b16b 0f5b d23a 0f5b 2a7b 4282 c451 8141 2039... RGB565 pixel values represent color image content. 3.86MB of recoverable image data represents multiple photographs. Java MIDlet game (Q*bert by Sony Pictures Digital) found in user data: MIDlet-Jar-URL: Q-Bert_MR2.jar, size 51275 bytes, MIDlet-Version: 1.3. SSL/PKI certificates cached: Baltimore CyberTrust Mobile Root, Entrust.net WAP CA. http://wap.sonyericsson.com accessed.",
+      "metadata": {
+        "recovered_data_bytes": 3863179,
+        "image_format": "16-bit RGB565 (Sony Ericsson T630 native format)",
+        "java_midlet": {
+          "name": "Q*bert",
+          "vendor": "Sony Pictures Digital",
+          "version": "1.3",
+          "jar_url": "Q-Bert_MR2.jar",
+          "jar_size": 51275
+        },
+        "wap_portal": "http://wap.sonyericsson.com",
+        "ssl_certs": [
+          "Baltimore CyberTrust Mobile Root",
+          "Entrust.net WAP CA"
+        ]
+      }
+    }
+  ]
+}

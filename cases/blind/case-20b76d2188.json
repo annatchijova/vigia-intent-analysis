@@ -1,0 +1,48 @@
+{
+  "case_id": "case-20b76d2188",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "memory_process",
+      "source_tool": "sift_volatility",
+      "timestamp": "2026-06-15T10:00:00Z",
+      "description": "svchost.exe PID 612 with RWX memory regions",
+      "metadata": {
+        "pid": 612,
+        "process_name": "svchost.exe",
+        "text_section_perms": "RWX",
+        "expected_perms": "RX",
+        "disk_hash_clean": true,
+        "signed": true,
+        "injection_technique": "process_hollowing"
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "ip_geolocation",
+      "source_tool": "sift_netflow",
+      "timestamp": "2026-06-15T10:05:00Z",
+      "description": "Connection to 52.85.0.0/16 (AWS CloudFront) from svchost.exe",
+      "metadata": {
+        "source_ip": "10.0.4.22",
+        "dest_ip": "52.85.0.0",
+        "port": 443,
+        "asn": "AWS"
+      }
+    },
+    {
+      "artifact_id": "artifact-03",
+      "evidence_type": "memory_process",
+      "source_tool": "sift_parent_process",
+      "timestamp": "2026-06-15T10:00:00Z",
+      "description": "Parent of svchost.exe PID 612: cmd.exe (PID 4412), not services.exe",
+      "metadata": {
+        "pid": 612,
+        "parent_pid": 4412,
+        "parent_name": "cmd.exe",
+        "expected_parent": "services.exe"
+      }
+    }
+  ]
+}

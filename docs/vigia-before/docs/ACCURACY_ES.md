@@ -6,6 +6,18 @@
 
 ---
 
+> **En revisión (2026-12-24, B-260).** El "100%" del Modo 2 (Claude/MCP) que
+> aparece abajo no tiene hoy un contraste independiente que lo respalde. Los
+> archivos preparados para las corridas ciegas todavía traían campos con la
+> respuesta (B-257, ya corregido). De los 46 casos con resultado de Claude
+> registrado, 35 resultados citan uno de esos campos y 7 discrepan del
+> veredicto esperado. No se estableció qué archivo leyeron esas corridas, ni si
+> las investigaciones sobre evidencia raw también estuvieron expuestas. Todo
+> "100%" del Modo 2 en este documento es provisorio hasta re-correr los casos
+> ciegos. Las cifras del Modo 1 no cambian.
+
+---
+
 ## Precisión y Dataset de Evidencia
 
 > **Disponibilidad del Dataset**

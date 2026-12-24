@@ -1362,49 +1362,6 @@ needed no change: it already converted its input to `Fraction` correctly
 
 ---
 
-## B-243 — The phonetic loader mishandles `_meta` and makes `homoglyph_patterns` unreachable
-
-| Field | Value |
-|-------|-------|
-| **Status** | OPEN — documented, no fix applied |
-| **Severity** | P2 — map contract violation and silent loss of homoglyph signals |
-| **Files** | `phonetic_dict.json`, `vigia/phonetic_loader.py` |
-| **Detected in** | Session 2026-11-18. External finding verified against the live files. |
-
-### Observation and contract comparison
-
-The real JSON uses `_meta`, but `_SKIP_SECTIONS` ignores only `_metadata` and
-`homoglyph_patterns`. When the root `phonetic_dict.json` is loaded, the loader
-flattens `_meta` as if it were a pattern section: `version` and `sections` enter
-`PHONETIC_MAP` (`description` is filtered by a separate rule). The observed run
-produces 81 entries instead of the expected 79 phonetic entries, and
-`get_stats()` reports `_meta` as a section.
-
-In addition, `homoglyph_patterns` is included in `_SKIP_SECTIONS`. The `continue`
-runs before the block that builds `HOMOGLYPH_NOTES`, making that block
-unreachable and discarding the homoglyph table from the JSON. The real run leaves
-`HOMOGLYPH_NOTES` empty and reports `get_stats()["homoglyph_notes"] == 0`,
-including the Cyrillic `а` entry.
-
-### Required regression before fixing
-
-Add a test that loads the real JSON and asserts that:
-
-1. `version`, `description`, and `sections` are absent from `PHONETIC_MAP`.
-2. `HOMOGLYPH_NOTES` contains Cyrillic `а` (`U+0430`) and is not empty.
-3. `get_stats()["homoglyph_notes"] > 0`.
-4. `len(PHONETIC_MAP)` matches the expected number of entries from the phonetic
-   sections, excluding metadata and the homoglyph reference table.
-
-### Preserved architectural context
-
-This entry does not propose replacing the existing architecture: `SemioticDetectorV2`
-already produces hard semantic signals; CAIE already models independence,
-provenance, artificial correlation, and unanalyzed evidence;
-`sift_orchestrator` already degrades unanalyzable artifacts to `ABSTAIN`; and the
-bridge already concentrates MCP, sandboxing, telemetry/auditing, Kassandra,
-transport control, and input limits. For the AI fork, CAIE should remain a
-deterministic barrier that can force `ABSTAIN`, not an LLM opinion.
 
 ---
 
@@ -1422,6 +1379,8 @@ in a 100k+ LOC Python codebase. If it's relatively simple, yes."
   `sift_orchestrator.py::_resolve_hypothesis`, which already produced
   B-075, B-127 and B-170/L-063 — not a quiet corner of the code. A real
   architecture decision (where the detector lives), not a mechanical fix.
+- *(Update 2026-12-24: the B-249 disclosure is now applied; the doctrine is
+  still pending.)*
 - **B-249** (add `caie_fractures_source` to `resolve_meta`) *looks* like
   one line, but lives in the same high-subtle-bug-mortality function.
   Verifying a new field doesn't break some downstream consumer (narrative,
@@ -1513,7 +1472,7 @@ bundle honestly reports whether the gate ran.
 
 | Field | Value |
 |-------|-------|
-| **Status** | OPEN |
+| **Status** | OPEN — disclosure applied 2026-12-24; doctrine pending |
 | **Severity** | P1 — same dishonest-degradation pattern as B-248, on the CAIE path |
 | **File** | `vigia_scorer.py` (`_vigia_score`, CAIE-unavailable path), `sift_orchestrator.py` (`_resolve_hypothesis`) |
 | **Detected in** | Session 2026-11-30, fault injection over 10 fresh cases (`fracture-frontend` reconnaissance), verified against this repo's code |
@@ -1553,6 +1512,21 @@ Carry `caie_fractures_source` through `_resolve_hypothesis` into the sealed
 bundle (same surgical fix pattern as B-170, extended to the undeclared case).
 Define what "standalone mode" is allowed to claim about its own verdict when
 CAIE did not run.
+
+### Progress (2026-12-24)
+
+`resolve_meta` now declares `caie_fractures_source`. This is disclosure only:
+no verdict changes. Reproduced: REAL-009, KIWI-004 and KIWI-005 yield MALICE
+with CAIE and SUSPICION under `json_fallback` when it is blocked
+(`tests/test_b249_caie_source_disclosure.py`).
+
+`json_fallback` describes the regime, not the verdict drop, so with CAIE
+blocked it also appears on cases whose verdict does not change.
+
+**Not verified:** the field's presence in the final sealed bundle, which was not
+checked separately from `pipeline_meta.resolve`.
+
+**Still open:** what a verdict computed without CAIE may claim.
 
 ---
 
@@ -1664,3 +1638,96 @@ confirm whether the resulting coherent trace should replace this one, or
 investigate the field's exact origin (deeper git blame, or the authors of
 commit `c21a8191`) before using this bundle as a canonical example of
 anything.
+
+---
+
+## B-258 — `autonomous_investigation` cannot run: two chained crashes and no caller
+
+| Field | Value |
+|-------|-------|
+| **Status** | OPEN |
+| **Severity** | P2 — documented capability that does not run; no sealed verdict affected |
+| **File** | `vigia/tools/vigia_planner.py` |
+| **Detected in** | Session 2026-12-24, GUTS pass, run in a worktree with the LLM stubbed |
+
+### Observed
+
+1. `AttributeError`: line 1869 reads `CONFIG.forensic_lock`, a field
+   `vigia/config.py` does not define and, per `git log -S`, never did.
+2. With that bypassed, `ValueError: Circular reference detected`: the loop adds
+   `_all_steps = steps` to the same `result` that `steps` already contains, and
+   `_build_kwargs` passes it to `json.dumps`.
+
+No caller of `register_investigate_tool` was found in the repo.
+`docs/DAUBERT_JUDICIAL.md:90` documents `make investigate MODE=explain`, but
+there is no Makefile. Follows on from B-213, which repaired only the import.
+
+### Pending decision
+
+Repair it and test it end to end, or retire it and correct the documentation.
+If repaired, settle B-259 first: the loop accumulates `infer_intent`'s verdict
+and feeds it tool output as user messages.
+
+---
+
+## B-259 — `infer_intent` condemns whoever quotes VIGÍA's own vocabulary
+
+| Field | Value |
+|-------|-------|
+| **Status** | OPEN — needs a decision on the dictionary |
+| **Severity** | P2 — false MALICE in an exposed MCP tool |
+| **Files** | `phonetic_dict.json`, `vigia/vigia_sift_bridge.py` (`infer_intent`) |
+| **Detected in** | Session 2026-12-24, GUTS pass |
+
+### Observed
+
+The phonetic map includes 39 labels from VIGÍA's own taxonomy (section
+`behavioral_signatures`), plus 5 configuration keys from
+`document_forgery_indicators` (`ela_sensitivity`, etc.). The labels tested add
+15 each as `RUSSIAN_PHONETIC_EVASION`. A message quoting five (`ASTROTURFING`,
+`TIMESTOMPING`, `ALERT_FATIGUE`, `SOUL_THEFT`, `PANIC_PAYLOAD`) scores 75 and
+gets MALICE; the same prose without labels scores 0 and gets NOISE. Pasting a
+VIGÍA report may be enough. Separately, `server` and `sniffer` are deliberate
+entries: "Can you restart the server?" adds 15, though it stays NOISE.
+
+### Limits
+
+No path to a sealed verdict was found: the only internal consumer found is the
+planner, which does not currently run (B-258). The bridge's 17 literal
+interpretations contain no labels.
+
+### Pending decision
+
+Exclude the two taxonomy sections from the phonetic map, or give them their own
+signal type without evasion weight.
+
+---
+
+## B-260 — The published Mode 2 "100%" rests on runs that may have seen the answer
+
+| Field | Value |
+|-------|-------|
+| **Status** | OPEN — figure marked under review 2026-12-24; re-run pending |
+| **Severity** | P1 — published figure without an independent contrast |
+| **Files** | `docs/vigia-before/docs/ACCURACY.md`, `docs/vigia-before/docs/ACCURACY_ES.md`, `README.md`, `README_ES.md`, `results/*_claude.json` |
+| **Detected in** | Session 2026-12-24. Remainder of B-257, whose generator is fixed. |
+
+### Observed
+
+Of the 46 blind cases with a `results/<case>_claude.json`, 35 cite a field that
+contains or hints at the answer, and 7 disagree with the expected verdict: 5 on
+leak-free public images, plus DEMO-008 and LINUX-005. The measurements are in
+B-257 (`BUGS_HISTORICO_EN.md`).
+
+### Limits
+
+Whether those runs read the blind file or the original was not established, nor
+whether the raw-evidence investigations had the same exposure. In a
+disagreement the label may be wrong rather than the result. The figure is not
+refuted; it lacks independent support. Mode 1 is unaffected.
+
+### Pending decision
+
+1. Re-run the blind cases in fresh sessions, outside the repository (`--out`).
+2. For each of the 7 disagreements, determine which side is right.
+3. Replace the figure or withdraw the notice according to the result.

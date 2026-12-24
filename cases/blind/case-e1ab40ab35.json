@@ -1,0 +1,47 @@
+{
+  "case_id": "case-e1ab40ab35",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "memory_process",
+      "source_tool": "sift_process_list",
+      "timestamp": "2026-06-15T02:00:00Z",
+      "description": "veeam_agent.exe running with valid certificate",
+      "metadata": {
+        "process": "veeam_agent.exe",
+        "signed": true,
+        "signer": "Veeam Software",
+        "install_date": "2026-06-14",
+        "installer": "system_admin"
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "ip_geolocation",
+      "source_tool": "sift_netflow",
+      "timestamp": "2026-06-15T02:30:00Z",
+      "description": "Backup traffic to 198.51.100.77 on port 443",
+      "metadata": {
+        "source_ip": "10.0.8.44",
+        "dest_ip": "198.51.100.77",
+        "bytes": 107374182400,
+        "tool": "veeam",
+        "port": 443
+      }
+    },
+    {
+      "artifact_id": "artifact-03",
+      "evidence_type": "log_entry",
+      "source_tool": "sift_change_management",
+      "timestamp": "2026-06-14T09:00:00Z",
+      "description": "NO change ticket found for Veeam installation on server 10.0.8.44",
+      "metadata": {
+        "server": "10.0.8.44",
+        "software": "Veeam Agent",
+        "change_ticket_found": false,
+        "expected_approver": "backup_ops"
+      }
+    }
+  ]
+}

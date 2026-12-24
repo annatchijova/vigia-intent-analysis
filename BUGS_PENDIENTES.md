@@ -1650,49 +1650,6 @@ cuando `x` ya es `Fraction`).
 
 ---
 
-## B-243 — El loader fonético no respeta `_meta` y vuelve inalcanzable `homoglyph_patterns`
-
-| Campo | Valor |
-|-------|-------|
-| **Estado** | ABIERTO — documentado, sin fix aplicado |
-| **Severidad** | P2 — contrato roto del mapa y pérdida silenciosa de señales de homoglifos |
-| **Archivos** | `phonetic_dict.json`, `vigia/phonetic_loader.py` |
-| **Detectado en** | Sesión 2026-11-18. Hallazgo externo verificado contra los archivos vivos. |
-
-### Observación y contraste con el contrato
-
-El JSON real usa `_meta`, pero `_SKIP_SECTIONS` solo ignora `_metadata` y
-`homoglyph_patterns`. Al cargar `phonetic_dict.json` desde la raíz, el loader
-aplana `_meta` como si fuera una sección de patrones: `version` y `sections`
-terminan en `PHONETIC_MAP` (la clave `description` se filtra por otra regla).
-La corrida observada produce 81 entradas en lugar de las 79 entradas fonéticas
-esperadas y `get_stats()` reporta `_meta` entre las secciones.
-
-Además, `homoglyph_patterns` está incluido en `_SKIP_SECTIONS`. El `continue`
-ocurre antes del bloque que construye `HOMOGLYPH_NOTES`, por lo que ese bloque
-es inalcanzable y la tabla de homoglifos del JSON se pierde. La corrida real
-deja `HOMOGLYPH_NOTES` vacío y `get_stats()["homoglyph_notes"] == 0`, incluida
-la entrada de la `а` cirílica.
-
-### Regresión requerida antes del fix
-
-Agregar un test que cargue el JSON real y compruebe que:
-
-1. `version`, `description` y `sections` no aparecen en `PHONETIC_MAP`.
-2. `HOMOGLYPH_NOTES` contiene la `а` cirílica (`U+0430`) y no está vacío.
-3. `get_stats()["homoglyph_notes"] > 0`.
-4. `len(PHONETIC_MAP)` coincide con el número esperado de entradas de las
-   secciones fonéticas, sin metadatos ni la tabla de referencia de homoglifos.
-
-### Contexto arquitectónico preservado
-
-Este registro no propone reemplazar la arquitectura existente: `SemioticDetectorV2`
-ya produce señales semánticas duras; CAIE ya modela independencia, procedencia,
-correlación artificial y evidencia no analizada; `sift_orchestrator` ya degrada
-artefactos no analizables a `ABSTAIN`; y el bridge ya concentra MCP, sandbox,
-telemetría/auditoría, Kassandra, control de transporte y límites de entrada.
-Para el fork AI, CAIE debe seguir siendo una barrera determinista capaz de
-forzar `ABSTAIN`, no una opinión LLM.
 
 ---
 
@@ -1710,6 +1667,8 @@ estudiar el código y es sensible y pequeño error puede meter lío en más de
   `sift_orchestrator.py::_resolve_hypothesis`, que ya produjo B-075, B-127 y
   B-170/L-063 — no es una zona tranquila del código. Decisión de diseño real
   (dónde vive el detector), no un fix mecánico.
+- *(Actualización 2026-12-24: el disclosure de B-249 ya está aplicado; la
+  doctrina sigue pendiente.)*
 - **B-249** (agregar `caie_fractures_source` a `resolve_meta`) *parece* una
   línea, pero vive en la misma función de alta mortalidad de bugs sutiles
   del repo. Verificar que un campo nuevo no rompe algún consumidor downstream
@@ -1798,13 +1757,58 @@ veredicto del rate limit: una llamada `RATE_LIMITED` no puede sellar
 (`grice_gate_status: ok | skipped_missing_dependency | rate_limited`) para que
 el bundle reporte honestamente si el gate corrió.
 
+### Hipótesis de trabajo (rama `claude/hypotheses-b243-b248-b249-b250`, 2026-12-24)
+
+**H1 — import frágil (abducción).** El `except Exception` de
+`sift_orchestrator.py` alrededor del import de `audit_grice_maxims` trata
+"la dependencia opcional no está instalada" igual que "el detector corrió
+y no hubo nada que reportar" — son dos eventos epistémicamente distintos
+que el código colapsa en uno. La causa raíz no es el `except` en sí (atrapar
+la excepción es correcto, el entorno puede legítimamente no tener `mcp`),
+sino que no existe un tercer estado entre "corrió" y "silencio" para que el
+bundle lo distinga.
+
+**Predicción.** Si H1 es correcta, extraer el detector puro de Grice a un
+módulo sin dependencia de `vigia_sift_bridge.py` (sin tocar su lógica) no
+cambia ningún veredicto existente — solo cambia si el gate *puede* correr
+en un entorno sin `mcp`/`psutil`. El riesgo real a predecir y verificar:
+¿cuántos casos del corpus actual darían un veredicto distinto si Grice
+corriera siempre en vez de depender de qué está instalado? Eso exige un
+dry-run comparativo (Grice forzado a correr vs. Grice como está hoy) antes
+de decidir si extraer el módulo es solo higiene o cambia resultados.
+
+**H2 — rate limit mal etiquetado (abducción independiente de H1).** El
+rate limiter y el campo de proveniencia (`grice_source`) son dos
+mecanismos escritos sin que uno conozca al otro: el limiter nunca fue
+diseñado pensando en que su resultado se usa como etiqueta de
+confiabilidad del dato.
+
+**Predicción.** Si H2 es correcta, el fix es puramente de enrutamiento de
+valores — hacer que la rama `RATE_LIMITED` escriba
+`grice_source="rate_limited"` (o el nuevo `grice_gate_status`) en vez de
+`"live_grice"` — sin tocar el límite de 30/min ni la lógica de Grice. Debe
+poder probarse de forma determinista: forzar 31 llamadas en un test y
+verificar que la 31ª no hereda `live_grice`.
+
+**Falsificador de ambas.** Si al forzar Grice a correr siempre el corpus
+no cambia ningún veredicto (L-058/`agent_batch` re-medido), entonces el
+riesgo documentado como P1 ("cambia el veredicto sellado sin dejar
+rastro") es teórico, no medido, y la severidad real debería bajar hasta
+que se observe un caso concreto — paralelo exacto al propio patrón que
+B-123/B-124 ya aplican ("cablear sin datos reales sería cosmético").
+
+**Decisión que sigue siendo de Anna, no de diseño de código:** el
+vocabulario compartido de `*_gate_status` entre este bug y B-249 (ver
+abajo) — conviene decidirlo una sola vez, no dos veces con nombres
+distintos.
+
 ---
 
 ## B-249 — CAIE no disponible baja MALICE a SUSPICION sin dejar rastro — variante no cubierta por B-170/L-063
 
 | Campo | Valor |
 |-------|-------|
-| **Estado** | ABIERTO |
+| **Estado** | ABIERTO — disclosure aplicado 2026-12-24; doctrina pendiente |
 | **Severidad** | P1 — mismo patrón de degradación deshonesta que B-248, en el camino CAIE |
 | **Archivo** | `vigia_scorer.py` (`_vigia_score`, camino CAIE no disponible), `sift_orchestrator.py` (`_resolve_hypothesis`) |
 | **Detectado en** | Sesión 2026-11-30, inyección de fallas sobre 10 casos frescos (reconocimiento `fracture-frontend`), verificado contra el código de este repo |
@@ -1845,6 +1849,62 @@ bundle sellado (mismo patrón quirúrgico que B-170, extendido al caso sin
 declaración JSON). Definir qué puede reclamar el "modo standalone" sobre su
 propio veredicto cuando CAIE no corrió.
 
+### Hipótesis de trabajo (rama `claude/hypotheses-b243-b248-b249-b250`, 2026-12-24)
+
+**H1 (abducción, confirmada por lectura de código).** `resolve_meta` en
+`sift_orchestrator.py:1213-1219` es un dict literal de 5 claves fijas
+(`selection_function`, `motor_verdict`, `motor_score`, `motor_confidence`,
+`motor_reason`) construido a partir de `motor` (el dict que devuelve
+`vigia_scorer._vigia_score`). `caie_fractures_source` ya existe en `motor`
+— el scorer ya lo calcula — pero no está en esa lista de 5, así que nunca
+llega a `resolve_meta` ni al bundle. No es un bug de cómputo: el dato
+correcto existe en memoria un frame de llamada antes de donde se pierde.
+
+**Predicción.** Si H1 es correcta, agregar una sexta clave
+(`"caie_fractures_source": motor.get("caie_fractures_source", "unknown")`)
+a ese dict literal es suficiente para que el dato llegue al bundle sellado
+— sin tocar `_vigia_score`, sin tocar el ladder de decisión, sin cambiar
+ningún veredicto existente (es un campo de disclosure, no de autoridad).
+Verificable re-corriendo los 10 casos de la sesión 2026-11-30 con el import
+de CAIE fallando a propósito y confirmando que `caie_fractures_source` en
+el bundle dice `json_fallback` exactamente en esos 3 casos
+(REAL-009/KIWI-004/KIWI-005) que hoy bajan de MALICE a SUSPICION en
+silencio.
+
+**Falsificador.** Si tras agregar la clave el bundle sigue sin mostrar el
+campo, `motor` no es el mismo dict en todos los caminos de `resolve()` (por
+ejemplo, el camino `except Exception` de la línea 1195 lo deja en `{}`
+antes de llegar a `resolve_meta` — en ese caso la clave simplemente
+faltaría con `.get(..., "unknown")`, lo cual es el comportamiento honesto
+correcto, no una refutación).
+
+**La pregunta real no es de código.** "Definir qué puede reclamar el modo
+standalone" es una decisión de doctrina, no un fix: ¿debería el modo
+standalone (CAIE ausente, sin declaración JSON) comportarse como B-170
+—capar a ABSTAIN cuando el disclosure muestra `json_fallback`— o es
+aceptable que dé un veredicto más débil siempre que quede *declarado* en
+el bundle? B-170 solo capea cuando el JSON *declara* una fractura
+reconocida; extender ese capeo a todo caso sin declaración sería un cambio
+de comportamiento mucho más amplio (afecta cualquier corrida en modo
+standalone, no solo las que ya mencionan una fractura) y debería medirse
+contra el corpus completo antes de decidirse, no asumirse.
+
+### Avance (2026-12-24)
+
+`resolve_meta` declara ahora `caie_fractures_source`. Es disclosure: no cambia
+ningún veredicto. Reproducido: REAL-009, KIWI-004 y KIWI-005 dan MALICE con
+CAIE y SUSPICION con `json_fallback` al bloquearlo
+(`tests/test_b249_caie_source_disclosure.py`).
+
+**Corrección a la predicción:** `json_fallback` no aparece "exactamente en esos
+3 casos". Describe el régimen, no la caída del veredicto, así que con CAIE
+bloqueado aparece también donde el veredicto no baja.
+
+**No verificado:** la presencia del campo en el bundle sellado final, que no se
+comprobó aparte de `pipeline_meta.resolve`.
+
+**Sigue abierto:** qué puede reclamar un veredicto calculado sin CAIE.
+
 ---
 
 ## B-250 — `expected_verdict` queda sellado en `pipeline_meta`: filtra la respuesta de una revisión ciega
@@ -1873,6 +1933,44 @@ Remover o redactar `expected_verdict`/etiquetas solo-de-oráculo del bundle
 sellado/exportado para consumidores de revisión ciega (del lado del servidor,
 según la regla de visibilidad que `CASE_MODEL.md` ya propone), independiente
 del blindaje de score de B-075.
+
+### Hipótesis de trabajo (rama `claude/hypotheses-b243-b248-b249-b250`, 2026-12-24)
+
+**H1 (abducción, confirmada por lectura de código) — revisada tras leer
+`sift_orchestrator.py:1342-1354`.** `pipeline_meta["expected_verdict"] =
+expected` (línea 1350) no es un descuido: el comentario adyacente dice
+explícitamente "Passthrough para tooling de evaluación... En modo motor
+NUNCA participa del scoring", con la invariancia label-flip como prueba
+(`tests/test_fase1_resolve.py::TestLabelFlipInvariance`). El campo está
+ahí **a propósito**, para que scripts internos de evaluación puedan
+comparar `expected_verdict` contra el veredicto emitido sin tener que
+volver a cruzar contra el dataset de origen.
+
+**Esto cambia la hipótesis de dónde está el bug.** No es que alguien
+olvidó sacar el campo — es que el mismo campo sirve a dos consumidores
+con necesidades opuestas: tooling interno de evaluación (necesita el
+campo) y revisor ciego externo (no debe verlo). Construir
+`pipeline_meta` sin el campo rompería al primero; dejarlo como está
+filtra al segundo.
+
+**Predicción.** Si H1 revisada es correcta, el fix correcto no toca
+`sift_orchestrator.py` en absoluto — toca el punto donde el bundle se
+*sirve* a un consumidor de revisión ciega (el lado servidor que
+`CASE_MODEL.md` ya especifica), redactando `pipeline_meta.expected_verdict`
+ahí. El bundle que el pipeline produce y persiste internamente queda
+intacto (sigue sirviendo al tooling de evaluación); solo la copia que
+sale hacia revisión ciega queda sin el campo.
+
+**Falsificador.** Si existe algún consumidor de revisión ciega que lee el
+bundle *directamente* del almacenamiento interno (sin pasar por el punto
+de exportación que `CASE_MODEL.md` describe), la redacción en el borde no
+alcanza y el fix tendría que ser más invasivo — por ejemplo, dos
+variantes persistidas del bundle, o un campo separado fuera de
+`pipeline_meta` que sí pueda excluirse selectivamente al serializar. Antes
+de implementar, vale la pena confirmar en `fracture-frontend` cuántos
+caminos de lectura de bundle existen hoy para revisión ciega — si es uno
+solo (el caso que parece, por `CASE_MODEL.md`), la redacción en el borde
+alcanza; si son varios, no.
 
 ---
 
@@ -1954,3 +2052,97 @@ Regenerar `VIGIA-REAL-SRL-DMZ-FTP_bundle.json` con el pipeline vigente y
 confirmar si la traza coherente resultante reemplaza a esta, o investigar el
 origen exacto del campo (git blame más profundo, o los autores del commit
 `c21a8191`) antes de usar este bundle como ejemplo canónico de nada.
+
+---
+
+## B-258 — `autonomous_investigation` no puede ejecutarse: dos caídas en cadena y ningún llamador
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | ABIERTO |
+| **Severidad** | P2 — capacidad documentada que no corre; no afecta veredictos sellados |
+| **Archivo** | `vigia/tools/vigia_planner.py` |
+| **Detectado en** | Sesión 2026-12-24, pasada GUTS, corrido en un worktree con el LLM reemplazado por un stub |
+
+### Observado
+
+1. `AttributeError`: la línea 1869 lee `CONFIG.forensic_lock`, campo que
+   `vigia/config.py` no define ni definió nunca según `git log -S`.
+2. Salteado eso, `ValueError: Circular reference detected`: el loop agrega
+   `_all_steps = steps` al mismo `result` que `steps` ya contiene, y
+   `_build_kwargs` lo pasa a `json.dumps`.
+
+No se encontró llamador de `register_investigate_tool` en el repo.
+`docs/DAUBERT_JUDICIAL.md:90` documenta `make investigate MODE=explain`, pero
+no hay Makefile. Continúa la línea de B-213, que reparó solo el import.
+
+### Decisión pendiente
+
+Reparar y testear de punta a punta, o retirarlo y corregir la documentación.
+Si se repara, resolver antes B-259: el loop acumula el veredicto de
+`infer_intent` y le pasa salida de herramientas como mensajes de usuario.
+
+---
+
+## B-259 — `infer_intent` condena a quien cita el vocabulario de VIGÍA
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | ABIERTO — requiere decisión sobre el diccionario |
+| **Severidad** | P2 — falso MALICE en una herramienta MCP expuesta |
+| **Archivos** | `phonetic_dict.json`, `vigia/vigia_sift_bridge.py` (`infer_intent`) |
+| **Detectado en** | Sesión 2026-12-24, pasada GUTS |
+
+### Observado
+
+El mapa fonético incluye 39 etiquetas de la taxonomía propia (sección
+`behavioral_signatures`), más 5 claves de configuración de
+`document_forgery_indicators` (`ela_sensitivity`, etc.). Las etiquetas
+probadas suman 15 cada una como `RUSSIAN_PHONETIC_EVASION`. Un mensaje que cita cinco (`ASTROTURFING`,
+`TIMESTOMPING`, `ALERT_FATIGUE`, `SOUL_THEFT`, `PANIC_PAYLOAD`) da 75 y
+MALICE; la misma prosa sin etiquetas da 0 y NOISE. Pegar un informe de VIGÍA
+puede bastar. Aparte, `server` y `sniffer` son entradas deliberadas: "Can you
+restart the server?" suma 15, aunque sigue en NOISE.
+
+### Límites
+
+No se encontró camino a un veredicto sellado: el único consumidor interno
+hallado es el planner, que hoy no corre (B-258). Las 17 interpretaciones
+literales del bridge no contienen etiquetas.
+
+### Decisión pendiente
+
+Excluir del mapa fonético las dos secciones de taxonomía, o darles un tipo de
+señal propio sin peso de evasión.
+
+---
+
+## B-260 — El "100%" publicado de Mode 2 se apoya en corridas que pudieron ver la respuesta
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | ABIERTO — cifra marcada en revisión el 2026-12-24; falta re-correr |
+| **Severidad** | P1 — cifra publicada sin contraste independiente |
+| **Archivos** | `docs/vigia-before/docs/ACCURACY.md`, `docs/vigia-before/docs/ACCURACY_ES.md`, `README.md`, `README_ES.md`, `results/*_claude.json` |
+| **Detectado en** | Sesión 2026-12-24. Resto de B-257, cuyo generador ya está corregido. |
+
+### Observado
+
+De los 46 casos ciegos con `results/<caso>_claude.json`, 35 citan un campo que
+contiene o sugiere la respuesta, y 7 discrepan del veredicto esperado: 5 en
+imágenes públicas sin filtración, más DEMO-008 y LINUX-005. Las mediciones
+están en B-257 (`BUGS_HISTORICO.md`).
+
+### Límites
+
+No se comprobó si esas corridas leyeron el archivo ciego o el original, ni si
+las investigaciones sobre evidencia raw tuvieron la misma exposición. En las
+discrepancias puede estar equivocada la etiqueta y no el resultado. La cifra no
+está refutada: está sin respaldo independiente. No afecta a Mode 1.
+
+### Decisión pendiente
+
+1. Re-correr los casos ciegos en sesiones nuevas, fuera del repo (`--out`).
+2. Determinar en cada una de las 7 discrepancias cuál de los dos lados es el
+   correcto.
+3. Reemplazar la cifra o retirar el aviso según el resultado.

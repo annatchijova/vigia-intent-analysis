@@ -120,7 +120,13 @@ def _resolve_dict_path() -> Path | None:
 # Secciones a ignorar al aplanar el dict
 # ---------------------------------------------------------------------------
 
-_SKIP_SECTIONS: Final[frozenset[str]] = frozenset({"_metadata", "homoglyph_patterns"})
+# B-243: la clave real en ambos phonetic_dict.json (raíz y data/) es "_meta",
+# no "_metadata" -- esta última nunca matcheó nada, así que "version" y
+# "sections" de "_meta" se aplanaban como entradas fonéticas, e infer_intent
+# marcaba esas dos palabras inglesas comunes como RUSSIAN_PHONETIC_EVASION.
+# "homoglyph_patterns" tampoco debe estar acá: _build_flat_map tiene un branch
+# dedicado para esa sección, que el `continue` genérico dejaba inalcanzable.
+_SKIP_SECTIONS: Final[frozenset[str]] = frozenset({"_meta"})
 
 # ---------------------------------------------------------------------------
 # Estado interno (mutable en reload)
@@ -134,7 +140,7 @@ _raw_data: dict[str, Any] = {}
 
 PHONETIC_MAP: dict[str, str] = {}    # fonético → "cirílico (traducción) [RISK]"
 HIGH_RISK_SET: set[str]      = set() # claves con [HIGH RISK]
-HOMOGLYPH_NOTES: dict[str, str] = {} # tabla de referencia de homoglifos
+HOMOGLYPH_NOTES: dict[str, Any] = {} # homoglifo → {looks_like, script, confidence}
 RAW_DATA: dict[str, Any]     = {}    # dict completo sin aplanar (para tools forenses)
 
 
@@ -144,27 +150,32 @@ RAW_DATA: dict[str, Any]     = {}    # dict completo sin aplanar (para tools for
 
 def _build_flat_map(
     raw: dict,
-) -> tuple[dict[str, str], set[str], dict[str, str]]:
+) -> tuple[dict[str, str], set[str], dict[str, Any]]:
     """
     Aplana todas las secciones del dict en un mapa único de búsqueda.
 
     Retorna:
         flat        : {fonético: "cirílico..."} — para infer_intent
         high_risk   : {fonético, ...}           — subconjunto alto riesgo
-        homoglyphs  : {char: description}       — tabla de referencia
+        homoglyphs  : {char: {looks_like, ...}} — tabla de referencia
     """
     flat: dict[str, str]       = {}
     high_risk: set[str]        = set()
-    homoglyphs: dict[str, str] = {}
+    homoglyphs: dict[str, Any] = {}
 
     for section_name, section in raw.items():
         if section_name in _SKIP_SECTIONS:
             continue
         if section_name == "homoglyph_patterns":
-            homoglyphs = {
-                k: v for k, v in section.items()
-                if not k.startswith("_")
-            }
+            # B-243: la tabla está anidada bajo "entries", igual que las demás
+            # secciones; iterar la sección directamente devolvía las claves
+            # "description" y "entries" en lugar de los homoglifos.
+            table = section.get("entries", section) if isinstance(section, dict) else {}
+            if isinstance(table, dict):
+                homoglyphs = {
+                    k: v for k, v in table.items()
+                    if not k.startswith("_") and k != "description"
+                }
             continue
         if not isinstance(section, dict):
             continue

@@ -1,0 +1,74 @@
+{
+  "case_id": "case-54a7207a73",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "memory_process",
+      "source_tool": "sift_cctv_forensic",
+      "timestamp": "2026-06-04T14:30:00Z",
+      "description": "Security camera video: user 'jdoe' at their desk, timestamp 14:30:00",
+      "metadata": {
+        "camera_id": "CAM-OFFICE-03",
+        "subject": "jdoe",
+        "biometric_mark": "birthmark_left_neck",
+        "video_integrity": "sha256_valid"
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "log_entry",
+      "source_tool": "sift_vpn_gateway",
+      "timestamp": "2026-06-04T14:30:00Z",
+      "description": "Successful VPN login by 'jdoe' from IP 185.220.101.42 (Tor exit node)",
+      "metadata": {
+        "user": "jdoe",
+        "source_ip": "185.220.101.42",
+        "ip_type": "tor_exit_node",
+        "login_time": "2026-06-04T14:30:00Z",
+        "mfa": "bypassed"
+      }
+    },
+    {
+      "artifact_id": "artifact-03",
+      "evidence_type": "log_entry",
+      "source_tool": "sift_vpn_gateway",
+      "timestamp": "2026-06-04T14:30:01Z",
+      "description": "Successful VPN login by 'jdoe' from IP 10.0.1.50 (office)",
+      "metadata": {
+        "user": "jdoe",
+        "source_ip": "10.0.1.50",
+        "ip_type": "internal_office",
+        "login_time": "2026-06-04T14:30:01Z",
+        "mfa": "approved"
+      }
+    },
+    {
+      "artifact_id": "artifact-04",
+      "evidence_type": "memory_process",
+      "source_tool": "sift_biometric_verifier",
+      "timestamp": "2026-06-04T14:30:00Z",
+      "description": "Forensic video analysis: subject in CAM-OFFICE-03 has birthmark on left neck. Real jdoe does NOT have that mark (HR biometric record: negative).",
+      "metadata": {
+        "biometric_feature": "birthmark_left_neck",
+        "video_detection": "positive",
+        "hr_record": "negative",
+        "confidence": 0.98
+      }
+    },
+    {
+      "artifact_id": "artifact-05",
+      "evidence_type": "log_entry",
+      "source_tool": "sift_hr_system",
+      "timestamp": "2026-06-04T14:00:00Z",
+      "description": "jdoe badged into physical office at 08:00. No badge-out recorded.",
+      "metadata": {
+        "user": "jdoe",
+        "access_type": "physical_entry",
+        "location": "main_office",
+        "time_in": "2026-06-04T08:00:00Z",
+        "time_out": null
+      }
+    }
+  ]
+}

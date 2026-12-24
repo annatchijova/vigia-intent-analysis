@@ -1,0 +1,68 @@
+{
+  "case_id": "case-ee6a5b0abb",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "description": "5,000 Event 4625 in 12 minutes from 847 IPs geolocated in RU/CN toward DB-LEGACY-01 (MySQL 5.6, no sensitive data).",
+      "evidence_type": "memory_process",
+      "metadata": {
+        "count": 5000,
+        "event_id": 4625,
+        "process_creation_time": "2026-04-29T06:54:00Z",
+        "source_countries": [
+          "RU",
+          "CN"
+        ],
+        "target": "DB-LEGACY-01",
+        "time_window_min": 12
+      },
+      "source_tool": "sift_syslog",
+      "timestamp": "2026-01-14T15:00:00Z"
+    },
+    {
+      "artifact_id": "artifact-02",
+      "description": "SIEM generates 47 'Brute Force — High Priority' alerts. Tier-1 analyst assigned. Response SLA activated.",
+      "evidence_type": "memory_process",
+      "metadata": {
+        "assigned_analyst": "tier1_003",
+        "priority": "high",
+        "response_sla_min": 15,
+        "siem_alerts": 47
+      },
+      "source_tool": "sift_siem",
+      "timestamp": "2026-01-14T15:02:00Z"
+    },
+    {
+      "artifact_id": "artifact-03",
+      "description": "7z.exe under finance_user session compressing Customer_DB.mdf in 50MB chunks. Compression ratio 0.12.",
+      "evidence_type": "memory_process",
+      "metadata": {
+        "compressed_size_gb": 2.3,
+        "original_size_gb": 12.4,
+        "output": "archive.7z",
+        "pid": 3184,
+        "target_file": "Customer_DB.mdf",
+        "tool": "7z.exe",
+        "user": "finance_user"
+      },
+      "source_tool": "sift_volatility",
+      "timestamp": "2026-01-14T15:05:30Z"
+    },
+    {
+      "artifact_id": "artifact-04",
+      "description": "847MB HTTPS outbound traffic from finance_user workstation to a cloud storage IP during the 'fire' window.",
+      "evidence_type": "ip_geolocation",
+      "metadata": {
+        "bytes_out": 889192448,
+        "dest_ip": "198.51.100.77",
+        "network_log_time": "2026-04-29T06:59:00Z",
+        "port": 443,
+        "protocol": "HTTPS",
+        "source_ip": "10.0.8.44"
+      },
+      "source_tool": "sift_netflow",
+      "timestamp": "2026-01-14T15:08:00Z"
+    }
+  ]
+}
