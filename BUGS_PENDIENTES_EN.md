@@ -1645,7 +1645,7 @@ anything.
 
 | Field | Value |
 |-------|-------|
-| **Status** | OPEN — needs a decision on published metrics |
+| **Status** | PARTIALLY RESOLVED — generator fixed 2026-12-24; the re-run and the published metrics are still open |
 | **Severity** | P1 — invalidates these cases as an independent contrast |
 | **Files** | `make_blind_cases.py`, `blind_cases_for_mcp/`, `results/*_claude.json` |
 | **Detected in** | Session 2026-12-24, RACCOON pass. Same class as B-250. |
@@ -1683,12 +1683,33 @@ The blind files for KIWI-006 and KIWI-007 (outside the manifest) contain none
 of the leaked fields searched for. KIWI-001 to 005 have no blind file and were
 not assessed.
 
+### Fixed (2026-12-24)
+
+- `make_blind_cases.py` copies only the names in `blind_case_fields.json`; any
+  other field is dropped. At case level only `artifacts` survives.
+- Case and artifact ids are opaque: `FP-*`, `VIGIA-BEN-*` and
+  `VIGIA_BREAK_006_PERFECT_ATTACK` named the class.
+- A sentence containing verdict wording is withheld and recorded in the key.
+  One case needed it: NGDC-003.
+- `raw_score` is out as well. The per-case mean is 0.02 to 0.33 in six of the
+  eight NOISE cases, and averages 0.69 over the SUSPICION cases.
+- The key moved to `blind_key/manifest.json`, outside the evidence roots.
+- The folder holds 52 cases. VIGIA-AI-001 was excluded: its artifact
+  descriptions argue the verdict in prose. Its cross-check report still cites
+  the removed file, which remains in git history.
+- `tests/test_b257_blind_cases.py` regenerates the folder and compares it with
+  the committed one, so a leftover file fails the suite.
+
+Limits of the fix: the originals with their labels stay in `data/cases`, so a
+real contrast must run outside the repository (`--out`). Some descriptions
+still interpret the evidence ("the malicious binary", "clean system state");
+the filter only catches verdict wording. Public images may be recognizable
+from their content. Results prior to this date used the old files.
+
 ### Pending decision
 
-1. Generate from an allowlist of fields, not a denylist, and move the manifest
-   out of the directory.
-2. Re-run in fresh sessions before using them as a contrast.
-3. Review the Mode 2 "100%" in `docs/ACCURACY.md`: five results disagree with
+1. Re-run in fresh sessions before using them as a contrast.
+2. Review the Mode 2 "100%" in `docs/ACCURACY.md`: five results disagree with
    the manifest's expected verdict on public images. Which side is right in
    each case is still to be determined.
 

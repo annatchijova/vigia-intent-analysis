@@ -1,0 +1,91 @@
+{
+  "case_id": "case-eae016c4ce",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "log_entry",
+      "source_tool": "sift_syslog",
+      "timestamp": "2026-06-15T03:00:00Z",
+      "description": "Server WEB-01: 'user jdoe executed rm -rf / at 03:00'",
+      "metadata": {
+        "server": "WEB-01",
+        "event": "rm -rf /",
+        "user": "jdoe",
+        "ssh_key": "compromised_key_A"
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "log_entry",
+      "source_tool": "sift_syslog",
+      "timestamp": "2026-06-15T03:00:00Z",
+      "description": "Server WEB-02: 'user jdoe executed rm -rf / at 03:00'",
+      "metadata": {
+        "server": "WEB-02",
+        "event": "rm -rf /",
+        "user": "jdoe",
+        "ssh_key": "compromised_key_A"
+      }
+    },
+    {
+      "artifact_id": "artifact-03",
+      "evidence_type": "log_entry",
+      "source_tool": "sift_syslog",
+      "timestamp": "2026-06-15T03:00:00Z",
+      "description": "Server WEB-03: 'user jdoe executed rm -rf / at 03:00'",
+      "metadata": {
+        "server": "WEB-03",
+        "event": "rm -rf /",
+        "user": "jdoe",
+        "ssh_key": "compromised_key_A"
+      }
+    },
+    {
+      "artifact_id": "artifact-04",
+      "evidence_type": "log_entry",
+      "source_tool": "sift_syslog",
+      "timestamp": "2026-06-15T03:00:00Z",
+      "description": "Server WEB-04: 'user jdoe executed rm -rf / at 03:00'",
+      "metadata": {
+        "server": "WEB-04",
+        "event": "rm -rf /",
+        "user": "jdoe",
+        "ssh_key": "compromised_key_A"
+      }
+    },
+    {
+      "artifact_id": "artifact-05",
+      "evidence_type": "log_entry",
+      "source_tool": "sift_syslog",
+      "timestamp": "2026-06-15T03:05:00Z",
+      "description": "Server AIRGAPPED-01 (no network): 'user jdoe executed ls -la at 03:05'",
+      "metadata": {
+        "server": "AIRGAPPED-01",
+        "event": "ls -la",
+        "user": "jdoe",
+        "network_status": "disconnected",
+        "last_sync": "2026-06-10T00:00:00Z"
+      }
+    },
+    {
+      "artifact_id": "artifact-06",
+      "evidence_type": "memory_process",
+      "source_tool": "sift_crypto_audit",
+      "timestamp": "2026-06-15T03:00:00Z",
+      "description": "SSH key analysis: WEB-01 through WEB-04 share the same compromised SSH key (fingerprint: a1b2c3d4). AIRGAPPED-01 uses a different key (fingerprint: e5f6g7h8).",
+      "metadata": {
+        "shared_key_servers": [
+          "WEB-01",
+          "WEB-02",
+          "WEB-03",
+          "WEB-04"
+        ],
+        "shared_key_fingerprint": "a1b2c3d4",
+        "isolated_server": "AIRGAPPED-01",
+        "isolated_key_fingerprint": "e5f6g7h8",
+        "key_compromise_evidence": "found_in_dark_web_leak_2026-05"
+      }
+    }
+  ]
+}

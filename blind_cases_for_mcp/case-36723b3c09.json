@@ -1,0 +1,51 @@
+{
+  "case_id": "case-36723b3c09",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "cultural_marker",
+      "description": "SMS 2021-03-03: invitation to Wickr from +15713106012 with WickrID eflatt610. Wickr is ephemeral encrypted messaging app used to evade forensic recovery.",
+      "source_tool": "sqlite3_sms_db",
+      "timestamp": "2021-03-03T15:33:31Z",
+      "metadata": {
+        "wickr_id": "eflatt610"
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "log_entry",
+      "description": "Wickr pushConfig.plist: Psiphon proxy configured with 4 S3 server list URLs. Double-layer obfuscation: encrypted Wickr traffic routed through anti-censorship proxy infrastructure.",
+      "source_tool": "plist_analysis",
+      "timestamp": "2021-03-07T18:13:45Z",
+      "metadata": {
+        "psiphon_endpoint": "s3.amazonaws.com/psiphon/web/h861-azv0-6p98/server_list_compressed"
+      }
+    },
+    {
+      "artifact_id": "artifact-03",
+      "evidence_type": "cultural_marker",
+      "description": "Multiple ephemeral/encrypted apps active: Signal (code SMS 2021-02-16), Snapchat (code SMS 2021-02-16), TikTok (code SMS 2021-02-20), Wickr (installed with iCloud sync). Pattern of systematic use of non-recoverable communication channels.",
+      "source_tool": "sqlite3_sms_db",
+      "timestamp": "2021-02-16T02:57:12Z",
+      "metadata": {
+        "apps": [
+          "Signal",
+          "Snapchat",
+          "TikTok",
+          "Wickr"
+        ]
+      }
+    },
+    {
+      "artifact_id": "artifact-04",
+      "evidence_type": "file_metadata",
+      "description": "Wickr device hash 282295af9e2a2d892890d0b4a937d774041dcd37, UUID 98A0FD30-6F3B-4938-8F48-A3756592EB22. App content absent — no messages, no contacts database. Consistent with deliberate deletion or auto-destroy enabled.",
+      "source_tool": "plist_analysis",
+      "timestamp": "2021-03-07T18:13:45Z",
+      "metadata": {
+        "wickr_device_hash": "282295af9e2a2d892890d0b4a937d774041dcd37"
+      }
+    }
+  ]
+}

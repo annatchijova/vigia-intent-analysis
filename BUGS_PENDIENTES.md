@@ -2059,7 +2059,7 @@ origen exacto del campo (git blame más profundo, o los autores del commit
 
 | Campo | Valor |
 |-------|-------|
-| **Estado** | ABIERTO — requiere decisión sobre las métricas publicadas |
+| **Estado** | PARCIALMENTE RESUELTO — generador corregido el 2026-12-24; siguen abiertas la re-corrida y las métricas publicadas |
 | **Severidad** | P1 — invalida estos casos como contraste independiente |
 | **Archivos** | `make_blind_cases.py`, `blind_cases_for_mcp/`, `results/*_claude.json` |
 | **Detectado en** | Sesión 2026-12-24, pasada RACCOON. Misma clase que B-250. |
@@ -2097,12 +2097,35 @@ Los archivos ciegos de KIWI-006 y KIWI-007 (fuera del manifiesto) no contienen
 ninguno de los campos filtrados que se buscaron. KIWI-001 a 005 no tienen
 archivo ciego y no se evaluaron.
 
+### Corregido (2026-12-24)
+
+- `make_blind_cases.py` copia solo los nombres listados en
+  `blind_case_fields.json`; cualquier otro campo se descarta. A nivel de caso
+  sobrevive únicamente `artifacts`.
+- Los ids de caso y de artefacto son opacos: `FP-*`, `VIGIA-BEN-*` y
+  `VIGIA_BREAK_006_PERFECT_ATTACK` nombraban la clase.
+- Una oración con lenguaje de veredicto se retiene y queda anotada en la
+  clave. Solo hizo falta en un caso: NGDC-003.
+- También sale `raw_score`. La media por caso va de 0,02 a 0,33 en seis de los
+  ocho casos NOISE, y promedia 0,69 en los SUSPICION.
+- La clave pasó a `blind_key/manifest.json`, fuera de las raíces de evidencia.
+- La carpeta tiene 52 casos. Se excluyó VIGIA-AI-001: las descripciones de sus
+  artefactos argumentan el veredicto en prosa. Su informe de contraste todavía
+  cita el archivo retirado, que sigue en el historial de git.
+- `tests/test_b257_blind_cases.py` regenera la carpeta y la compara con la
+  commiteada, así que un archivo sobrante rompe la suite.
+
+Límites del arreglo: los originales con sus etiquetas siguen en `data/cases`,
+así que un contraste real tiene que correrse fuera del repo (`--out`). Algunas
+descripciones todavía interpretan la evidencia ("the malicious binary", "clean
+system state"); el filtro solo detecta lenguaje de veredicto. Las imágenes
+públicas pueden reconocerse por su contenido. Los resultados anteriores a esta
+fecha usaron los archivos viejos.
+
 ### Decisión pendiente
 
-1. Generar con lista de campos permitidos, no prohibidos, y mover el
-   manifiesto fuera del directorio.
-2. Re-correr en sesiones nuevas antes de usarlos como contraste.
-3. Revisar en `docs/ACCURACY.md` el "100%" de Mode 2: cinco resultados
+1. Re-correr en sesiones nuevas antes de usarlos como contraste.
+2. Revisar en `docs/ACCURACY.md` el "100%" de Mode 2: cinco resultados
    discrepan del veredicto esperado del manifiesto en imágenes públicas. Falta
    determinar cuál de los dos es el correcto en cada caso.
 

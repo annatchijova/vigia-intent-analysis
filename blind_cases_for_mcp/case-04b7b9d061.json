@@ -1,0 +1,56 @@
+{
+  "case_id": "case-04b7b9d061",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "file_hash",
+      "source_tool": "generate_forensic_hash",
+      "timestamp": "2026-06-28T16:39:01.254202Z",
+      "description": "Sony Ericsson P800 MCU firmware image. SHA-256 verified. Size 4194304 bytes (4MB). File date 2004-09-21. Zip container verified at intake.",
+      "metadata": {
+        "device": "Sony Ericsson P800",
+        "file_name": "mcu.bin",
+        "file_type": "MCU firmware binary — GSM baseband protocol stack",
+        "file_date": "2004-09-21",
+        "size_bytes": 4194304
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "log_entry",
+      "source_tool": "read_evidence",
+      "timestamp": "2026-06-28T16:40:00Z",
+      "description": "String analysis of mcu.bin reveals: GSM stack process table (FrameTick_High_Priority_Process, HW_ADC_Done_Process, SIMRX_Process, LH_RX_Process, LLC_Process, RLC_Uplink_Process, MPH_Process, CB_Process, MM_Process, GCC_Process, SM_Process, etc.), SIM/UICC management (SIMTOOL_Process, UICC_Process), data stack (SNDCP_Process, PPP_Process, RLPH_Process), audio (HW_SpeechEncoderDecoder_Process, VoiceNote_Process), and maintenance processes (GDFS_Server_Process, GDFS_Write_Process, GDFS_Erase_Process). DATA_LINKHANDLER present (GPRS data). No user content (contacts, SMS, call log, calendar) detected in string extraction. Firmware layer only.",
+      "metadata": {
+        "content_type": "GSM firmware — process table",
+        "user_data_found": false,
+        "process_categories": [
+          "GSM radio stack",
+          "SIM/UICC management",
+          "GPRS data stack",
+          "Audio codec",
+          "GDFS flash management"
+        ],
+        "special_processes": [
+          "DATA_LINKHANDLER",
+          "GDFS_ServerProcess",
+          "GDFS_WriteProcess",
+          "GDFS_EraseProcess"
+        ]
+      }
+    },
+    {
+      "artifact_id": "artifact-03",
+      "evidence_type": "file_hash",
+      "source_tool": "calculate_shannon_entropy",
+      "timestamp": "2026-06-28T16:44:00Z",
+      "description": "Binary firmware analysis. Mixed binary data (ARM/RISC machine code) and ASCII process name strings. Binary regions consistent with compiled firmware code. No isolated high-entropy blocks suggesting embedded encrypted payloads. No executable shell code injection patterns. No user-partition data structures detected.",
+      "metadata": {
+        "content_type": "ARM firmware binary",
+        "encrypted_blocks": false,
+        "user_partition": false
+      }
+    }
+  ]
+}

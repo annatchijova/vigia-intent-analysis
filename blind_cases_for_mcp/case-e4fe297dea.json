@@ -1,0 +1,54 @@
+{
+  "case_id": "case-e4fe297dea",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "file_hash",
+      "source_tool": "generate_forensic_hash",
+      "timestamp": "2025-04-07T00:00:00Z",
+      "description": "AsciiStudio-master.zip — container archive. GitHub 'Download ZIP' naming convention ('-master' suffix). Contains Java GUI application source, Ant build, MIT license, README, Changelog, GIF samples, Screenshot.jpg. No anomalies.",
+      "metadata": {
+        "filename": "AsciiStudio-master.zip",
+        "file_date": "2025-04-07",
+        "container_format": "ZIP",
+        "naming_convention": "GitHub archive (branch: master)",
+        "build_system": "Apache Ant (build.xml)",
+        "primary_language": "Java",
+        "license": "MIT-style",
+        "sample_assets": [
+          "butterfly.gif",
+          "jellyfish.gif",
+          "parakeet.gif",
+          "lightning.gif"
+        ],
+        "screenshot_size_bytes": 1782579
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "log_entry",
+      "source_tool": "list_files",
+      "timestamp": "2025-04-07T00:00:00Z",
+      "description": "Directory listing of AsciiStudio-master/: build.xml, source Java files, GIF assets (butterfly, jellyfish, parakeet, lightning), LICENSE, README.md, Changelog.txt, Screenshot.jpg. All files consistent with a standard open-source GUI application project layout.",
+      "metadata": {
+        "directory": "AsciiStudio-master/",
+        "key_files": [
+          "build.xml",
+          "README.md",
+          "Changelog.txt",
+          "LICENSE",
+          "Screenshot.jpg"
+        ],
+        "asset_types": [
+          "Java source (.java)",
+          "GIF animations (.gif)",
+          "Build descriptor (.xml)",
+          "Documentation (.md, .txt)"
+        ],
+        "executable_payloads": "none",
+        "obfuscated_content": "none detected"
+      }
+    }
+  ]
+}

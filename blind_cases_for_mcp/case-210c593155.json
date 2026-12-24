@@ -1,0 +1,43 @@
+{
+  "case_id": "case-210c593155",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "log_entry",
+      "source_tool": "sift_slack_export",
+      "timestamp": "2026-06-15T11:30:00Z",
+      "description": "DM: 'Hey, saw your password on the post-it, sending it so you can change it'",
+      "metadata": {
+        "sender": "colleague@corp.com",
+        "recipient": "finance@corp.com",
+        "has_credential": true,
+        "action_taken": "password_changed"
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "log_entry",
+      "source_tool": "sift_azure_ad",
+      "timestamp": "2026-06-15T11:35:00Z",
+      "description": "Password change recorded 5 minutes after the message",
+      "metadata": {
+        "user": "finance@corp.com",
+        "change_time": "2026-06-15T11:35:00Z",
+        "initiated_by": "self"
+      }
+    },
+    {
+      "artifact_id": "artifact-03",
+      "evidence_type": "memory_process",
+      "source_tool": "sift_vision_ocr",
+      "timestamp": "2026-06-15T11:25:00Z",
+      "description": "Camera CONF-01: post-it visible on monitor with written password",
+      "metadata": {
+        "camera_id": "CONF-01",
+        "postit_detected": true,
+        "password_visible": true
+      }
+    }
+  ]
+}

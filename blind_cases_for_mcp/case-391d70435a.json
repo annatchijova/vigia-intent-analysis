@@ -1,0 +1,52 @@
+{
+  "case_id": "case-391d70435a",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "file_metadata",
+      "description": "data/unencrypted/key/ directory contains: keymaster_key_blob, encrypted_key, secdiscardable, stretching, version. Full Android FDE active. Content inaccessible without hardware-backed keymaster key from original device.",
+      "source_tool": "filesystem_analysis",
+      "timestamp": "2022-01-01T00:00:00Z",
+      "metadata": {
+        "encryption": "FDE_keymaster"
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "file_metadata",
+      "description": "data/misc/bluedroid/bt_config.bak present — Bluetooth pairing history recoverable. data/misc/recovery/ contains build fingerprint. Metadata artifacts accessible despite FDE.",
+      "source_tool": "filesystem_analysis",
+      "timestamp": "2022-01-01T00:00:00Z",
+      "metadata": {}
+    },
+    {
+      "artifact_id": "artifact-03",
+      "evidence_type": "cultural_marker",
+      "description": "Log4Shell CVE-2021-44228 bookmark/search against VMware vCenter. Indicates active research into critical RCE vulnerability targeting enterprise infrastructure. Correlates with Linux Rafael case where Log4Shell was exploited.",
+      "source_tool": "browser_analysis",
+      "timestamp": "2022-01-01T00:00:00Z",
+      "metadata": {
+        "cve": "CVE-2021-44228",
+        "target_system": "VMware vCenter"
+      }
+    },
+    {
+      "artifact_id": "artifact-04",
+      "evidence_type": "log_entry",
+      "description": "Wire app 7 bookmarks + Bumble chat with Discord handle exchange (PostMaster#9650/DesertBusDriver#9827). Encrypted messaging app usage combined with pseudonymous handle exchange across platforms indicates OPSEC-aware communication patterns.",
+      "source_tool": "app_analysis",
+      "timestamp": "2022-01-01T00:00:00Z",
+      "metadata": {
+        "apps_detected": [
+          "Wire",
+          "Bumble"
+        ],
+        "discord_handles": [
+          "PostMaster#9650",
+          "DesertBusDriver#9827"
+        ]
+      }
+    }
+  ]
+}

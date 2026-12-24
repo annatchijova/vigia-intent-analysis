@@ -1,0 +1,56 @@
+{
+  "case_id": "case-9b165268f8",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "memory_process",
+      "source_tool": "sift_process_monitor",
+      "timestamp": "2025-03-19T10:00:00Z",
+      "description": "Process /var/tmp/systemd-logind running as root with sustained 100% CPU utilization on all available cores. The legitimate systemd-logind binary resides at /usr/lib/systemd/systemd-logind; the malicious binary is at /var/tmp/, a world-writable temporary directory. The process name impersonates the system login manager. Parent process is crond, indicating persistence via cron job. The binary is stripped and statically linked (4.2MB), inconsistent with the dynamically linked legitimate systemd-logind (~200KB).",
+      "metadata": {
+        "cpu_utilization": "100% all cores",
+        "parent_process": "crond",
+        "binary_size_bytes": 4200000,
+        "statically_linked": true
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "network_capture",
+      "source_tool": "sift_network_forensics",
+      "timestamp": "2025-03-19T10:05:00Z",
+      "description": "Network connection from /var/tmp/systemd-logind to 62.60.246[.]210:443 over TLS. The destination IP is a known Monero mining pool infrastructure node. The connection has been established since system boot (14 days continuous). Traffic pattern shows periodic stratum protocol exchanges consistent with XMRIG mining pool communication: small upstream packets (share submissions) and periodic downstream packets (new job assignments).",
+      "metadata": {
+        "destination_ip": "62.60.246.210",
+        "destination_port": 443,
+        "protocol": "TLS (stratum mining protocol)",
+        "connection_duration_days": 14,
+        "mining_type": "Monero (XMR)"
+      }
+    },
+    {
+      "artifact_id": "artifact-03",
+      "evidence_type": "log_entry",
+      "source_tool": "sift_linux_forensics",
+      "timestamp": "2025-03-19T10:10:00Z",
+      "description": "Root crontab contains entry: '*/5 * * * * /var/tmp/systemd-logind --config /var/tmp/.config/miner.json >/dev/null 2>&1'. The cron entry restarts the miner every 5 minutes if not running. The config file /var/tmp/.config/miner.json contains the mining pool URL, wallet address, and worker name. The crontab was last modified at 2025-03-05 03:22 UTC, 14 days before detection, consistent with the initial compromise date.",
+      "metadata": {
+        "cron_entry": "*/5 * * * * /var/tmp/systemd-logind --config /var/tmp/.config/miner.json >/dev/null 2>&1",
+        "crontab_modified": "2025-03-05T03:22:00Z",
+        "persistence_mechanism": "root crontab",
+        "config_path": "/var/tmp/.config/miner.json"
+      }
+    },
+    {
+      "artifact_id": "artifact-04",
+      "evidence_type": "log_entry",
+      "source_tool": "sift_linux_forensics",
+      "timestamp": "2025-03-19T12:00:00Z",
+      "description": "Bash history and process telemetry show OpenAI Codex-generated commands executed by the legitimate user between 2025-03-19 08:00 and 12:00 UTC. Commands include: 'sudo systemctl stop systemd-logind' (stopped the LEGITIMATE daemon, not the miner), 'sudo cpufreq-set -g powersave' (reduced fan noise without addressing the cause), and 'sudo kill -9 $(pgrep -f logind)' (killed both the legitimate and malicious process, but cron restarted the miner within 5 minutes). The Codex-generated commands created forensic noise by modifying system state and generating EDR alerts that resembled attacker tradecraft.",
+      "metadata": {
+        "codex_commands_executed": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "case_id": "case-6366d4c0ec",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "description": "Email from hr@corp.com: 'Condolences - Fund for Juan Pérez's family'. SPF: fail. DKIM: fail.",
+      "evidence_type": "memory_process",
+      "metadata": {
+        "dkim_result": "fail",
+        "has_attachment": true,
+        "process_creation_time": "2026-04-19T21:56:00Z",
+        "sender": "hr@corp.com",
+        "spf_result": "fail",
+        "subject": "Condolencias - Fondo para familia de Juan Pérez"
+      },
+      "source_tool": "sift_mail_gateway",
+      "timestamp": "2026-01-21T11:30:15Z"
+    },
+    {
+      "artifact_id": "artifact-02",
+      "description": "Attached PDF: embedded JavaScript that accesses session cookies (session_id, auth_token, csrf) and sends them to an external domain.",
+      "evidence_type": "memory_process",
+      "metadata": {
+        "callback_domain": "family-support[.]org",
+        "exploit_used": "CVE-2023-21608",
+        "filename": "donaciones.pdf",
+        "javascript": true,
+        "target_cookies": [
+          "session_id",
+          "auth_token",
+          "csrf"
+        ]
+      },
+      "source_tool": "sift_file_audit",
+      "timestamp": "2026-01-21T11:32:40Z"
+    },
+    {
+      "artifact_id": "artifact-03",
+      "description": "HTTPS connection to family-support[.]org from 12 internal hosts within 30 minutes of mass PDF opening.",
+      "evidence_type": "dns_record",
+      "metadata": {
+        "connections": 12,
+        "domain": "family-support[.]org",
+        "network_log_time": "2026-04-19T22:01:00Z",
+        "payload_size_avg": 2048,
+        "time_window": "30m"
+      },
+      "source_tool": "sift_pcap",
+      "timestamp": "2026-01-21T12:00:00Z"
+    },
+    {
+      "artifact_id": "artifact-04",
+      "description": "Verification: real HR did not send the email. 'Juan Pérez' does not exist in the active personnel database.",
+      "evidence_type": "memory_process",
+      "metadata": {
+        "employee_status": "NOT_FOUND",
+        "hr_sent_mail": false,
+        "hr_system_query": "Juan Pérez"
+      },
+      "source_tool": "sift_syslog",
+      "timestamp": "2026-01-21T11:45:00Z"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "case_id": "case-84d0fc13b8",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "malware_infrastructure",
+      "source_tool": "EML header analysis — logfile-2012-06-28-1600.eml",
+      "timestamp": "2012-06-28T16:00:00Z",
+      "description": "LogKext Daemon running as root on Tracys-MacBook-Air.local. Hourly cron job sends keystroke logs via Postfix SMTP to joe.sum.twelve@gmail.com. Headers confirm: Return-Path root@tracys-macbook-air.local, Postfix message ID format (085D364123@Tracys-MacBook-Air.local), delivery via Google SMTP with IPv6 address 2600:1003:b016:ceaf:dca8:ff95:5012:998a. LogKext is a commercial MacOS kernel extension keylogger. Installation requires administrator privileges. Running as root with external exfiltration is the technical profile of surveillance malware regardless of declared purpose.",
+      "metadata": {
+        "keylogger": "LogKext Daemon",
+        "exfiltration_target": "joe.sum.twelve@gmail.com",
+        "exfiltration_method": "cron + Postfix SMTP",
+        "process_privilege": "root",
+        "device": "Tracys-MacBook-Air.local",
+        "log_count": 12,
+        "date_range": "2012-06-28 to 2012-07-12"
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "keylogger_capture",
+      "source_tool": "LogKext Daemon — logfile-2012-07-06-1100.eml",
+      "timestamp": "2012-07-06T10:51:23Z",
+      "description": "Terry (age 15, username terrysumtwelve) logs in on July 6 at 10:51am. Keylogger captures: password 'privateschool', email account 'just.terry.22', search queries 'how to help your parents afford private school' and 'best concerts'. This is the only session where Terry is the active user in the recovered logs. The capture is consistent with the declared parental monitoring purpose — Terry is using the device and the keylogger is functioning as described. However, this also confirms that Terry's private communications, passwords, and searches are being exfiltrated to an external server without her explicit consent. Terry is a minor; parental monitoring rights apply but are not unlimited.",
+      "metadata": {
+        "monitored_user": "terrysumtwelve (Terry, age 15)",
+        "terry_password_captured": "privateschool",
+        "terry_email": "just.terry.22",
+        "searches_captured": [
+          "how to help your parents afford private school",
+          "best concerts"
+        ]
+      }
+    },
+    {
+      "artifact_id": "artifact-03",
+      "evidence_type": "keylogger_capture",
+      "source_tool": "LogKext Daemon — aggregate across 12 EML files",
+      "timestamp": "2012-06-28T15:42:13Z",
+      "description": "Tracy (tracysumtwelve) is the active user in 11 of 12 recovered log sessions. Captured data includes: password 'legalBee' (repeated across sessions), email recipients including coralbluetwo@hotmail.com and coralblue2@yahoo.com (Carry's accounts), private correspondence content, search queries ('national gallery exhibit', 'value of international'), and her conspiracy communications with Carry. The volume of Tracy-specific capture relative to Terry-specific capture (11:1 session ratio) is structurally inconsistent with a tool calibrated primarily for child monitoring. However, this ratio may reflect usage patterns rather than targeting — if Tracy used the device more than Terry, the logs will reflect that.",
+      "metadata": {
+        "tracy_sessions": 11,
+        "terry_sessions": 1,
+        "tracy_passwords_captured": [
+          "legalBee"
+        ],
+        "carry_emails_captured": [
+          "coralbluetwo@hotmail.com",
+          "coralblue2@yahoo.com"
+        ]
+      }
+    },
+    {
+      "artifact_id": "artifact-04",
+      "evidence_type": "behavioral_context",
+      "source_tool": "Digital Corpora scenario documentation",
+      "timestamp": "2012-07-16T00:00:00Z",
+      "description": "Joe is described as financially well-off, bitter about the divorce, and holding a former account on the family MacBook Air that was deleted. The home folder may have been preserved. He is the father of Terry and ex-husband of Tracy. The custody battle over Terry is active at the time of the keylogger operation. Two competing motivations are documented: (1) parental concern for Terry's online behavior (stated), (2) bitterness toward Tracy and motivation to surveil her during divorce proceedings (inferred from context). Neither motivation can be ruled out from the artifact record. The deleted account raises a separate question about what data may remain in the preserved home folder.",
+      "metadata": {
+        "joe_financial_status": "well-off",
+        "divorce_status": "active",
+        "custody_dispute": "active",
+        "former_account": "deleted — home folder potentially preserved"
+      }
+    },
+    {
+      "artifact_id": "artifact-05",
+      "evidence_type": "outcome_signal",
+      "source_tool": "Digital Corpora scenario documentation + EML aggregate",
+      "timestamp": "2012-07-15T00:00:00Z",
+      "description": "Joe reported Tracy's conspiracy to law enforcement based on information captured by the keylogger, directly causing the seizure of Tracy's phone (2012-07-15), Carry's phone and tablet (2012-07-15 and 2012-07-16), and Tracy's home computer. The defacement plot was terminated. This prosocial outcome is consistent with both the parental monitoring hypothesis (Joe incidentally discovered a crime) and the spousal surveillance hypothesis (Joe was monitoring Tracy and found actionable information). [sentence withheld]",
+      "metadata": {}
+    }
+  ]
+}

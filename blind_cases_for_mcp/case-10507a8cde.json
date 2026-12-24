@@ -1,0 +1,71 @@
+{
+  "case_id": "case-10507a8cde",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "file_metadata",
+      "source_tool": "sift_file_integrity",
+      "timestamp": "2024-09-10T14:00:00Z",
+      "description": "Binary named 'cron' found at /opt/services/cron on a production web server. File entropy 7.4/8.0 (high, consistent with packing or compression). File size 1.8MB. UPX packing detected. Not registered in any package manager manifest (dpkg, rpm). The file was created 2024-09-10 at 02:17 UTC. No corresponding package manager event in the 7-day window surrounding the creation timestamp.",
+      "metadata": {
+        "binary_path": "/opt/services/cron",
+        "file_entropy": 7.4,
+        "file_size_bytes": 1800000,
+        "packing": "UPX",
+        "package_manager_registered": false,
+        "dpkg_event_in_7d_window": false
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "log_entry",
+      "source_tool": "sift_linux_forensics",
+      "timestamp": "2024-09-10T14:15:00Z",
+      "description": "Process listing shows /opt/services/cron running as user 'deploy' (UID 1001, non-root) with parent process /usr/bin/supervisord. The process has been running since system boot (uptime 14 days). CPU utilization averages 0.1% with no spikes. Memory footprint is 12MB RSS. No anomalous network connections observed from this PID. The process spawns no child processes.",
+      "metadata": {
+        "process_user": "deploy (UID 1001)",
+        "parent_process": "/usr/bin/supervisord",
+        "cpu_avg_percent": 0.1,
+        "memory_rss_mb": 12,
+        "anomalous_network_connections": false,
+        "child_processes": 0,
+        "running_since_boot": true
+      }
+    },
+    {
+      "artifact_id": "artifact-03",
+      "evidence_type": "osint",
+      "source_tool": "sift_osint",
+      "timestamp": "2024-09-10T15:00:00Z",
+      "description": "Deployment records show that the 'deploy' user account deployed a custom task scheduler on 2024-09-10 at 02:15 UTC via an Ansible playbook. The playbook references a custom Go binary named 'cron' built from an internal repository. The Go binary is compiled with -ldflags='-s -w' (stripped) and post-processed with UPX for size reduction. The deployment pipeline is documented in the team wiki and has been used for 8 months. No other anomalous deployments were recorded on the same date.",
+      "metadata": {
+        "deployment_tool": "Ansible",
+        "deployment_timestamp": "2024-09-10T02:15:00Z",
+        "binary_language": "Go",
+        "build_flags": "-ldflags='-s -w'",
+        "upx_postprocessing": true,
+        "deployment_pipeline_age_months": 8,
+        "wiki_documented": true
+      }
+    },
+    {
+      "artifact_id": "artifact-04",
+      "evidence_type": "malware_static_analysis",
+      "source_tool": "sift_static_analysis",
+      "timestamp": "2024-09-10T16:00:00Z",
+      "description": "Static analysis of the unpacked binary reveals: Go runtime metadata confirms compilation with Go 1.22. Import table references standard library packages only (net/http, time, os, encoding/json). No syscall hooking, no kernel module loading, no memfd_create() calls, no privilege escalation primitives, no C2 callback infrastructure, no anti-debugging techniques. The binary implements an HTTP-based task scheduler with a REST API on localhost:8080. Functionality is consistent with deployment documentation.",
+      "metadata": {
+        "language_runtime": "Go 1.22",
+        "imports_standard_only": true,
+        "syscall_hooking": false,
+        "kernel_module_loading": false,
+        "memfd_create_calls": false,
+        "privilege_escalation_primitives": false,
+        "c2_infrastructure": false,
+        "anti_debugging": false,
+        "functionality": "HTTP task scheduler on localhost:8080"
+      }
+    }
+  ]
+}

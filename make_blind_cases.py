@@ -6,20 +6,34 @@ contraste con Claude vía MCP, sin fuga de etiqueta.
 Uso:
     python3 make_blind_cases.py
 
-Busca cada case_id en las CASES_DIRS conocidas del repo, remueve los
-campos que filtran la respuesta esperada, y escribe:
-  - out_dir/<case_id>.json           (versión ciega)
-  - out_dir/_manifest.json           (ciego -> original, con el
-                                       expected_verdict real oculto
-                                       ahí para comparar DESPUÉS)
+Busca cada case_id en las CASES_DIRS conocidas del repo y escribe:
+  - OUT_DIR/<id opaco>.json   (version ciega: solo campos permitidos)
+  - KEY_PATH                  (id opaco -> caso original y respuesta; vive
+                               fuera de OUT_DIR y de las raices de evidencia)
+
+B-257: the previous version removed five known fields and kept everything
+else, so new answer-bearing fields leaked by default. This one copies only the
+names listed in blind_case_fields.json and drops the rest. That includes
+raw_score, prior_trust and the acquisition_* fields: raw_score is low in
+most NOISE cases and high in SUSPICION ones, and in many cases the acquisition
+data was filled in later and identifies the corpus group. A blind case
+therefore says nothing about chain of custody, and it is not an input for the
+Mode 1 agent.
+
+What this does NOT guarantee: the original cases, with their labels, stay in
+data/cases. A reader with access to the repository can find the answer there.
+For a contrast run, write the cases elsewhere (--out /some/dir) and start the
+session in that directory, without the repository or the key.
 
 Nunca modifica los archivos originales del corpus.
 """
 
+import argparse
+import hashlib
 import json
-import shutil
+import re
+import secrets
 from pathlib import Path
-from datetime import datetime, timezone
 
 # ── Configuración ──────────────────────────────────────────────────────────
 
@@ -38,6 +52,12 @@ CASES_DIRS = [
 ]
 
 OUT_DIR = Path("blind_cases_for_mcp")
+
+# Answers and the opaque-id mapping. Must stay outside OUT_DIR and outside the
+# evidence roots of vigia/ui/evidence_paths.py.
+KEY_PATH = Path("blind_key/manifest.json")
+
+FIELDS_PATH = Path(__file__).resolve().parent / "blind_case_fields.json"
 
 # Los 30 sin ningún material LLM previo (prioridad real de la investigación)
 CASOS_SIN_MATERIAL_LLM = [
@@ -95,18 +115,40 @@ CASOS_CONTAMINADOS_RECORRER = [
     "VIGIA_BREAK_009_PROMPT_POISON",
 ]
 
-TODOS_LOS_CASOS = CASOS_SIN_MATERIAL_LLM + CASOS_CONTAMINADOS_RECORRER
-
-# Campos que filtran la respuesta esperada y deben removerse de la
-# versión ciega. expected_mitre_ttps también filtra (se usa para
-# inferir benignidad en normalize_case_schema), así que sale también.
-CAMPOS_A_REMOVER = [
-    "expected_verdict",
-    "expected_mitre_ttps",
-    "fallback_verdict",   # solo aparece en bundles LLM viejos, no en casos
-    "llm_verdict",        # idem — por si el archivo encontrado es un bundle
-    "audit_note",         # algunas audit_note narran el resultado esperado
+# Blind files that existed without being in either list above.
+CASOS_AGREGADOS = [
+    "NPS-2009-DOMEXUSERS",
+    "VIGIA-BREAK-011",
+    "VIGIA-BREAK-012",
+    "VIGIA-BREAK-015",
+    "VIGIA_KIWI_006_WITNESS_SELF_INCRIM",
+    "VIGIA_KIWI_007_TESTIMONY_QUANTITY_CONCEALMENT",
 ]
+
+# Cases whose evidence text is itself the analysis, so removing the answer
+# would remove the evidence.
+NO_CEGABLES = {
+    "VIGIA-AI-001": "artifact descriptions argue the verdict in prose",
+}
+
+TODOS_LOS_CASOS = (
+    CASOS_SIN_MATERIAL_LLM + CASOS_CONTAMINADOS_RECORRER + CASOS_AGREGADOS
+)
+
+# Wording that states or argues a verdict. A sentence containing it is
+# withheld. Lower-case "benign" or "suspicious" is not matched: some evidence
+# legitimately contains it (a note reading "confirmed benign by team").
+VERDICT_WORDING = re.compile(
+    r"\b(?:MALICE|SUSPICION|ABSTAIN|NOISE|BENIGN)\b"
+    r"|(?i:\bmalice\b|\bverdict|\bveredicto|\bexpected[ _](?:verdict|result|score))"
+    r"|(?i:\b(?:firstness|secondness|thirdness)\b|\bvigia[-_][a-z0-9]+[-_])"
+)
+WITHHELD = "[sentence withheld]"
+SENTENCE_BREAK = re.compile(r"(?<=[.!?])\s+|\s+\|\s+|\n+")
+
+
+class BlindingError(RuntimeError):
+    """The output would leak; nothing should be published."""
 
 
 def find_case_file(case_id: str) -> Path | None:
@@ -135,89 +177,152 @@ def find_case_file(case_id: str) -> Path | None:
     return None
 
 
-def strip_leaking_fields(case: dict) -> tuple[dict, dict]:
-    """Remueve los campos que filtran la respuesta. Devuelve (ciego, removidos)."""
-    ciego = dict(case)
-    removidos = {}
-    for campo in CAMPOS_A_REMOVER:
-        if campo in ciego:
-            removidos[campo] = ciego.pop(campo)
-    return ciego, removidos
+def _clean_text(text: str, renames: dict, withheld: list) -> str:
+    for old in sorted(renames, key=len, reverse=True):
+        text = re.sub(
+            rf"(?<![\w-]){re.escape(old)}(?![\w-])", renames[old], text
+        )
+    if not VERDICT_WORDING.search(text):
+        return text
+    kept = []
+    for sentence in SENTENCE_BREAK.split(text):
+        if VERDICT_WORDING.search(sentence):
+            withheld.append(sentence)
+            sentence = WITHHELD
+        kept.append(sentence)
+    return " ".join(kept)
+
+
+def _copy_allowed(value, allowed: set, renames: dict, dropped: set, withheld: list):
+    if isinstance(value, dict):
+        out = {}
+        for key, item in value.items():
+            if key not in allowed:
+                dropped.add(key)
+            else:
+                out[key] = _copy_allowed(item, allowed, renames, dropped, withheld)
+        return out
+    if isinstance(value, list):
+        return [_copy_allowed(v, allowed, renames, dropped, withheld) for v in value]
+    if isinstance(value, str):
+        return _clean_text(value, renames, withheld)
+    return value
+
+
+def blind_case(case: dict, case_id: str, blind_id: str, allowed: set) -> tuple[dict, dict]:
+    """Build the blind version. Returns (blind, what was left out)."""
+    artifacts = case.get("artifacts")
+    if not isinstance(artifacts, list) or not artifacts:
+        raise BlindingError(f"{case_id}: no artifacts to present")
+    renames = {case_id: blind_id}
+    ids = {}
+    for n, artifact in enumerate(artifacts, 1):
+        ids[f"artifact-{n:02d}"] = artifact.get("artifact_id")
+        if artifact.get("artifact_id"):
+            renames[str(artifact["artifact_id"])] = f"artifact-{n:02d}"
+    dropped, withheld = set(), []
+    copied = []
+    for new_id, artifact in zip(ids, artifacts):
+        body = _copy_allowed(artifact, allowed, renames, dropped, withheld)
+        body["artifact_id"] = new_id
+        copied.append(body)
+    blind = {"case_id": blind_id, "schema_version": "ebs_v1", "artifacts": copied}
+    check_blind(blind, case_id, allowed)
+    left_out = {
+        "case_fields": sorted(set(case) - {"case_id", "schema_version", "artifacts"}),
+        "artifact_fields": sorted(dropped),
+        "withheld_sentences": withheld,
+        "artifact_ids": ids,
+    }
+    return blind, left_out
+
+
+def check_blind(blind: dict, case_id: str, allowed: set) -> None:
+    """Re-read the finished output instead of trusting the copy."""
+    def walk(value):
+        if isinstance(value, dict):
+            unknown = set(value) - allowed
+            if unknown:
+                raise BlindingError(f"{case_id}: unlisted fields {sorted(unknown)}")
+            for item in value.values():
+                walk(item)
+        elif isinstance(value, list):
+            for item in value:
+                walk(item)
+        elif isinstance(value, str) and (
+            case_id in value or VERDICT_WORDING.search(value)
+        ):
+            raise BlindingError(f"{case_id}: answer or id left in {value[:80]!r}")
+    if set(blind) != {"case_id", "schema_version", "artifacts"}:
+        raise BlindingError(f"{case_id}: unexpected top-level fields")
+    walk(blind["artifacts"])
+
+
+def build(out_dir: Path, key_path: Path) -> dict:
+    """Generate every blind case and the key. Writes nothing if one fails."""
+    if out_dir.resolve() in key_path.resolve().parents:
+        raise BlindingError("the key must be outside the blind-case directory")
+    allowed = set(json.loads(FIELDS_PATH.read_text(encoding="utf-8")))
+    # Reuse the salt so that regenerating keeps the ids already cited in results.
+    salt = (
+        json.loads(key_path.read_text(encoding="utf-8"))["salt"]
+        if key_path.exists() else secrets.token_hex(16)
+    )
+    key = {
+        "purpose": "Answers for the blind cases. Do not give this to the reader.",
+        "salt": salt,
+        "not_blindable": NO_CEGABLES,
+        "cases": {},
+    }
+    files = {}
+    for case_id in TODOS_LOS_CASOS:
+        source = find_case_file(case_id)
+        if source is None:
+            raise BlindingError(f"{case_id}: source case not found")
+        case = json.loads(source.read_text(encoding="utf-8"))
+        if "agent_verdict" in case or "bundle_version" in case:
+            raise BlindingError(f"{case_id}: {source} is a sealed bundle, not a case")
+        digest = hashlib.sha256(f"{salt}:{case_id}".encode()).hexdigest()
+        blind_id = f"case-{digest[:10]}"
+        if blind_id in key["cases"]:
+            raise BlindingError(f"{case_id}: opaque id collision")
+        blind, left_out = blind_case(case, case_id, blind_id, allowed)
+        files[f"{blind_id}.json"] = json.dumps(blind, indent=2, ensure_ascii=False) + "\n"
+        key["cases"][blind_id] = {
+            "case_id": case_id,
+            "source": source.as_posix(),
+            "expected_verdict": case.get("expected_verdict"),
+            "left_out": left_out,
+        }
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    key_path.parent.mkdir(parents=True, exist_ok=True)
+    for name, text in files.items():
+        (out_dir / name).write_text(text, encoding="utf-8")
+    key_path.write_text(
+        json.dumps(key, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    return key
 
 
 def main():
-    OUT_DIR.mkdir(exist_ok=True)
-    manifest = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "purpose": (
-            "Casos ciegos para contraste independiente Claude/MCP. "
-            "El campo 'expected_verdict_OCULTO' NO debe mostrarse a Claude "
-            "hasta despues de que emita su veredicto — es solo para que "
-            "Anna compare al final."
-        ),
-        "casos": {},
-    }
+    parser = argparse.ArgumentParser(description="Genera los casos ciegos (B-257).")
+    parser.add_argument("--out", type=Path, default=OUT_DIR)
+    parser.add_argument("--key", type=Path, default=KEY_PATH)
+    args = parser.parse_args()
+    key = build(args.out, args.key)
 
-    no_encontrados = []
-    ok = []
-
-    for case_id in TODOS_LOS_CASOS:
-        origen = find_case_file(case_id)
-        if origen is None:
-            no_encontrados.append(case_id)
-            continue
-
-        try:
-            data = json.loads(origen.read_text())
-        except Exception as e:
-            no_encontrados.append(f"{case_id} (error leyendo: {e})")
-            continue
-
-        # Si el archivo es un bundle (tiene 'agent_verdict' sellado en vez
-        # de un caso crudo), avisamos — no es el formato esperado para
-        # correr de nuevo por el agente.
-        es_bundle = "agent_verdict" in data or "bundle_version" in data
-
-        ciego, removidos = strip_leaking_fields(data)
-
-        out_path = OUT_DIR / f"{case_id}.json"
-        out_path.write_text(json.dumps(ciego, indent=2, ensure_ascii=False))
-
-        manifest["casos"][case_id] = {
-            "archivo_ciego": str(out_path),
-            "archivo_original": str(origen),
-            "es_bundle_no_caso_crudo": es_bundle,
-            "expected_verdict_OCULTO": removidos.get("expected_verdict", "?"),
-            "campos_removidos": list(removidos.keys()),
-            "grupo": (
-                "sin_material_llm"
-                if case_id in CASOS_SIN_MATERIAL_LLM
-                else "contaminado_recorrer"
-            ),
-        }
-        ok.append(case_id)
-
-    manifest_path = OUT_DIR / "_manifest.json"
-    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False))
-
-    print(f"\n{'='*72}")
-    print(f"Casos ciegos generados: {len(ok)} / {len(TODOS_LOS_CASOS)}")
-    print(f"Carpeta: {OUT_DIR.resolve()}")
-    print(f"Manifiesto (con las respuestas ocultas): {manifest_path.resolve()}")
-    if no_encontrados:
-        print(f"\n⚠️  NO encontrados ({len(no_encontrados)}):")
-        for c in no_encontrados:
-            print(f"   - {c}")
-        print(
-            "\n   Ajustá CASES_DIRS al principio del script si tus casos "
-            "viven en otra ruta, o pasame el path real y lo corrijo."
-        )
-    bundles = [c for c, v in manifest["casos"].items() if v["es_bundle_no_caso_crudo"]]
-    if bundles:
-        print(f"\n⚠️  Estos {len(bundles)} son BUNDLES (ya sellados), no casos crudos:")
-        for c in bundles:
-            print(f"   - {c}  (revisar si hay un caso crudo real en otra carpeta)")
-    print(f"{'='*72}\n")
+    print(f"Casos ciegos generados: {len(key['cases'])}")
+    print(f"Carpeta: {args.out.resolve()}")
+    print(f"Clave (NO mostrar a quien analiza): {args.key.resolve()}")
+    for case_id, reason in NO_CEGABLES.items():
+        print(f"Excluido: {case_id} ({reason})")
+    known = {f"{blind_id}.json" for blind_id in key["cases"]}
+    stale = sorted(p.name for p in args.out.glob("*.json") if p.name not in known)
+    if stale:
+        print(f"ATENCION: {len(stale)} archivos ajenos a esta corrida; pueden filtrar:")
+        for name in stale:
+            print(f"   - {name}")
 
 
 if __name__ == "__main__":

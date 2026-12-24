@@ -1,0 +1,62 @@
+{
+  "case_id": "case-22cfa79208",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "description": "50 Telegram/Duo alerts sent to admin in an 8-second window. All with the same text: 'ALERT: Intruder detected'.",
+      "evidence_type": "memory_process",
+      "metadata": {
+        "alert_count": 50,
+        "message_text": "ALERTA: Intruso detectado en servidor X",
+        "process_creation_time": "2026-04-17T13:14:00Z",
+        "time_window_seconds": 8
+      },
+      "source_tool": "sift_api_gateway",
+      "timestamp": "2026-01-20T14:22:10Z"
+    },
+    {
+      "artifact_id": "artifact-02",
+      "description": "Admin: 'I'm overwhelmed, disable MFA for 5 minutes so I can quickly get in and block the IPs'.",
+      "evidence_type": "memory_process",
+      "metadata": {
+        "duration_min": 5,
+        "request": "disable MFA temporarily",
+        "sender": "sysadmin_primary"
+      },
+      "source_tool": "sift_slack_export",
+      "timestamp": "2026-01-20T14:22:45Z"
+    },
+    {
+      "artifact_id": "artifact-03",
+      "description": "MFA disabled. During the 5-minute window: 3 successful logins from attacker IPs.",
+      "evidence_type": "memory_process",
+      "metadata": {
+        "duration_sec": 300,
+        "event_id": "MFA_DISABLE",
+        "logins_during_window": 3,
+        "source_ips": [
+          "185.220.101.42",
+          "91.243.44.11",
+          "45.142.212.18"
+        ]
+      },
+      "source_tool": "sift_syslog",
+      "timestamp": "2026-01-20T14:23:00Z"
+    },
+    {
+      "artifact_id": "artifact-04",
+      "description": "Concurrent brute-force attack from 3 IPs with synchronized cadence of 2.1s per IP. Does not stop during or after the MFA-disabled window.",
+      "evidence_type": "ip_geolocation",
+      "metadata": {
+        "attempts_total": 1523,
+        "cadence_sec": 2.1,
+        "network_log_time": "2026-04-17T13:19:00Z",
+        "source_ips": 3,
+        "target": "SSH"
+      },
+      "source_tool": "sift_netflow",
+      "timestamp": "2026-01-20T14:20:05Z"
+    }
+  ]
+}

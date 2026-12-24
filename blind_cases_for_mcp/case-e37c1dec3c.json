@@ -1,0 +1,22 @@
+{
+  "case_id": "case-e37c1dec3c",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "memory_process",
+      "description": "pslist: cmd.exe PID 2748 spawned python.exe PID 900 at 2009-12-07T16:54:31Z. Python execution from command line unusual for CEO role in 2009 corporate Windows XP environment. Could indicate investigator activity or anomalous script execution.",
+      "source_tool": "vol3_windows_pslist",
+      "timestamp": "2009-12-07T16:54:31Z",
+      "metadata": {}
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "kernel_structure",
+      "description": "pslist: msimn.exe PID 3464 (Outlook Express) and firefox.exe PID 3760 active simultaneously at 16:53Z. Normal executive activity pattern — email + browser. No suspicious child processes from these.",
+      "source_tool": "vol3_windows_pslist",
+      "timestamp": "2009-12-07T16:53:00Z",
+      "metadata": {}
+    }
+  ]
+}

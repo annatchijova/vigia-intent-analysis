@@ -1,0 +1,46 @@
+{
+  "case_id": "case-53104394ad",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "file_hash",
+      "source_tool": "generate_forensic_hash",
+      "timestamp": "2026-06-28T16:39:02.047000Z",
+      "description": "Sony Ericsson T68i flash image. SHA-256 verified. Size 8388608 bytes (8MB). File date 2005-03-29. Zip container verified at intake.",
+      "metadata": {
+        "device": "Sony Ericsson T68i",
+        "file_name": "ingebjorg.bin",
+        "device_owner_identifier": "Ingebjorg (Norwegian female given name — device provenance marker)",
+        "file_type": "Flash memory image — firmware + user partition",
+        "file_date": "2005-03-29",
+        "size_bytes": 8388608
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "log_entry",
+      "source_tool": "read_evidence",
+      "timestamp": "2026-06-28T16:40:00Z",
+      "description": "String analysis reveals firmware components: (1) Image format error handler strings — DEFAULT ERROR STRING, MEMORY NOT AVAILABLE, NOT A JPEG FILE, NOT A GIF FILE, NOT A BMP FILE, NOT A EBM FILE (Sony proprietary format), NOT A PNG FILE, NOT A WBMP FILE, BITMAP FILE IS CORRUPT, BITMAP FILE DATA IS CORRUPT, JPEG ERROR — indicating firmware image display module. (2) Base64 codec alphabet: ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/= — standard Base64 table, expected in multimedia capable firmware. (3) GSM stack process table identical to SE P800 variant (T68i uses same Symbian/Green Hills RTOS core). (4) Pattern sequences: AAAAAA, BBBBBB, repeating N._. and E+F+G+ patterns — hardware initialization test patterns. (5) IDLE state string — power management indication. No user data recovered.",
+      "metadata": {
+        "firmware_modules": [
+          "Image display module (JPEG/GIF/BMP/EBM/PNG/WBMP)",
+          "Base64 codec",
+          "GSM protocol stack",
+          "Hardware initialization test suite"
+        ],
+        "user_content_found": false,
+        "device_owner": "Ingebjorg (from filename)"
+      }
+    },
+    {
+      "artifact_id": "artifact-03",
+      "evidence_type": "log_entry",
+      "source_tool": "search_pattern",
+      "timestamp": "2026-06-28T16:41:00Z",
+      "description": "Culturally significant filename: 'ingebjorg.bin' — Ingebjorg/Ingeborg is a traditional Norwegian/Swedish female name (from Old Norse: Ing + bjorg, meaning 'Ing's protection'). Combined with Nokia 6230's Norwegian WAP cache (same challenge corpus), this establishes consistent Scandinavian/Norwegian provenance for this forensic challenge set. The filename likely reflects the forensic tool's output when acquiring the device, using the owner's name as the output filename.",
+      "metadata": {}
+    }
+  ]
+}

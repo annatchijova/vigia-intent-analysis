@@ -1,0 +1,66 @@
+{
+  "case_id": "case-cc6f90ae2a",
+  "schema_version": "ebs_v1",
+  "artifacts": [
+    {
+      "artifact_id": "artifact-01",
+      "evidence_type": "file_hash",
+      "source_tool": "generate_forensic_hash",
+      "timestamp": "2026-06-26T00:00:00Z",
+      "description": "Página web para papá.zip — personal family React web application. Contains JSX components, HTML pages, support.js (34KB), .thumbnail (2KB). Dated 2026-06-26. No forensic anomalies.",
+      "metadata": {
+        "filename": "Página web para papá.zip",
+        "file_date": "2026-06-26",
+        "container_format": "ZIP",
+        "project_dedication": "para papá (personal gift/family project)",
+        "primary_technology": "React (JSX)",
+        "html_pages": [
+          "Admin-Categorias.dc.html",
+          "Catalogo.dc.html",
+          "Foro*.dc.html",
+          "Inicio.dc.html",
+          "Publicacion.dc.html",
+          "Publicar.dc.html"
+        ],
+        "jsx_components": [
+          "AdminCategorias.jsx",
+          "CatalogoPage.jsx",
+          "HomePage.jsx",
+          "ListingDetalle.jsx",
+          "NuevoListing.jsx"
+        ],
+        "support_js_size_bytes": 34816,
+        "thumbnail_size_bytes": 2048,
+        "application_type": "marketplace/forum web app"
+      }
+    },
+    {
+      "artifact_id": "artifact-02",
+      "evidence_type": "log_entry",
+      "source_tool": "list_files",
+      "timestamp": "2026-06-26T00:00:00Z",
+      "description": "Directory structure: root HTML pages (.dc.html format), uploads/ subdirectory with JSX components, support.js utility, .thumbnail preview. Component names (Catalogo, HomePage, ListingDetalle, NuevoListing) indicate a small personal marketplace or community listing site.",
+      "metadata": {
+        "root_files": [
+          "Admin-Categorias.dc.html",
+          "Catalogo.dc.html",
+          "Inicio.dc.html",
+          "Publicacion.dc.html",
+          "Publicar.dc.html",
+          "support.js",
+          ".thumbnail"
+        ],
+        "uploads_directory": [
+          "AdminCategorias.jsx",
+          "CatalogoPage.jsx",
+          "HomePage.jsx",
+          "ListingDetalle.jsx",
+          "NuevoListing.jsx"
+        ],
+        "credentials_exposed": false,
+        "obfuscated_content": "none detected",
+        "c2_indicators": "none"
+      }
+    }
+  ]
+}
