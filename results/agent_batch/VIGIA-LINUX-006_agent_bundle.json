@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:57:53.649681+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:15.633497+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-LINUX-006",
-    "end_time": "2026-07-13T01:57:53.649687+00:00",
+    "end_time": "2026-11-19T00:12:15.633504+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-LINUX-006",
-        "entry_sha256": "d6292dc704354fc8baaf4f5fcfcfd1194f41d68d91fec6141f84cb5e7ccaaafc",
+        "entry_sha256": "ced6ed2e1b56cf9c08115f3068d9e85d402073b14e0ce559869adbb8b5768733",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-LINUX-006"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:53.283217+00:00",
+        "timestamp": "2026-11-19T00:12:15.265864+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-LINUX-006",
-        "entry_sha256": "5931fc7ab3df1b48b758d632185148c6c4be54001e19e1e60355d5f528504846",
+        "entry_sha256": "d1fa475fd5ded056b7fbdd308c0479c60dbe546675e4f22a0d65d6ac09d2447b",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-LINUX-006.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:53.283300+00:00",
+        "timestamp": "2026-11-19T00:12:15.265955+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-LINUX-006",
-        "entry_sha256": "d0e944209b4035bcd44bd385c3a68e321a16dde3c79d63ac988f6cb61ade968f",
+        "entry_sha256": "db7a0e416ef9dc65800826e3ac077e20a6f37e03e57a362fd763d39bcb61052c",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-LINUX-006.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "8838c49f2b38e5fa3fbb98f98bd77b7f683aa6f77176e6d585e676fb94227871"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:53.283402+00:00",
+        "timestamp": "2026-11-19T00:12:15.266044+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-LINUX-006",
-        "entry_sha256": "e0ff56f2b15a4278fbcde0af178bffe5ece57b9af0645450acefa2c551de2bb8",
+        "entry_sha256": "a3156597fc5f45380395b79d804659f84b886018d5df263a1b9500b6b4ad7f5e",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-LINUX-006.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:53.283504+00:00",
+        "timestamp": "2026-11-19T00:12:15.266156+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-LINUX-006",
-        "entry_sha256": "b481490ba89cfb2196baa746fb29c56bdf4a1ccdb0e419964588d9a4e640baab",
+        "entry_sha256": "43561085b98825164a4a6d94059bbfca28064a3b2de863a335f95b3c4d0e28fe",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "On a Linux endpoint compromised via CVE-2025-55182 (React2Shell, CVSS 10.0), Actor A deployed a Monero cryptominer as /var/tmp/systemd-logind, impersonating the legitimate systemd-logind daemon. The m..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6837 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "On a Linux endpoint compromised via CVE-2025-55182 (React2Shell, CVSS 10.0), Actor A deployed a Monero cryptominer as /var/tmp/systemd-logind, impersonating the legitimate systemd-logind daemon. The m...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-LINUX-006",
           "pipeline_meta": {
@@ -155,30 +159,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:53.649158+00:00",
+        "timestamp": "2026-11-19T00:12:15.632941+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-LINUX-006",
-        "entry_sha256": "167aefbc54be366f3433a7c6833f24f7a89587d38de75090b6b191fff37dbbce",
+        "entry_sha256": "c926339be2bc3dbca172c3ad2eaf847200b8c38acc5bec13a2086572cccbc90b",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:53.649293+00:00",
+        "timestamp": "2026-11-19T00:12:15.633092+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-LINUX-006",
-        "entry_sha256": "f71e294018369608cfa24d1fae447a9aabe0a8296ccb4de46525a6622b2698a7",
+        "entry_sha256": "842c8cfed02d033a4254c7d27ca33c2ab0a5e97236c4245fa9bd15a379740cf8",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -189,18 +198,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:53.649502+00:00",
+        "timestamp": "2026-11-19T00:12:15.633317+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:53.282987+00:00",
+    "start_time": "2026-11-19T00:12:15.243845+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-LINUX-006",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-LINUX-006.json",
   "evidence_sha256": "8838c49f2b38e5fa3fbb98f98bd77b7f683aa6f77176e6d585e676fb94227871",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-LINUX-006 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-LINUX-006.json\nEvidence SHA-256: 8838c49f2b38e5fa3fbb98f98bd77b7f683aa6f77176e6d585e676fb94227871\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_linux_forensics', 'sift_network_forensics', 'sift_process_monitor'], 0 derivada(s)/no-analizada(s). Top z: Process /var/tmp/systemd-logind running =0.80, Network connection from /var/tmp/systemd=0.76, Root crontab contains entry: '*/5 * * * =0.66.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n. CAIE (viva): 1 fractura(s) cross-artefacto contribuyeron al veredicto (boost +0.3825).\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nOn a Linux endpoint compromised via CVE-2025-55182 (React2Shell, CVSS 10.0), Actor A deployed a Monero cryptominer as /var/tmp/systemd-logind, impersonating the legitimate systemd-logind daemon. The miner connected to a private pool at 62.60.246[.]210:443 and ran persistently since boot. The endpoint user noticed loud fan noise and used OpenAI Codex to attempt remediation; Codex silenced the fans but failed to remove the miner. This case isolates Actor A's signals from the concurrent Actor B/C a\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Process /var/tmp/systemd-logind running as root with sustained 100% CP] z=0.801 conf=0.90 \u2014 \n  [Network connection from /var/tmp/systemd-logind to 62.60.246[.]210:443] z=0.757 conf=0.88 \u2014 \n  [Root crontab contains entry: '*/5 * * * * /var/tmp/systemd-logind --co] z=0.663 conf=0.85 \u2014 \n  [Bash history and process telemetry show OpenAI Codex-generated command] z=0.292 conf=0.65 \u2014 \n\n--- CAIE (Cross-Artifact Incongruence Engine \u2014 motor) ---\n  Fractures: 1 | Malice boost aplicado: +0.3825\n  Fracture: PROCESS_MASQUERADE severity=0.85 [T1036.005] \u2014 PROCESS MASQUERADE: a process named 'systemd-logind' executes from /var/tmp but the legitimate binary lives in /usr/lib/\n  1 fractura(s) CAIE viva(s) contribuyeron al veredicto (boost +0.3825 aplicado al composite del scorer). Fuente: vigia_scorer._vigia_score (B-094).\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-LINUX-006 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-LINUX-006.json\nEvidence SHA-256: 8838c49f2b38e5fa3fbb98f98bd77b7f683aa6f77176e6d585e676fb94227871\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_linux_forensics', 'sift_network_forensics', 'sift_process_monitor'], 0 derivada(s)/no-analizada(s). Top z: Process /var/tmp/systemd-logind running =0.80, Network connection from /var/tmp/systemd=0.76, Root crontab contains entry: '*/5 * * * =0.66.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n. CAIE (viva): 1 fractura(s) cross-artefacto contribuyeron al veredicto (boost +0.3825).\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6837 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nOn a Linux endpoint compromised via CVE-2025-55182 (React2Shell, CVSS 10.0), Actor A deployed a Monero cryptominer as /var/tmp/systemd-logind, impersonating the legitimate systemd-logind daemon. The miner connected to a private pool at 62.60.246[.]210:443 and ran persistently since boot. The endpoint user noticed loud fan noise and used OpenAI Codex to attempt remediation; Codex silenced the fans but failed to remove the miner. This case isolates Actor A's signals from the concurrent Actor B/C a\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Process /var/tmp/systemd-logind running as root with sustained 100% CP] z=0.801 conf=0.90 \u2014 \n  [Network connection from /var/tmp/systemd-logind to 62.60.246[.]210:443] z=0.757 conf=0.88 \u2014 \n  [Root crontab contains entry: '*/5 * * * * /var/tmp/systemd-logind --co] z=0.663 conf=0.85 \u2014 \n  [Bash history and process telemetry show OpenAI Codex-generated command] z=0.292 conf=0.65 \u2014 \n\n--- CAIE (Cross-Artifact Incongruence Engine \u2014 motor) ---\n  Fractures: 1 | Malice boost aplicado: +0.3825\n  Fracture: PROCESS_MASQUERADE severity=0.85 [T1036.005] \u2014 PROCESS MASQUERADE: a process named 'systemd-logind' executes from /var/tmp but the legitimate binary lives in /usr/lib/\n  1 fractura(s) CAIE viva(s) contribuyeron al veredicto (boost +0.3825 aplicado al composite del scorer). Fuente: vigia_scorer._vigia_score (B-094).\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -235,7 +244,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "On a Linux endpoint compromised via CVE-2025-55182 (React2Shell, CVSS 10.0), Actor A deployed a Monero cryptominer as /var/tmp/systemd-logind, impersonating the legitimate systemd-logind daemon. The miner connected to a private pool at 62.60.246[.]210:443 and ran persistently since boot. The endpoint user noticed loud fan noise and used OpenAI Codex to attempt remediation; Codex silenced the fans but failed to remove the miner. This case isolates Actor A's signals from the concurrent Actor B/C a"
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6837 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "On a Linux endpoint compromised via CVE-2025-55182 (React2Shell, CVSS 10.0), Actor A deployed a Monero cryptominer as /var/tmp/systemd-logind, impersonating the legitimate systemd-logind daemon. The miner connected to a private pool at 62.60.246[.]210:443 and ran persistently since boot. The endpoint user noticed loud fan noise and used OpenAI Codex to attempt remediation; Codex silenced the fans but failed to remove the miner. This case isolates Actor A's signals from the concurrent Actor B/C a",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-LINUX-006",
     "pipeline_meta": {
@@ -336,6 +348,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

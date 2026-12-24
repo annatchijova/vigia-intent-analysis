@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:12.361912+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:37.750449+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-REAL-SRL-RD06-MEMORY",
-    "end_time": "2026-07-13T01:58:12.361921+00:00",
+    "end_time": "2026-11-19T00:12:37.750456+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-REAL-SRL-RD06-MEMORY",
-        "entry_sha256": "fb5c2548706c1c2c334ee7acdd40af8aaad344b55adb03b475832b287ddff4d3",
+        "entry_sha256": "2e73fed7fb3e56d6c4f70abfe6df9c62e8c95b1357879da9f34c554d647e7c5b",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-REAL-SRL-RD06-MEMORY"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:11.979755+00:00",
+        "timestamp": "2026-11-19T00:12:37.368772+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-SRL-RD06-MEMORY",
-        "entry_sha256": "19f0bc49ca91bd231ec3d5c21182d887cc3c48dec772117912f3fc3963c74765",
+        "entry_sha256": "238e973d034e7937890608db8a18e927ffa7004ce5511660948257349929246d",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SRL-RD06-MEMORY.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:11.979836+00:00",
+        "timestamp": "2026-11-19T00:12:37.368865+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-SRL-RD06-MEMORY",
-        "entry_sha256": "a0a55152b515f9d3161edcfcfd5588e3ea8383cefab8ff50dfdd1a3179653304",
+        "entry_sha256": "a6d068d59148af70677ac3636a9f09812fca5f457b3d209d98e1eb3c816673e4",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SRL-RD06-MEMORY.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "3734807ee964540c90129138aaac025625db0d589d2d930f127df87dd8db4c56"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:11.979921+00:00",
+        "timestamp": "2026-11-19T00:12:37.368951+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-REAL-SRL-RD06-MEMORY",
-        "entry_sha256": "cbb7014970757ba97ca68a729d669be917e956193bc14fb789e12f083677d6c6",
+        "entry_sha256": "e8bf587578d7d120431ec1a24ffc62c1ed4a0bf82bd4cd78c2787f7bdc875407",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SRL-RD06-MEMORY.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:11.980022+00:00",
+        "timestamp": "2026-11-19T00:12:37.369053+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-REAL-SRL-RD06-MEMORY",
-        "entry_sha256": "2b8e805729a8bf6eedb830395c1affe18e4fd7cea397e0028a4502dc295ed7f5",
+        "entry_sha256": "aed77ca86040182ebb5ed8b9ccd673b9d75c5815930716aec951b688be4e2a5d",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,12 +86,15 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "Volatility3 memory analysis. 0 LOTL processes + code injection in 4 processes. Minimal compromise \u2014 payload deployed but no active C2 at acquisition time. Likely a propagation target at the periphery ..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6177 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Volatility3 memory analysis. 0 LOTL processes + code injection in 4 processes. Minimal compromise \u2014 payload deployed but no active C2 at acquisition time. Likely a propagation target at the periphery ...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-REAL-SRL-RD06-MEMORY",
           "pipeline_meta": {
             "artifact_count": "4",
-            "avg_score": "0",
+            "avg_score": "133/160",
             "ebs_adapter_mode": "motor",
             "expected_verdict": "MALICE",
             "resolve": {
@@ -105,63 +109,68 @@
           "signals": [
             {
               "artifact_id": "ART-RD06-001",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
+              "confidence": "17/20",
+              "description": "4 injected processes with PAGE_EXECUTE_READWRITE \u2014 same shellcode signature as all other compromised SRL-2018 hosts; Absence of active LOTL despite 4 injections: beacon may be in long sleep (hours/day",
+              "evidence_type": "kernel_structure",
               "source": "base-memory.img \u2014 Volatility3 2.28.0 \u2014 vigia_agent.py",
-              "z_score": "0"
+              "z_score": "323/400"
             },
             {
               "artifact_id": "ART-RD06-002",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
+              "confidence": "17/20",
+              "description": "Injected payload (4 processes confirmed by malfind) is dormant \u2014 shellcode present but beacon not calling out at acquisition time; Dormant payload is a deliberate attacker OpSec choice: reduced networ",
+              "evidence_type": "memory_process",
               "source": "base-memory.img \u2014 Volatility3 2.28.0 \u2014 vigia_agent.py",
-              "z_score": "0"
+              "z_score": "323/400"
             },
             {
               "artifact_id": "ART-RD06-003",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
+              "confidence": "9/10",
+              "description": "No external connections despite confirmed code injection: attacker deployed payload but has not yet activated external C2 on this host; Dormant + no external connections + 4 injections: classic sleepe",
+              "evidence_type": "network_flow",
               "source": "vol3 windows.netscan + corpus correlation",
-              "z_score": "0"
+              "z_score": "171/200"
             },
             {
               "artifact_id": "ART-RD06-004",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
+              "confidence": "9/10",
+              "description": "5/6 RD servers systematically compromised confirms deliberate sweep, not random propagation \u2014 attacker enumerated all available RD servers from hub; RD-06 last in infection sequence: attacker prioriti",
+              "evidence_type": "log_entry",
               "source": "Corpus cross-analysis \u2014 LARIAT C2 logs",
-              "z_score": "0"
+              "z_score": "171/200"
             }
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:12.361284+00:00",
+        "timestamp": "2026-11-19T00:12:37.749884+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-REAL-SRL-RD06-MEMORY",
-        "entry_sha256": "e8a983961e0ce3e1ac31459f911e45c17fd24c13f9944dcfbf9c6b7bde9733bf",
+        "entry_sha256": "9c2651c81c3be7f36d6c4eac8ef32572d245dd05c7aa0b54fbfe9578faabc9e9",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:12.361423+00:00",
+        "timestamp": "2026-11-19T00:12:37.750029+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-REAL-SRL-RD06-MEMORY",
-        "entry_sha256": "0bb238ec966a33e1d1cb78da71d77dac71ede00b091eca73ea6293dbda39aed8",
+        "entry_sha256": "9ead219eeaf0fbb1a33883c32c1d18ccc1a708f7e2e41fd497e992773a49d98d",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:12.361678+00:00",
+        "timestamp": "2026-11-19T00:12:37.750265+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:11.979531+00:00",
+    "start_time": "2026-11-19T00:12:37.346941+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-REAL-SRL-RD06-MEMORY",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SRL-RD06-MEMORY.json",
   "evidence_sha256": "3734807ee964540c90129138aaac025625db0d589d2d930f127df87dd8db4c56",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-SRL-RD06-MEMORY ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SRL-RD06-MEMORY.json\nEvidence SHA-256: 3734807ee964540c90129138aaac025625db0d589d2d930f127df87dd8db4c56\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['Corpus cross-analysis \u2014 LARIAT C2 logs', 'base-memory.img \u2014 Volatility3 2.28.0 \u2014 vigia_agent.py', 'vol3 windows.netscan + corpus correlation'], 0 derivada(s)/no-analizada(s). Top z: base-memory.img \u2014 Volatility3 2.28.0 \u2014 v=0.00, base-memory.img \u2014 Volatility3 2.28.0 \u2014 v=0.00, vol3 windows.netscan + corpus correlatio=0.00.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nVolatility3 memory analysis. 0 LOTL processes + code injection in 4 processes. Minimal compromise \u2014 payload deployed but no active C2 at acquisition time. Likely a propagation target at the periphery of the attack.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [base-memory.img \u2014 Volatility3 2.28.0 \u2014 vigia_agent.py] z=0.000 conf=0.50 \u2014 \n  [base-memory.img \u2014 Volatility3 2.28.0 \u2014 vigia_agent.py] z=0.000 conf=0.50 \u2014 \n  [vol3 windows.netscan + corpus correlation] z=0.000 conf=0.50 \u2014 \n  [Corpus cross-analysis \u2014 LARIAT C2 logs] z=0.000 conf=0.50 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-SRL-RD06-MEMORY ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SRL-RD06-MEMORY.json\nEvidence SHA-256: 3734807ee964540c90129138aaac025625db0d589d2d930f127df87dd8db4c56\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['Corpus cross-analysis \u2014 LARIAT C2 logs', 'base-memory.img \u2014 Volatility3 2.28.0 \u2014 vigia_agent.py', 'vol3 windows.netscan + corpus correlation'], 0 derivada(s)/no-analizada(s). Top z: No external connections despite confirme=0.85, 5/6 RD servers systematically compromise=0.85, 4 injected processes with PAGE_EXECUTE_R=0.81.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6177 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nVolatility3 memory analysis. 0 LOTL processes + code injection in 4 processes. Minimal compromise \u2014 payload deployed but no active C2 at acquisition time. Likely a propagation target at the periphery of the attack.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [No external connections despite confirmed code injection: attacker dep] z=0.855 conf=0.90 \u2014 \n  [5/6 RD servers systematically compromised confirms deliberate sweep, n] z=0.855 conf=0.90 \u2014 \n  [4 injected processes with PAGE_EXECUTE_READWRITE \u2014 same shellcode sign] z=0.807 conf=0.85 \u2014 \n  [Injected payload (4 processes confirmed by malfind) is dormant \u2014 shell] z=0.807 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -206,7 +215,7 @@
           "confidence": "19/20",
           "mapped_verdict": "MALICIOUS_INTENT_DETECTED",
           "raw_verdict": "MALICIOUS_INTENT_DETECTED",
-          "score": "0"
+          "score": "133/160"
         },
         "devil_advocate_source": "deterministic_no_pattern_data_available",
         "meta": {
@@ -218,12 +227,15 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "Volatility3 memory analysis. 0 LOTL processes + code injection in 4 processes. Minimal compromise \u2014 payload deployed but no active C2 at acquisition time. Likely a propagation target at the periphery of the attack."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6177 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Volatility3 memory analysis. 0 LOTL processes + code injection in 4 processes. Minimal compromise \u2014 payload deployed but no active C2 at acquisition time. Likely a propagation target at the periphery of the attack.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-REAL-SRL-RD06-MEMORY",
     "pipeline_meta": {
       "artifact_count": 4,
-      "avg_score": "0",
+      "avg_score": "133/160",
       "ebs_adapter_mode": "motor",
       "expected_verdict": "MALICE",
       "resolve": {
@@ -240,68 +252,69 @@
         "artifact_id": "ART-RD06-001",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
+        "description": "4 injected processes with PAGE_EXECUTE_READWRITE \u2014 same shellcode signature as all other compromised SRL-2018 hosts; Absence of active LOTL despite 4 injections: beacon may be in long sleep (hours/day",
+        "evidence_type": "kernel_structure",
         "source": "base-memory.img \u2014 Volatility3 2.28.0 \u2014 vigia_agent.py",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 400,
+          "num": 323
         }
       },
       {
         "artifact_id": "ART-RD06-002",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
+        "description": "Injected payload (4 processes confirmed by malfind) is dormant \u2014 shellcode present but beacon not calling out at acquisition time; Dormant payload is a deliberate attacker OpSec choice: reduced networ",
+        "evidence_type": "memory_process",
         "source": "base-memory.img \u2014 Volatility3 2.28.0 \u2014 vigia_agent.py",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 400,
+          "num": 323
         }
       },
       {
         "artifact_id": "ART-RD06-003",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 10,
+          "num": 9
         },
-        "description": "",
-        "evidence_type": "unknown",
+        "description": "No external connections despite confirmed code injection: attacker deployed payload but has not yet activated external C2 on this host; Dormant + no external connections + 4 injections: classic sleepe",
+        "evidence_type": "network_flow",
         "source": "vol3 windows.netscan + corpus correlation",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 200,
+          "num": 171
         }
       },
       {
         "artifact_id": "ART-RD06-004",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 10,
+          "num": 9
         },
-        "description": "",
-        "evidence_type": "unknown",
+        "description": "5/6 RD servers systematically compromised confirms deliberate sweep, not random propagation \u2014 attacker enumerated all available RD servers from hub; RD-06 last in infection sequence: attacker prioriti",
+        "evidence_type": "log_entry",
         "source": "Corpus cross-analysis \u2014 LARIAT C2 logs",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 200,
+          "num": 171
         }
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

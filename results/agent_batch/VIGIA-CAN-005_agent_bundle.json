@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:48.725582+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:23.316860+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-CAN-005",
-    "end_time": "2026-07-13T01:58:48.725590+00:00",
+    "end_time": "2026-11-19T00:13:23.316867+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-CAN-005",
-        "entry_sha256": "e28146cceeba76187093979743f013cfcbcb165fb0373fcfd9066710681d4f47",
+        "entry_sha256": "7246d602e6e85bcc379c16ccaa7c26ebc911db5671b8e322cd64129e29e54a96",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-CAN-005"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: e2235f1e4365ba6e...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:48.320384+00:00",
+        "timestamp": "2026-11-19T00:13:22.940331+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-005",
-        "entry_sha256": "0111a100dad7366e283a54969f8fc71eb322d45e4243db40b7f9f64d23780552",
+        "entry_sha256": "64d1583df4d640db539ac3a3321de3f17ab135c81efb003ae8e39f5493f6d18a",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-005.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:48.320519+00:00",
+        "timestamp": "2026-11-19T00:13:22.940426+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-005",
-        "entry_sha256": "0e29a8ac4be737962e3437aea7fd050327fa92a7a3b257753e171d11440983ef",
+        "entry_sha256": "e67e717e4a283d260a595322b5a8c0ce39875ab738fc6e1d4e82aab092311c78",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-005.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "1cb3262a58a8cec05453917877dd8af619857d960761fc1322567c9f5a253343"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:48.320641+00:00",
+        "timestamp": "2026-11-19T00:13:22.940513+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-CAN-005",
-        "entry_sha256": "8984ff688620c400feb8b34e63c1bba556fbc839ec62864cbae7a17e43ff53db",
+        "entry_sha256": "032c181f606c45cc698f72dcb67a7bf530ee4164c8addb4157111c2bfd62bf66",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-005.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:48.320813+00:00",
+        "timestamp": "2026-11-19T00:13:22.940621+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-CAN-005",
-        "entry_sha256": "04268d0c7d38a3c2a9980b4d2104ffc3500de6213d8dfde76225d1e73bec6e4b",
+        "entry_sha256": "7b85f2b39e5136857febc42e963171949affaac88f924c31dfebc6f07600073d",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "37/50",
             "confidence": "37/50",
             "is_conclusive": "True",
-            "narrative": "External security contractor 'helps' during an incident: blocks a Ukrainian IP and deletes access logs 'to avoid saturating the SIEM'. The deletion occurs 5 minutes before the help message."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3688 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "External security contractor 'helps' during an incident: blocks a Ukrainian IP and deletes access logs 'to avoid saturating the SIEM'. The deletion occurs 5 minutes before the help message.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "case_087_estocolmo_inverso",
           "pipeline_meta": {
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:48.724886+00:00",
+        "timestamp": "2026-11-19T00:13:23.316349+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-CAN-005",
-        "entry_sha256": "991fec5ae4249b4cc6508316744d30524f0fd2f52d10c1bf634618fb86e1ea84",
+        "entry_sha256": "145ceb4d889c7a591e846afdc6e705b6113f517fbb4e597944f5ce7b19d72880",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:48.725026+00:00",
+        "timestamp": "2026-11-19T00:13:23.316467+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-CAN-005",
-        "entry_sha256": "0a6c4f83e74e1df5e995f4f95116fc38a3558efe3dc34485ec17fe38291c8867",
+        "entry_sha256": "486e3fb200a696d6dc5b73cb359f916e24f060ef15015e425afa1837bfb3a6ac",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:48.725298+00:00",
+        "timestamp": "2026-11-19T00:13:23.316683+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:48.320037+00:00",
+    "start_time": "2026-11-19T00:13:22.918732+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-CAN-005",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-005.json",
   "evidence_sha256": "1cb3262a58a8cec05453917877dd8af619857d960761fc1322567c9f5a253343",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-005 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-005.json\nEvidence SHA-256: 1cb3262a58a8cec05453917877dd8af619857d960761fc1322567c9f5a253343\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 37/50\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_ip_geolocation', 'sift_siem', 'sift_slack_export', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: 2.4GB of access logs deleted with shred =0.83, log_cleaner.exe process executed from co=0.81, Slack message: 'Guys, found a Ukrainian =0.28.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nExternal security contractor 'helps' during an incident: blocks a Ukrainian IP and deletes access logs 'to avoid saturating the SIEM'. The deletion occurs 5 minutes before the help message.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [2.4GB of access logs deleted with shred -n 7. Forensic-destructive met] z=0.828 conf=0.90 \u2014 \n  [log_cleaner.exe process executed from contractor's machine 5 minutes B] z=0.807 conf=0.95 \u2014 \n  [Slack message: 'Guys, found a Ukrainian IP attacking us. Already block] z=0.276 conf=0.30 \u2014 \n  [Ukrainian IP flagged as attacker turns out to be a Tor exit node. No e] z=0.150 conf=0.25 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-005 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-005.json\nEvidence SHA-256: 1cb3262a58a8cec05453917877dd8af619857d960761fc1322567c9f5a253343\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 37/50\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_ip_geolocation', 'sift_siem', 'sift_slack_export', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: 2.4GB of access logs deleted with shred =0.83, log_cleaner.exe process executed from co=0.81, Slack message: 'Guys, found a Ukrainian =0.28.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3688 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nExternal security contractor 'helps' during an incident: blocks a Ukrainian IP and deletes access logs 'to avoid saturating the SIEM'. The deletion occurs 5 minutes before the help message.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [2.4GB of access logs deleted with shred -n 7. Forensic-destructive met] z=0.828 conf=0.90 \u2014 \n  [log_cleaner.exe process executed from contractor's machine 5 minutes B] z=0.807 conf=0.95 \u2014 \n  [Slack message: 'Guys, found a Ukrainian IP attacking us. Already block] z=0.276 conf=0.30 \u2014 \n  [Ukrainian IP flagged as attacker turns out to be a Tor exit node. No e] z=0.150 conf=0.25 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -218,7 +227,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "External security contractor 'helps' during an incident: blocks a Ukrainian IP and deletes access logs 'to avoid saturating the SIEM'. The deletion occurs 5 minutes before the help message."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3688 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "External security contractor 'helps' during an incident: blocks a Ukrainian IP and deletes access logs 'to avoid saturating the SIEM'. The deletion occurs 5 minutes before the help message.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "case_087_estocolmo_inverso",
     "pipeline_meta": {
@@ -302,6 +314,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

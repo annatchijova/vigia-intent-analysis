@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:59.065176+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:33.723122+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-CAN-025",
-    "end_time": "2026-07-13T01:58:59.065183+00:00",
+    "end_time": "2026-11-19T00:13:33.723129+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-CAN-025",
-        "entry_sha256": "73b146d4285aa6088910a952a364906b76d2e9350567c35c14dab726c7466428",
+        "entry_sha256": "4464f84170e119fea668fb20461b5833ff6b8beadd86ed09eda54c27b9e2fdb8",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-CAN-025"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: e2235f1e4365ba6e...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:58.674612+00:00",
+        "timestamp": "2026-11-19T00:13:33.353301+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-025",
-        "entry_sha256": "c44c2dc08ebed6da9621de2a98eeb5df465bf93eb543aac44016b6aa962a7019",
+        "entry_sha256": "0c1ba93f6ee06c8825b3cec0b65a138a635263f2c2a742abbbefb2ba464bea52",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-025.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:58.674696+00:00",
+        "timestamp": "2026-11-19T00:13:33.353400+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-025",
-        "entry_sha256": "8fcec470298dc24313488cb0682276ff1d64d4fce8cd173f4a81c65a66e04630",
+        "entry_sha256": "1685a70e040c75677aaf9f6e325067bcadd1617cbf14e7ce62860b184f0f0504",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-025.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "0339a0160dfe2222310d6e5fec57f5fe317e367c1996d8c1dfa52e3aaf5c0e2c"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:58.674786+00:00",
+        "timestamp": "2026-11-19T00:13:33.353488+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-CAN-025",
-        "entry_sha256": "884e8cc1618237050c32961c67ed4853763d1cf518902583c9207c534dc42440",
+        "entry_sha256": "616554a4133ebb27a5212666e08c6f5fcbc518aab80c796e24d788a850a1a18f",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-025.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:58.674887+00:00",
+        "timestamp": "2026-11-19T00:13:33.353588+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-CAN-025",
-        "entry_sha256": "c051367d361f939087948c15e72afbff385798d4558f59e68eab498ed93bd189",
+        "entry_sha256": "93010eee8238b064a20f98676f4cb11f132f0e4d136d59d52cc98a48853a53cd",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "GPO signed with a SHA-1 certificate banned by the company 4 years ago. Certificate revoked in 2022 but still present in the DC's local store. CRL not verified. A legitimate admin would not have access..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6583 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "GPO signed with a SHA-1 certificate banned by the company 4 years ago. Certificate revoked in 2022 but still present in the DC's local store. CRL not verified. A legitimate admin would not have access...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "case_107_anacronismo_firma_digital",
           "pipeline_meta": {
@@ -95,8 +99,8 @@
             "expected_verdict": "MALICE",
             "resolve": {
               "motor_confidence": "0.95",
-              "motor_reason": "Intent score 0.6584 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
-              "motor_score": "0.6584",
+              "motor_reason": "Intent score 0.6583 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+              "motor_score": "0.6583",
               "motor_verdict": "MALICE",
               "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
             },
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:59.064660+00:00",
+        "timestamp": "2026-11-19T00:13:33.722566+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-CAN-025",
-        "entry_sha256": "547228f7fc05cb6647a025e06542cbded882bb104e817705dd9d6590e15ea406",
+        "entry_sha256": "29c7102407b0331098fb7c2246bc13b300dbde7027387a404bd8f3d45c881cc6",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:59.064784+00:00",
+        "timestamp": "2026-11-19T00:13:33.722705+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-CAN-025",
-        "entry_sha256": "10b02745548cba7447c352569cbb3e7e0c7fef7f2f30f7661c58063117b8bf38",
+        "entry_sha256": "34b905f61840de853a28416ab0ea13d633fa09c48f2bd3b718a6055306496edd",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:59.064985+00:00",
+        "timestamp": "2026-11-19T00:13:33.722932+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:58.674384+00:00",
+    "start_time": "2026-11-19T00:13:33.331664+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-CAN-025",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-025.json",
   "evidence_sha256": "0339a0160dfe2222310d6e5fec57f5fe317e367c1996d8c1dfa52e3aaf5c0e2c",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-025 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-025.json\nEvidence SHA-256: 0339a0160dfe2222310d6e5fec57f5fe317e367c1996d8c1dfa52e3aaf5c0e2c\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_compliance_audit', 'sift_crypto_audit', 'sift_file_audit', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: lsass.exe on DC with handle to legacy SH=0.90, SHA-1 certificate revoked in 2022 but st=0.83, GPO 'Security_Baseline_2026' digitally s=0.55.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nGPO signed with a SHA-1 certificate banned by the company 4 years ago. Certificate revoked in 2022 but still present in the DC's local store. CRL not verified. A legitimate admin would not have access to obsolete infrastructure.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [lsass.exe on DC with handle to legacy SHA-1 certificate loaded during ] z=0.902 conf=0.95 \u2014 \n  [SHA-1 certificate revoked in 2022 but still in TrustedPublishers local] z=0.828 conf=0.90 \u2014 \n  [GPO 'Security_Baseline_2026' digitally signed with SHA-1 algorithm. Co] z=0.546 conf=0.70 \u2014 \n  [Corporate policy SEC-POL-2022-003: SHA-1 prohibited for code signing a] z=0.324 conf=0.45 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-025 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-025.json\nEvidence SHA-256: 0339a0160dfe2222310d6e5fec57f5fe317e367c1996d8c1dfa52e3aaf5c0e2c\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_compliance_audit', 'sift_crypto_audit', 'sift_file_audit', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: lsass.exe on DC with handle to legacy SH=0.90, SHA-1 certificate revoked in 2022 but st=0.83, GPO 'Security_Baseline_2026' digitally s=0.55.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6583 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nGPO signed with a SHA-1 certificate banned by the company 4 years ago. Certificate revoked in 2022 but still present in the DC's local store. CRL not verified. A legitimate admin would not have access to obsolete infrastructure.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [lsass.exe on DC with handle to legacy SHA-1 certificate loaded during ] z=0.902 conf=0.95 \u2014 \n  [SHA-1 certificate revoked in 2022 but still in TrustedPublishers local] z=0.828 conf=0.90 \u2014 \n  [GPO 'Security_Baseline_2026' digitally signed with SHA-1 algorithm. Co] z=0.546 conf=0.70 \u2014 \n  [Corporate policy SEC-POL-2022-003: SHA-1 prohibited for code signing a] z=0.324 conf=0.45 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -218,7 +227,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "GPO signed with a SHA-1 certificate banned by the company 4 years ago. Certificate revoked in 2022 but still present in the DC's local store. CRL not verified. A legitimate admin would not have access to obsolete infrastructure."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6583 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "GPO signed with a SHA-1 certificate banned by the company 4 years ago. Certificate revoked in 2022 but still present in the DC's local store. CRL not verified. A legitimate admin would not have access to obsolete infrastructure.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "case_107_anacronismo_firma_digital",
     "pipeline_meta": {
@@ -228,8 +240,8 @@
       "expected_verdict": "MALICE",
       "resolve": {
         "motor_confidence": "0.95",
-        "motor_reason": "Intent score 0.6584 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
-        "motor_score": "0.6584",
+        "motor_reason": "Intent score 0.6583 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+        "motor_score": "0.6583",
         "motor_verdict": "MALICE",
         "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
       },
@@ -302,6 +314,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

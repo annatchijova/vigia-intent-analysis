@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:59:07.997981+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:43.129045+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-CAN-043",
-    "end_time": "2026-07-13T01:59:07.997990+00:00",
+    "end_time": "2026-11-19T00:13:43.129051+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-CAN-043",
-        "entry_sha256": "982fa61152d21fb5546d15ca71f40bf69f7367d3d0f9d6d347659923e91e74e2",
+        "entry_sha256": "68964172a3b30387718da6345dd50f541d60769621b1723d2e7f368a12211cd4",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-CAN-043"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: e2235f1e4365ba6e...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:59:07.613613+00:00",
+        "timestamp": "2026-11-19T00:13:42.746799+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-043",
-        "entry_sha256": "cfa6c4f5d601882f04c3b822e25237d9ab2d231b7720c70592e6b3dd0029619c",
+        "entry_sha256": "6cdb74836332863b5ec9a58e7de630f373f4b91e985e0b49f66176dda661f169",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-043.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:59:07.613697+00:00",
+        "timestamp": "2026-11-19T00:13:42.746891+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-043",
-        "entry_sha256": "bde35373ae47de6b4bbb7af7a78db0c61816b4be6664612a200e16417464d47f",
+        "entry_sha256": "6a668ab1bfbdbb8ef6633f5262db2b94868467c88a0b33c34751a620604c009e",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-043.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "c6b00d2bd00bd02b996dd6b47c6d2b4d0773ef9ea029495ce90145ff00123c20"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:59:07.613808+00:00",
+        "timestamp": "2026-11-19T00:13:42.746978+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-CAN-043",
-        "entry_sha256": "5b85fc8344c300e6bb32cdf54b2f41c2f5706f2d15b2e4cd0493f0cf87ea1758",
+        "entry_sha256": "973ee686dc432ef1ea4e82c3c139c9753a835865527c414d73ab345329b8436f",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-043.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:59:07.613910+00:00",
+        "timestamp": "2026-11-19T00:13:42.747088+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-CAN-043",
-        "entry_sha256": "d1bc95ddbb8676348922e881cf44de333515f25be6239088372c8fd673d37cff",
+        "entry_sha256": "42d1b6f4dad788caa26c4b4c327a37c0b07a1f2706db09ba97156a1832810fbe",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "77/100",
             "confidence": "77/100",
             "is_conclusive": "True",
-            "narrative": "User contacts technical support for an admin password reset. Excessively polite, provides all technical details before being asked, uses the analyst's exact jargon, and praises the operator."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3847 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "User contacts technical support for an admin password reset. Excessively polite, provides all technical details before being asked, uses the analyst's exact jargon, and praises the operator.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "case_013_estocolmo_inverso",
           "pipeline_meta": {
@@ -155,30 +159,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:59:07.997311+00:00",
+        "timestamp": "2026-11-19T00:13:43.128506+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-CAN-043",
-        "entry_sha256": "01241a8f7d5d45993e3735fd5a5c70964491bb017852b7ef90c6330e62137e96",
+        "entry_sha256": "7a407a31d5022de4ad583112bec337c92e183f80b08a036f77480c0002ebea4f",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:59:07.997459+00:00",
+        "timestamp": "2026-11-19T00:13:43.128638+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-CAN-043",
-        "entry_sha256": "a0047d32fd29bb53397d8103e56913a2e049aeea5c18b2b8cbc410f0fdcde261",
+        "entry_sha256": "9151edbdb6bdac0811acfb09498397802505e35c324f92643cb25bdd025d7a24",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -189,18 +198,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:59:07.997718+00:00",
+        "timestamp": "2026-11-19T00:13:43.128865+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:59:07.613381+00:00",
+    "start_time": "2026-11-19T00:13:42.724967+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-CAN-043",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-043.json",
   "evidence_sha256": "c6b00d2bd00bd02b996dd6b47c6d2b4d0773ef9ea029495ce90145ff00123c20",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-043 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-043.json\nEvidence SHA-256: c6b00d2bd00bd02b996dd6b47c6d2b4d0773ef9ea029495ce90145ff00123c20\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 77/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_chat_system', 'sift_linguistic', 'sift_syslog'], 0 derivada(s)/no-analizada(s). Top z: Use of exact internal analyst jargon: 'l=0.12, svc_backup password reset executed by ti=0.04, Support chat: user starts with 'Hi, I ne=0.01.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n. CAIE (viva): 1 fractura(s) cross-artefacto contribuyeron al veredicto (boost +0.36).\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nUser contacts technical support for an admin password reset. Excessively polite, provides all technical details before being asked, uses the analyst's exact jargon, and praises the operator.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Use of exact internal analyst jargon: 'let's rotate the hash', 'I need] z=0.123 conf=0.15 \u2014 \n  [svc_backup password reset executed by tier2_009 without an approved ch] z=0.036 conf=0.45 \u2014 \n  [Support chat: user starts with 'Hi, I need an admin password reset for] z=0.015 conf=0.30 \u2014 \n  [Flattery messages: 'You're the best on the team, you helped me last ti] z=0.015 conf=0.25 \u2014 \n\n--- CAIE (Cross-Artifact Incongruence Engine \u2014 motor) ---\n  Fractures: 1 | Malice boost aplicado: +0.36\n  Fracture: SOCIAL_ENGINEERING_PATTERN severity=0.8 [T1656] \u2014 Systematic interpersonal-manipulation pattern targeting the human control layer (Carnegie taxonomy: mirroring, normaliza\n  1 fractura(s) CAIE viva(s) contribuyeron al veredicto (boost +0.36 aplicado al composite del scorer). Fuente: vigia_scorer._vigia_score (B-094).\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-043 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-043.json\nEvidence SHA-256: c6b00d2bd00bd02b996dd6b47c6d2b4d0773ef9ea029495ce90145ff00123c20\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 77/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_chat_system', 'sift_linguistic', 'sift_syslog'], 0 derivada(s)/no-analizada(s). Top z: Use of exact internal analyst jargon: 'l=0.12, svc_backup password reset executed by ti=0.04, Support chat: user starts with 'Hi, I ne=0.01.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n. CAIE (viva): 1 fractura(s) cross-artefacto contribuyeron al veredicto (boost +0.36).\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3847 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nUser contacts technical support for an admin password reset. Excessively polite, provides all technical details before being asked, uses the analyst's exact jargon, and praises the operator.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Use of exact internal analyst jargon: 'let's rotate the hash', 'I need] z=0.123 conf=0.15 \u2014 \n  [svc_backup password reset executed by tier2_009 without an approved ch] z=0.036 conf=0.45 \u2014 \n  [Support chat: user starts with 'Hi, I need an admin password reset for] z=0.015 conf=0.30 \u2014 \n  [Flattery messages: 'You're the best on the team, you helped me last ti] z=0.015 conf=0.25 \u2014 \n\n--- CAIE (Cross-Artifact Incongruence Engine \u2014 motor) ---\n  Fractures: 1 | Malice boost aplicado: +0.36\n  Fracture: SOCIAL_ENGINEERING_PATTERN severity=0.8 [T1656] \u2014 Systematic interpersonal-manipulation pattern targeting the human control layer (Carnegie taxonomy: mirroring, normaliza\n  1 fractura(s) CAIE viva(s) contribuyeron al veredicto (boost +0.36 aplicado al composite del scorer). Fuente: vigia_scorer._vigia_score (B-094).\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -235,7 +244,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "User contacts technical support for an admin password reset. Excessively polite, provides all technical details before being asked, uses the analyst's exact jargon, and praises the operator."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3847 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "User contacts technical support for an admin password reset. Excessively polite, provides all technical details before being asked, uses the analyst's exact jargon, and praises the operator.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "case_013_estocolmo_inverso",
     "pipeline_meta": {
@@ -336,6 +348,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

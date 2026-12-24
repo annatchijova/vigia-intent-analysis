@@ -1,33 +1,34 @@
 {
-  "agent_verdict": "NOISE",
-  "analysis_timestamp": "2026-07-13T01:58:19.181814+00:00",
+  "agent_verdict": "SUSPICION",
+  "analysis_timestamp": "2026-11-19T00:12:46.364861+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA_KIWI_006_WITNESS_SELF_INCRIM",
-    "end_time": "2026-07-13T01:58:19.181819+00:00",
+    "end_time": "2026-11-19T00:12:46.364867+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA_KIWI_006_WITNESS_SELF_INCRIM",
-        "entry_sha256": "fefed2a442cb68fab40bf92d1968d1da9f26041b8624604f31e83362a29711ba",
+        "entry_sha256": "a37b59d563b2272df70582eb656e0305ee1edfa190f3cdca310f3d69d0921696",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA_KIWI_006_WITNESS_SELF_INCRIM"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:18.811002+00:00",
+        "timestamp": "2026-11-19T00:12:45.652624+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA_KIWI_006_WITNESS_SELF_INCRIM",
-        "entry_sha256": "c3f714643783c19fde54382900a6bada3e89bf2c5f12c81dead7787d21c444eb",
+        "entry_sha256": "a90d49708e60ba2501ec4f0b6bbe20a6db69dc8be51987049c2695853d651dd5",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA_KIWI_006_WITNESS_SELF_INCRIM.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:18.811100+00:00",
+        "timestamp": "2026-11-19T00:12:45.652731+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA_KIWI_006_WITNESS_SELF_INCRIM",
-        "entry_sha256": "08b8e70a8a7916760d902e757b1a2f41b4de07c120166cf61454f481cce662a8",
+        "entry_sha256": "b8d454683e8cb4aaba8a99c006d1c2cd688d6b1532684b2b2bb673f78b89fc5c",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA_KIWI_006_WITNESS_SELF_INCRIM.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "24d978e870851f3656bb4bbd3d56b7af3dd3af5e5c558b18e618e371710273c6"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:18.811193+00:00",
+        "timestamp": "2026-11-19T00:12:45.652820+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA_KIWI_006_WITNESS_SELF_INCRIM",
-        "entry_sha256": "60182faeba5d3b0ec159a3ea82dbef88dbe1deaafb8ffdfe9b40784242112cc8",
+        "entry_sha256": "96b08d8a30549c38d09eb1d70ae92132176f5bed835a5e395c1b48e975ba1ac3",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA_KIWI_006_WITNESS_SELF_INCRIM.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:18.811293+00:00",
+        "timestamp": "2026-11-19T00:12:45.652923+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA_KIWI_006_WITNESS_SELF_INCRIM",
-        "entry_sha256": "26fb08853164a3e0befcc8cf743cc524ce25c9fa23e61e83b35cc3fc06e13389",
+        "entry_sha256": "7c8a853be6c7a9efb5dabceded10b11be0adf84dab35e2a45fe7072035215c5f",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -81,11 +82,14 @@
         "note": "Pipeline completed \u2014 4 signals",
         "outputs_summary": {
           "abduction": {
-            "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
-            "best_posterior": "97/100",
-            "confidence": "97/100",
+            "best_hypothesis": "SUSPICION_DETECTED",
+            "best_posterior": "3/5",
+            "confidence": "3/5",
             "is_conclusive": "True",
-            "narrative": "Three coordinated witnesses construct peligrosidad narrative. Each witness testimony contains self-incriminating conduct. Conflicto de inter\u00e9s documentado en todos."
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Grice testimony gate (B-126): motor NOISE overridden. Testimony-only evidence with low prior_trust, no exculpatory artifacts, and Grice evasion detec...",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Three coordinated witnesses construct peligrosidad narrative. Each witness testimony contains self-incriminating conduct. Conflicto de inter\u00e9s documentado en todos.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-KIWI-006-WITNESS-SELF-INCRIM",
           "pipeline_meta": {
@@ -94,10 +98,10 @@
             "ebs_adapter_mode": "motor",
             "expected_verdict": "SUSPICION",
             "resolve": {
-              "motor_confidence": "0.97",
-              "motor_reason": "Insufficient evidence of malicious intent (score=0.0294)",
+              "motor_confidence": "0.6",
+              "motor_reason": "Grice testimony gate (B-126): motor NOISE overridden. Testimony-only evidence with low prior_trust, no exculpatory artifacts, and Grice evasion detected (P(deception)=30%)",
               "motor_score": "0.0294",
-              "motor_verdict": "NOISE",
+              "motor_verdict": "SUSPICION",
               "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
             },
             "source": "ebs_v1_json_adapter"
@@ -138,63 +142,71 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:19.181444+00:00",
+        "timestamp": "2026-11-19T00:12:46.364485+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA_KIWI_006_WITNESS_SELF_INCRIM",
-        "entry_sha256": "b3f4ad0ad9c12f4c50fcd2a6e578ed191d01400b311d893686c9478b20d06877",
+        "entry_sha256": "4fddd5842e4ea6b1aa57647058a88086b3d53fd24b7ac09efbda710aada6a1fc",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:19.181562+00:00",
+        "timestamp": "2026-11-19T00:12:46.364611+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA_KIWI_006_WITNESS_SELF_INCRIM",
-        "entry_sha256": "81011ece617f48334beb7b9373e04df70e86044b1b66769db4fd7def33ea9627",
+        "entry_sha256": "1c14cc3b43167b1bf3997122c08fb0487170e9e5bf2cda9dea301c7238613064",
         "inputs_summary": {
-          "verdict": "NO_SEMIOTIC_ANOMALY_DETECTED"
+          "verdict": "SUSPICION_DETECTED"
         },
         "iteration": 0,
-        "note": "Exit code 0 (NOISE) \u2014 analysis complete.",
+        "note": "Exit code 5 (SUSPICION) \u2014 analysis complete.",
         "outputs_summary": {
-          "agent_verdict": "NOISE",
-          "exit_code": "0"
+          "agent_verdict": "SUSPICION",
+          "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:19.181760+00:00",
+        "timestamp": "2026-11-19T00:12:46.364805+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:18.810783+00:00",
+    "start_time": "2026-11-19T00:12:45.631008+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA_KIWI_006_WITNESS_SELF_INCRIM",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA_KIWI_006_WITNESS_SELF_INCRIM.json",
   "evidence_sha256": "24d978e870851f3656bb4bbd3d56b7af3dd3af5e5c558b18e618e371710273c6",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA_KIWI_006_WITNESS_SELF_INCRIM ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA_KIWI_006_WITNESS_SELF_INCRIM.json\nEvidence SHA-256: 24d978e870851f3656bb4bbd3d56b7af3dd3af5e5c558b18e618e371710273c6\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 97/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['manual_forensic_review'], 0 derivada(s)/no-analizada(s). Top z: Testigo-A descarg\u00f3 10gb de material de i=0.10, Hermano del denunciante descarg\u00f3 materia=0.08, Tres testigos vinculados entre s\u00ed, ningu=0.08.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nThree coordinated witnesses construct peligrosidad narrative. Each witness testimony contains self-incriminating conduct. Conflicto de inter\u00e9s documentado en todos.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Testigo-A descarg\u00f3 10gb de material de imputada. No la conoce. Declara] z=0.105 conf=0.15 \u2014 \n  [Hermano del denunciante descarg\u00f3 material de imputada. Imputada lo tie] z=0.080 conf=0.10 \u2014 \n  [Tres testigos vinculados entre s\u00ed, ninguno independiente. Testimonios ] z=0.080 conf=0.10 \u2014 \n  [Madre del denunciante declara que imputada est\u00e1 loca y se mete con her] z=0.060 conf=0.10 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA_KIWI_006_WITNESS_SELF_INCRIM ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA_KIWI_006_WITNESS_SELF_INCRIM.json\nEvidence SHA-256: 24d978e870851f3656bb4bbd3d56b7af3dd3af5e5c558b18e618e371710273c6\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 3/5\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['manual_forensic_review'], 0 derivada(s)/no-analizada(s). Top z: Testigo-A descarg\u00f3 10gb de material de i=0.10, Hermano del denunciante descarg\u00f3 materia=0.08, Tres testigos vinculados entre s\u00ed, ningu=0.08.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Grice testimony gate (B-126): motor NOISE overridden. Testimony-only evidence with low prior_trust, no exculpatory artifacts, and Grice evasion detected (P(deception)=30%)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nThree coordinated witnesses construct peligrosidad narrative. Each witness testimony contains self-incriminating conduct. Conflicto de inter\u00e9s documentado en todos.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Testigo-A descarg\u00f3 10gb de material de imputada. No la conoce. Declara] z=0.105 conf=0.15 \u2014 \n  [Hermano del denunciante descarg\u00f3 material de imputada. Imputada lo tie] z=0.080 conf=0.10 \u2014 \n  [Tres testigos vinculados entre s\u00ed, ninguno independiente. Testimonios ] z=0.080 conf=0.10 \u2014 \n  [Madre del denunciante declara que imputada est\u00e1 loca y se mete con her] z=0.060 conf=0.10 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
-      "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
-      "best_posterior": "97/100",
+      "best_hypothesis": "SUSPICION_DETECTED",
+      "best_posterior": "3/5",
       "confidence": {
         "__fraction__": true,
-        "den": 100,
-        "num": 97
+        "den": 5,
+        "num": 3
       },
       "is_conclusive": true,
-      "narrative": "Three coordinated witnesses construct peligrosidad narrative. Each witness testimony contains self-incriminating conduct. Conflicto de inter\u00e9s documentado en todos."
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Grice testimony gate (B-126): motor NOISE overridden. Testimony-only evidence with low prior_trust, no exculpatory artifacts, and Grice evasion detected (P(deception)=30%)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Three coordinated witnesses construct peligrosidad narrative. Each witness testimony contains self-incriminating conduct. Conflicto de inter\u00e9s documentado en todos.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-KIWI-006-WITNESS-SELF-INCRIM",
     "pipeline_meta": {
@@ -203,10 +215,10 @@
       "ebs_adapter_mode": "motor",
       "expected_verdict": "SUSPICION",
       "resolve": {
-        "motor_confidence": "0.97",
-        "motor_reason": "Insufficient evidence of malicious intent (score=0.0294)",
+        "motor_confidence": "0.6",
+        "motor_reason": "Grice testimony gate (B-126): motor NOISE overridden. Testimony-only evidence with low prior_trust, no exculpatory artifacts, and Grice evasion detected (P(deception)=30%)",
         "motor_score": "0.0294",
-        "motor_verdict": "NOISE",
+        "motor_verdict": "SUSPICION",
         "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
       },
       "source": "ebs_v1_json_adapter"
@@ -278,6 +290,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

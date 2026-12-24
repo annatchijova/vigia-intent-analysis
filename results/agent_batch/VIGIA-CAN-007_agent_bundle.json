@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:49.842175+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:24.352056+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-CAN-007",
-    "end_time": "2026-07-13T01:58:49.842182+00:00",
+    "end_time": "2026-11-19T00:13:24.352063+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-CAN-007",
-        "entry_sha256": "4d8db59d828f46f566b844f8e998729e5d168655140426fce67bd2b3b04c8b7e",
+        "entry_sha256": "a0e91e3af7c6596613e21832fd9737909b8f7838de08287b6b30cd76c9f473ba",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-CAN-007"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: e2235f1e4365ba6e...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:49.405213+00:00",
+        "timestamp": "2026-11-19T00:13:23.975531+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-007",
-        "entry_sha256": "6733e3a2a98cd393291af69b80364c3b1b936ec901551c66727bf3621f645bc7",
+        "entry_sha256": "7931ff2863ed23d0ff628f18823e1259a36c1524ddfad4568c0c58bed7dbad2a",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-007.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:49.405309+00:00",
+        "timestamp": "2026-11-19T00:13:23.975622+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-007",
-        "entry_sha256": "ebe43c634b1fc05752f96961f0eebcac90c3e0c43aed06f9351d2b55e5cc108c",
+        "entry_sha256": "58283b6f84bee2291abafb42072d6aa0ec77f4fbbc2b126ca254879802f19da8",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-007.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "00dc111f23640bc200d5626c0449c48940bed305c59efc335c14bc3a5e5c66c8"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:49.405405+00:00",
+        "timestamp": "2026-11-19T00:13:23.975714+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-CAN-007",
-        "entry_sha256": "b92a8e46f250fb403968ee1fa3ee4de37164cd113a87b39e1194f8b30f7cefb2",
+        "entry_sha256": "f818559bb90b5fe0adb094cf76c3bc379d57c4f2f7680ebe82283b48f3065ea3",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-007.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:49.405505+00:00",
+        "timestamp": "2026-11-19T00:13:23.975826+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-CAN-007",
-        "entry_sha256": "7c061ff38e6d85c3f81fdd67a16d23fc3a721a54a464f9592b9cff0c05305664",
+        "entry_sha256": "bc6356f5ca8231eb8700f063333d799a35af9e0bd685bd2d3b3894243d96b916",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "7/10",
             "confidence": "7/10",
             "is_conclusive": "True",
-            "narrative": "45-minute remote admin session with 847 commands. Keystroke variance of 0.05s in 90% of samples. Temporal entropy: 0.12 bits. Impossible for a human operator."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3509 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "45-minute remote admin session with 847 commands. Keystroke variance of 0.05s in 90% of samples. Temporal entropy: 0.12 bits. Impossible for a human operator.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "case_089_huella_perfeccion",
           "pipeline_meta": {
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:49.841379+00:00",
+        "timestamp": "2026-11-19T00:13:24.351551+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-CAN-007",
-        "entry_sha256": "09cf55900beea8ea64352c5cb323af2fbcce88f6c22d6eb3f4f5a94931f77182",
+        "entry_sha256": "ece58e47b238991921adf92139098bf51058c0e9d8467007f0378747e3be364d",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:49.841534+00:00",
+        "timestamp": "2026-11-19T00:13:24.351670+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-CAN-007",
-        "entry_sha256": "0e87aaf4569748a32704172c7e4d87b160a747fbbfbc5a6706f7c91f63b15751",
+        "entry_sha256": "bee0b511d2d146e3ff4c21ae2ca3ded8c11168df2305ee2f4513962d3d5ad65b",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:49.841852+00:00",
+        "timestamp": "2026-11-19T00:13:24.351879+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:49.404953+00:00",
+    "start_time": "2026-11-19T00:13:23.953669+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-CAN-007",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-007.json",
   "evidence_sha256": "00dc111f23640bc200d5626c0449c48940bed305c59efc335c14bc3a5e5c66c8",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-007 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-007.json\nEvidence SHA-256: 00dc111f23640bc200d5626c0449c48940bed305c59efc335c14bc3a5e5c66c8\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 7/10\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_entropy', 'sift_netflow', 'sift_session_analyzer', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: mstsc.exe process with no evidence of GU=0.90, Session temporal entropy: 0.12 bits. Exp=0.55, 45-minute RDP session: 847 commands, key=0.51.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n45-minute remote admin session with 847 commands. Keystroke variance of 0.05s in 90% of samples. Temporal entropy: 0.12 bits. Impossible for a human operator.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [mstsc.exe process with no evidence of GUI interaction. Zero bitmap cha] z=0.902 conf=0.95 \u2014 \n  [Session temporal entropy: 0.12 bits. Expected for a human: >2.5 bits f] z=0.552 conf=0.60 \u2014 \n  [45-minute RDP session: 847 commands, keystroke variance = 0.050s in 90] z=0.506 conf=0.55 \u2014 \n  [Session origin: VPS IP in Frankfurt, cheap hosting ASN. Inconsistent w] z=0.080 conf=0.20 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-007 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-007.json\nEvidence SHA-256: 00dc111f23640bc200d5626c0449c48940bed305c59efc335c14bc3a5e5c66c8\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 7/10\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_entropy', 'sift_netflow', 'sift_session_analyzer', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: mstsc.exe process with no evidence of GU=0.90, Session temporal entropy: 0.12 bits. Exp=0.55, 45-minute RDP session: 847 commands, key=0.51.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3509 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\n45-minute remote admin session with 847 commands. Keystroke variance of 0.05s in 90% of samples. Temporal entropy: 0.12 bits. Impossible for a human operator.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [mstsc.exe process with no evidence of GUI interaction. Zero bitmap cha] z=0.902 conf=0.95 \u2014 \n  [Session temporal entropy: 0.12 bits. Expected for a human: >2.5 bits f] z=0.552 conf=0.60 \u2014 \n  [45-minute RDP session: 847 commands, keystroke variance = 0.050s in 90] z=0.506 conf=0.55 \u2014 \n  [Session origin: VPS IP in Frankfurt, cheap hosting ASN. Inconsistent w] z=0.080 conf=0.20 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -218,7 +227,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "45-minute remote admin session with 847 commands. Keystroke variance of 0.05s in 90% of samples. Temporal entropy: 0.12 bits. Impossible for a human operator."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3509 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "45-minute remote admin session with 847 commands. Keystroke variance of 0.05s in 90% of samples. Temporal entropy: 0.12 bits. Impossible for a human operator.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "case_089_huella_perfeccion",
     "pipeline_meta": {
@@ -302,6 +314,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

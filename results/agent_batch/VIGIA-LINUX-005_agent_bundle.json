@@ -1,33 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:57:53.184928+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:15.122244+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-LINUX-005",
-    "end_time": "2026-07-13T01:57:53.184933+00:00",
+    "end_time": "2026-11-19T00:12:15.122249+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-LINUX-005",
-        "entry_sha256": "cf7bfc732a3149b052c82d8fb8e990ad90529514ff58a84d2c736e6cdc9fe0c2",
+        "entry_sha256": "332d780319b36cbe031a888c721bf7503b029b296d341cc8d84466f0d713a87d",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-LINUX-005"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:52.815906+00:00",
+        "timestamp": "2026-11-19T00:12:14.754710+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-LINUX-005",
-        "entry_sha256": "1444153868d948e82525728b9f5c51611f74f6cbd6b7310461f50fa95846c033",
+        "entry_sha256": "4048810305736a739938a552ca94121e3fb47c7f96e419ac2afa3afebad655b6",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-LINUX-005.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:52.815990+00:00",
+        "timestamp": "2026-11-19T00:12:14.754803+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-LINUX-005",
-        "entry_sha256": "d8a711834df9192e34abff2fb352035ed8a11f08856713442569b381de60f1a8",
+        "entry_sha256": "1e8ed66685a71a5e6c1e269b63d5ee5e3cf42f523e17c77735688b7b2d567a46",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-LINUX-005.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "925fd7509d1f2acdcd31002b4a01b6bb491df988a67ffe82f7ce9fec821d1806"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:52.816103+00:00",
+        "timestamp": "2026-11-19T00:12:14.754892+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-LINUX-005",
-        "entry_sha256": "dbe5da2dfeed5ae97489672fc8ac780df34123233b66d0cf76dc67a01636bb3e",
+        "entry_sha256": "65ae76d611d5b784e5f3e101fb0d0273edb35441ef813364b1a89b3092b4f959",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-LINUX-005.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:52.816209+00:00",
+        "timestamp": "2026-11-19T00:12:14.754992+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-LINUX-005",
-        "entry_sha256": "2f715149a8131e8dfeacfaf6120b9bbc82537dd0a0ebe3b6eb1b1cb71063a7e4",
+        "entry_sha256": "5f6304512a4f4352d37987198bc7871a22927d90b3772ca81703bc8bc14e367f",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "37/100",
             "confidence": "37/100",
             "is_conclusive": "True",
-            "narrative": "Epistemological boundary test derived from VIGIA-LINUX-004. A binary named 'cron' is found on a Linux system with anomalous entropy and size. Without the kernel-level evidence (LKM module, rmdir() abu..."
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1867)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Epistemological boundary test derived from VIGIA-LINUX-004. A binary named 'cron' is found on a Linux system with anomalous entropy and size. Without the kernel-level evidence (LKM module, rmdir() abu...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-LINUX-005",
           "pipeline_meta": {
@@ -95,8 +99,8 @@
             "expected_verdict": "SUSPICION",
             "resolve": {
               "motor_confidence": "0.37",
-              "motor_reason": "Significant signal with structural support (score=0.1868)",
-              "motor_score": "0.1868",
+              "motor_reason": "Significant signal with structural support (score=0.1867)",
+              "motor_score": "0.1867",
               "motor_verdict": "SUSPICION",
               "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
             },
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:53.184555+00:00",
+        "timestamp": "2026-11-19T00:12:15.121821+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-LINUX-005",
-        "entry_sha256": "c9386fae8bc7eccd132e68752709ea7183d7e5cb6c1660dc2f7d5c3cca1f8b57",
+        "entry_sha256": "feeb8177ca0e8e6442e55a6303f0bb59786e3272bfefd68e8a413c9a446b7b47",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:53.184680+00:00",
+        "timestamp": "2026-11-19T00:12:15.121957+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-LINUX-005",
-        "entry_sha256": "346fc22ca9917543af293eabd448d4dc99e3cd21ad4594fa3ee0aac280e9dcb2",
+        "entry_sha256": "3df270d573266dcb9f9881a6bb7b7da6a107de3f8e6f57939507c7a73872d21a",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:53.184876+00:00",
+        "timestamp": "2026-11-19T00:12:15.122188+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:52.815685+00:00",
+    "start_time": "2026-11-19T00:12:14.732936+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-LINUX-005",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-LINUX-005.json",
   "evidence_sha256": "925fd7509d1f2acdcd31002b4a01b6bb491df988a67ffe82f7ce9fec821d1806",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-LINUX-005 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-LINUX-005.json\nEvidence SHA-256: 925fd7509d1f2acdcd31002b4a01b6bb491df988a67ffe82f7ce9fec821d1806\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 37/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_file_integrity', 'sift_linux_forensics', 'sift_osint', 'sift_static_analysis'], 0 derivada(s)/no-analizada(s). Top z: Binary named 'cron' found at /opt/servic=0.50, Process listing shows /opt/services/cron=0.30, Deployment records show that the 'deploy=0.19.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nEpistemological boundary test derived from VIGIA-LINUX-004. A binary named 'cron' is found on a Linux system with anomalous entropy and size. Without the kernel-level evidence (LKM module, rmdir() abuse, memfd executables), the binary naming alone is ambiguous: custom-compiled cron replacements exist in the wild (busybox, dcron, fcron), and UPX packing is used by some legitimate deployment pipelines. This case isolates the naming signal from the kernel-level signals to test whether VIG\u00cdA correct\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Binary named 'cron' found at /opt/services/cron on a production web se] z=0.496 conf=0.80 \u2014 \n  [Process listing shows /opt/services/cron running as user 'deploy' (UID] z=0.297 conf=0.85 \u2014 \n  [Deployment records show that the 'deploy' user account deployed a cust] z=0.188 conf=0.75 \u2014 \n  [Static analysis of the unpacked binary reveals: Go runtime metadata co] z=0.148 conf=0.82 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-LINUX-005 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-LINUX-005.json\nEvidence SHA-256: 925fd7509d1f2acdcd31002b4a01b6bb491df988a67ffe82f7ce9fec821d1806\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 37/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_file_integrity', 'sift_linux_forensics', 'sift_osint', 'sift_static_analysis'], 0 derivada(s)/no-analizada(s). Top z: Binary named 'cron' found at /opt/servic=0.50, Process listing shows /opt/services/cron=0.30, Deployment records show that the 'deploy=0.19.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1867)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nEpistemological boundary test derived from VIGIA-LINUX-004. A binary named 'cron' is found on a Linux system with anomalous entropy and size. Without the kernel-level evidence (LKM module, rmdir() abuse, memfd executables), the binary naming alone is ambiguous: custom-compiled cron replacements exist in the wild (busybox, dcron, fcron), and UPX packing is used by some legitimate deployment pipelines. This case isolates the naming signal from the kernel-level signals to test whether VIG\u00cdA correct\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Binary named 'cron' found at /opt/services/cron on a production web se] z=0.496 conf=0.80 \u2014 \n  [Process listing shows /opt/services/cron running as user 'deploy' (UID] z=0.297 conf=0.85 \u2014 \n  [Deployment records show that the 'deploy' user account deployed a cust] z=0.188 conf=0.75 \u2014 \n  [Static analysis of the unpacked binary reveals: Go runtime metadata co] z=0.148 conf=0.82 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "SUSPICION_DETECTED",
@@ -194,7 +203,10 @@
         "num": 37
       },
       "is_conclusive": true,
-      "narrative": "Epistemological boundary test derived from VIGIA-LINUX-004. A binary named 'cron' is found on a Linux system with anomalous entropy and size. Without the kernel-level evidence (LKM module, rmdir() abuse, memfd executables), the binary naming alone is ambiguous: custom-compiled cron replacements exist in the wild (busybox, dcron, fcron), and UPX packing is used by some legitimate deployment pipelines. This case isolates the naming signal from the kernel-level signals to test whether VIG\u00cdA correct"
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1867)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Epistemological boundary test derived from VIGIA-LINUX-004. A binary named 'cron' is found on a Linux system with anomalous entropy and size. Without the kernel-level evidence (LKM module, rmdir() abuse, memfd executables), the binary naming alone is ambiguous: custom-compiled cron replacements exist in the wild (busybox, dcron, fcron), and UPX packing is used by some legitimate deployment pipelines. This case isolates the naming signal from the kernel-level signals to test whether VIG\u00cdA correct",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-LINUX-005",
     "pipeline_meta": {
@@ -204,8 +216,8 @@
       "expected_verdict": "SUSPICION",
       "resolve": {
         "motor_confidence": "0.37",
-        "motor_reason": "Significant signal with structural support (score=0.1868)",
-        "motor_score": "0.1868",
+        "motor_reason": "Significant signal with structural support (score=0.1867)",
+        "motor_score": "0.1867",
         "motor_verdict": "SUSPICION",
         "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
       },
@@ -278,6 +290,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

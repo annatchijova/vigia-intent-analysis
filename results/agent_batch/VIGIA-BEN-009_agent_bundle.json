@@ -1,33 +1,34 @@
 {
   "agent_verdict": "NOISE",
-  "analysis_timestamp": "2026-07-13T01:58:31.146682+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:00.977047+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-BEN-009",
-    "end_time": "2026-07-13T01:58:31.146689+00:00",
+    "end_time": "2026-11-19T00:13:00.977053+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-BEN-009",
-        "entry_sha256": "83a070eb8ae5317a985b989ac4358afc40fdbb1f2fa8749232f44f25105b6156",
+        "entry_sha256": "b6569a9396175b40da4807c03a750e0c758ea49f6e006ab839ba503f89b97294",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-BEN-009"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 9909f70bd22fa55b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:30.766013+00:00",
+        "timestamp": "2026-11-19T00:13:00.608608+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-BEN-009",
-        "entry_sha256": "37a56c4decd181d33d5377f39de24a53d2e1ace612aa9e46903da26b7613064a",
+        "entry_sha256": "105c7cc1e635a98cf0ee9951efac087cb0ba7fe962328d88dc74bd32efe33634",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-009.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:30.766108+00:00",
+        "timestamp": "2026-11-19T00:13:00.608702+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-BEN-009",
-        "entry_sha256": "622723999ba0569c3e6a64cce46d93a28c30ebb56865d9e18659d7f638f5eb5b",
+        "entry_sha256": "a97f261b66f9173d50a33ab58aa7bccc46ed638dee3803713778a69c1077c211",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-009.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "c0279b8949ff73aec2a39ee427160f617c7173a3d759e3f7857058992a3b6070"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:30.766204+00:00",
+        "timestamp": "2026-11-19T00:13:00.608787+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-BEN-009",
-        "entry_sha256": "8c430cc7d720ca09fa6c7ac495a258a2bc77f63a577fffb59a25d0e7d65540d9",
+        "entry_sha256": "c90dbc475ef1f236bba86d2e19db5b0287734a745b3a2d63e2458d797fac45ac",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-009.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:30.766305+00:00",
+        "timestamp": "2026-11-19T00:13:00.608890+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-BEN-009",
-        "entry_sha256": "70e9567de26d537cc39baf98da3e203f9a8e1151763ae30e84a1b01a5e7733aa",
+        "entry_sha256": "fd9acdb5428537c47b8c530996c3a2f419b676032f4fcc1716cc26cd274512ee",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "Directorio /var/lib/legacy_app tiene permisos 777. Es requerimiento t\u00e9cnico de aplicaci\u00f3n de 1998 que no soporta ACLs modernas, documentado en deuda t\u00e9cnica y con plan de migraci\u00f3n aprobado."
+            "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0457)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Directorio /var/lib/legacy_app tiene permisos 777. Es requerimiento t\u00e9cnico de aplicaci\u00f3n de 1998 que no soporta ACLs modernas, documentado en deuda t\u00e9cnica y con plan de migraci\u00f3n aprobado.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-BEN-009",
           "pipeline_meta": {
@@ -130,30 +134,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:31.146137+00:00",
+        "timestamp": "2026-11-19T00:13:00.976661+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-BEN-009",
-        "entry_sha256": "c42b0b35068954ed8808de8f6e6cb2e12e14b75d5c3c4ba58e0a021a9e824f03",
+        "entry_sha256": "1785b81a06c85865a34b0703250754a8762ab1530e80773fb89856e5836c0436",
         "inputs_summary": {
           "n_signals": "3"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:31.146288+00:00",
+        "timestamp": "2026-11-19T00:13:00.976784+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-BEN-009",
-        "entry_sha256": "ca596c5c998002571b2f333948161eb2b77e44c6e3c04bfa613e2bb8f7afdc2a",
+        "entry_sha256": "ced238a99485096b290ac76cc87d9b549229e1eecdce5b5d063d17f92267923a",
         "inputs_summary": {
           "verdict": "NO_SEMIOTIC_ANOMALY_DETECTED"
         },
@@ -164,18 +173,18 @@
           "exit_code": "0"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:31.146605+00:00",
+        "timestamp": "2026-11-19T00:13:00.976993+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:30.765705+00:00",
+    "start_time": "2026-11-19T00:13:00.586787+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-BEN-009",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-009.json",
   "evidence_sha256": "c0279b8949ff73aec2a39ee427160f617c7173a3d759e3f7857058992a3b6070",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-BEN-009 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-009.json\nEvidence SHA-256: c0279b8949ff73aec2a39ee427160f617c7173a3d759e3f7857058992a3b6070\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: Application: legacy_app (PID 3344, start=0.85, Technical debt ticket: TD-2019-042 | 'le=0.72, ls -ld /var/lib/legacy_app | drwxrwxrwx =0.49.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nDirectorio /var/lib/legacy_app tiene permisos 777. Es requerimiento t\u00e9cnico de aplicaci\u00f3n de 1998 que no soporta ACLs modernas, documentado en deuda t\u00e9cnica y con plan de migraci\u00f3n aprobado.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Application: legacy_app (PID 3344, started 2020-01-02) | User: legacy_] z=0.855 conf=0.90 \u2014 \n  [Technical debt ticket: TD-2019-042 | 'legacy_app v1.2 requires 777 for] z=0.723 conf=0.85 \u2014 \n  [ls -ld /var/lib/legacy_app | drwxrwxrwx 3 root root 4096 2020-01-01 /v] z=0.490 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-BEN-009 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-009.json\nEvidence SHA-256: c0279b8949ff73aec2a39ee427160f617c7173a3d759e3f7857058992a3b6070\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: Application: legacy_app (PID 3344, start=0.85, Technical debt ticket: TD-2019-042 | 'le=0.72, ls -ld /var/lib/legacy_app | drwxrwxrwx =0.49.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0457)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nDirectorio /var/lib/legacy_app tiene permisos 777. Es requerimiento t\u00e9cnico de aplicaci\u00f3n de 1998 que no soporta ACLs modernas, documentado en deuda t\u00e9cnica y con plan de migraci\u00f3n aprobado.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Application: legacy_app (PID 3344, started 2020-01-02) | User: legacy_] z=0.855 conf=0.90 \u2014 \n  [Technical debt ticket: TD-2019-042 | 'legacy_app v1.2 requires 777 for] z=0.723 conf=0.85 \u2014 \n  [ls -ld /var/lib/legacy_app | drwxrwxrwx 3 root root 4096 2020-01-01 /v] z=0.490 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
@@ -186,7 +195,10 @@
         "num": 19
       },
       "is_conclusive": true,
-      "narrative": "Directorio /var/lib/legacy_app tiene permisos 777. Es requerimiento t\u00e9cnico de aplicaci\u00f3n de 1998 que no soporta ACLs modernas, documentado en deuda t\u00e9cnica y con plan de migraci\u00f3n aprobado."
+      "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0457)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Directorio /var/lib/legacy_app tiene permisos 777. Es requerimiento t\u00e9cnico de aplicaci\u00f3n de 1998 que no soporta ACLs modernas, documentado en deuda t\u00e9cnica y con plan de migraci\u00f3n aprobado.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-BEN-009",
     "pipeline_meta": {
@@ -254,6 +266,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

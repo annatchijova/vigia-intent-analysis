@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:51.930055+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:26.435558+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-CAN-011",
-    "end_time": "2026-07-13T01:58:51.930070+00:00",
+    "end_time": "2026-11-19T00:13:26.435566+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-CAN-011",
-        "entry_sha256": "6b24a4b2d866630e66f710d6a442892f2c6f70035cc4e1972913e19bd3a8d921",
+        "entry_sha256": "31f90fa432bfa13981271f97b4e794768435391a0b2fa9fecfcba4edd18682a2",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-CAN-011"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: e2235f1e4365ba6e...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:51.539600+00:00",
+        "timestamp": "2026-11-19T00:13:26.059455+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-011",
-        "entry_sha256": "55c3108dc1f45454871b81c7d1e2baa8a593409eb2e973a3f533b4a2d421a925",
+        "entry_sha256": "03be3e819e2641174e7ff0884a54d9716e0697220dc0e94f6b50e29e4a89cb38",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-011.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:51.539685+00:00",
+        "timestamp": "2026-11-19T00:13:26.059549+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-011",
-        "entry_sha256": "628bd94948f62afb7b844b7d2a490eb59e2cbfab84db9e4e4bd88614355c09b5",
+        "entry_sha256": "96aa50e312dd87f1a8bce8eed1c8457c39199fa5bb2400a1b0d37a8ce0d5055c",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-011.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "162fe3c707fcca4adca142539f4e8e2d26866c5f69a7695976d97c9bd97e9711"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:51.539782+00:00",
+        "timestamp": "2026-11-19T00:13:26.059635+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-CAN-011",
-        "entry_sha256": "91cb41421630b3da3cd697a92efe4e2c454ff3ec747f7c8966bcda0653053867",
+        "entry_sha256": "201f9fc7b88e0f408447d73b99136a2d1e9fd0d27dccbc9500a09a3ec621003c",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-011.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:51.539884+00:00",
+        "timestamp": "2026-11-19T00:13:26.059738+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-CAN-011",
-        "entry_sha256": "dc03b85cd2ad3304b6e08e4c32d56003b315dcc2e8107fa76859923c69911efe",
+        "entry_sha256": "55a9e024e2f713b07e55b2cfe234fbcd2660789c479a7e024af3549abc59075a",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "15 commits imitate the Chief Architect's style (spacing, grammatical errors, TTR) with a statistical precision of 0.97, exceeding human biological variance (0.82). Uploaded via generic API key at 4AM ..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6237 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "15 commits imitate the Chief Architect's style (spacing, grammatical errors, TTR) with a statistical precision of 0.97, exceeding human biological variance (0.82). Uploaded via generic API key at 4AM ...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "case_093_deepfake_estilo",
           "pipeline_meta": {
@@ -155,30 +159,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:51.929449+00:00",
+        "timestamp": "2026-11-19T00:13:26.434949+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-CAN-011",
-        "entry_sha256": "8e3d18cb5adaa315e6a8cb981b83aae90b1e8ee8e88266cf6704962471dd4e54",
+        "entry_sha256": "07a041c396b18b59aa18c4d0f7cf0bd24fd1c3a6d3311e601125fea92ef8b966",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:51.929580+00:00",
+        "timestamp": "2026-11-19T00:13:26.435110+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-CAN-011",
-        "entry_sha256": "670d8609ebbea78bd78dbb2b16ef9916c1c8ae64d8516c4521fa1c85502dd944",
+        "entry_sha256": "ac561de974ebb859cac091273ee0b7a1523afd42fb1a17fc69938dd880d4d99a",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -189,18 +198,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:51.929814+00:00",
+        "timestamp": "2026-11-19T00:13:26.435337+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:51.539361+00:00",
+    "start_time": "2026-11-19T00:13:26.037992+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-CAN-011",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-011.json",
   "evidence_sha256": "162fe3c707fcca4adca142539f4e8e2d26866c5f69a7695976d97c9bd97e9711",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-011 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-011.json\nEvidence SHA-256: 162fe3c707fcca4adca142539f4e8e2d26866c5f69a7695976d97c9bd97e9711\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_code_integrity', 'sift_git_audit', 'sift_stylometry', 'sift_vpn_log'], 0 derivada(s)/no-analizada(s). Top z: One of the 15 commits introduces a backd=0.70, 15 commits uploaded via generic API key =0.41, Stylometric analysis: TTR similarity 0.9=0.41.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n. CAIE (viva): 1 fractura(s) cross-artefacto contribuyeron al veredicto (boost +0.36).\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n15 commits imitate the Chief Architect's style (spacing, grammatical errors, TTR) with a statistical precision of 0.97, exceeding human biological variance (0.82). Uploaded via generic API key at 4AM while the architect was offline.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [One of the 15 commits introduces a backdoor in the authentication modu] z=0.697 conf=0.85 \u2014 \n  [15 commits uploaded via generic API key 'ci-token-legacy' at 4AM. Auth] z=0.414 conf=0.45 \u2014 \n  [Stylometric analysis: TTR similarity 0.992, grammatical errors replica] z=0.410 conf=0.50 \u2014 \n  [Chief Architect offline since 19:30 the previous day. No session betwe] z=0.045 conf=0.90 \u2014 \n\n--- CAIE (Cross-Artifact Incongruence Engine \u2014 motor) ---\n  Fractures: 1 | Malice boost aplicado: +0.36\n  Fracture: LINGUISTIC_ATTRIBUTION_SIGNAL severity=0.8 [T1036] \u2014 Involuntary linguistic or behavioral trace (keyboard-layout slip, semantic calque, stylometric deviation, authorship lin\n  1 fractura(s) CAIE viva(s) contribuyeron al veredicto (boost +0.36 aplicado al composite del scorer). Fuente: vigia_scorer._vigia_score (B-094).\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-011 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-011.json\nEvidence SHA-256: 162fe3c707fcca4adca142539f4e8e2d26866c5f69a7695976d97c9bd97e9711\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_code_integrity', 'sift_git_audit', 'sift_stylometry', 'sift_vpn_log'], 0 derivada(s)/no-analizada(s). Top z: One of the 15 commits introduces a backd=0.70, 15 commits uploaded via generic API key =0.41, Stylometric analysis: TTR similarity 0.9=0.41.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n. CAIE (viva): 1 fractura(s) cross-artefacto contribuyeron al veredicto (boost +0.36).\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6237 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\n15 commits imitate the Chief Architect's style (spacing, grammatical errors, TTR) with a statistical precision of 0.97, exceeding human biological variance (0.82). Uploaded via generic API key at 4AM while the architect was offline.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [One of the 15 commits introduces a backdoor in the authentication modu] z=0.697 conf=0.85 \u2014 \n  [15 commits uploaded via generic API key 'ci-token-legacy' at 4AM. Auth] z=0.414 conf=0.45 \u2014 \n  [Stylometric analysis: TTR similarity 0.992, grammatical errors replica] z=0.410 conf=0.50 \u2014 \n  [Chief Architect offline since 19:30 the previous day. No session betwe] z=0.045 conf=0.90 \u2014 \n\n--- CAIE (Cross-Artifact Incongruence Engine \u2014 motor) ---\n  Fractures: 1 | Malice boost aplicado: +0.36\n  Fracture: LINGUISTIC_ATTRIBUTION_SIGNAL severity=0.8 [T1036] \u2014 Involuntary linguistic or behavioral trace (keyboard-layout slip, semantic calque, stylometric deviation, authorship lin\n  1 fractura(s) CAIE viva(s) contribuyeron al veredicto (boost +0.36 aplicado al composite del scorer). Fuente: vigia_scorer._vigia_score (B-094).\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -235,7 +244,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "15 commits imitate the Chief Architect's style (spacing, grammatical errors, TTR) with a statistical precision of 0.97, exceeding human biological variance (0.82). Uploaded via generic API key at 4AM while the architect was offline."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6237 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "15 commits imitate the Chief Architect's style (spacing, grammatical errors, TTR) with a statistical precision of 0.97, exceeding human biological variance (0.82). Uploaded via generic API key at 4AM while the architect was offline.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "case_093_deepfake_estilo",
     "pipeline_meta": {
@@ -336,6 +348,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

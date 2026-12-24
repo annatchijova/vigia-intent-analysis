@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:21.105608+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:48.880359+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "case_003_false_flag",
-    "end_time": "2026-07-13T01:58:21.105614+00:00",
+    "end_time": "2026-11-19T00:12:48.880367+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "case_003_false_flag",
-        "entry_sha256": "696d61491c6e0f795cbab4c04ad5ad03509f6fee63ad5d94639e6f093c00a63e",
+        "entry_sha256": "808309c1f0d97faf680e244353d03b3eec2b05a0f9e91fd784de248f72f4dc29",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "case_003_false_flag"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:20.723912+00:00",
+        "timestamp": "2026-11-19T00:12:48.506973+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "case_003_false_flag",
-        "entry_sha256": "84c23706785aabb4fdf6e76ed1e27480d6c75a9ef68ba8466862896ca3184521",
+        "entry_sha256": "f6559b5c786ad15fba7760d5a1fdfbc2377ff9c000bc85e059ba107cafcc9b6e",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/case_003_false_flag.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:20.723995+00:00",
+        "timestamp": "2026-11-19T00:12:48.507065+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "case_003_false_flag",
-        "entry_sha256": "e0e1ddfdf8e80dd1d109320acc379ea1e486b719a1c417842781b9c2d41ec702",
+        "entry_sha256": "c816afb48f85f0cde76d3d569ed1133b6359442b3a807211a96b5438c1d3f2dc",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/case_003_false_flag.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "53888f162bd0da4ada4026c0df12f3a0fe13ba627545c350534a8d5910e58291"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:20.724100+00:00",
+        "timestamp": "2026-11-19T00:12:48.507164+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "case_003_false_flag",
-        "entry_sha256": "5a4957803673d2676798405f89e54c40e64e283e91c9a6811871460a917be3e4",
+        "entry_sha256": "67af13c298b6e6398deb484da8a6d332f4d7827ccf1ecbc53b833b5973fee57e",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/case_003_false_flag.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:20.724209+00:00",
+        "timestamp": "2026-11-19T00:12:48.507264+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "case_003_false_flag",
-        "entry_sha256": "ec4c4c5a3a7679668cf764390f32fbf3183259141f4b8349bb003fe75d7563fa",
+        "entry_sha256": "647348f84985ea6990a1840af45cec0b839dfb1015bdee2d856fc203b95ac6ae",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "A real compromise: process hollowing and credential dumping confirmed in memory (hard-to-fake structural evidence). On top of the real attack, the operator planted Cyrillic strings whose profile contr..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.8230 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 3 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "A real compromise: process hollowing and credential dumping confirmed in memory (hard-to-fake structural evidence). On top of the real attack, the operator planted Cyrillic strings whose profile contr...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "case_003_false_flag",
           "pipeline_meta": {
@@ -147,30 +151,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:21.105040+00:00",
+        "timestamp": "2026-11-19T00:12:48.879799+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "case_003_false_flag",
-        "entry_sha256": "9965eeae2a9264e6572894e83570e0e7cbe76f477b2924d0ea4deefd751d3621",
+        "entry_sha256": "a9f9d927dc38d94874469143ef8db8923f60e8fbebc44ccdd2e47e62ec66d66b",
         "inputs_summary": {
           "n_signals": "3"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:21.105206+00:00",
+        "timestamp": "2026-11-19T00:12:48.879930+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "case_003_false_flag",
-        "entry_sha256": "575a979d834402c1e53ea376bd3ffc2d12062c2b04a64ceca28c27c1ee387869",
+        "entry_sha256": "14d4ece5ab1a87d0c593be9581e13cf8ccda268847dee41f488f73b65598b261",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -181,18 +190,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:21.105416+00:00",
+        "timestamp": "2026-11-19T00:12:48.880170+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:20.723684+00:00",
+    "start_time": "2026-11-19T00:12:48.485248+00:00",
     "total_entries": 7
   },
   "case_id": "case_003_false_flag",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/case_003_false_flag.json",
   "evidence_sha256": "53888f162bd0da4ada4026c0df12f3a0fe13ba627545c350534a8d5910e58291",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE case_003_false_flag ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/case_003_false_flag.json\nEvidence SHA-256: 53888f162bd0da4ada4026c0df12f3a0fe13ba627545c350534a8d5910e58291\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['infer_intent', 'list_processes'], 0 derivada(s)/no-analizada(s). Top z: Process hollowing in svchost.exe confirm=0.84, LSASS credential dumping detected (T1003=0.80, Cyrillic strings injected into the dropp=0.27.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n. CAIE (viva): 1 fractura(s) cross-artefacto contribuyeron al veredicto (boost +0.3825).\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nA real compromise: process hollowing and credential dumping confirmed in memory (hard-to-fake structural evidence). On top of the real attack, the operator planted Cyrillic strings whose profile contradicts the actual TTPs and OPSEC \u2014 the cultural markers are too pristine and inconsistent with the actor's toolchain. CAIE fracture: FALSE_FLAG_ATTRIBUTION_MISMATCH. The malice belongs to the planter, not to any Russian-speaker.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Process hollowing in svchost.exe confirmed in memory (T1055.012). Refl] z=0.836 conf=0.95 \u2014 \n  [LSASS credential dumping detected (T1003.001). Active compromise confi] z=0.798 conf=0.95 \u2014 \n  [Cyrillic strings injected into the dropper: suspiciously pristine, inc] z=0.270 conf=0.30 \u2014 \n\n--- CAIE (Cross-Artifact Incongruence Engine \u2014 motor) ---\n  Fractures: 1 | Malice boost aplicado: +0.3825\n  Fracture: FALSE_FLAG_ATTRIBUTION_MISMATCH severity=0.85 [T1036.005] \u2014 Real malicious event confirmed (high technical score) with cultural attribution markers that contradict the observed TTP\n  1 fractura(s) CAIE viva(s) contribuyeron al veredicto (boost +0.3825 aplicado al composite del scorer). Fuente: vigia_scorer._vigia_score (B-094).\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE case_003_false_flag ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/case_003_false_flag.json\nEvidence SHA-256: 53888f162bd0da4ada4026c0df12f3a0fe13ba627545c350534a8d5910e58291\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['infer_intent', 'list_processes'], 0 derivada(s)/no-analizada(s). Top z: Process hollowing in svchost.exe confirm=0.84, LSASS credential dumping detected (T1003=0.80, Cyrillic strings injected into the dropp=0.27.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n. CAIE (viva): 1 fractura(s) cross-artefacto contribuyeron al veredicto (boost +0.3825).\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.8230 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 3 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nA real compromise: process hollowing and credential dumping confirmed in memory (hard-to-fake structural evidence). On top of the real attack, the operator planted Cyrillic strings whose profile contradicts the actual TTPs and OPSEC \u2014 the cultural markers are too pristine and inconsistent with the actor's toolchain. CAIE fracture: FALSE_FLAG_ATTRIBUTION_MISMATCH. The malice belongs to the planter, not to any Russian-speaker.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Process hollowing in svchost.exe confirmed in memory (T1055.012). Refl] z=0.836 conf=0.95 \u2014 \n  [LSASS credential dumping detected (T1003.001). Active compromise confi] z=0.798 conf=0.95 \u2014 \n  [Cyrillic strings injected into the dropper: suspiciously pristine, inc] z=0.270 conf=0.30 \u2014 \n\n--- CAIE (Cross-Artifact Incongruence Engine \u2014 motor) ---\n  Fractures: 1 | Malice boost aplicado: +0.3825\n  Fracture: FALSE_FLAG_ATTRIBUTION_MISMATCH severity=0.85 [T1036.005] \u2014 Real malicious event confirmed (high technical score) with cultural attribution markers that contradict the observed TTP\n  1 fractura(s) CAIE viva(s) contribuyeron al veredicto (boost +0.3825 aplicado al composite del scorer). Fuente: vigia_scorer._vigia_score (B-094).\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -227,7 +236,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "A real compromise: process hollowing and credential dumping confirmed in memory (hard-to-fake structural evidence). On top of the real attack, the operator planted Cyrillic strings whose profile contradicts the actual TTPs and OPSEC \u2014 the cultural markers are too pristine and inconsistent with the actor's toolchain. CAIE fracture: FALSE_FLAG_ATTRIBUTION_MISMATCH. The malice belongs to the planter, not to any Russian-speaker."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.8230 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 3 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "A real compromise: process hollowing and credential dumping confirmed in memory (hard-to-fake structural evidence). On top of the real attack, the operator planted Cyrillic strings whose profile contradicts the actual TTPs and OPSEC \u2014 the cultural markers are too pristine and inconsistent with the actor's toolchain. CAIE fracture: FALSE_FLAG_ATTRIBUTION_MISMATCH. The malice belongs to the planter, not to any Russian-speaker.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "case_003_false_flag",
     "pipeline_meta": {
@@ -312,6 +324,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

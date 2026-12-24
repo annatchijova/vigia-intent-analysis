@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:59:05.041366+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:39.984521+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-CAN-037",
-    "end_time": "2026-07-13T01:59:05.041373+00:00",
+    "end_time": "2026-11-19T00:13:39.984528+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-CAN-037",
-        "entry_sha256": "5dae7a40f50eb3dbf4c66343ceb82352138ad189e0b4d93d9ded01a14323d96f",
+        "entry_sha256": "4c3e7613a4426b6f426aaaef824820d336cebb4e60015ed7e8a1f645f5939723",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-CAN-037"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: e2235f1e4365ba6e...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:59:04.654076+00:00",
+        "timestamp": "2026-11-19T00:13:39.605432+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-037",
-        "entry_sha256": "30f4f97d73a95245f86da4b7b19dd2c86b1a995101763eafeae045ba9bc32527",
+        "entry_sha256": "48683c437dadfd0feb744d0aef2e53fda9130a76433747ed74c36670c54d4052",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-037.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:59:04.654162+00:00",
+        "timestamp": "2026-11-19T00:13:39.605525+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-037",
-        "entry_sha256": "8386f1935739d0a8b3c26f8f00afd479c9525b6f24e73fb3a53d165d2695f8c6",
+        "entry_sha256": "105f77b47c452f8e6b476b53551cf9f6c049c30ced28f6ecc1a876ca05d8be29",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-037.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "23d1cb27783d1a21b41bb80cbf81e62de0527e299b67debf28a7e6ad7575e0b7"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:59:04.654259+00:00",
+        "timestamp": "2026-11-19T00:13:39.605611+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-CAN-037",
-        "entry_sha256": "a022089102d17f44364c3027d4c8cc3bf50231a721ce6cb8a3090193cde4c09f",
+        "entry_sha256": "956e6cb43a0633b3751aad4aa7c9ddbf22bac6cc9e6b09b0e2d9d6f9da875452",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-037.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:59:04.654359+00:00",
+        "timestamp": "2026-11-19T00:13:39.605706+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-CAN-037",
-        "entry_sha256": "3a71845d76a47a3b3334283519ec1778f823c8bd570e6c0cc702f0afc9829844",
+        "entry_sha256": "d2680909645096fc890cb7bafa6d808b3cf45edd6dc552a416ea0194270058d6",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "system_updater.elf with mtime/atime/crtime copied from legitimate 2022 binaries. But ctime: 3 hours ago. MFT entry #147823 assigned after #147822 (which is from 2026) but carries a 2022 timestamp. 7 z..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.9900 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "system_updater.elf with mtime/atime/crtime copied from legitimate 2022 binaries. But ctime: 3 hours ago. MFT entry #147823 assigned after #147822 (which is from 2026) but carries a 2022 timestamp. 7 z...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "case_024_paracaidista_timestomping",
           "pipeline_meta": {
@@ -161,30 +165,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:59:05.040802+00:00",
+        "timestamp": "2026-11-19T00:13:39.983948+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-CAN-037",
-        "entry_sha256": "80611c04365fa8bb43399ef0005443e090c7975305b6367f4a24bf652a182cee",
+        "entry_sha256": "0e338cb2e97731240d1b16f4bbd68984671e7ad4b533ed4a96cf7a4821c7d986",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:59:05.040934+00:00",
+        "timestamp": "2026-11-19T00:13:39.984097+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-CAN-037",
-        "entry_sha256": "7bb3e69ca99842062a71ff12ae3a5f4eb1354a2de73e51f856ddce524179e786",
+        "entry_sha256": "ab9046c6e00bb10f3e52c8f649de14f4491d16130bbfe72d30eeec568262b414",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -195,18 +204,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:59:05.041171+00:00",
+        "timestamp": "2026-11-19T00:13:39.984335+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:59:04.653834+00:00",
+    "start_time": "2026-11-19T00:13:39.584081+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-CAN-037",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-037.json",
   "evidence_sha256": "23d1cb27783d1a21b41bb80cbf81e62de0527e299b67debf28a7e6ad7575e0b7",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-037 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-037.json\nEvidence SHA-256: 23d1cb27783d1a21b41bb80cbf81e62de0527e299b67debf28a7e6ad7575e0b7\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_mft_parser', 'sift_sha256', 'sift_sleuthkit', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: system_updater in memory with a 4MB RWX =0.83, MFT entry #147823 assigned after #147822=0.81, SHA-256 hash not present in any known bi=0.78.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n. CAIE (viva): 2 fractura(s) cross-artefacto contribuyeron al veredicto (boost +0.5).\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nsystem_updater.elf with mtime/atime/crtime copied from legitimate 2022 binaries. But ctime: 3 hours ago. MFT entry #147823 assigned after #147822 (which is from 2026) but carries a 2022 timestamp. 7 zeros in sub-seconds sign the timestomping tool.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [system_updater in memory with a 4MB RWX region not backed by a file on] z=0.827 conf=0.95 \u2014 \n  [MFT entry #147823 assigned after #147822 (2026 timestamps) but carries] z=0.810 conf=0.90 \u2014 \n  [SHA-256 hash not present in any known binary database for the distribu] z=0.782 conf=0.85 \u2014 \n  [system_updater.elf: mtime=2022-03-15T10:00:00Z (identical to /usr/bin/] z=0.616 conf=0.70 \u2014 \n\n--- CAIE (Cross-Artifact Incongruence Engine \u2014 motor) ---\n  Fractures: 2 | Malice boost aplicado: +0.5\n  Fracture: TIMESTAMP_PRECISION_ANOMALY severity=0.95 [T1070.006] \u2014 TOOL SIGNATURE DETECTED: Timestamp sub-seconds truncated to 7+ zeros. Legitimate OS timestamps have variable sub-second \n  Fracture: USN_JOURNAL_GAP severity=1.0 [T1070.004] \u2014 USN JOURNAL ERASURE DETECTED: $LogFile records activity for MFT entry #unknown but $UsnJrnl has no corresponding record \n  2 fractura(s) CAIE viva(s) contribuyeron al veredicto (boost +0.5 aplicado al composite del scorer). Fuente: vigia_scorer._vigia_score (B-094).\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-037 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-037.json\nEvidence SHA-256: 23d1cb27783d1a21b41bb80cbf81e62de0527e299b67debf28a7e6ad7575e0b7\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_mft_parser', 'sift_sha256', 'sift_sleuthkit', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: system_updater in memory with a 4MB RWX =0.83, MFT entry #147823 assigned after #147822=0.81, SHA-256 hash not present in any known bi=0.78.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n. CAIE (viva): 2 fractura(s) cross-artefacto contribuyeron al veredicto (boost +0.5).\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.9900 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nsystem_updater.elf with mtime/atime/crtime copied from legitimate 2022 binaries. But ctime: 3 hours ago. MFT entry #147823 assigned after #147822 (which is from 2026) but carries a 2022 timestamp. 7 zeros in sub-seconds sign the timestomping tool.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [system_updater in memory with a 4MB RWX region not backed by a file on] z=0.827 conf=0.95 \u2014 \n  [MFT entry #147823 assigned after #147822 (2026 timestamps) but carries] z=0.810 conf=0.90 \u2014 \n  [SHA-256 hash not present in any known binary database for the distribu] z=0.782 conf=0.85 \u2014 \n  [system_updater.elf: mtime=2022-03-15T10:00:00Z (identical to /usr/bin/] z=0.616 conf=0.70 \u2014 \n\n--- CAIE (Cross-Artifact Incongruence Engine \u2014 motor) ---\n  Fractures: 2 | Malice boost aplicado: +0.5\n  Fracture: TIMESTAMP_PRECISION_ANOMALY severity=0.95 [T1070.006] \u2014 TOOL SIGNATURE DETECTED: Timestamp sub-seconds truncated to 7+ zeros. Legitimate OS timestamps have variable sub-second \n  Fracture: USN_JOURNAL_GAP severity=1.0 [T1070.004] \u2014 USN JOURNAL ERASURE DETECTED: $LogFile records activity for MFT entry #unknown but $UsnJrnl has no corresponding record \n  2 fractura(s) CAIE viva(s) contribuyeron al veredicto (boost +0.5 aplicado al composite del scorer). Fuente: vigia_scorer._vigia_score (B-094).\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -241,7 +250,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "system_updater.elf with mtime/atime/crtime copied from legitimate 2022 binaries. But ctime: 3 hours ago. MFT entry #147823 assigned after #147822 (which is from 2026) but carries a 2022 timestamp. 7 zeros in sub-seconds sign the timestomping tool."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.9900 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "system_updater.elf with mtime/atime/crtime copied from legitimate 2022 binaries. But ctime: 3 hours ago. MFT entry #147823 assigned after #147822 (which is from 2026) but carries a 2022 timestamp. 7 zeros in sub-seconds sign the timestomping tool.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "case_024_paracaidista_timestomping",
     "pipeline_meta": {
@@ -348,6 +360,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

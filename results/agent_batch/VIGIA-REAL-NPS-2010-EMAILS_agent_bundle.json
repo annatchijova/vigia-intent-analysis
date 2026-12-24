@@ -1,33 +1,34 @@
 {
   "agent_verdict": "NOISE",
-  "analysis_timestamp": "2026-07-13T01:58:08.055547+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:32.489481+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-REAL-NPS-2010-EMAILS",
-    "end_time": "2026-07-13T01:58:08.055553+00:00",
+    "end_time": "2026-11-19T00:12:32.489488+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-REAL-NPS-2010-EMAILS",
-        "entry_sha256": "6fc452df37528ac813f6f48f8d9a77022c3b6ec2659a61e7a374395742162915",
+        "entry_sha256": "b7482d81e7812ae512f8990530565be54e1156ca1d9e2613af25cb4acbd27bb7",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-REAL-NPS-2010-EMAILS"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:07.615772+00:00",
+        "timestamp": "2026-11-19T00:12:32.042018+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-NPS-2010-EMAILS",
-        "entry_sha256": "216125b6e3a90953bf98e8b69ea51beae9dec2fcda7b9ff07f16c59150ec9e47",
+        "entry_sha256": "47b791daff966fde0372eaeb326582f84afc1cbd745aaaae2037582a59f13ee3",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-NPS-2010-EMAILS.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:07.615855+00:00",
+        "timestamp": "2026-11-19T00:12:32.042124+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-NPS-2010-EMAILS",
-        "entry_sha256": "0f19549116f655b1fc7ee086a976629e0f0c488ee5eb93dbb48ea93bcf30bf20",
+        "entry_sha256": "645ba89a4cfab1d9a7ffefce8d299922b58d43ed0554bb2be7cf6787195583a0",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-NPS-2010-EMAILS.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "a312cf97932d63e2c56c9af0b4d7e861669c1d1540d44b232fdf450de8f5d75e"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:07.615981+00:00",
+        "timestamp": "2026-11-19T00:12:32.042231+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-REAL-NPS-2010-EMAILS",
-        "entry_sha256": "457b64b86c0af0f5efe9e315076fa8a8a64d2680c7fe6046d61de3bf44718a2d",
+        "entry_sha256": "b1dbe3ed091c150a9ff7205a699d3d79632c9cd181649511054497b414ead95a",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-NPS-2010-EMAILS.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:07.616093+00:00",
+        "timestamp": "2026-11-19T00:12:32.042332+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-REAL-NPS-2010-EMAILS",
-        "entry_sha256": "39554663e55bb5a5f154af12b01df01cd2dd1a1cbffb1f7f6ceb9b8a29a3fa06",
+        "entry_sha256": "8bfc9e38a14d1dd149dda8311912b8a1bb5e64ce4b6e17b053b944ccfedbcfe6",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "99/100",
             "confidence": "99/100",
             "is_conclusive": "True",
-            "narrative": "Digital Corpora NPS-2010-emails corpus. A FAT32 disk image (nps_emails_fs) containing 25 document files, each embedding an email address using a different encoding or container format: plain ASCII, UT..."
+            "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0000)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Digital Corpora NPS-2010-emails corpus. A FAT32 disk image (nps_emails_fs) containing 25 document files, each embedding an email address using a different encoding or container format: plain ASCII, UT...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-REAL-NPS-2010-EMAILS",
           "pipeline_meta": {
@@ -146,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:08.054853+00:00",
+        "timestamp": "2026-11-19T00:12:32.488866+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-REAL-NPS-2010-EMAILS",
-        "entry_sha256": "fe82ff69d1dd7a6cc3a1df2aeea7e5cc25bf8825af68a35eb9f2b722db144537",
+        "entry_sha256": "12c92f4a1d4c2b4eec14514d0fab00679480ed586456d749f27e982afd5bdffe",
         "inputs_summary": {
           "n_signals": "25"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:08.055055+00:00",
+        "timestamp": "2026-11-19T00:12:32.489098+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-REAL-NPS-2010-EMAILS",
-        "entry_sha256": "8259a1bcda2d2c81ef770359ca4c2e1f84d766865b6a703caccce8e12a06acd6",
+        "entry_sha256": "e1565d6dbaa7b8ba4b7afccf6f42b8e92f32f297a9ddc1b9b9b039792c1b877b",
         "inputs_summary": {
           "verdict": "NO_SEMIOTIC_ANOMALY_DETECTED"
         },
@@ -180,18 +189,18 @@
           "exit_code": "0"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:08.055489+00:00",
+        "timestamp": "2026-11-19T00:12:32.489424+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:07.615549+00:00",
+    "start_time": "2026-11-19T00:12:32.020233+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-REAL-NPS-2010-EMAILS",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-NPS-2010-EMAILS.json",
   "evidence_sha256": "a312cf97932d63e2c56c9af0b4d7e861669c1d1540d44b232fdf450de8f5d75e",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-NPS-2010-EMAILS ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-NPS-2010-EMAILS.json\nEvidence SHA-256: a312cf97932d63e2c56c9af0b4d7e861669c1d1540d44b232fdf450de8f5d75e\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 99/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 25 se\u00f1al(es): 25 primaria(s) de ['catdoc', 'python3 gzip (nested)', 'read_evidence', 'strings', 'strings+grep', 'unzip', 'unzip (nested)', 'unzip+xml_parse', 'xls2csv', 'zcat'], 0 derivada(s)/no-analizada(s). Top z: Baseline file: email address stored as p=0.00, Email stored as UTF-16 LE. The BOM (FF F=0.00, Email embedded in RTF body. RTF control =0.00.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nDigital Corpora NPS-2010-emails corpus. A FAT32 disk image (nps_emails_fs) containing 25 document files, each embedding an email address using a different encoding or container format: plain ASCII, UTF-16 LE, RTF, PDF, OLE2 binary (DOC/XLS), OOXML/ZIP (DOCX/XLSX), nested containers (DOC-in-DOC, PPTX-in-DOCX, XLS-in-DOC, DOCX-in-DOCX, XLSX-in-DOCX), ZIP, ZIP-in-ZIP, GZIP, GZIP-in-GZIP, iWork Pages/Keynote/Numbers, and spreadsheet comments vs. cell content. The corpus exists for DFIR tool validati\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Baseline file: email address stored as plain ASCII. No obfuscation.] z=0.000 conf=1.00 \u2014 \n  [Email stored as UTF-16 LE. The BOM (FF FE) makes it unreadable to tool] z=0.000 conf=1.00 \u2014 \n  [Email embedded in RTF body. RTF control words wrap the plaintext; pars] z=0.000 conf=1.00 \u2014 \n  [Email in PDF content stream. Raw bytes do not expose plaintext email; ] z=0.000 conf=1.00 \u2014 \n  [PDF generated from RTF source document. Double container: RTF content ] z=0.000 conf=1.00 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 25 | Derived: 0 | Total: 25",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-NPS-2010-EMAILS ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-NPS-2010-EMAILS.json\nEvidence SHA-256: a312cf97932d63e2c56c9af0b4d7e861669c1d1540d44b232fdf450de8f5d75e\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 99/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 25 se\u00f1al(es): 25 primaria(s) de ['catdoc', 'python3 gzip (nested)', 'read_evidence', 'strings', 'strings+grep', 'unzip', 'unzip (nested)', 'unzip+xml_parse', 'xls2csv', 'zcat'], 0 derivada(s)/no-analizada(s). Top z: Baseline file: email address stored as p=0.00, Email stored as UTF-16 LE. The BOM (FF F=0.00, Email embedded in RTF body. RTF control =0.00.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0000)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nDigital Corpora NPS-2010-emails corpus. A FAT32 disk image (nps_emails_fs) containing 25 document files, each embedding an email address using a different encoding or container format: plain ASCII, UTF-16 LE, RTF, PDF, OLE2 binary (DOC/XLS), OOXML/ZIP (DOCX/XLSX), nested containers (DOC-in-DOC, PPTX-in-DOCX, XLS-in-DOC, DOCX-in-DOCX, XLSX-in-DOCX), ZIP, ZIP-in-ZIP, GZIP, GZIP-in-GZIP, iWork Pages/Keynote/Numbers, and spreadsheet comments vs. cell content. The corpus exists for DFIR tool validati\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Baseline file: email address stored as plain ASCII. No obfuscation.] z=0.000 conf=1.00 \u2014 \n  [Email stored as UTF-16 LE. The BOM (FF FE) makes it unreadable to tool] z=0.000 conf=1.00 \u2014 \n  [Email embedded in RTF body. RTF control words wrap the plaintext; pars] z=0.000 conf=1.00 \u2014 \n  [Email in PDF content stream. Raw bytes do not expose plaintext email; ] z=0.000 conf=1.00 \u2014 \n  [PDF generated from RTF source document. Double container: RTF content ] z=0.000 conf=1.00 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 25 | Derived: 0 | Total: 25",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
@@ -202,7 +211,10 @@
         "num": 99
       },
       "is_conclusive": true,
-      "narrative": "Digital Corpora NPS-2010-emails corpus. A FAT32 disk image (nps_emails_fs) containing 25 document files, each embedding an email address using a different encoding or container format: plain ASCII, UTF-16 LE, RTF, PDF, OLE2 binary (DOC/XLS), OOXML/ZIP (DOCX/XLSX), nested containers (DOC-in-DOC, PPTX-in-DOCX, XLS-in-DOC, DOCX-in-DOCX, XLSX-in-DOCX), ZIP, ZIP-in-ZIP, GZIP, GZIP-in-GZIP, iWork Pages/Keynote/Numbers, and spreadsheet comments vs. cell content. The corpus exists for DFIR tool validati"
+      "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0000)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Digital Corpora NPS-2010-emails corpus. A FAT32 disk image (nps_emails_fs) containing 25 document files, each embedding an email address using a different encoding or container format: plain ASCII, UTF-16 LE, RTF, PDF, OLE2 binary (DOC/XLS), OOXML/ZIP (DOCX/XLSX), nested containers (DOC-in-DOC, PPTX-in-DOCX, XLS-in-DOC, DOCX-in-DOCX, XLSX-in-DOCX), ZIP, ZIP-in-ZIP, GZIP, GZIP-in-GZIP, iWork Pages/Keynote/Numbers, and spreadsheet comments vs. cell content. The corpus exists for DFIR tool validati",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-REAL-NPS-2010-EMAILS",
     "pipeline_meta": {
@@ -622,6 +634,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

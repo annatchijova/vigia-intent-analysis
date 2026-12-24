@@ -1,33 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:58:23.531008+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:51.856388+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "case_008_multi_source_fraud_demo",
-    "end_time": "2026-07-13T01:58:23.531015+00:00",
+    "end_time": "2026-11-19T00:12:51.856393+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "case_008_multi_source_fraud_demo",
-        "entry_sha256": "4ec8af2b02bb1158ae9e4e73c505a418d64db2048285f04c5f15ab21e7b2d7c8",
+        "entry_sha256": "1529a500ecc2efb7ff139b12de27fe15c6a07a0fe0ca9653af17c4b3db937582",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "case_008_multi_source_fraud_demo"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:23.143054+00:00",
+        "timestamp": "2026-11-19T00:12:51.132535+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "case_008_multi_source_fraud_demo",
-        "entry_sha256": "3d739540d6c1623e187de251d373cb07c2f0840a42952328ee49fa66ccc360ed",
+        "entry_sha256": "0e48df7588e52e7f963c84aef6d3741a56d06dd9044e448b34fc5035922d88d0",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/case_008_multi_source_fraud_demo.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:23.143159+00:00",
+        "timestamp": "2026-11-19T00:12:51.132628+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "case_008_multi_source_fraud_demo",
-        "entry_sha256": "b96273cbf0f5c006f1207fd660159abb81ce4dac3a30710f0dcc3e910574de75",
+        "entry_sha256": "683c651d86501b7beffea7b5c84b70000805a56e98be4a9558c0f9d1ac8bd2c2",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/case_008_multi_source_fraud_demo.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "68c592354484fd6efad2628820ca8cf44f7418db0c2ff9e2a6fba60c5adf5dbf"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:23.143258+00:00",
+        "timestamp": "2026-11-19T00:12:51.132715+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "case_008_multi_source_fraud_demo",
-        "entry_sha256": "5ab8613eaa16fcea930d00a8ccb0753fac46791e2de8ef608cfccc19be2bbf6f",
+        "entry_sha256": "4322a676e0f046a302695b91cc3f87ad0428291b943302f0ebc38337017dbf61",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/case_008_multi_source_fraud_demo.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:23.143360+00:00",
+        "timestamp": "2026-11-19T00:12:51.132816+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "case_008_multi_source_fraud_demo",
-        "entry_sha256": "15c52cfc471783835bcc1480a9ff4f5b6bb855a19aa54c10c53fc695622c1c7c",
+        "entry_sha256": "403944d8cedaf326f5700453f2ae4b5475d88aeceadfc6defe9d3724efc826ee",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,12 +86,15 @@
             "best_posterior": "37/100",
             "confidence": "37/100",
             "is_conclusive": "True",
-            "narrative": "A company receives an external audit report concluding there were no accounting irregularities. The report is accompanied by system logs and a screenshot of the financial dashboard. VIG\u00cdA must correla..."
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1852)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "A company receives an external audit report concluding there were no accounting irregularities. The report is accompanied by system logs and a screenshot of the financial dashboard. VIG\u00cdA must correla...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-2026-DEMO-008",
           "pipeline_meta": {
             "artifact_count": "4",
-            "avg_score": "0",
+            "avg_score": "323/400",
             "ebs_adapter_mode": "motor",
             "expected_verdict": "SUSPICION",
             "resolve": {
@@ -105,63 +109,68 @@
           "signals": [
             {
               "artifact_id": "DOC-001",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "The author in metadata is 'jmartinez' \u2014 an internal employee of Corporaci\u00f3n Nexus, not an external auditor; The template 'Informe_interno_v3.dotx' belongs to Nexus S.A., not to Grant & Associates; Cre",
+              "evidence_type": "log_entry",
+              "source": "Informe_Auditoria_Q1_2026.pdf \u2014 received by email on 2026-04-10",
+              "z_score": "323/400"
             },
             {
               "artifact_id": "LOG-001",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "DOC IDs have huge gaps: 100023441, 100023442, 100024891, 100026103 \u2014 thousands of intermediate transactions are missing that would exist in normal operation; All four entries show exactly the same use",
+              "evidence_type": "log_entry",
+              "source": "SAP ERP \u2014 FI module audit trail, exported on 2026-04-10",
+              "z_score": "323/400"
             },
             {
               "artifact_id": "IMG-001",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "Processed with Adobe Photoshop \u2014 a legitimate screenshot does not go through Photoshop; Created at 01:58 on April 10 \u2014 16 minutes before the PDF creation, in the early morning; ELA detects edited regi",
+              "evidence_type": "log_entry",
+              "source": "dashboard_financiero_Q1.png \u2014 attached to the report",
+              "z_score": "323/400"
             },
             {
               "artifact_id": "META-001",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "X-Originating-IP 186.123.45.67 is an Argentine IP address \u2014 Grant & Associates is headquartered in Spain according to their official website; The email was sent from mail.nexus-corp.com (Nexus INTERNA",
+              "evidence_type": "log_entry",
+              "source": "Headers of the email delivering the report \u2014 Exchange server",
+              "z_score": "323/400"
             }
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:23.530653+00:00",
+        "timestamp": "2026-11-19T00:12:51.856000+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "case_008_multi_source_fraud_demo",
-        "entry_sha256": "0f85166f11f3917ea235da3796a20287ab7eb3c6dd74b40ade38e9a95d8572a4",
+        "entry_sha256": "7c9ba6bb0b9c6f13d46176363eb80adf8620ede20e43a8b576f46410e7ac229a",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:23.530766+00:00",
+        "timestamp": "2026-11-19T00:12:51.856142+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "case_008_multi_source_fraud_demo",
-        "entry_sha256": "245d159685a7198650d73429e54800bc1ab60ea24c6432455c17202df42a4d7e",
+        "entry_sha256": "170393f6c6d37bc4b4f293dbc661e9e576caa4a1ec03ec537df5265ef3d01a70",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:23.530958+00:00",
+        "timestamp": "2026-11-19T00:12:51.856334+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:23.142799+00:00",
+    "start_time": "2026-11-19T00:12:51.110616+00:00",
     "total_entries": 7
   },
   "case_id": "case_008_multi_source_fraud_demo",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/case_008_multi_source_fraud_demo.json",
   "evidence_sha256": "68c592354484fd6efad2628820ca8cf44f7418db0c2ff9e2a6fba60c5adf5dbf",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE case_008_multi_source_fraud_demo ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/case_008_multi_source_fraud_demo.json\nEvidence SHA-256: 68c592354484fd6efad2628820ca8cf44f7418db0c2ff9e2a6fba60c5adf5dbf\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 37/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['unknown'], 0 derivada(s)/no-analizada(s). Top z: unknown=0.00, unknown=0.00, unknown=0.00.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nA company receives an external audit report concluding there were no accounting irregularities. The report is accompanied by system logs and a screenshot of the financial dashboard. VIG\u00cdA must correlate three independent sources to detect that all three were manipulated with the same objective.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE case_008_multi_source_fraud_demo ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/case_008_multi_source_fraud_demo.json\nEvidence SHA-256: 68c592354484fd6efad2628820ca8cf44f7418db0c2ff9e2a6fba60c5adf5dbf\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 37/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['Headers of the email delivering the report \u2014 Exchange server', 'Informe_Auditoria_Q1_2026.pdf \u2014 received by email on 2026-04-10', 'SAP ERP \u2014 FI module audit trail, exported on 2026-04-10', 'dashboard_financiero_Q1.png \u2014 attached to the report'], 0 derivada(s)/no-analizada(s). Top z: The author in metadata is 'jmartinez' \u2014 =0.81, DOC IDs have huge gaps: 100023441, 10002=0.81, Processed with Adobe Photoshop \u2014 a legit=0.81.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1852)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nA company receives an external audit report concluding there were no accounting irregularities. The report is accompanied by system logs and a screenshot of the financial dashboard. VIG\u00cdA must correlate three independent sources to detect that all three were manipulated with the same objective.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [The author in metadata is 'jmartinez' \u2014 an internal employee of Corpor] z=0.807 conf=0.85 \u2014 \n  [DOC IDs have huge gaps: 100023441, 100023442, 100024891, 100026103 \u2014 t] z=0.807 conf=0.85 \u2014 \n  [Processed with Adobe Photoshop \u2014 a legitimate screenshot does not go t] z=0.807 conf=0.85 \u2014 \n  [X-Originating-IP 186.123.45.67 is an Argentine IP address \u2014 Grant & As] z=0.807 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "SUSPICION_DETECTED",
@@ -194,12 +203,15 @@
         "num": 37
       },
       "is_conclusive": true,
-      "narrative": "A company receives an external audit report concluding there were no accounting irregularities. The report is accompanied by system logs and a screenshot of the financial dashboard. VIG\u00cdA must correlate three independent sources to detect that all three were manipulated with the same objective."
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1852)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "A company receives an external audit report concluding there were no accounting irregularities. The report is accompanied by system logs and a screenshot of the financial dashboard. VIG\u00cdA must correlate three independent sources to detect that all three were manipulated with the same objective.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-2026-DEMO-008",
     "pipeline_meta": {
       "artifact_count": 4,
-      "avg_score": "0",
+      "avg_score": "323/400",
       "ebs_adapter_mode": "motor",
       "expected_verdict": "SUSPICION",
       "resolve": {
@@ -216,68 +228,69 @@
         "artifact_id": "DOC-001",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "The author in metadata is 'jmartinez' \u2014 an internal employee of Corporaci\u00f3n Nexus, not an external auditor; The template 'Informe_interno_v3.dotx' belongs to Nexus S.A., not to Grant & Associates; Cre",
+        "evidence_type": "log_entry",
+        "source": "Informe_Auditoria_Q1_2026.pdf \u2014 received by email on 2026-04-10",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 400,
+          "num": 323
         }
       },
       {
         "artifact_id": "LOG-001",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "DOC IDs have huge gaps: 100023441, 100023442, 100024891, 100026103 \u2014 thousands of intermediate transactions are missing that would exist in normal operation; All four entries show exactly the same use",
+        "evidence_type": "log_entry",
+        "source": "SAP ERP \u2014 FI module audit trail, exported on 2026-04-10",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 400,
+          "num": 323
         }
       },
       {
         "artifact_id": "IMG-001",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "Processed with Adobe Photoshop \u2014 a legitimate screenshot does not go through Photoshop; Created at 01:58 on April 10 \u2014 16 minutes before the PDF creation, in the early morning; ELA detects edited regi",
+        "evidence_type": "log_entry",
+        "source": "dashboard_financiero_Q1.png \u2014 attached to the report",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 400,
+          "num": 323
         }
       },
       {
         "artifact_id": "META-001",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "X-Originating-IP 186.123.45.67 is an Argentine IP address \u2014 Grant & Associates is headquartered in Spain according to their official website; The email was sent from mail.nexus-corp.com (Nexus INTERNA",
+        "evidence_type": "log_entry",
+        "source": "Headers of the email delivering the report \u2014 Exchange server",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 400,
+          "num": 323
         }
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

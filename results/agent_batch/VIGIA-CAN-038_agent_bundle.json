@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:59:05.529588+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:40.500168+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-CAN-038",
-    "end_time": "2026-07-13T01:59:05.529595+00:00",
+    "end_time": "2026-11-19T00:13:40.500175+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-CAN-038",
-        "entry_sha256": "043dff78983e53a8c52a392d0180e09e214e4a3d4324c28f8406071ffcbb9f2f",
+        "entry_sha256": "6c1f541f2c0e358390011548980b8373bbc7849ec472fd5c4c4b0f7192cb4204",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-CAN-038"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: e2235f1e4365ba6e...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:59:05.147665+00:00",
+        "timestamp": "2026-11-19T00:13:40.127237+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-038",
-        "entry_sha256": "566ab9183bf6288a13cb0a2b44cfcd1c4ef0ba31357883ec81b6ababff6e69e1",
+        "entry_sha256": "4a2e529492887f19840f935f2c831a25654b0b75fe8f5bf314d97767d7e07b28",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-038.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:59:05.147840+00:00",
+        "timestamp": "2026-11-19T00:13:40.127329+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-038",
-        "entry_sha256": "c8644cdae5fd2e332fc58c4b6624ef5dea43a81d78c64b7ab6d5520810e96a1f",
+        "entry_sha256": "c7fb3354d93bc9589e47fbaceb76946dadd235928ac415c5af34bbe4338555bf",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-038.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "6cbf63ac410ad106f8398c38ea10e18754fb4897657bb4b464db1d8549100874"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:59:05.147941+00:00",
+        "timestamp": "2026-11-19T00:13:40.127414+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-CAN-038",
-        "entry_sha256": "efa756dcdcb09275db203c5620d3366135f80033c934505597bcba8cc3166f70",
+        "entry_sha256": "a6fde47063c0007791336feb569eee02c90bfc6cecd4cad527d4af4e325f7b4e",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-038.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:59:05.148045+00:00",
+        "timestamp": "2026-11-19T00:13:40.127514+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-CAN-038",
-        "entry_sha256": "67de0c75f501da1770b43b1f57050a9c4e7d2928f70f83aacdef38513826f251",
+        "entry_sha256": "cdff075d48d5d3750b24cb0602d1ba9fa7bc88556232a69db66e4ee275ebb78b",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "23/25",
             "confidence": "23/25",
             "is_conclusive": "True",
-            "narrative": "svchost.exe (clean hash, valid Microsoft signature) running from C:\\Users\\Public\\Downloads\\, parent cmd.exe, .text section with RWX permissions, exfiltrating 1GB to an AS in Ukraine. Firewall reports ..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4614 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "svchost.exe (clean hash, valid Microsoft signature) running from C:\\Users\\Public\\Downloads\\, parent cmd.exe, .text section with RWX permissions, exfiltrating 1GB to an AS in Ukraine. Firewall reports ...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "case_026_ventrilocuo_process_hollowing",
           "pipeline_meta": {
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:59:05.529059+00:00",
+        "timestamp": "2026-11-19T00:13:40.499630+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-CAN-038",
-        "entry_sha256": "217129d177b5128cba864f6ee96558b7c79da44e8b11f6f30cc3ef31e229d262",
+        "entry_sha256": "de342c0d28cc77f90f86afe9a18dc5f768a7385b5562d773668e64d14f497b8e",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:59:05.529199+00:00",
+        "timestamp": "2026-11-19T00:13:40.499759+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-CAN-038",
-        "entry_sha256": "b855a9cb3cde44eb9b4170c1c6762d712097f9d0d0e8f5e44122d1dcfd9122a6",
+        "entry_sha256": "b13366a5d2f0c643e592313ed4c12cdea481a37a57e9fa0c67b1436a6981e5c8",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:59:05.529409+00:00",
+        "timestamp": "2026-11-19T00:13:40.499977+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:59:05.147436+00:00",
+    "start_time": "2026-11-19T00:13:40.105577+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-CAN-038",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-038.json",
   "evidence_sha256": "6cbf63ac410ad106f8398c38ea10e18754fb4897657bb4b464db1d8549100874",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-038 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-038.json\nEvidence SHA-256: 6cbf63ac410ad106f8398c38ea10e18754fb4897657bb4b464db1d8549100874\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 23/25\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_authenticode', 'sift_regripper', 'sift_volatility', 'sift_zeek'], 0 derivada(s)/no-analizada(s). Top z: svchost.exe (PID 3847): 8MB RWX region w=0.85, svchost.exe hash on disk: matches Window=0.83, Persistent connection to 185.62.58.207 (=0.74.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nsvchost.exe (clean hash, valid Microsoft signature) running from C:\\Users\\Public\\Downloads\\, parent cmd.exe, .text section with RWX permissions, exfiltrating 1GB to an AS in Ukraine. Firewall reports 0 bytes.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [svchost.exe (PID 3847): 8MB RWX region with PE header at offset 0 not ] z=0.855 conf=0.95 \u2014 \n  [svchost.exe hash on disk: matches Windows 2025 Build 26100. Valid Micr] z=0.828 conf=0.90 \u2014 \n  [Persistent connection to 185.62.58.207 (AS57169, Ukraine). 1GB exfiltr] z=0.736 conf=0.80 \u2014 \n  [Run key pointing to C:\\Users\\Public\\Downloads\\svchost.exe for persiste] z=0.468 conf=0.65 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-038 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-038.json\nEvidence SHA-256: 6cbf63ac410ad106f8398c38ea10e18754fb4897657bb4b464db1d8549100874\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 23/25\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_authenticode', 'sift_regripper', 'sift_volatility', 'sift_zeek'], 0 derivada(s)/no-analizada(s). Top z: svchost.exe (PID 3847): 8MB RWX region w=0.85, svchost.exe hash on disk: matches Window=0.83, Persistent connection to 185.62.58.207 (=0.74.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4614 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nsvchost.exe (clean hash, valid Microsoft signature) running from C:\\Users\\Public\\Downloads\\, parent cmd.exe, .text section with RWX permissions, exfiltrating 1GB to an AS in Ukraine. Firewall reports 0 bytes.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [svchost.exe (PID 3847): 8MB RWX region with PE header at offset 0 not ] z=0.855 conf=0.95 \u2014 \n  [svchost.exe hash on disk: matches Windows 2025 Build 26100. Valid Micr] z=0.828 conf=0.90 \u2014 \n  [Persistent connection to 185.62.58.207 (AS57169, Ukraine). 1GB exfiltr] z=0.736 conf=0.80 \u2014 \n  [Run key pointing to C:\\Users\\Public\\Downloads\\svchost.exe for persiste] z=0.468 conf=0.65 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -218,7 +227,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "svchost.exe (clean hash, valid Microsoft signature) running from C:\\Users\\Public\\Downloads\\, parent cmd.exe, .text section with RWX permissions, exfiltrating 1GB to an AS in Ukraine. Firewall reports 0 bytes."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4614 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "svchost.exe (clean hash, valid Microsoft signature) running from C:\\Users\\Public\\Downloads\\, parent cmd.exe, .text section with RWX permissions, exfiltrating 1GB to an AS in Ukraine. Firewall reports 0 bytes.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "case_026_ventrilocuo_process_hollowing",
     "pipeline_meta": {
@@ -302,6 +314,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

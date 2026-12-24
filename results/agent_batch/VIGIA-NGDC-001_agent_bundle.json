@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:57:56.044411+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:18.214914+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-NGDC-001",
-    "end_time": "2026-07-13T01:57:56.044418+00:00",
+    "end_time": "2026-11-19T00:12:18.214921+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-NGDC-001",
-        "entry_sha256": "e14eb2e05c8384771f1595ab38979b888a39ee36f4d3cce33d170e5f9507b665",
+        "entry_sha256": "167fa68dac4d7507cfcb8a6940bb47f907c801174ba394dc0d4a475caf4430c2",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-NGDC-001"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:55.651077+00:00",
+        "timestamp": "2026-11-19T00:12:17.831906+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-NGDC-001",
-        "entry_sha256": "17f7462986996ee8339940edb76f6bc84550d81ddd2f580947bde57b03a3972b",
+        "entry_sha256": "ee2e01bfc91c9f8bb44a54f9339d55717e343d22a7274dc7757fb1a78ae7e146",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-NGDC-001.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:55.651162+00:00",
+        "timestamp": "2026-11-19T00:12:17.832000+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-NGDC-001",
-        "entry_sha256": "26899a17029858e7ba08c48f049237f5a6a177f7a86b321383dc527101ad9255",
+        "entry_sha256": "05c7225cad7ef7a16c1803ffa2f02dc2a66fe4af05affa50a2551fc3603d8962",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-NGDC-001.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "8b6083e0fa1063bd87be53bae336ce25e4c20254483b4cf1e17b107333204850"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:55.651271+00:00",
+        "timestamp": "2026-11-19T00:12:17.832104+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-NGDC-001",
-        "entry_sha256": "4b69159fd8b4b619a5a87c8bde651ea5aaced7eafb1a61291493c09163a491e3",
+        "entry_sha256": "6bb5cedde1bd0bff2807b06b2628b3ad5f7f59ff427fbd31ef3b0f3331301b50",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-NGDC-001.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:55.651371+00:00",
+        "timestamp": "2026-11-19T00:12:17.832211+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-NGDC-001",
-        "entry_sha256": "e503dea21cdbfdcb2b7a467b4b4500dc265562b6b4dd4b2a730757bc7b6a266b",
+        "entry_sha256": "60226a288332fd91644b86359456935db13f069f219c9ef021e9a261faefc76d",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "Carry is a Krasnovian supporter recruited by Alex (alex.jfam11@gmail.com) to orchestrate the defacement of foreign art at the National Gallery DC. Evidence extracted empirically from carry-tablet-2012..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.7781 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 6 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Carry is a Krasnovian supporter recruited by Alex (alex.jfam11@gmail.com) to orchestrate the defacement of foreign art at the National Gallery DC. Evidence extracted empirically from carry-tablet-2012...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-NGDC-001",
           "pipeline_meta": {
@@ -146,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:56.043759+00:00",
+        "timestamp": "2026-11-19T00:12:18.214323+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-NGDC-001",
-        "entry_sha256": "566ab594bef6c0e53c62ca3c7e19d1675ea39160b0ec2daa9160e6cf11f25e44",
+        "entry_sha256": "fd5984e906530c0cf02c8d67c7964c60511a7c67f14419116fcb3a2296ec5a06",
         "inputs_summary": {
           "n_signals": "7"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:56.043930+00:00",
+        "timestamp": "2026-11-19T00:12:18.214471+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-NGDC-001",
-        "entry_sha256": "201d4fcb8ee0ee246b0c2975dff9d44b3373704480aa01ea15363c6ba5c3e5d9",
+        "entry_sha256": "27f267c388499cb090b424b479481fa880ca92c7c63ba37c1a3cdb95e8c02dbe",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -180,18 +189,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:56.044218+00:00",
+        "timestamp": "2026-11-19T00:12:18.214722+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:55.650843+00:00",
+    "start_time": "2026-11-19T00:12:17.810448+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-NGDC-001",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-NGDC-001.json",
   "evidence_sha256": "8b6083e0fa1063bd87be53bae336ce25e4c20254483b4cf1e17b107333204850",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-NGDC-001 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-NGDC-001.json\nEvidence SHA-256: 8b6083e0fa1063bd87be53bae336ce25e4c20254483b4cf1e17b107333204850\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 7 se\u00f1al(es): 7 primaria(s) de ['Digital Corpora scenario metadata + EmailProvider.db HostAuth', 'fls (Sleuth Kit) \u2014 data/com.android.email/cache/ realloc inodes', 'fls + icat (Sleuth Kit) \u2014 wpa_supplicant.conf inode 1031957', 'sqlite3 \u2014 EmailProvider.db Message table', 'sqlite3 \u2014 EmailProvider.db extracted via icat from carry-tablet-2012-07-16-final.E01 offset 3278848 inode 1474506', 'sqlite3 \u2014 EmailProviderBody.db messageKey=12', 'sqlite3 \u2014 EmailProviderBody.db messageKeys 16,22,23,24,25,26,27'], 0 derivada(s)/no-analizada(s). Top z: Alex (alex.jfam11@gmail.com) sends recru=0.92, Three operational identities created wit=0.90, Seven-email chain between Carry and Trac=0.90.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nCarry is a Krasnovian supporter recruited by Alex (alex.jfam11@gmail.com) to orchestrate the defacement of foreign art at the National Gallery DC. Evidence extracted empirically from carry-tablet-2012-07-16-final.E01 (Digital Corpora / USNA + West Point 2012) using ewfmount + Sleuth Kit + SQLite. The tablet was purchased specifically for this operation. Carry constructed three separate identities on the same day (2012-06-07), established a covert channel with Alex via steganographic video attach\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Alex (alex.jfam11@gmail.com) sends recruitment email to Carry (carrysu] z=0.921 conf=0.95 \u2014 \n  [Three operational identities created within 24 hours on 2012-06-07: ca] z=0.902 conf=0.95 \u2014 \n  [Seven-email chain between Carry and Tracy (tracysumtwelve@gmail.com) s] z=0.902 conf=0.94 \u2014 \n  [The tablet (ASUS TF101, Android 4.0.3 IML74K, build US_epad-9.2.1.24-2] z=0.856 conf=0.93 \u2014 \n  [File misc/wifi/wpa_supplicant.conf recovered from userdata partition r] z=0.837 conf=0.90 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 7 | Derived: 0 | Total: 7",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-NGDC-001 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-NGDC-001.json\nEvidence SHA-256: 8b6083e0fa1063bd87be53bae336ce25e4c20254483b4cf1e17b107333204850\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 7 se\u00f1al(es): 7 primaria(s) de ['Digital Corpora scenario metadata + EmailProvider.db HostAuth', 'fls (Sleuth Kit) \u2014 data/com.android.email/cache/ realloc inodes', 'fls + icat (Sleuth Kit) \u2014 wpa_supplicant.conf inode 1031957', 'sqlite3 \u2014 EmailProvider.db Message table', 'sqlite3 \u2014 EmailProvider.db extracted via icat from carry-tablet-2012-07-16-final.E01 offset 3278848 inode 1474506', 'sqlite3 \u2014 EmailProviderBody.db messageKey=12', 'sqlite3 \u2014 EmailProviderBody.db messageKeys 16,22,23,24,25,26,27'], 0 derivada(s)/no-analizada(s). Top z: Alex (alex.jfam11@gmail.com) sends recru=0.92, Three operational identities created wit=0.90, Seven-email chain between Carry and Trac=0.90.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.7781 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 6 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nCarry is a Krasnovian supporter recruited by Alex (alex.jfam11@gmail.com) to orchestrate the defacement of foreign art at the National Gallery DC. Evidence extracted empirically from carry-tablet-2012-07-16-final.E01 (Digital Corpora / USNA + West Point 2012) using ewfmount + Sleuth Kit + SQLite. The tablet was purchased specifically for this operation. Carry constructed three separate identities on the same day (2012-06-07), established a covert channel with Alex via steganographic video attach\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Alex (alex.jfam11@gmail.com) sends recruitment email to Carry (carrysu] z=0.921 conf=0.95 \u2014 \n  [Three operational identities created within 24 hours on 2012-06-07: ca] z=0.902 conf=0.95 \u2014 \n  [Seven-email chain between Carry and Tracy (tracysumtwelve@gmail.com) s] z=0.902 conf=0.94 \u2014 \n  [The tablet (ASUS TF101, Android 4.0.3 IML74K, build US_epad-9.2.1.24-2] z=0.856 conf=0.93 \u2014 \n  [File misc/wifi/wpa_supplicant.conf recovered from userdata partition r] z=0.837 conf=0.90 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 7 | Derived: 0 | Total: 7",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -226,7 +235,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "Carry is a Krasnovian supporter recruited by Alex (alex.jfam11@gmail.com) to orchestrate the defacement of foreign art at the National Gallery DC. Evidence extracted empirically from carry-tablet-2012-07-16-final.E01 (Digital Corpora / USNA + West Point 2012) using ewfmount + Sleuth Kit + SQLite. The tablet was purchased specifically for this operation. Carry constructed three separate identities on the same day (2012-06-07), established a covert channel with Alex via steganographic video attach"
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.7781 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 6 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Carry is a Krasnovian supporter recruited by Alex (alex.jfam11@gmail.com) to orchestrate the defacement of foreign art at the National Gallery DC. Evidence extracted empirically from carry-tablet-2012-07-16-final.E01 (Digital Corpora / USNA + West Point 2012) using ewfmount + Sleuth Kit + SQLite. The tablet was purchased specifically for this operation. Carry constructed three separate identities on the same day (2012-06-07), established a covert channel with Alex via steganographic video attach",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-NGDC-001",
     "pipeline_meta": {
@@ -358,6 +370,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

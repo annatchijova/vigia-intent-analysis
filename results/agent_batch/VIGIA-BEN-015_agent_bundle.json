@@ -1,33 +1,34 @@
 {
   "agent_verdict": "NOISE",
-  "analysis_timestamp": "2026-07-13T01:58:34.348910+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:04.059506+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-BEN-015",
-    "end_time": "2026-07-13T01:58:34.348915+00:00",
+    "end_time": "2026-11-19T00:13:04.059512+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-BEN-015",
-        "entry_sha256": "9dfcc2f27f1d189711e0ce1d5a8e7e435886a8549b54e8ff847d4bb1740e7297",
+        "entry_sha256": "0095f73acc04892bdc3467dd0bee82082dc32b42b5c401f59061cf77497a383d",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-BEN-015"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 9909f70bd22fa55b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:33.965708+00:00",
+        "timestamp": "2026-11-19T00:13:03.692615+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-BEN-015",
-        "entry_sha256": "5e18e61e75f9fe15fa971fcc0e65f7e703627a935901102c53afe3580560c912",
+        "entry_sha256": "3b2fe992a12d90154349fee4f2ea14caafdf590432fab158307c46805b6b2e40",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-015.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:33.965810+00:00",
+        "timestamp": "2026-11-19T00:13:03.692711+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-BEN-015",
-        "entry_sha256": "36276ac361eb075f373c7b53bd05b42b80a303ed97bfcfde050d2b6407023256",
+        "entry_sha256": "aa3ae6ca52fc68ea7029917994929543a034547bc21a0431647efead014a342c",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-015.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "bbc31beb9dfdb452e85a3548f710c22b05556fa76318a56ce8beae6a12e0cdb3"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:33.965919+00:00",
+        "timestamp": "2026-11-19T00:13:03.692797+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-BEN-015",
-        "entry_sha256": "9f20558b6d051cbca7686cedd665090d51b72ce8fbeec6abb03dafcd909fdde8",
+        "entry_sha256": "a110d81bcc37f1a69afced24f0f3fb0986683587143aa0510ab2ca52bd60672b",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-015.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:33.966023+00:00",
+        "timestamp": "2026-11-19T00:13:03.692897+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-BEN-015",
-        "entry_sha256": "b4f90148ddb871383e6c0106f1539537da76a2a54b16e9ff0eb0152510950b7b",
+        "entry_sha256": "8d04495d2a975e246ec59e118eb7c8597af0c80610d03546916b64568ed4cdbe",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "93/100",
             "confidence": "93/100",
             "is_conclusive": "True",
-            "narrative": "100 files in /data show identical modification timestamp. It is a VM snapshot restoration after a hardware incident, documented in an infrastructure ticket, affecting 47 users."
+            "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0666)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "100 files in /data show identical modification timestamp. It is a VM snapshot restoration after a hardware incident, documented in an infrastructure ticket, affecting 47 users.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-BEN-015",
           "pipeline_meta": {
@@ -130,30 +134,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:34.348558+00:00",
+        "timestamp": "2026-11-19T00:13:04.059122+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-BEN-015",
-        "entry_sha256": "68b3b12766f0487ddbe5da22531420a40dc66b4956e39731fd477b805b6e2b54",
+        "entry_sha256": "fad8504d3cb3df857dadb78a1576285a001f95593820b3c70bd7e3663a8fee4d",
         "inputs_summary": {
           "n_signals": "3"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:34.348673+00:00",
+        "timestamp": "2026-11-19T00:13:04.059244+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-BEN-015",
-        "entry_sha256": "beb3457b57b9cb4d4c91b27b59d8c6e33cb676812048f6a30edc2ff62aceb8ba",
+        "entry_sha256": "f5e9c71a08e64619967de35279bcb8e930f2388c57ecfe76f75bb26e652120eb",
         "inputs_summary": {
           "verdict": "NO_SEMIOTIC_ANOMALY_DETECTED"
         },
@@ -164,18 +173,18 @@
           "exit_code": "0"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:34.348859+00:00",
+        "timestamp": "2026-11-19T00:13:04.059453+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:33.965410+00:00",
+    "start_time": "2026-11-19T00:13:03.670983+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-BEN-015",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-015.json",
   "evidence_sha256": "bbc31beb9dfdb452e85a3548f710c22b05556fa76318a56ce8beae6a12e0cdb3",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-BEN-015 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-015.json\nEvidence SHA-256: bbc31beb9dfdb452e85a3548f710c22b05556fa76318a56ce8beae6a12e0cdb3\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 93/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: Backup system: Veeam | Snapshot: 2024-05=0.85, Infrastructure ticket INF-2024-0551: 'Ha=0.72, ls -l /data | 100 files with identical m=0.49.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n100 files in /data show identical modification timestamp. It is a VM snapshot restoration after a hardware incident, documented in an infrastructure ticket, affecting 47 users.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Backup system: Veeam | Snapshot: 2024-05-09-23:00 | Restore point: 202] z=0.855 conf=0.90 \u2014 \n  [Infrastructure ticket INF-2024-0551: 'Hardware failure on VM host node] z=0.723 conf=0.85 \u2014 \n  [ls -l /data | 100 files with identical mtime: 2024-05-10 03:47:22 | at] z=0.490 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-BEN-015 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-015.json\nEvidence SHA-256: bbc31beb9dfdb452e85a3548f710c22b05556fa76318a56ce8beae6a12e0cdb3\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 93/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: Backup system: Veeam | Snapshot: 2024-05=0.85, Infrastructure ticket INF-2024-0551: 'Ha=0.72, ls -l /data | 100 files with identical m=0.49.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0666)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\n100 files in /data show identical modification timestamp. It is a VM snapshot restoration after a hardware incident, documented in an infrastructure ticket, affecting 47 users.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Backup system: Veeam | Snapshot: 2024-05-09-23:00 | Restore point: 202] z=0.855 conf=0.90 \u2014 \n  [Infrastructure ticket INF-2024-0551: 'Hardware failure on VM host node] z=0.723 conf=0.85 \u2014 \n  [ls -l /data | 100 files with identical mtime: 2024-05-10 03:47:22 | at] z=0.490 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
@@ -186,7 +195,10 @@
         "num": 93
       },
       "is_conclusive": true,
-      "narrative": "100 files in /data show identical modification timestamp. It is a VM snapshot restoration after a hardware incident, documented in an infrastructure ticket, affecting 47 users."
+      "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0666)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "100 files in /data show identical modification timestamp. It is a VM snapshot restoration after a hardware incident, documented in an infrastructure ticket, affecting 47 users.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-BEN-015",
     "pipeline_meta": {
@@ -254,6 +266,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

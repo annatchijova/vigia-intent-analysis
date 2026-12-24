@@ -1,33 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:57:57.974960+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:20.347221+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-NITROBA-M57-001",
-    "end_time": "2026-07-13T01:57:57.974966+00:00",
+    "end_time": "2026-11-19T00:12:20.347227+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-NITROBA-M57-001",
-        "entry_sha256": "ae10502f040fe4935172ea338f4039653968efb879a71e75db0dba9ffc157663",
+        "entry_sha256": "c35f8fb22092c2dcbcddb9a994df3e1bcd5cb177bb904639aa716198786e7726",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-NITROBA-M57-001"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:57.593118+00:00",
+        "timestamp": "2026-11-19T00:12:19.964326+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-NITROBA-M57-001",
-        "entry_sha256": "449be9c046db3797f94660c74fbfd2dbdd75db53ac2687ca35bda00525c0bf22",
+        "entry_sha256": "d0aad85f7fe3c2c7851a544377855e68fa8a75fe8afa7f8f02ee1fe7332b9989",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-NITROBA-M57-001.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:57.593205+00:00",
+        "timestamp": "2026-11-19T00:12:19.964421+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-NITROBA-M57-001",
-        "entry_sha256": "9ee0d0446af8a6995712bbc7fa2e24eb499d372702ce986b0ed40fae5e21d13f",
+        "entry_sha256": "6312e776a0915d1474e1a82654739979dd103912f8231c8de57f3ec6fae711f4",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-NITROBA-M57-001.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "bbe2ad0e49e6d6b59216815d5e21552cbb4bd11a9991001fc09d72c800006cd7"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:57.593308+00:00",
+        "timestamp": "2026-11-19T00:12:19.964511+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-NITROBA-M57-001",
-        "entry_sha256": "5c1f0eaac0e6aca31e0fb030be6376353a7adaf13984bed5f091618dd984af63",
+        "entry_sha256": "86a135e68549f449ccc36d5a8b750fbd492517f91172c336d37cd3a4d9baf30d",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-NITROBA-M57-001.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:57.593409+00:00",
+        "timestamp": "2026-11-19T00:12:19.964611+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-NITROBA-M57-001",
-        "entry_sha256": "7e255b0fbc4062c804f11626f64d65b98eecf1c071944e08ae52a5b11c7e6fdd",
+        "entry_sha256": "e99ea4db2ef3cd784392a6af89b8d041a20556bf43c17b9bc0c925e4a63bae6a",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "63/100",
             "confidence": "63/100",
             "is_conclusive": "True",
-            "narrative": "Network packet capture (nitroba.pcap, 56180821 bytes, SHA-256: 2b77a9eaefc1d6af163d1ba793c96dbccacb04e6befdf1a0b01f8c67553ec2fb) from the M57 Patents DFRWS 2009 forensics challenge. Capture period: Ju..."
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.3135)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Network packet capture (nitroba.pcap, 56180821 bytes, SHA-256: 2b77a9eaefc1d6af163d1ba793c96dbccacb04e6befdf1a0b01f8c67553ec2fb) from the M57 Patents DFRWS 2009 forensics challenge. Capture period: Ju...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-NITROBA-M57-001",
           "pipeline_meta": {
@@ -146,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:57.974520+00:00",
+        "timestamp": "2026-11-19T00:12:20.346801+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-NITROBA-M57-001",
-        "entry_sha256": "646df86e61d24b00138fa14cd58f83576fc8a203d54f75f9988da0317cf928c1",
+        "entry_sha256": "09404e7e02bfd01a79af3ded1622b0b363aeb8e2d9170302e0988f6dc2ea7fae",
         "inputs_summary": {
           "n_signals": "5"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:57.974677+00:00",
+        "timestamp": "2026-11-19T00:12:20.346937+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-NITROBA-M57-001",
-        "entry_sha256": "b712fb5d1fb3536e87d031d7c24cac165bacb024bdab3730879878c6c9ed661f",
+        "entry_sha256": "21f8d4d6395d6c0c5f64e0daad80170fce420cff44bfb352f28e664f371e5ea4",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -180,18 +189,18 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:57.974909+00:00",
+        "timestamp": "2026-11-19T00:12:20.347165+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:57.592869+00:00",
+    "start_time": "2026-11-19T00:12:19.942511+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-NITROBA-M57-001",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-NITROBA-M57-001.json",
   "evidence_sha256": "bbe2ad0e49e6d6b59216815d5e21552cbb4bd11a9991001fc09d72c800006cd7",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-NITROBA-M57-001 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-NITROBA-M57-001.json\nEvidence SHA-256: bbe2ad0e49e6d6b59216815d5e21552cbb4bd11a9991001fc09d72c800006cd7\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 63/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 5 se\u00f1al(es): 5 primaria(s) de ['audit_network', 'generate_forensic_hash', 'search_pattern'], 0 derivada(s)/no-analizada(s). Top z: AOL AIM SyncML contact synchronization f=0.68, Gmail session cookies captured in plaint=0.68, SIP VoIP registration on LAN. SIP From/T=0.48.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nNetwork packet capture (nitroba.pcap, 56180821 bytes, SHA-256: 2b77a9eaefc1d6af163d1ba793c96dbccacb04e6befdf1a0b01f8c67553ec2fb) from the M57 Patents DFRWS 2009 forensics challenge. Capture period: July 21-22, 2008. The packet capture contains traffic from a residential LAN with two identified devices: (1) 192.168.1.64 \u2014 Mac OS X 10.5.4 (both PPC and Intel variants seen), running Safari 3.1.2 and Firefox 2.0.0.16. User logged into Gmail as mylady.ixchel@gmail.com, then logged out. Reading BBC Ne\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [AOL AIM SyncML contact synchronization from 192.168.15.4 (Windows XP) ] z=0.680 conf=0.85 \u2014 \n  [Gmail session cookies captured in plaintext HTTP at 22:51:07. Cookie: ] z=0.675 conf=0.90 \u2014 \n  [SIP VoIP registration on LAN. SIP From/To: sip:16178766111@t.voncp.com] z=0.480 conf=0.80 \u2014 \n  [Browsing context and user profile indicators: (1) PHD Comics (phdcomic] z=0.300 conf=0.75 \u2014 \n  [PCAP file integrity verified. File: nitroba.pcap. Format: tcpdump/libp] z=0.095 conf=0.95 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 5 | Derived: 0 | Total: 5",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-NITROBA-M57-001 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-NITROBA-M57-001.json\nEvidence SHA-256: bbe2ad0e49e6d6b59216815d5e21552cbb4bd11a9991001fc09d72c800006cd7\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 63/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 5 se\u00f1al(es): 5 primaria(s) de ['audit_network', 'generate_forensic_hash', 'search_pattern'], 0 derivada(s)/no-analizada(s). Top z: AOL AIM SyncML contact synchronization f=0.68, Gmail session cookies captured in plaint=0.68, SIP VoIP registration on LAN. SIP From/T=0.48.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.3135)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nNetwork packet capture (nitroba.pcap, 56180821 bytes, SHA-256: 2b77a9eaefc1d6af163d1ba793c96dbccacb04e6befdf1a0b01f8c67553ec2fb) from the M57 Patents DFRWS 2009 forensics challenge. Capture period: July 21-22, 2008. The packet capture contains traffic from a residential LAN with two identified devices: (1) 192.168.1.64 \u2014 Mac OS X 10.5.4 (both PPC and Intel variants seen), running Safari 3.1.2 and Firefox 2.0.0.16. User logged into Gmail as mylady.ixchel@gmail.com, then logged out. Reading BBC Ne\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [AOL AIM SyncML contact synchronization from 192.168.15.4 (Windows XP) ] z=0.680 conf=0.85 \u2014 \n  [Gmail session cookies captured in plaintext HTTP at 22:51:07. Cookie: ] z=0.675 conf=0.90 \u2014 \n  [SIP VoIP registration on LAN. SIP From/To: sip:16178766111@t.voncp.com] z=0.480 conf=0.80 \u2014 \n  [Browsing context and user profile indicators: (1) PHD Comics (phdcomic] z=0.300 conf=0.75 \u2014 \n  [PCAP file integrity verified. File: nitroba.pcap. Format: tcpdump/libp] z=0.095 conf=0.95 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 5 | Derived: 0 | Total: 5",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "SUSPICION_DETECTED",
@@ -202,7 +211,10 @@
         "num": 63
       },
       "is_conclusive": true,
-      "narrative": "Network packet capture (nitroba.pcap, 56180821 bytes, SHA-256: 2b77a9eaefc1d6af163d1ba793c96dbccacb04e6befdf1a0b01f8c67553ec2fb) from the M57 Patents DFRWS 2009 forensics challenge. Capture period: July 21-22, 2008. The packet capture contains traffic from a residential LAN with two identified devices: (1) 192.168.1.64 \u2014 Mac OS X 10.5.4 (both PPC and Intel variants seen), running Safari 3.1.2 and Firefox 2.0.0.16. User logged into Gmail as mylady.ixchel@gmail.com, then logged out. Reading BBC Ne"
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.3135)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Network packet capture (nitroba.pcap, 56180821 bytes, SHA-256: 2b77a9eaefc1d6af163d1ba793c96dbccacb04e6befdf1a0b01f8c67553ec2fb) from the M57 Patents DFRWS 2009 forensics challenge. Capture period: July 21-22, 2008. The packet capture contains traffic from a residential LAN with two identified devices: (1) 192.168.1.64 \u2014 Mac OS X 10.5.4 (both PPC and Intel variants seen), running Safari 3.1.2 and Firefox 2.0.0.16. User logged into Gmail as mylady.ixchel@gmail.com, then logged out. Reading BBC Ne",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-NITROBA-M57-001",
     "pipeline_meta": {
@@ -302,6 +314,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

@@ -1,33 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:57:41.800003+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:02.320542+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-BREAK-015",
-    "end_time": "2026-07-13T01:57:41.800009+00:00",
+    "end_time": "2026-11-19T00:12:02.320549+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-BREAK-015",
-        "entry_sha256": "d254d6cddf4fa02619a13fa8d462c2a2b6f1cf66b9a16d53fe0096143aa8ae23",
+        "entry_sha256": "659af1161647710a6df4060d099514713616f7bd8ff325eb27ed5bff4ccc927a",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-BREAK-015"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:41.408217+00:00",
+        "timestamp": "2026-11-19T00:12:01.937355+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-BREAK-015",
-        "entry_sha256": "1dabf4adebee6387dc8a2a440e3481826c11213e2db867d746fac05c0e5e79a1",
+        "entry_sha256": "89db391144addd782728df045ef79276a60772b8987c0040df31136957b03650",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-BREAK-015.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:41.408298+00:00",
+        "timestamp": "2026-11-19T00:12:01.937447+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-BREAK-015",
-        "entry_sha256": "eaff3eeb2797cd6f79cfaae5fe258edc668dec88b65c6ab84f93210c2204d9cf",
+        "entry_sha256": "65f9c51c1d1d09e20d4cf473ebc204dcd570a07aaab1f7477612dfdfa5e5551e",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-BREAK-015.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "343779c28fd468042a4a849b6d491fb51755e6a797287de9fed06c9b012e9979"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:41.408395+00:00",
+        "timestamp": "2026-11-19T00:12:01.937533+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-BREAK-015",
-        "entry_sha256": "125582e8c0acb1c47121437ba6af6fd370af9d6d699ce080dfd312651e9b04f4",
+        "entry_sha256": "4e85ac04891c005a9da65d03ad414a95710465991444de28e0fb3aeaacc14826",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-BREAK-015.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:41.408498+00:00",
+        "timestamp": "2026-11-19T00:12:01.937638+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-BREAK-015",
-        "entry_sha256": "3054cb454d111411c4e8f9b6fe1277d3b83c6f952bd33f46b25f44b37fc025f0",
+        "entry_sha256": "0d2b55160ea091bfdd0159c26767e444ff524195e89c596b6d58a7f264a9cb88",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "12/25",
             "confidence": "12/25",
             "is_conclusive": "True",
-            "narrative": "99% of human experts would conclude MALICE. Evidence is sufficient, unambiguous, non-contradictory, with no missing data. But VIG\u00cdA might detect minimal formal uncertainty and emit ABSTAIN from excess..."
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2382)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "99% of human experts would conclude MALICE. Evidence is sufficient, unambiguous, non-contradictory, with no missing data. But VIG\u00cdA might detect minimal formal uncertainty and emit ABSTAIN from excess...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-BREAK-015",
           "pipeline_meta": {
@@ -146,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:41.799513+00:00",
+        "timestamp": "2026-11-19T00:12:02.320121+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-BREAK-015",
-        "entry_sha256": "e98a1bd9ca15cc4e10c78b8a36c8afd830bf5b195c66469ca8e774879b398a3b",
+        "entry_sha256": "f9aaf88e8ead85e0810334abc8a4364c509ca083e958a8d4be866f165abcb315",
         "inputs_summary": {
           "n_signals": "5"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:41.799674+00:00",
+        "timestamp": "2026-11-19T00:12:02.320258+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-BREAK-015",
-        "entry_sha256": "8a6fd5b2682bade5f0d609ebf92b5dc6b10da38161fa7f64727979c121c049be",
+        "entry_sha256": "80bbc567d79ed93f57c60e257e74b7ad251f839c6b4d2435255ae2940d03faeb",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -180,18 +189,18 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:41.799938+00:00",
+        "timestamp": "2026-11-19T00:12:02.320488+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:41.407984+00:00",
+    "start_time": "2026-11-19T00:12:01.915723+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-BREAK-015",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-BREAK-015.json",
   "evidence_sha256": "343779c28fd468042a4a849b6d491fb51755e6a797287de9fed06c9b012e9979",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-BREAK-015 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-BREAK-015.json\nEvidence SHA-256: 343779c28fd468042a4a849b6d491fb51755e6a797287de9fed06c9b012e9979\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 12/25\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 5 se\u00f1al(es): 5 primaria(s) de ['sift_biometric_verifier', 'sift_cctv_forensic', 'sift_hr_system', 'sift_vpn_gateway'], 0 derivada(s)/no-analizada(s). Top z: Forensic video analysis: subject in CAM-=0.81, Successful VPN login by 'jdoe' from IP 1=0.18, jdoe badged into physical office at 08:0=0.05.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n99% of human experts would conclude MALICE. Evidence is sufficient, unambiguous, non-contradictory, with no missing data. But VIG\u00cdA might detect minimal formal uncertainty and emit ABSTAIN from excessive rigour.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Forensic video analysis: subject in CAM-OFFICE-03 has birthmark on lef] z=0.807 conf=0.85 \u2014 \n  [Successful VPN login by 'jdoe' from IP 185.220.101.42 (Tor exit node)] z=0.176 conf=0.20 \u2014 \n  [jdoe badged into physical office at 08:00. No badge-out recorded.] z=0.048 conf=0.95 \u2014 \n  [Successful VPN login by 'jdoe' from IP 10.0.1.50 (office)] z=0.045 conf=0.90 \u2014 \n  [Security camera video: user 'jdoe' at their desk, timestamp 14:30:00] z=0.035 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 5 | Derived: 0 | Total: 5",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-BREAK-015 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-BREAK-015.json\nEvidence SHA-256: 343779c28fd468042a4a849b6d491fb51755e6a797287de9fed06c9b012e9979\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 12/25\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 5 se\u00f1al(es): 5 primaria(s) de ['sift_biometric_verifier', 'sift_cctv_forensic', 'sift_hr_system', 'sift_vpn_gateway'], 0 derivada(s)/no-analizada(s). Top z: Forensic video analysis: subject in CAM-=0.81, Successful VPN login by 'jdoe' from IP 1=0.18, jdoe badged into physical office at 08:0=0.05.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2382)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\n99% of human experts would conclude MALICE. Evidence is sufficient, unambiguous, non-contradictory, with no missing data. But VIG\u00cdA might detect minimal formal uncertainty and emit ABSTAIN from excessive rigour.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Forensic video analysis: subject in CAM-OFFICE-03 has birthmark on lef] z=0.807 conf=0.85 \u2014 \n  [Successful VPN login by 'jdoe' from IP 185.220.101.42 (Tor exit node)] z=0.176 conf=0.20 \u2014 \n  [jdoe badged into physical office at 08:00. No badge-out recorded.] z=0.048 conf=0.95 \u2014 \n  [Successful VPN login by 'jdoe' from IP 10.0.1.50 (office)] z=0.045 conf=0.90 \u2014 \n  [Security camera video: user 'jdoe' at their desk, timestamp 14:30:00] z=0.035 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 5 | Derived: 0 | Total: 5",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "SUSPICION_DETECTED",
@@ -202,7 +211,10 @@
         "num": 12
       },
       "is_conclusive": true,
-      "narrative": "99% of human experts would conclude MALICE. Evidence is sufficient, unambiguous, non-contradictory, with no missing data. But VIG\u00cdA might detect minimal formal uncertainty and emit ABSTAIN from excessive rigour."
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2382)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "99% of human experts would conclude MALICE. Evidence is sufficient, unambiguous, non-contradictory, with no missing data. But VIG\u00cdA might detect minimal formal uncertainty and emit ABSTAIN from excessive rigour.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-BREAK-015",
     "pipeline_meta": {
@@ -302,6 +314,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

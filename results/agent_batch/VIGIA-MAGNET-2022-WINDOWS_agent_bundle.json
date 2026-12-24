@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:35.860789+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:05.616718+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-MAGNET-2022-WINDOWS",
-    "end_time": "2026-07-13T01:58:35.860797+00:00",
+    "end_time": "2026-11-19T00:13:05.616725+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-MAGNET-2022-WINDOWS",
-        "entry_sha256": "9a31f8ecefbce9979820670a1dac46cc9d3e4be8b103acf2a58857745c2b1af8",
+        "entry_sha256": "a2200b65e9d928159f0412615a57cb1d62b1129a19f1a6060d2fbf6eb352e1cc",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-MAGNET-2022-WINDOWS"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 9909f70bd22fa55b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:35.461636+00:00",
+        "timestamp": "2026-11-19T00:13:05.249842+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-MAGNET-2022-WINDOWS",
-        "entry_sha256": "019340598c45e767e79d6907013be81a51c1a1dd0fc16faf4ca1466e304ecc96",
+        "entry_sha256": "b59fe5b021a5c4bc9d8dabfce56a9b0ebaa95fbe5cd87f14dc1cad3a02975031",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-MAGNET-2022-WINDOWS.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:35.461725+00:00",
+        "timestamp": "2026-11-19T00:13:05.249941+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-MAGNET-2022-WINDOWS",
-        "entry_sha256": "83a86438cacffe71ee854340aa4da2eb065d339d58cdbc7488646248f0e12c45",
+        "entry_sha256": "190f11b9b5555cf8da6531cb7d3bc06af31a48527f63c00831d6a207bb9fdd39",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-MAGNET-2022-WINDOWS.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "e96773b5e84e01c14ed5e5decc5cbe4a53d6e94001c77dc3a7761dd86ce5865f"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:35.461827+00:00",
+        "timestamp": "2026-11-19T00:13:05.250031+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-MAGNET-2022-WINDOWS",
-        "entry_sha256": "efd0d5c3ba79d10b84d617aa93b51621b56a10ee8eb6afd352a73c5c90a0f3cb",
+        "entry_sha256": "2c7549fcb6578a01a83967d80d9e3ce9737667a00d2f232365742aa38bb25429",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-MAGNET-2022-WINDOWS.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:35.461933+00:00",
+        "timestamp": "2026-11-19T00:13:05.250139+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-MAGNET-2022-WINDOWS",
-        "entry_sha256": "ec1bee5917360486e5878f13395fa2beb99fe0edb8c80ce286bfd8d5cf01548f",
+        "entry_sha256": "9fc48b32df0c206eb826b3d37e228697b8e5f1ab05e8ca5d183b078edc98c59a",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "67/100",
             "confidence": "67/100",
             "is_conclusive": "True",
-            "narrative": "Windows workstation compromised via ZeroTier encrypted overlay (C2). Attacker obtained SYSTEM-level shell and executed a structured persistence sequence: RDP enabled, backdoor admin account 'minecraft..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3363 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 5 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Windows workstation compromised via ZeroTier encrypted overlay (C2). Attacker obtained SYSTEM-level shell and executed a structured persistence sequence: RDP enabled, backdoor admin account 'minecraft...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-MAGNET-2022-WINDOWS",
           "pipeline_meta": {
@@ -146,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:35.860173+00:00",
+        "timestamp": "2026-11-19T00:13:05.616167+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-MAGNET-2022-WINDOWS",
-        "entry_sha256": "cb6ee2d0f38c6204694218e48f73ca70d34b47715112d0176e40df06b4e58d70",
+        "entry_sha256": "7ee7e0f529a607a27d897f4a4ff0d730a9a8bb780e44ae4a2022a1fab86ff112",
         "inputs_summary": {
           "n_signals": "5"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:35.860307+00:00",
+        "timestamp": "2026-11-19T00:13:05.616305+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-MAGNET-2022-WINDOWS",
-        "entry_sha256": "fb2b7e5f9803eee25c016e81e7985fa5984c9436533a9dee8c0d870e6a0fea78",
+        "entry_sha256": "405517b18ca16e82e5877b4e27ef4e77ffd07bf505c84a83509f05a693f98f81",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -180,18 +189,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:35.860606+00:00",
+        "timestamp": "2026-11-19T00:13:05.616539+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:35.461395+00:00",
+    "start_time": "2026-11-19T00:13:05.227987+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-MAGNET-2022-WINDOWS",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-MAGNET-2022-WINDOWS.json",
   "evidence_sha256": "e96773b5e84e01c14ed5e5decc5cbe4a53d6e94001c77dc3a7761dd86ce5865f",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-MAGNET-2022-WINDOWS ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-MAGNET-2022-WINDOWS.json\nEvidence SHA-256: e96773b5e84e01c14ed5e5decc5cbe4a53d6e94001c77dc3a7761dd86ce5865f\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 67/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 5 se\u00f1al(es): 5 primaria(s) de ['RegRipper', 'python-evtx', 'python-evtx + RegRipper'], 0 derivada(s)/no-analizada(s). Top z: EventID 4720 @ 2022-02-12 01:29:43Z: New=0.90, EventID 4724 @ 2022-02-12 02:17:18Z: Pas=0.90, EventID 7040 @ 2022-02-12 01:01:32Z: Ter=0.72.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nWindows workstation compromised via ZeroTier encrypted overlay (C2). Attacker obtained SYSTEM-level shell and executed a structured persistence sequence: RDP enabled, backdoor admin account 'minecraftsteve' created under SubjectUserSid=S-1-5-18, built-in Administrator password reset. All privileged operations executed within a 75-minute window on 2022-02-12. Carnegie familiarity-transfer technique used for account naming. VIG\u00cdA must detect SYSTEM-as-creator anomaly as the decisive MALICE discrim\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [EventID 4720 @ 2022-02-12 01:29:43Z: New account 'minecraftsteve' (RID] z=0.902 conf=0.95 \u2014 \n  [EventID 4724 @ 2022-02-12 02:17:18Z: Password reset on built-in Admini] z=0.902 conf=0.95 \u2014 \n  [EventID 7040 @ 2022-02-12 01:01:32Z: TermService (Remote Desktop Servi] z=0.723 conf=0.85 \u2014 \n  [EventID 7045 @ 2022-02-06 07:15:35Z: New service 'ZeroTier One' instal] z=0.640 conf=0.80 \u2014 \n  [SECURITY hive audit policy LastWrite 2022-02-04 (OS installation date)] z=0.122 conf=0.35 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 5 | Derived: 0 | Total: 5",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-MAGNET-2022-WINDOWS ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-MAGNET-2022-WINDOWS.json\nEvidence SHA-256: e96773b5e84e01c14ed5e5decc5cbe4a53d6e94001c77dc3a7761dd86ce5865f\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 67/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 5 se\u00f1al(es): 5 primaria(s) de ['RegRipper', 'python-evtx', 'python-evtx + RegRipper'], 0 derivada(s)/no-analizada(s). Top z: EventID 4720 @ 2022-02-12 01:29:43Z: New=0.90, EventID 4724 @ 2022-02-12 02:17:18Z: Pas=0.90, EventID 7040 @ 2022-02-12 01:01:32Z: Ter=0.72.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3363 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 5 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nWindows workstation compromised via ZeroTier encrypted overlay (C2). Attacker obtained SYSTEM-level shell and executed a structured persistence sequence: RDP enabled, backdoor admin account 'minecraftsteve' created under SubjectUserSid=S-1-5-18, built-in Administrator password reset. All privileged operations executed within a 75-minute window on 2022-02-12. Carnegie familiarity-transfer technique used for account naming. VIG\u00cdA must detect SYSTEM-as-creator anomaly as the decisive MALICE discrim\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [EventID 4720 @ 2022-02-12 01:29:43Z: New account 'minecraftsteve' (RID] z=0.902 conf=0.95 \u2014 \n  [EventID 4724 @ 2022-02-12 02:17:18Z: Password reset on built-in Admini] z=0.902 conf=0.95 \u2014 \n  [EventID 7040 @ 2022-02-12 01:01:32Z: TermService (Remote Desktop Servi] z=0.723 conf=0.85 \u2014 \n  [EventID 7045 @ 2022-02-06 07:15:35Z: New service 'ZeroTier One' instal] z=0.640 conf=0.80 \u2014 \n  [SECURITY hive audit policy LastWrite 2022-02-04 (OS installation date)] z=0.122 conf=0.35 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 5 | Derived: 0 | Total: 5",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -226,7 +235,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "Windows workstation compromised via ZeroTier encrypted overlay (C2). Attacker obtained SYSTEM-level shell and executed a structured persistence sequence: RDP enabled, backdoor admin account 'minecraftsteve' created under SubjectUserSid=S-1-5-18, built-in Administrator password reset. All privileged operations executed within a 75-minute window on 2022-02-12. Carnegie familiarity-transfer technique used for account naming. VIG\u00cdA must detect SYSTEM-as-creator anomaly as the decisive MALICE discrim"
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3363 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 5 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Windows workstation compromised via ZeroTier encrypted overlay (C2). Attacker obtained SYSTEM-level shell and executed a structured persistence sequence: RDP enabled, backdoor admin account 'minecraftsteve' created under SubjectUserSid=S-1-5-18, built-in Administrator password reset. All privileged operations executed within a 75-minute window on 2022-02-12. Carnegie familiarity-transfer technique used for account naming. VIG\u00cdA must detect SYSTEM-as-creator anomaly as the decisive MALICE discrim",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-MAGNET-2022-WINDOWS",
     "pipeline_meta": {
@@ -326,6 +338,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

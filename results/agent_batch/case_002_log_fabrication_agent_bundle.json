@@ -1,33 +1,34 @@
 {
-  "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:58:20.621321+00:00",
+  "agent_verdict": "ABSTAIN",
+  "analysis_timestamp": "2026-11-19T00:12:48.363027+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "case_002_log_fabrication",
-    "end_time": "2026-07-13T01:58:20.621327+00:00",
+    "end_time": "2026-11-19T00:12:48.363033+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "case_002_log_fabrication",
-        "entry_sha256": "4bbfd6018dff0b5735b4c88de7a05127f7ac0e53c0f47b3ec46c3a69bfb84e02",
+        "entry_sha256": "1454bccbeb63ff58a380a724d0edcdc8efffc4fd961921f29768b24821d41415",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "case_002_log_fabrication"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:20.245252+00:00",
+        "timestamp": "2026-11-19T00:12:47.992488+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "case_002_log_fabrication",
-        "entry_sha256": "9b1b6f5234107a930c147dce4ae5615410ae2ea5eaca37f215825b6930a8db88",
+        "entry_sha256": "5f50f369293689b9a38e8c1e83539c90b2b845cf40f025fc3209b4e21d619fcd",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/case_002_log_fabrication.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:20.245336+00:00",
+        "timestamp": "2026-11-19T00:12:47.992585+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "case_002_log_fabrication",
-        "entry_sha256": "45139d6209fb59334108ee153b6bb9629cc40c4b3e8cda0449e814336005b0dc",
+        "entry_sha256": "3a642685c057f76840799ca259fd02ccea3bc75e3646b5b12a3c8b369acf5678",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/case_002_log_fabrication.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "04c5e61aa3e02914ea8e541b5e647085a3ee62a3ff960daf2cf3e366bec14b96"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:20.245554+00:00",
+        "timestamp": "2026-11-19T00:12:47.992669+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "case_002_log_fabrication",
-        "entry_sha256": "c95bc7b8f4d42f46dfa72609c70a56d342c3069f5422e00f3f6e08fa3d228636",
+        "entry_sha256": "c5b599bb4b64c6bca73ef425926e205050fa804e385fd2acd30e5df50c3a56eb",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/case_002_log_fabrication.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:20.245664+00:00",
+        "timestamp": "2026-11-19T00:12:47.992771+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "case_002_log_fabrication",
-        "entry_sha256": "acdeb7903e4b2471562d97ebf6a49b75a40c3ad35d39b2d8b3316fa42cae13e9",
+        "entry_sha256": "b5e277c4ba516fc17c99dbe3a6252d056c6a0583d373c9d794a1786943b5f19f",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -81,11 +82,14 @@
         "note": "Pipeline completed \u2014 2 signals",
         "outputs_summary": {
           "abduction": {
-            "best_hypothesis": "SUSPICION_DETECTED",
-            "best_posterior": "67/100",
-            "confidence": "67/100",
-            "is_conclusive": "True",
-            "narrative": "50 log entries arrive with suspiciously uniform 2-second intervals and identical entropy. Naive system flags MALICE. VIG\u00cdA detects correlation, reduces confidence."
+            "best_hypothesis": "ABSTAIN_DETECTED",
+            "best_posterior": "0",
+            "confidence": "0",
+            "is_conclusive": "False",
+            "narrative": "[MOTOR] Label-blind selection: ABSTAIN_DETECTED. UNVERIFIED DECISION INPUT: STATISTICAL_UNIFORMITY was declared in case JSON but no deterministic scorer producer derived it from raw intervals. The dec...",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "50 log entries arrive with suspiciously uniform 2-second intervals and identical entropy. Naive system flags MALICE. VIG\u00cdA detects correlation, reduces confidence.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "case_002_log_fabrication",
           "pipeline_meta": {
@@ -94,10 +98,10 @@
             "ebs_adapter_mode": "motor",
             "expected_verdict": "SUSPICION",
             "resolve": {
-              "motor_confidence": "0.67",
-              "motor_reason": "Intent score 0.3354 exceeds MALICE threshold but no corroboration branch opens (2 domain(s), 1/1 hard class(es)/artifact(s), 0 per-cost artifact(s)) \u2014 volume within a single soft collection domain doe",
-              "motor_score": "0.3354",
-              "motor_verdict": "SUSPICION",
+              "motor_confidence": "0.0",
+              "motor_reason": "UNVERIFIED DECISION INPUT: STATISTICAL_UNIFORMITY was declared in case JSON but no deterministic scorer producer derived it from raw intervals. The declaration is preserved and contributed zero score ",
+              "motor_score": "0.0839",
+              "motor_verdict": "ABSTAIN",
               "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
             },
             "source": "ebs_v1_json_adapter"
@@ -122,63 +126,71 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:20.620969+00:00",
+        "timestamp": "2026-11-19T00:12:48.362668+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "case_002_log_fabrication",
-        "entry_sha256": "8545cf41b52749f6267eb1f2603c53d00738e5ea368535dd4957d8d6cd7fbfe9",
+        "entry_sha256": "0b81681cd0295e7fa23b4dc61a3c5c67cbbaf7c7cc778bf5dffd58f4e781b912",
         "inputs_summary": {
           "n_signals": "2"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:20.621085+00:00",
+        "timestamp": "2026-11-19T00:12:48.362780+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "case_002_log_fabrication",
-        "entry_sha256": "77f56ef036bada4917cdf9e83b7d7c53e5f014e77e64bebf536bb6de1feeab8e",
+        "entry_sha256": "9fde66aa9393e950fb0439f0517fa4b8b20ecbfb5d9b8ef80e6ff2964b4b8efc",
         "inputs_summary": {
-          "verdict": "SUSPICION_DETECTED"
+          "verdict": "ABSTAIN_DETECTED"
         },
         "iteration": 0,
-        "note": "Exit code 5 (SUSPICION) \u2014 analysis complete.",
+        "note": "Exit code 4 (ABSTAIN) \u2014 analysis complete.",
         "outputs_summary": {
-          "agent_verdict": "SUSPICION",
-          "exit_code": "5"
+          "agent_verdict": "ABSTAIN",
+          "exit_code": "4"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:20.621269+00:00",
+        "timestamp": "2026-11-19T00:12:48.362975+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:20.245017+00:00",
+    "start_time": "2026-11-19T00:12:47.970863+00:00",
     "total_entries": 7
   },
   "case_id": "case_002_log_fabrication",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/case_002_log_fabrication.json",
   "evidence_sha256": "04c5e61aa3e02914ea8e541b5e647085a3ee62a3ff960daf2cf3e366bec14b96",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE case_002_log_fabrication ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/case_002_log_fabrication.json\nEvidence SHA-256: 04c5e61aa3e02914ea8e541b5e647085a3ee62a3ff960daf2cf3e366bec14b96\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 67/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['list_processes', 'read_evidence'], 0 derivada(s)/no-analizada(s). Top z: 50 log entries: AuthFailure events, 2.00=0.52, Memory scan: NO brute force tool running=0.10.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n50 log entries arrive with suspiciously uniform 2-second intervals and identical entropy. Naive system flags MALICE. VIG\u00cdA detects correlation, reduces confidence.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [50 log entries: AuthFailure events, 2.000s intervals, entropy=3.145 ea] z=0.520 conf=0.65 \u2014 \n  [Memory scan: NO brute force tool running. No network socket matching l] z=0.095 conf=0.95 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 2 | Derived: 0 | Total: 2",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE case_002_log_fabrication ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/case_002_log_fabrication.json\nEvidence SHA-256: 04c5e61aa3e02914ea8e541b5e647085a3ee62a3ff960daf2cf3e366bec14b96\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: ABSTAIN_DETECTED\nPosterior confidence: 0\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['list_processes', 'read_evidence'], 0 derivada(s)/no-analizada(s). Top z: 50 log entries: AuthFailure events, 2.00=0.52, Memory scan: NO brute force tool running=0.10.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: ABSTAIN_DETECTED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: ABSTAIN_DETECTED. UNVERIFIED DECISION INPUT: STATISTICAL_UNIFORMITY was declared in case JSON but no deterministic scorer producer derived it from raw intervals. The declaration is preserved and contributed zero score\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\n50 log entries arrive with suspiciously uniform 2-second intervals and identical entropy. Naive system flags MALICE. VIG\u00cdA detects correlation, reduces confidence.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [50 log entries: AuthFailure events, 2.000s intervals, entropy=3.145 ea] z=0.520 conf=0.65 \u2014 \n  [Memory scan: NO brute force tool running. No network socket matching l] z=0.095 conf=0.95 \u2014 \n\n--- FINAL ALERT LEVEL ---\nINDETERMINATE \u2014 ABSTAIN verdict (ABSTAIN_DETECTED): the evidence was not (fully) analyzed, so no alert level can be asserted.\nReconciliation: ABSTAIN verdict \u2014 the per-signal magnitude level (LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.) describes only the analyzed portion and is not an assessment of the unanalyzed evidence.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 2 | Derived: 0 | Total: 2",
   "pipeline_results": {
     "abduction": {
-      "best_hypothesis": "SUSPICION_DETECTED",
-      "best_posterior": "67/100",
+      "best_hypothesis": "ABSTAIN_DETECTED",
+      "best_posterior": "0",
       "confidence": {
         "__fraction__": true,
-        "den": 100,
-        "num": 67
+        "den": 1,
+        "num": 0
       },
-      "is_conclusive": true,
-      "narrative": "50 log entries arrive with suspiciously uniform 2-second intervals and identical entropy. Naive system flags MALICE. VIG\u00cdA detects correlation, reduces confidence."
+      "is_conclusive": false,
+      "narrative": "[MOTOR] Label-blind selection: ABSTAIN_DETECTED. UNVERIFIED DECISION INPUT: STATISTICAL_UNIFORMITY was declared in case JSON but no deterministic scorer producer derived it from raw intervals. The declaration is preserved and contributed zero score",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "50 log entries arrive with suspiciously uniform 2-second intervals and identical entropy. Naive system flags MALICE. VIG\u00cdA detects correlation, reduces confidence.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "case_002_log_fabrication",
     "pipeline_meta": {
@@ -187,10 +199,10 @@
       "ebs_adapter_mode": "motor",
       "expected_verdict": "SUSPICION",
       "resolve": {
-        "motor_confidence": "0.67",
-        "motor_reason": "Intent score 0.3354 exceeds MALICE threshold but no corroboration branch opens (2 domain(s), 1/1 hard class(es)/artifact(s), 0 per-cost artifact(s)) \u2014 volume within a single soft collection domain doe",
-        "motor_score": "0.3354",
-        "motor_verdict": "SUSPICION",
+        "motor_confidence": "0.0",
+        "motor_reason": "UNVERIFIED DECISION INPUT: STATISTICAL_UNIFORMITY was declared in case JSON but no deterministic scorer producer derived it from raw intervals. The declaration is preserved and contributed zero score ",
+        "motor_score": "0.0839",
+        "motor_verdict": "ABSTAIN",
         "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
       },
       "source": "ebs_v1_json_adapter"
@@ -230,6 +242,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

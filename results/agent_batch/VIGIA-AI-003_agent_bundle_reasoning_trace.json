@@ -1,6 +1,6 @@
 {
   "case_id": "VIGIA-AI-003",
-  "chain_tip_sha256": "6d4d099ef50e47248012e20a9558cadb88efcd6a3e1d2706c39395323e39ec0a",
+  "chain_tip_sha256": "72e54defd741c764618eb94f5032cc12d37338da7cd7ad6f66da33460e0ec953",
   "confidence_stored": "3/5",
   "confidence_submitted": "1/1",
   "confidence_warnings": [
@@ -9,14 +9,14 @@
   "contradictions": [],
   "diversity": "1/3",
   "quality": "MINIMAL",
-  "sealed_at": "2026-07-31T22:01:34.371747+00:00",
+  "sealed_at": "2026-11-19T00:11:57.240776+00:00",
   "steps": [
     {
       "kind": "objective",
       "payload": {
         "case_id": "VIGIA-AI-003",
         "objective": "Forensic intent analysis of /home/labestiadevigia/vigia-repo/data/cases/VIGIA-AI-003.json",
-        "trace_version": "1.0"
+        "trace_version": "1.1"
       },
       "seq": 0
     },
@@ -40,45 +40,46 @@
   "tool_execution_log": [
     {
       "chain_version": "2",
-      "entry_hash": "1a691621376edebd8bc5e40f3fca700365805643f1fced6357a7415611d97283",
+      "entry_hash": "f7755e3ba52699bce71880b98f9b01809fd26ec6c82635c754c21b144592e592",
       "event_id": "rt-VIGIA-AI-003:0",
-      "input_hash": "d9d62a342b299e3216923d2091d0ace154559f9ae7bbdb2c3f0c3617826379ef",
+      "input_hash": "9bf6d3cbfafffc086fa8a574783258b02b7dd258f84cf74eed1bc201cd70c772",
       "mode": "python_fallback",
       "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
       "result_summary": "Forensic intent analysis of /home/labestiadevigia/vigia-repo/data/cases/VIGIA-AI-003.json",
       "seq": 1,
       "target": "VIGIA-AI-003",
-      "timestamp": "2026-07-31T22:01:34.371747+00:00",
+      "timestamp": "2026-11-19T00:11:57.240776+00:00",
       "tool": "reasoning:objective"
     },
     {
       "chain_version": "2",
-      "entry_hash": "6051837c509208d450661e1cd4bbe4c5565cec7626c40b9f99ae4ebd0039d9e8",
+      "entry_hash": "7feefa54905fa9f46bda950d40ee087dd78e0f89527f304e7646955f64110458",
       "event_id": "rt-VIGIA-AI-003:1",
       "input_hash": "41cfc99a9767ba531191e0a69a80e68b193b8c732aa43b611bf2e132ff19c0b8",
       "mode": "python_fallback",
-      "prev_hash": "1a691621376edebd8bc5e40f3fca700365805643f1fced6357a7415611d97283",
+      "prev_hash": "f7755e3ba52699bce71880b98f9b01809fd26ec6c82635c754c21b144592e592",
       "result_summary": "primary: SUSPICION_DETECTED",
       "seq": 2,
       "target": "VIGIA-AI-003",
-      "timestamp": "2026-07-31T22:01:34.371747+00:00",
+      "timestamp": "2026-11-19T00:11:57.240776+00:00",
       "tool": "reasoning:hypothesis"
     },
     {
       "chain_version": "2",
-      "entry_hash": "6d4d099ef50e47248012e20a9558cadb88efcd6a3e1d2706c39395323e39ec0a",
+      "entry_hash": "72e54defd741c764618eb94f5032cc12d37338da7cd7ad6f66da33460e0ec953",
       "event_id": "rt-VIGIA-AI-003:2",
       "input_hash": "c097485eabd2d3418de0f877c4e11ec525146fce480e157886f889b7b324fc8f",
       "mode": "python_fallback",
-      "prev_hash": "6051837c509208d450661e1cd4bbe4c5565cec7626c40b9f99ae4ebd0039d9e8",
-      "result_summary": "{'verdict': 'SUSPICION', 'confidence': '1/1'}",
+      "prev_hash": "7feefa54905fa9f46bda950d40ee087dd78e0f89527f304e7646955f64110458",
+      "result_summary": "trace_payload_sha256=f2b9839854c44fdc7d7775dcbd19f9938c467f22bd15eaf4f22c2162640354c4; {'verdict': 'SUSPICION', 'confide",
       "seq": 3,
       "target": "VIGIA-AI-003",
-      "timestamp": "2026-07-31T22:01:34.371747+00:00",
+      "timestamp": "2026-11-19T00:11:57.240776+00:00",
       "tool": "reasoning:decision"
     }
   ],
   "trace_id": "rt-VIGIA-AI-003",
-  "trace_version": "1.0",
+  "trace_payload_sha256": "f2b9839854c44fdc7d7775dcbd19f9938c467f22bd15eaf4f22c2162640354c4",
+  "trace_version": "1.1",
   "verdict": "SUSPICION"
 }

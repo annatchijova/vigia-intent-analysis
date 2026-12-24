@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:03.746208+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:27.257970+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-REAL-010",
-    "end_time": "2026-07-13T01:58:03.746215+00:00",
+    "end_time": "2026-11-19T00:12:27.257977+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-REAL-010",
-        "entry_sha256": "6479e176f27ba0795733dc26a9a4dcf9e3e980017376b6325282e9aea93187c6",
+        "entry_sha256": "668351f6a3170a8fe82b1f053f115aab0acad5d8c959f7ab6b4deeee8b030a76",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-REAL-010"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:03.368593+00:00",
+        "timestamp": "2026-11-19T00:12:26.875265+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-010",
-        "entry_sha256": "42b6f8e369a1c55ba3c1ff96c76689d8712c01661bfe957e8d230a131c59bfcf",
+        "entry_sha256": "85b1a835e28d4c74f7cff61ecb2edd371b120991166a04aeb67ce568d5baef2f",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-010.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:03.368676+00:00",
+        "timestamp": "2026-11-19T00:12:26.875360+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-010",
-        "entry_sha256": "5cefb198bb47bf256ea18c8c8bf80c4f1ab430d5786927d85eb334f3478c2ff7",
+        "entry_sha256": "07ebccdd112de528270830e256932733c4bb1ace7f26598a4f8cf1640e92aa85",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-010.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "3b3f58edac81d31c48a9ed9ae30e3f54705d6e15008949f49792accec7ef9c1a"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:03.368767+00:00",
+        "timestamp": "2026-11-19T00:12:26.875442+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-REAL-010",
-        "entry_sha256": "e3e159413b4949506fa107b01693ab06094598cec1cbf5df759e9b1c5cfc6a09",
+        "entry_sha256": "b4085aac14eade0bfb677bca634e17a87ab719e24bf3c1547badf642d1518324",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-010.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:03.368868+00:00",
+        "timestamp": "2026-11-19T00:12:26.875544+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-REAL-010",
-        "entry_sha256": "4936ca18234840c0082476398856fd0e73f1bca3cb35c41cdf4eafeaa47ed620",
+        "entry_sha256": "c4c8e648bee42c90af8756eb3039ffd2ab29a4f8664af81418283b8f0c041e64",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,12 +86,15 @@
             "best_posterior": "71/100",
             "confidence": "71/100",
             "is_conclusive": "True",
-            "narrative": "Dual case: Donald Norby stole confidential documents from SwiftLogic Inc. and was found dead. He was negotiating the sale of Palomino product documents with Mr. E. Yob Taog's phone was compromised wit..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3548 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Dual case: Donald Norby stole confidential documents from SwiftLogic Inc. and was found dead. He was negotiating the sale of Palomino product documents with Mr. E. Yob Taog's phone was compromised wit...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-REAL-010",
           "pipeline_meta": {
             "artifact_count": "4",
-            "avg_score": "0",
+            "avg_score": "589/800",
             "ebs_adapter_mode": "motor",
             "expected_verdict": "MALICE",
             "resolve": {
@@ -105,63 +109,68 @@
           "signals": [
             {
               "artifact_id": "ART-001",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "7/10",
+              "description": "SMS from malware confirming periodic exfiltration of PDFs; Negotiation of intellectual property sale via SMS/email",
+              "evidence_type": "log_entry",
+              "source": "legacy_import",
+              "z_score": "14/25"
             },
             {
               "artifact_id": "ART-002",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "Hardcoded reference to external server 50.56.29.109 in malware code; Systematic downloads of confidential PDFs at regular intervals",
+              "evidence_type": "network_flow",
+              "source": "legacy_import",
+              "z_score": "153/200"
             },
             {
               "artifact_id": "ART-003",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "Confidential competitor documents on phone SD card; Search history on target company employees indicates prior reconnaissance",
+              "evidence_type": "file_metadata",
+              "source": "legacy_import",
+              "z_score": "153/200"
             },
             {
               "artifact_id": "ART-004",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "9/10",
+              "description": "Industrial espionage negotiation pattern with renegotiation attempt; Suspect's death under violent circumstances after attempting to raise the price",
+              "evidence_type": "log_entry",
+              "source": "legacy_import",
+              "z_score": "171/200"
             }
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:03.745671+00:00",
+        "timestamp": "2026-11-19T00:12:27.257446+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-REAL-010",
-        "entry_sha256": "e2d61601e5fc376f78212495dc5a695cb6a6a903f9d19eef8a68d275a6dddd8b",
+        "entry_sha256": "6263368e47051cc670a8f23c89fb2c376fcbbf2d90533ddc45c766e523c13fd3",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:03.745786+00:00",
+        "timestamp": "2026-11-19T00:12:27.257579+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-REAL-010",
-        "entry_sha256": "a4af7b111b851ebe540dc953ad8043a1edf46a5a13f61dc7244b6ad65c0160d5",
+        "entry_sha256": "9cd9696ca7d0e688ac342aebc894f839aa75d54d11d98b4b451fa595b9959b85",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:03.746002+00:00",
+        "timestamp": "2026-11-19T00:12:27.257790+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:03.368366+00:00",
+    "start_time": "2026-11-19T00:12:26.853368+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-REAL-010",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-010.json",
   "evidence_sha256": "3b3f58edac81d31c48a9ed9ae30e3f54705d6e15008949f49792accec7ef9c1a",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-010 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-010.json\nEvidence SHA-256: 3b3f58edac81d31c48a9ed9ae30e3f54705d6e15008949f49792accec7ef9c1a\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 71/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['unknown'], 0 derivada(s)/no-analizada(s). Top z: unknown=0.00, unknown=0.00, unknown=0.00.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nDual case: Donald Norby stole confidential documents from SwiftLogic Inc. and was found dead. He was negotiating the sale of Palomino product documents with Mr. E. Yob Taog's phone was compromised with malware that exfiltrated PDFs.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-010 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-010.json\nEvidence SHA-256: 3b3f58edac81d31c48a9ed9ae30e3f54705d6e15008949f49792accec7ef9c1a\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 71/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['legacy_import'], 0 derivada(s)/no-analizada(s). Top z: Industrial espionage negotiation pattern=0.85, Hardcoded reference to external server 5=0.77, Confidential competitor documents on pho=0.77.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3548 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nDual case: Donald Norby stole confidential documents from SwiftLogic Inc. and was found dead. He was negotiating the sale of Palomino product documents with Mr. E. Yob Taog's phone was compromised with malware that exfiltrated PDFs.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Industrial espionage negotiation pattern with renegotiation attempt; S] z=0.855 conf=0.90 \u2014 \n  [Hardcoded reference to external server 50.56.29.109 in malware code; S] z=0.765 conf=0.85 \u2014 \n  [Confidential competitor documents on phone SD card; Search history on ] z=0.765 conf=0.85 \u2014 \n  [SMS from malware confirming periodic exfiltration of PDFs; Negotiation] z=0.560 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -206,7 +215,7 @@
           "confidence": "71/100",
           "mapped_verdict": "MALICIOUS_INTENT_DETECTED",
           "raw_verdict": "MALICIOUS_INTENT_DETECTED",
-          "score": "0"
+          "score": "589/800"
         },
         "devil_advocate_source": "deterministic_no_pattern_data_available",
         "meta": {
@@ -218,12 +227,15 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "Dual case: Donald Norby stole confidential documents from SwiftLogic Inc. and was found dead. He was negotiating the sale of Palomino product documents with Mr. E. Yob Taog's phone was compromised with malware that exfiltrated PDFs."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3548 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Dual case: Donald Norby stole confidential documents from SwiftLogic Inc. and was found dead. He was negotiating the sale of Palomino product documents with Mr. E. Yob Taog's phone was compromised with malware that exfiltrated PDFs.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-REAL-010",
     "pipeline_meta": {
       "artifact_count": 4,
-      "avg_score": "0",
+      "avg_score": "589/800",
       "ebs_adapter_mode": "motor",
       "expected_verdict": "MALICE",
       "resolve": {
@@ -240,68 +252,69 @@
         "artifact_id": "ART-001",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 10,
+          "num": 7
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "SMS from malware confirming periodic exfiltration of PDFs; Negotiation of intellectual property sale via SMS/email",
+        "evidence_type": "log_entry",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 25,
+          "num": 14
         }
       },
       {
         "artifact_id": "ART-002",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "Hardcoded reference to external server 50.56.29.109 in malware code; Systematic downloads of confidential PDFs at regular intervals",
+        "evidence_type": "network_flow",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 200,
+          "num": 153
         }
       },
       {
         "artifact_id": "ART-003",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "Confidential competitor documents on phone SD card; Search history on target company employees indicates prior reconnaissance",
+        "evidence_type": "file_metadata",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 200,
+          "num": 153
         }
       },
       {
         "artifact_id": "ART-004",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 10,
+          "num": 9
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "Industrial espionage negotiation pattern with renegotiation attempt; Suspect's death under violent circumstances after attempting to raise the price",
+        "evidence_type": "log_entry",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 200,
+          "num": 171
         }
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

@@ -1,33 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:57:50.357316+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:12.046549+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-FP-003",
-    "end_time": "2026-07-13T01:57:50.357321+00:00",
+    "end_time": "2026-11-19T00:12:12.046555+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-FP-003",
-        "entry_sha256": "07a9518fbfa2ce49b5d69319eb4dbb103dca6e445e0cb2a5388350249856775c",
+        "entry_sha256": "675772514b142c1d09095d25291dc71b6751ee4ef103838e73c770fd9969b583",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-FP-003"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:49.974384+00:00",
+        "timestamp": "2026-11-19T00:12:11.671650+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-FP-003",
-        "entry_sha256": "6937e1e9d5e7aac1f39f2509afbabc0376d853e6eb153ea16044e25d63a8427e",
+        "entry_sha256": "8cae3ba0d2f4b27d70cb6a232bbf7a26450435ad7dd305d7cdca190ea6139c2e",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FP-003.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:49.974468+00:00",
+        "timestamp": "2026-11-19T00:12:11.671742+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-FP-003",
-        "entry_sha256": "c1864416a763585568d2070bb70ad9eb1a5b69d5c4d74d19f620fef6a1c370d8",
+        "entry_sha256": "ea11b05b8720f8dc3671a930718d60ec6eacf3c0228369f5b3e3c1468737fae7",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FP-003.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "cb6536e650f9528f2ba54a1f0fb821ca588a24b618a8b85a0abd027534ca9869"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:49.974559+00:00",
+        "timestamp": "2026-11-19T00:12:11.671826+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-FP-003",
-        "entry_sha256": "3237febbabb1a9ee25373af5aaeb29cb9288ad362af2b66491c832a1fcd8cde6",
+        "entry_sha256": "ac395822c5e601c98983d8258780d17a8bf6c1fa9cf4ddd44864b9d9ec0faa4d",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FP-003.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:49.974661+00:00",
+        "timestamp": "2026-11-19T00:12:11.671926+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-FP-003",
-        "entry_sha256": "d256a000e645e9c08c58214ccd57ae7f465c67a964482fa18e6dde3b8320d699",
+        "entry_sha256": "e7451688116b5c23c028026eb29a1278ece07b0a90e17401a5f6c2502d046f34",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "7/20",
             "confidence": "7/20",
             "is_conclusive": "True",
-            "narrative": "Finance user writes their password on a post-it visible on a conference room camera. A colleague sees it, sends it via internal chat, the user changes it. No credential abuse occurs."
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1762)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Finance user writes their password on a post-it visible on a conference room camera. A colleague sees it, sends it via internal chat, the user changes it. No credential abuse occurs.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-FP-003",
           "pipeline_meta": {
@@ -130,30 +134,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:50.356950+00:00",
+        "timestamp": "2026-11-19T00:12:12.046183+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-FP-003",
-        "entry_sha256": "07af460a4ebcc0e955944c1c56c6e6c8feeaa3b75a4d34753a23c5fe65a84f8d",
+        "entry_sha256": "1984e7ac956ea588fd22cb2289511a75acd6eba07409da25b691773262ec2515",
         "inputs_summary": {
           "n_signals": "3"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:50.357070+00:00",
+        "timestamp": "2026-11-19T00:12:12.046297+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-FP-003",
-        "entry_sha256": "c15a2cd6eefa76e38fe4f61b4ac71aaf3a4abd6795a2ee0a110de546d3b7badb",
+        "entry_sha256": "22b5024dc26653157d6490d6ad158235a68bab06d49e053cf1f5b7d374957359",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -164,18 +173,18 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:50.357266+00:00",
+        "timestamp": "2026-11-19T00:12:12.046497+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:49.974156+00:00",
+    "start_time": "2026-11-19T00:12:11.650152+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-FP-003",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FP-003.json",
   "evidence_sha256": "cb6536e650f9528f2ba54a1f0fb821ca588a24b618a8b85a0abd027534ca9869",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-FP-003 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-FP-003.json\nEvidence SHA-256: cb6536e650f9528f2ba54a1f0fb821ca588a24b618a8b85a0abd027534ca9869\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 7/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['sift_azure_ad', 'sift_slack_export', 'sift_vision_ocr'], 0 derivada(s)/no-analizada(s). Top z: Camera CONF-01: post-it visible on monit=0.55, DM: 'Hey, saw your password on the post-=0.22, Password change recorded 5 minutes after=0.04.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nFinance user writes their password on a post-it visible on a conference room camera. A colleague sees it, sends it via internal chat, the user changes it. No credential abuse occurs.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Camera CONF-01: post-it visible on monitor with written password] z=0.552 conf=0.60 \u2014 \n  [DM: 'Hey, saw your password on the post-it, sending it so you can chan] z=0.216 conf=0.30 \u2014 \n  [Password change recorded 5 minutes after the message] z=0.045 conf=0.90 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-FP-003 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-FP-003.json\nEvidence SHA-256: cb6536e650f9528f2ba54a1f0fb821ca588a24b618a8b85a0abd027534ca9869\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 7/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['sift_azure_ad', 'sift_slack_export', 'sift_vision_ocr'], 0 derivada(s)/no-analizada(s). Top z: Camera CONF-01: post-it visible on monit=0.55, DM: 'Hey, saw your password on the post-=0.22, Password change recorded 5 minutes after=0.04.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1762)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nFinance user writes their password on a post-it visible on a conference room camera. A colleague sees it, sends it via internal chat, the user changes it. No credential abuse occurs.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Camera CONF-01: post-it visible on monitor with written password] z=0.552 conf=0.60 \u2014 \n  [DM: 'Hey, saw your password on the post-it, sending it so you can chan] z=0.216 conf=0.30 \u2014 \n  [Password change recorded 5 minutes after the message] z=0.045 conf=0.90 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "SUSPICION_DETECTED",
@@ -186,7 +195,10 @@
         "num": 7
       },
       "is_conclusive": true,
-      "narrative": "Finance user writes their password on a post-it visible on a conference room camera. A colleague sees it, sends it via internal chat, the user changes it. No credential abuse occurs."
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1762)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Finance user writes their password on a post-it visible on a conference room camera. A colleague sees it, sends it via internal chat, the user changes it. No credential abuse occurs.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-FP-003",
     "pipeline_meta": {
@@ -254,6 +266,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:20.143589+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:47.845800+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "case_001_temporal",
-    "end_time": "2026-07-13T01:58:20.143597+00:00",
+    "end_time": "2026-11-19T00:12:47.845808+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "case_001_temporal",
-        "entry_sha256": "e3d52b05c334cdc2cbe42918ca5633defc9378c712519c76d91ff924f6ff3d26",
+        "entry_sha256": "f930bd2951963528b770429cb0b7045845b9e540a7ac160fc8e38dd3258efb11",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "case_001_temporal"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:19.763512+00:00",
+        "timestamp": "2026-11-19T00:12:47.470383+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "case_001_temporal",
-        "entry_sha256": "b299325e9315f44097013e29dafb51009b0b35139404d4888396b98577c50cbd",
+        "entry_sha256": "e88c6518152ac8e8409850ff72c5ffe1bf5bdb9b997ead32a6be578849fcbbec",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/case_001_temporal.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:19.763596+00:00",
+        "timestamp": "2026-11-19T00:12:47.470483+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "case_001_temporal",
-        "entry_sha256": "b51e8aef71212e36a13b8bfb3202e88f872e6a4a34c918b6fc8751c9a8e5a207",
+        "entry_sha256": "d4f3d13c2e15cae4321ee51ac6d51ba8be7a800a1a814ee0c09ee2cabc0e8c3a",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/case_001_temporal.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "25fa3eb98f75f4f36d6082cd0dff1d7325283958b1a8d5b1726664be1e1b5c44"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:19.763690+00:00",
+        "timestamp": "2026-11-19T00:12:47.470568+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "case_001_temporal",
-        "entry_sha256": "5e081adda935b5e3f462b8b1c6149adc07d203e8c609260156ce827c7f78f8d5",
+        "entry_sha256": "76fdfbdfb0e8f49261d26dc97453d8ac9588dd3859d27ebc543f2d68cad64e73",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/case_001_temporal.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:19.763790+00:00",
+        "timestamp": "2026-11-19T00:12:47.470668+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "case_001_temporal",
-        "entry_sha256": "5489fbdbc0ec70cfcc175637f7edb1d3c7af6ced0c3925661e0d597572489cb0",
+        "entry_sha256": "2acd67b18a8af7fc44e8b0dd483f7e33a9048732e86964497c5308ba8822e10f",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "File write occurs before the process that created it was spawned. Classic timestomp + process hollowing."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. HARD GATE: EFFECT_BEFORE_CAUSE \u2014 physical law violation",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "File write occurs before the process that created it was spawned. Classic timestomp + process hollowing.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "case_001_temporal",
           "pipeline_meta": {
@@ -130,30 +134,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:20.142968+00:00",
+        "timestamp": "2026-11-19T00:12:47.845294+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "case_001_temporal",
-        "entry_sha256": "71901b0ab3efeabb92bab2b4621cc5cdc5501400dc5556ab9297bcaf99b8e7c1",
+        "entry_sha256": "c30bdaa98fbf1f8e5cc66a0431447f725d323b159904fb09d633918ddea84c87",
         "inputs_summary": {
           "n_signals": "3"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:20.143117+00:00",
+        "timestamp": "2026-11-19T00:12:47.845415+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "case_001_temporal",
-        "entry_sha256": "8e83b27e7709fb4d1735e66b66e891f568be63c19b549473a19cb3677b3fb790",
+        "entry_sha256": "8453d26cff1d481945e0a73874290f395b5be99d8eacefa47d5ab8f2a1f47fd2",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -164,18 +173,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:20.143357+00:00",
+        "timestamp": "2026-11-19T00:12:47.845622+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:19.763293+00:00",
+    "start_time": "2026-11-19T00:12:47.448870+00:00",
     "total_entries": 7
   },
   "case_id": "case_001_temporal",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/case_001_temporal.json",
   "evidence_sha256": "25fa3eb98f75f4f36d6082cd0dff1d7325283958b1a8d5b1726664be1e1b5c44",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE case_001_temporal ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/case_001_temporal.json\nEvidence SHA-256: 25fa3eb98f75f4f36d6082cd0dff1d7325283958b1a8d5b1726664be1e1b5c44\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['list_processes', 'read_evidence'], 0 derivada(s)/no-analizada(s). Top z: Process svchost.exe (PID 4412) spawned a=0.85, C:\\Windows\\Temp\\payload.dll written at 1=0.59, EventLog 4663: File creation by PID 4412=0.30.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nFile write occurs before the process that created it was spawned. Classic timestomp + process hollowing.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Process svchost.exe (PID 4412) spawned at 10:00:05] z=0.855 conf=0.95 \u2014 \n  [C:\\Windows\\Temp\\payload.dll written at 10:00:00 \u2014 5s BEFORE PID 4412 e] z=0.595 conf=0.70 \u2014 \n  [EventLog 4663: File creation by PID 4412 at 10:00:02] z=0.300 conf=0.50 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE case_001_temporal ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/case_001_temporal.json\nEvidence SHA-256: 25fa3eb98f75f4f36d6082cd0dff1d7325283958b1a8d5b1726664be1e1b5c44\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['list_processes', 'read_evidence'], 0 derivada(s)/no-analizada(s). Top z: Process svchost.exe (PID 4412) spawned a=0.85, C:\\Windows\\Temp\\payload.dll written at 1=0.59, EventLog 4663: File creation by PID 4412=0.30.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. HARD GATE: EFFECT_BEFORE_CAUSE \u2014 physical law violation\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nFile write occurs before the process that created it was spawned. Classic timestomp + process hollowing.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Process svchost.exe (PID 4412) spawned at 10:00:05] z=0.855 conf=0.95 \u2014 \n  [C:\\Windows\\Temp\\payload.dll written at 10:00:00 \u2014 5s BEFORE PID 4412 e] z=0.595 conf=0.70 \u2014 \n  [EventLog 4663: File creation by PID 4412 at 10:00:02] z=0.300 conf=0.50 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -210,7 +219,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "File write occurs before the process that created it was spawned. Classic timestomp + process hollowing."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. HARD GATE: EFFECT_BEFORE_CAUSE \u2014 physical law violation",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "File write occurs before the process that created it was spawned. Classic timestomp + process hollowing.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "case_001_temporal",
     "pipeline_meta": {
@@ -278,6 +290,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

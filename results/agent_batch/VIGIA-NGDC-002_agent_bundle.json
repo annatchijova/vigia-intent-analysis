@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:57:56.537406+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:18.752111+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-NGDC-002",
-    "end_time": "2026-07-13T01:57:56.537413+00:00",
+    "end_time": "2026-11-19T00:12:18.752118+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-NGDC-002",
-        "entry_sha256": "6057a6322da13dd3ad288899ee2d06954e774e121f8a315c0e8a3cfe5c399604",
+        "entry_sha256": "3773963bac9e037e8cd961665c577239844c8ec2e32fb38e5663feff0da28d72",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-NGDC-002"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:56.146928+00:00",
+        "timestamp": "2026-11-19T00:12:18.361936+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-NGDC-002",
-        "entry_sha256": "03283d3843a17d789c32b09e87e4f5df16cee8e851505d4cd2531848746df485",
+        "entry_sha256": "eaac21f0fe4544a23e73f6d7ab5604f3a984c4bbb365ae23d2fab8a7cba93df5",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-NGDC-002.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:56.147011+00:00",
+        "timestamp": "2026-11-19T00:12:18.362048+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-NGDC-002",
-        "entry_sha256": "345b2654e382b3580c6cae8d7128037801fac125bd71b383b55e3e88b25af268",
+        "entry_sha256": "a2a5b09b51afabfb664287ca0a28846cf409a9b5b186340747a7b250d473e56d",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-NGDC-002.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "1737a0ffddf291ee2652221d1bacfb50f311c8f1e5a278e89d15dbbe26c09a02"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:56.147129+00:00",
+        "timestamp": "2026-11-19T00:12:18.362156+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-NGDC-002",
-        "entry_sha256": "a79573409dcefc60e916db562559de3582f0404296b6f83181e56c4285041ed4",
+        "entry_sha256": "ea321f4fb817eb313c9872ea646010099e796e38b47aa6ac0de9ef7f745aedf3",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-NGDC-002.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:56.147234+00:00",
+        "timestamp": "2026-11-19T00:12:18.362258+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-NGDC-002",
-        "entry_sha256": "4381d522833a591f73e1428671e7de2518fe510e87f9186b4162ea599d30b239",
+        "entry_sha256": "b33293f1d01858106b11e0eb51640a08c720b348ad5a9212a772c28690762cb0",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "Tracy is a National Gallery DC supervisor recruited by Carry as an insider asset. Evidence sourced from two independent channels: (1) keystroke logs captured by LogKext Daemon on Tracy's MacBook Air, ..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4785 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 6 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Tracy is a National Gallery DC supervisor recruited by Carry as an insider asset. Evidence sourced from two independent channels: (1) keystroke logs captured by LogKext Daemon on Tracy's MacBook Air, ...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-NGDC-002",
           "pipeline_meta": {
@@ -146,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:56.536817+00:00",
+        "timestamp": "2026-11-19T00:12:18.751526+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-NGDC-002",
-        "entry_sha256": "7c86d9c2cc4eed1150ad135ce48f13725aea87faa3642cd88860e257a286cbf1",
+        "entry_sha256": "1ee6c1e2a2af31bff8e9f750842e8a51ed195d410816b77f83c4990b1a881ee9",
         "inputs_summary": {
           "n_signals": "7"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:56.536961+00:00",
+        "timestamp": "2026-11-19T00:12:18.751674+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-NGDC-002",
-        "entry_sha256": "3e0787a27fa492e61cb752e6d4ed88bcd9ae42db0eb79148b17552b60849da97",
+        "entry_sha256": "85ee6aa98ffe43c5c4537ee67a6226f6950aca3ae9856668cc082d013631104a",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -180,18 +189,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:56.537204+00:00",
+        "timestamp": "2026-11-19T00:12:18.751917+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:56.146706+00:00",
+    "start_time": "2026-11-19T00:12:18.339953+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-NGDC-002",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-NGDC-002.json",
   "evidence_sha256": "1737a0ffddf291ee2652221d1bacfb50f311c8f1e5a278e89d15dbbe26c09a02",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-NGDC-002 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-NGDC-002.json\nEvidence SHA-256: 1737a0ffddf291ee2652221d1bacfb50f311c8f1e5a278e89d15dbbe26c09a02\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 7 se\u00f1al(es): 7 primaria(s) de ['Digital Corpora scenario documentation + keylogger aggregate', 'LogKext Daemon v? \u2014 MacOS keylogger, cron+postfix exfiltration to joe.sum.twelve@gmail.com \u2014 logfile-2012-07-03-1000.eml', 'LogKext Daemon \u2014 logfile-2012-06-28-1600.eml + logfile-2012-06-29-1100.eml', 'LogKext Daemon \u2014 logfile-2012-07-12-1200.eml', 'sqlite3 \u2014 EmailProviderBody.db messageKey=23, extracted from carry-tablet-2012-07-16-final.E01', 'sqlite3 \u2014 EmailProviderBody.db messageKey=25', 'sqlite3 \u2014 EmailProviderBody.db messageKey=27'], 0 derivada(s)/no-analizada(s). Top z: Tracy responds to Carry's request for se=0.89, Tracy responds to Carry's tablet smuggli=0.85, Keystroke log captures Tracy composing t=0.83.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nTracy is a National Gallery DC supervisor recruited by Carry as an insider asset. Evidence sourced from two independent channels: (1) keystroke logs captured by LogKext Daemon on Tracy's MacBook Air, exfiltrated hourly via cron+postfix to joe.sum.twelve@gmail.com and recovered from email.zip (Digital Corpora); (2) the outbound side of Tracy's correspondence recovered from EmailProviderBody.db extracted from carry-tablet-2012-07-16-final.E01. Tracy was not the initiator and did not know the real \n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Tracy responds to Carry's request for security shift schedules in exch] z=0.893 conf=0.93 \u2014 \n  [Tracy responds to Carry's tablet smuggling request: 'Hey, I can defini] z=0.846 conf=0.93 \u2014 \n  [Keystroke log captures Tracy composing the following text on 2012-07-0] z=0.827 conf=0.88 \u2014 \n  [After Carry's operational security lapse ('It willbe gun'), Tracy asks] z=0.819 conf=0.92 \u2014 \n  [Keystroke logs from June 28-29 capture Tracy establishing contact with] z=0.740 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 7 | Derived: 0 | Total: 7",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-NGDC-002 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-NGDC-002.json\nEvidence SHA-256: 1737a0ffddf291ee2652221d1bacfb50f311c8f1e5a278e89d15dbbe26c09a02\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 7 se\u00f1al(es): 7 primaria(s) de ['Digital Corpora scenario documentation + keylogger aggregate', 'LogKext Daemon v? \u2014 MacOS keylogger, cron+postfix exfiltration to joe.sum.twelve@gmail.com \u2014 logfile-2012-07-03-1000.eml', 'LogKext Daemon \u2014 logfile-2012-06-28-1600.eml + logfile-2012-06-29-1100.eml', 'LogKext Daemon \u2014 logfile-2012-07-12-1200.eml', 'sqlite3 \u2014 EmailProviderBody.db messageKey=23, extracted from carry-tablet-2012-07-16-final.E01', 'sqlite3 \u2014 EmailProviderBody.db messageKey=25', 'sqlite3 \u2014 EmailProviderBody.db messageKey=27'], 0 derivada(s)/no-analizada(s). Top z: Tracy responds to Carry's request for se=0.89, Tracy responds to Carry's tablet smuggli=0.85, Keystroke log captures Tracy composing t=0.83.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4785 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 6 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nTracy is a National Gallery DC supervisor recruited by Carry as an insider asset. Evidence sourced from two independent channels: (1) keystroke logs captured by LogKext Daemon on Tracy's MacBook Air, exfiltrated hourly via cron+postfix to joe.sum.twelve@gmail.com and recovered from email.zip (Digital Corpora); (2) the outbound side of Tracy's correspondence recovered from EmailProviderBody.db extracted from carry-tablet-2012-07-16-final.E01. Tracy was not the initiator and did not know the real \n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Tracy responds to Carry's request for security shift schedules in exch] z=0.893 conf=0.93 \u2014 \n  [Tracy responds to Carry's tablet smuggling request: 'Hey, I can defini] z=0.846 conf=0.93 \u2014 \n  [Keystroke log captures Tracy composing the following text on 2012-07-0] z=0.827 conf=0.88 \u2014 \n  [After Carry's operational security lapse ('It willbe gun'), Tracy asks] z=0.819 conf=0.92 \u2014 \n  [Keystroke logs from June 28-29 capture Tracy establishing contact with] z=0.740 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 7 | Derived: 0 | Total: 7",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -226,7 +235,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "Tracy is a National Gallery DC supervisor recruited by Carry as an insider asset. Evidence sourced from two independent channels: (1) keystroke logs captured by LogKext Daemon on Tracy's MacBook Air, exfiltrated hourly via cron+postfix to joe.sum.twelve@gmail.com and recovered from email.zip (Digital Corpora); (2) the outbound side of Tracy's correspondence recovered from EmailProviderBody.db extracted from carry-tablet-2012-07-16-final.E01. Tracy was not the initiator and did not know the real "
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4785 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 6 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Tracy is a National Gallery DC supervisor recruited by Carry as an insider asset. Evidence sourced from two independent channels: (1) keystroke logs captured by LogKext Daemon on Tracy's MacBook Air, exfiltrated hourly via cron+postfix to joe.sum.twelve@gmail.com and recovered from email.zip (Digital Corpora); (2) the outbound side of Tracy's correspondence recovered from EmailProviderBody.db extracted from carry-tablet-2012-07-16-final.E01. Tracy was not the initiator and did not know the real ",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-NGDC-002",
     "pipeline_meta": {
@@ -358,6 +370,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

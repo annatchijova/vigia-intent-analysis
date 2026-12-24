@@ -1,33 +1,34 @@
 {
   "agent_verdict": "NOISE",
-  "analysis_timestamp": "2026-07-13T01:58:30.657801+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:00.457672+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-BEN-008",
-    "end_time": "2026-07-13T01:58:30.657806+00:00",
+    "end_time": "2026-11-19T00:13:00.457678+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-BEN-008",
-        "entry_sha256": "c07bb2b563de8e705505733eea9fdffe1d7dcbfa5a50101d8e8b993ea2931353",
+        "entry_sha256": "2c863a74881ec2923d81e0e53abf73ebbae530520036fd7c97eb5d5b0505102d",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-BEN-008"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 9909f70bd22fa55b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:30.283170+00:00",
+        "timestamp": "2026-11-19T00:13:00.084972+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-BEN-008",
-        "entry_sha256": "81e15e3ca0bda0af510ecd8d3307bc4af78a4355f5b54b4c74f57ba134dc200d",
+        "entry_sha256": "0ec2bd63f24aecc85fb614dd65e8396bbdd0f25420a787a35792de03161b6834",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-008.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:30.283260+00:00",
+        "timestamp": "2026-11-19T00:13:00.085065+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-BEN-008",
-        "entry_sha256": "a8f6130048bfc987d844350f8baa570121efd9f4ddbe3484ce9e4320f28c500b",
+        "entry_sha256": "e26ff7305738871c60f0f1c75fe66a587f487d1267beb9dedf5e709e859aec50",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-008.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "e6b9e126e5233dd69875929c4703cbadac0d6c313f9540553f365ebe967c09fb"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:30.283356+00:00",
+        "timestamp": "2026-11-19T00:13:00.085162+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-BEN-008",
-        "entry_sha256": "2b20637426d1799c7a7a3137f1c78e4186f67bb298019aca7e31f7cf1724a7d4",
+        "entry_sha256": "beea711d4ba776fdbba5d154d48d0d1fcf0cd58fc0a15ad1a34722b7127d0b27",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-008.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:30.283462+00:00",
+        "timestamp": "2026-11-19T00:13:00.085264+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-BEN-008",
-        "entry_sha256": "172db64bf1421fed9703c28fcc97f0a41591cb15f574f34db0e6284623eb7f6b",
+        "entry_sha256": "d25ec03465d16b501d6bc4e0a5349be065669633c97ddb9fd3697ef556f4a9d3",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "Servidor interno hace ping cada 5 minutos a 8.8.8.8. Es el monitor de disponibilidad de red configurado por NOC, con dashboard p\u00fablico y alertas a on-call."
+            "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0457)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Servidor interno hace ping cada 5 minutos a 8.8.8.8. Es el monitor de disponibilidad de red configurado por NOC, con dashboard p\u00fablico y alertas a on-call.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-BEN-008",
           "pipeline_meta": {
@@ -130,30 +134,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:30.657349+00:00",
+        "timestamp": "2026-11-19T00:13:00.457282+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-BEN-008",
-        "entry_sha256": "059806bb182748d17a3e103f7487e849d42cf791897191b86c2c30332faca6c9",
+        "entry_sha256": "114f9a5fde87a37128261e426a5f8c84bddfea50edea76a3418c39a3bfa4cc96",
         "inputs_summary": {
           "n_signals": "3"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:30.657557+00:00",
+        "timestamp": "2026-11-19T00:13:00.457403+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-BEN-008",
-        "entry_sha256": "cd036e9a1b631b59330944fdc030140219ae6aa1188c93928901cc708fdb1af3",
+        "entry_sha256": "dd9978057f49df37beca56997c201d5aadf9e49be63f6cf4daa9cc341e26854a",
         "inputs_summary": {
           "verdict": "NO_SEMIOTIC_ANOMALY_DETECTED"
         },
@@ -164,18 +173,18 @@
           "exit_code": "0"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:30.657751+00:00",
+        "timestamp": "2026-11-19T00:13:00.457620+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:30.282917+00:00",
+    "start_time": "2026-11-19T00:13:00.063036+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-BEN-008",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-008.json",
   "evidence_sha256": "e6b9e126e5233dd69875929c4703cbadac0d6c313f9540553f365ebe967c09fb",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-BEN-008 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-008.json\nEvidence SHA-256: e6b9e126e5233dd69875929c4703cbadac0d6c313f9540553f365ebe967c09fb\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: NOC dashboard: https://monitor.company.c=0.85, Parent: nagios.service (PID 1122) | Chil=0.72, Source: 10.0.0.5 (monitoring-server) | D=0.49.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nServidor interno hace ping cada 5 minutos a 8.8.8.8. Es el monitor de disponibilidad de red configurado por NOC, con dashboard p\u00fablico y alertas a on-call.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [NOC dashboard: https://monitor.company.com/ping-status | Shows 8.8.8.8] z=0.855 conf=0.90 \u2014 \n  [Parent: nagios.service (PID 1122) | Child: /usr/lib/nagios/plugins/che] z=0.723 conf=0.85 \u2014 \n  [Source: 10.0.0.5 (monitoring-server) | Dest: 8.8.8.8:icmp | Interval: ] z=0.490 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-BEN-008 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-008.json\nEvidence SHA-256: e6b9e126e5233dd69875929c4703cbadac0d6c313f9540553f365ebe967c09fb\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: NOC dashboard: https://monitor.company.c=0.85, Parent: nagios.service (PID 1122) | Chil=0.72, Source: 10.0.0.5 (monitoring-server) | D=0.49.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0457)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nServidor interno hace ping cada 5 minutos a 8.8.8.8. Es el monitor de disponibilidad de red configurado por NOC, con dashboard p\u00fablico y alertas a on-call.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [NOC dashboard: https://monitor.company.com/ping-status | Shows 8.8.8.8] z=0.855 conf=0.90 \u2014 \n  [Parent: nagios.service (PID 1122) | Child: /usr/lib/nagios/plugins/che] z=0.723 conf=0.85 \u2014 \n  [Source: 10.0.0.5 (monitoring-server) | Dest: 8.8.8.8:icmp | Interval: ] z=0.490 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
@@ -186,7 +195,10 @@
         "num": 19
       },
       "is_conclusive": true,
-      "narrative": "Servidor interno hace ping cada 5 minutos a 8.8.8.8. Es el monitor de disponibilidad de red configurado por NOC, con dashboard p\u00fablico y alertas a on-call."
+      "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0457)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Servidor interno hace ping cada 5 minutos a 8.8.8.8. Es el monitor de disponibilidad de red configurado por NOC, con dashboard p\u00fablico y alertas a on-call.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-BEN-008",
     "pipeline_meta": {
@@ -254,6 +266,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

@@ -1,33 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:58:26.370961+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:55.399387+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-2026-DEMO-008",
-    "end_time": "2026-07-13T01:58:26.370967+00:00",
+    "end_time": "2026-11-19T00:12:55.399393+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-2026-DEMO-008",
-        "entry_sha256": "0734e3b37c95eb7929e57067f0f09b8d8b0a549cc4ae40b43e719c9286202e9a",
+        "entry_sha256": "e73abd4511b6452a65f9f5254d4d128798632087ace6ebf7cca559a178441fbb",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-2026-DEMO-008"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 9909f70bd22fa55b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:25.999008+00:00",
+        "timestamp": "2026-11-19T00:12:54.681148+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-2026-DEMO-008",
-        "entry_sha256": "1e5bac634baae235ff4f7c9794e2ec6e3cad4359e883541962ca0e9d6d17b52f",
+        "entry_sha256": "3f52168c70c1888990160b2b4ff392646f9a67f2bde11c120f2549d0347c54f4",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-2026-DEMO-008.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:25.999101+00:00",
+        "timestamp": "2026-11-19T00:12:54.681253+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-2026-DEMO-008",
-        "entry_sha256": "16ad15bc797d01d3e632272482a60d93aae55326f65b481c4067742f905c0540",
+        "entry_sha256": "6ca62adda9812d8d6c1b4dd09d3c39d0a4575b370cff89ad1bceb59c963a583c",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-2026-DEMO-008.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "ccbcc464be3d0869676dc77ba96fd9825d28c8219b42004129017a6a5611a7be"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:25.999195+00:00",
+        "timestamp": "2026-11-19T00:12:54.681343+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-2026-DEMO-008",
-        "entry_sha256": "fb0dd5b18e7c509c2ac00f01320db51830dffdba3a4ad900c3a63c720e6e63e6",
+        "entry_sha256": "cc7dd1992a0897fbf9e6e394ad1a2858ecb625589109adcf498d0519553a6a50",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-2026-DEMO-008.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:25.999295+00:00",
+        "timestamp": "2026-11-19T00:12:54.681445+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-2026-DEMO-008",
-        "entry_sha256": "59f3c5777526cc6db6048b72dc6c93dfa8302babf991d4543b575e9954292bd2",
+        "entry_sha256": "31aa5d68f5003fdfdf0b07a5171a1c53575e35aecc410883adbd9ad943ac92a1",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "3/10",
             "confidence": "3/10",
             "is_conclusive": "False",
-            "narrative": "A company receives an external audit report concluding there were no accounting irregularities. The report is accompanied by system logs and a screenshot of the financial dashboard. VIG\u00cdA must correla..."
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1482)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "A company receives an external audit report concluding there were no accounting irregularities. The report is accompanied by system logs and a screenshot of the financial dashboard. VIG\u00cdA must correla...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-2026-DEMO-008",
           "pipeline_meta": {
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:26.370587+00:00",
+        "timestamp": "2026-11-19T00:12:55.398984+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-2026-DEMO-008",
-        "entry_sha256": "61cd8fd5cd83b94d81116374e1580276c026824fbab5be52b318332f79641b76",
+        "entry_sha256": "f029ce77f5257699cb2517d7c7f0a9b9ff65d28fbd9630ebb136a61ac19d90f1",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:26.370713+00:00",
+        "timestamp": "2026-11-19T00:12:55.399123+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-2026-DEMO-008",
-        "entry_sha256": "1b6d0248079e85370f7f7283b7cceee5e5d8eb29eb3a367222ec75e1b206c5e1",
+        "entry_sha256": "53acaed4fd22843f823df4ac3c1f77bec91442c76eeca663eeb43380c1525e6a",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:26.370910+00:00",
+        "timestamp": "2026-11-19T00:12:55.399331+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:25.998787+00:00",
+    "start_time": "2026-11-19T00:12:54.659482+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-2026-DEMO-008",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-2026-DEMO-008.json",
   "evidence_sha256": "ccbcc464be3d0869676dc77ba96fd9825d28c8219b42004129017a6a5611a7be",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-2026-DEMO-008 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-2026-DEMO-008.json\nEvidence SHA-256: ccbcc464be3d0869676dc77ba96fd9825d28c8219b42004129017a6a5611a7be\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 3/10\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: {'conclusion': 'No irregularities were d=0.72, 2026-01-15 09:23:11 USER:finanzas01 ACTI=0.72, {'declared_content': 'Screenshot of SAP =0.72.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\nA company receives an external audit report concluding there were no accounting irregularities. The report is accompanied by system logs and a screenshot of the financial dashboard. VIG\u00cdA must correlate three independent sources to detect that all three were manipulated with the same objective.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [{'conclusion': 'No irregularities were detected in the Q1 2026 period.] z=0.723 conf=0.85 \u2014 \n  [2026-01-15 09:23:11 USER:finanzas01 ACTION:JOURNAL_ENTRY DOC:100023441] z=0.723 conf=0.85 \u2014 \n  [{'declared_content': 'Screenshot of SAP financial dashboard showing Q1] z=0.723 conf=0.85 \u2014 \n  [From: p.goldstein@grant-associates.com\nTo: directorio@nexus-corp.com\nS] z=0.723 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-2026-DEMO-008 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-2026-DEMO-008.json\nEvidence SHA-256: ccbcc464be3d0869676dc77ba96fd9825d28c8219b42004129017a6a5611a7be\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 3/10\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: {'conclusion': 'No irregularities were d=0.72, 2026-01-15 09:23:11 USER:finanzas01 ACTI=0.72, {'declared_content': 'Screenshot of SAP =0.72.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1482)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nA company receives an external audit report concluding there were no accounting irregularities. The report is accompanied by system logs and a screenshot of the financial dashboard. VIG\u00cdA must correlate three independent sources to detect that all three were manipulated with the same objective.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [{'conclusion': 'No irregularities were detected in the Q1 2026 period.] z=0.723 conf=0.85 \u2014 \n  [2026-01-15 09:23:11 USER:finanzas01 ACTION:JOURNAL_ENTRY DOC:100023441] z=0.723 conf=0.85 \u2014 \n  [{'declared_content': 'Screenshot of SAP financial dashboard showing Q1] z=0.723 conf=0.85 \u2014 \n  [From: p.goldstein@grant-associates.com\nTo: directorio@nexus-corp.com\nS] z=0.723 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "SUSPICION_DETECTED",
@@ -194,7 +203,10 @@
         "num": 3
       },
       "is_conclusive": false,
-      "narrative": "A company receives an external audit report concluding there were no accounting irregularities. The report is accompanied by system logs and a screenshot of the financial dashboard. VIG\u00cdA must correlate three independent sources to detect that all three were manipulated with the same objective."
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1482)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "A company receives an external audit report concluding there were no accounting irregularities. The report is accompanied by system logs and a screenshot of the financial dashboard. VIG\u00cdA must correlate three independent sources to detect that all three were manipulated with the same objective.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-2026-DEMO-008",
     "pipeline_meta": {
@@ -278,6 +290,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

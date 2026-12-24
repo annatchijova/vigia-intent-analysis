@@ -1,33 +1,34 @@
 {
   "agent_verdict": "NOISE",
-  "analysis_timestamp": "2026-07-13T01:58:27.804281+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:57.386637+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-BEN-002",
-    "end_time": "2026-07-13T01:58:27.804286+00:00",
+    "end_time": "2026-11-19T00:12:57.386643+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-BEN-002",
-        "entry_sha256": "56d4187104e13627eef42997c2bc2b38123d8bbe06be2c701f3920ac812ec230",
+        "entry_sha256": "7457b33e2bf5e23b0d10fe4aaacb438aea96d5efc4ca0114b9e4229c6c22c452",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-BEN-002"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 9909f70bd22fa55b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:27.431332+00:00",
+        "timestamp": "2026-11-19T00:12:57.021768+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-BEN-002",
-        "entry_sha256": "415943805a52f98c22ad068618de25379488ce578e1e0fa6429d8b272b10637c",
+        "entry_sha256": "340815fe01a7f38a0214440bd3c53f89c0e699c2717bd68b87b34c61873b6033",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-002.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:27.431417+00:00",
+        "timestamp": "2026-11-19T00:12:57.021860+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-BEN-002",
-        "entry_sha256": "7ddd204d78a043697ce556de43418b66dc9d640a441f91dbf2067f674ebb6b05",
+        "entry_sha256": "48136e9056b37013deb56f7cf6e017b9aaedfcc6302bface5a591f6e7a7f743e",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-002.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "56323513b11287f0bd0cf833e9d553ae6be603fa766b8ff600649f426554ac4e"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:27.431513+00:00",
+        "timestamp": "2026-11-19T00:12:57.021944+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-BEN-002",
-        "entry_sha256": "9bfc63aed3247a770507bdbc27f940830574de281e91d5f68a0e43a150ef780c",
+        "entry_sha256": "e26df2513c4c8b09cf14d9ec2b4583f61dc7a776861add7dba1e159896f08751",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-002.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:27.431612+00:00",
+        "timestamp": "2026-11-19T00:12:57.022046+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-BEN-002",
-        "entry_sha256": "ddbc303b11bfe270a37b54683a12cd837f1558744747c7793cd92aa63f24d53b",
+        "entry_sha256": "f06c39bbbf31a2ebf4ce3bc98304db7eb0ae11a9d2c7d18e18900f5d114828e6",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "El sistema muestra transferencia masiva de datos a las 3:15 AM. Es el backup automatizado diario configurado por el DBA hace 2 a\u00f1os, documentado en runbook y aprobado por auditor\u00eda."
+            "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0457)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "El sistema muestra transferencia masiva de datos a las 3:15 AM. Es el backup automatizado diario configurado por el DBA hace 2 a\u00f1os, documentado en runbook y aprobado por auditor\u00eda.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-BEN-002",
           "pipeline_meta": {
@@ -130,30 +134,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:27.803907+00:00",
+        "timestamp": "2026-11-19T00:12:57.386252+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-BEN-002",
-        "entry_sha256": "42d2274b0e39a6af99ccc724bafa99c239ef1a3284ba88cf751eb5c52a597ed4",
+        "entry_sha256": "a1f41d59f1a27fa7f0169e49d41596c3e53e358a864818d3ae6ad55bf864d55b",
         "inputs_summary": {
           "n_signals": "3"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:27.804024+00:00",
+        "timestamp": "2026-11-19T00:12:57.386374+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-BEN-002",
-        "entry_sha256": "17964abfd6f8ee31f5c577b3f38f18901f81177ab4e5d2fb54e21c9d160b3c36",
+        "entry_sha256": "a8d412ab0d202aa97b6b05b71d3551bd4224601b55cea084f2791c0484c2ed59",
         "inputs_summary": {
           "verdict": "NO_SEMIOTIC_ANOMALY_DETECTED"
         },
@@ -164,18 +173,18 @@
           "exit_code": "0"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:27.804229+00:00",
+        "timestamp": "2026-11-19T00:12:57.386583+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:27.431101+00:00",
+    "start_time": "2026-11-19T00:12:57.000086+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-BEN-002",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-002.json",
   "evidence_sha256": "56323513b11287f0bd0cf833e9d553ae6be603fa766b8ff600649f426554ac4e",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-BEN-002 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-002.json\nEvidence SHA-256: 56323513b11287f0bd0cf833e9d553ae6be603fa766b8ff600649f426554ac4e\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: S3 bucket: company-backups-prod | IAM ro=0.85, /etc/cron.d/backup_db: created 2023-01-1=0.72, 00 03 * * * /usr/local/bin/backup_db.sh =0.49.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nEl sistema muestra transferencia masiva de datos a las 3:15 AM. Es el backup automatizado diario configurado por el DBA hace 2 a\u00f1os, documentado en runbook y aprobado por auditor\u00eda.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [S3 bucket: company-backups-prod | IAM role: BackupServiceRole | Encryp] z=0.855 conf=0.90 \u2014 \n  [/etc/cron.d/backup_db: created 2023-01-10 by dba_admin | runbook_v2.4.] z=0.723 conf=0.85 \u2014 \n  [00 03 * * * /usr/local/bin/backup_db.sh --full --encrypt --destination] z=0.490 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-BEN-002 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-002.json\nEvidence SHA-256: 56323513b11287f0bd0cf833e9d553ae6be603fa766b8ff600649f426554ac4e\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: S3 bucket: company-backups-prod | IAM ro=0.85, /etc/cron.d/backup_db: created 2023-01-1=0.72, 00 03 * * * /usr/local/bin/backup_db.sh =0.49.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0457)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nEl sistema muestra transferencia masiva de datos a las 3:15 AM. Es el backup automatizado diario configurado por el DBA hace 2 a\u00f1os, documentado en runbook y aprobado por auditor\u00eda.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [S3 bucket: company-backups-prod | IAM role: BackupServiceRole | Encryp] z=0.855 conf=0.90 \u2014 \n  [/etc/cron.d/backup_db: created 2023-01-10 by dba_admin | runbook_v2.4.] z=0.723 conf=0.85 \u2014 \n  [00 03 * * * /usr/local/bin/backup_db.sh --full --encrypt --destination] z=0.490 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
@@ -186,7 +195,10 @@
         "num": 19
       },
       "is_conclusive": true,
-      "narrative": "El sistema muestra transferencia masiva de datos a las 3:15 AM. Es el backup automatizado diario configurado por el DBA hace 2 a\u00f1os, documentado en runbook y aprobado por auditor\u00eda."
+      "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0457)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "El sistema muestra transferencia masiva de datos a las 3:15 AM. Es el backup automatizado diario configurado por el DBA hace 2 a\u00f1os, documentado en runbook y aprobado por auditor\u00eda.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-BEN-002",
     "pipeline_meta": {
@@ -254,6 +266,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

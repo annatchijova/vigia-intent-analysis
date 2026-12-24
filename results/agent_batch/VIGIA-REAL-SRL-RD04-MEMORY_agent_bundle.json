@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:11.405852+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:36.694429+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-REAL-SRL-RD04-MEMORY",
-    "end_time": "2026-07-13T01:58:11.405860+00:00",
+    "end_time": "2026-11-19T00:12:36.694436+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-REAL-SRL-RD04-MEMORY",
-        "entry_sha256": "2c3745181981e2cce67fab3c33f5e872bf659f571c5bf4308a0e5c49b5d616d8",
+        "entry_sha256": "a8aa05835d0e33a4453f9e439a44fd9645b657a1e165c80a2327ccf27be95e17",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-REAL-SRL-RD04-MEMORY"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:11.024048+00:00",
+        "timestamp": "2026-11-19T00:12:36.298045+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-SRL-RD04-MEMORY",
-        "entry_sha256": "b0262c3e51ff11546fbab9faf62525b6332dfb96a1d3535c991c56ea28ecd192",
+        "entry_sha256": "e364f5c0df50183fbc175fca389651ba50fb63f69d697c778774043b4249c04a",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SRL-RD04-MEMORY.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:11.024146+00:00",
+        "timestamp": "2026-11-19T00:12:36.298279+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-SRL-RD04-MEMORY",
-        "entry_sha256": "297e1e3df9deced1ac270757f7b482aaaf6a3f4e84cf25eb25f55be96396f09f",
+        "entry_sha256": "14c3e5fb3d01740cd2ef17e1e2332f80fac1289a1db26626f395e5511533a366",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SRL-RD04-MEMORY.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "2dbf3912cbc6d212fc0fce2a319fef3e6d3c43b4b3148837396a8ce59d4c00f0"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:11.024236+00:00",
+        "timestamp": "2026-11-19T00:12:36.298404+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-REAL-SRL-RD04-MEMORY",
-        "entry_sha256": "44c42bffc38b6380284bba1fa8fe10d28682f1e410fc3b9e32811c73b941b8fd",
+        "entry_sha256": "702107e22aa0877608dca752a8be71d858cd15a59207eb626e2a335f4c8cade1",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SRL-RD04-MEMORY.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:11.024337+00:00",
+        "timestamp": "2026-11-19T00:12:36.298586+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-REAL-SRL-RD04-MEMORY",
-        "entry_sha256": "5838675a9daa6d2bc9d25a337c7defb333121681704a4e173c3f9caa69ddd9fc",
+        "entry_sha256": "2f9c7f523856a3e58f7979c53a85e635ab9b875212a0539afbc9046461fa7762",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,12 +86,15 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "Volatility3 memory analysis. 30 LOTL processes + code injection in 33 processes. The most operationally active compromised host in SRL-2018 corpus. 30 simultaneous LOTL processes is the signature of a..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.5292 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 3 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Volatility3 memory analysis. 30 LOTL processes + code injection in 33 processes. The most operationally active compromised host in SRL-2018 corpus. 30 simultaneous LOTL processes is the signature of a...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-REAL-SRL-RD04-MEMORY",
           "pipeline_meta": {
             "artifact_count": "3",
-            "avg_score": "0",
+            "avg_score": "247/300",
             "ebs_adapter_mode": "motor",
             "expected_verdict": "MALICE",
             "resolve": {
@@ -105,55 +109,60 @@
           "signals": [
             {
               "artifact_id": "ART-RD04-001",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "30 simultaneous LOTL processes is 15x the maximum expected for legitimate admin activity \u2014 no legitimate use case produces this count; Pattern matches Cobalt Strike beacon with sleep jitter spawning m",
+              "evidence_type": "memory_process",
+              "source": "legacy_import",
+              "z_score": "323/400"
             },
             {
               "artifact_id": "ART-RD04-002",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "33 injected processes with 30 active LOTL indicates nearly every LOLBAS process is a shellcode container \u2014 systematic framework deployment, not selective targeting; Breadth of injection (33 processes)",
+              "evidence_type": "kernel_structure",
+              "source": "legacy_import",
+              "z_score": "323/400"
             },
             {
               "artifact_id": "ART-RD04-003",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "9/10",
+              "description": "Primary C2 pivot identification changes incident narrative: the attacker operated primarily from RD-04, not the admin server; 30 concurrent beacons provides high resilience against partial cleanup \u2014 k",
+              "evidence_type": "network_flow",
+              "source": "legacy_import",
+              "z_score": "171/200"
             }
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:11.405272+00:00",
+        "timestamp": "2026-11-19T00:12:36.693886+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-REAL-SRL-RD04-MEMORY",
-        "entry_sha256": "c01d62e7708fa20bab0546aa464e80a774dc0dda679d9902f50f8f37cd6cf53f",
+        "entry_sha256": "f8b5ac66ef6eed5438fed4a56227b0fcad3e2d23c8b07329684eee34a8cd3735",
         "inputs_summary": {
           "n_signals": "3"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:11.405401+00:00",
+        "timestamp": "2026-11-19T00:12:36.694008+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-REAL-SRL-RD04-MEMORY",
-        "entry_sha256": "60638e1cfdf9767a64367a166afc92b5174b9337c0b964e733a665ae259676d7",
+        "entry_sha256": "df41270958d25aa9c0a70748cc303989d1d26ed694aebf5237245eecaa8c5176",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -164,18 +173,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:11.405634+00:00",
+        "timestamp": "2026-11-19T00:12:36.694237+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:11.023817+00:00",
+    "start_time": "2026-11-19T00:12:36.275477+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-REAL-SRL-RD04-MEMORY",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SRL-RD04-MEMORY.json",
   "evidence_sha256": "2dbf3912cbc6d212fc0fce2a319fef3e6d3c43b4b3148837396a8ce59d4c00f0",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-SRL-RD04-MEMORY ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SRL-RD04-MEMORY.json\nEvidence SHA-256: 2dbf3912cbc6d212fc0fce2a319fef3e6d3c43b4b3148837396a8ce59d4c00f0\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['unknown'], 0 derivada(s)/no-analizada(s). Top z: unknown=0.00, unknown=0.00, unknown=0.00.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nVolatility3 memory analysis. 30 LOTL processes + code injection in 33 processes. The most operationally active compromised host in SRL-2018 corpus. 30 simultaneous LOTL processes is the signature of an active C2 framework with multiple concurrent beacons. Primary attacker pivot post-lateral-movement.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-SRL-RD04-MEMORY ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SRL-RD04-MEMORY.json\nEvidence SHA-256: 2dbf3912cbc6d212fc0fce2a319fef3e6d3c43b4b3148837396a8ce59d4c00f0\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['legacy_import'], 0 derivada(s)/no-analizada(s). Top z: Primary C2 pivot identification changes =0.85, 30 simultaneous LOTL processes is 15x th=0.81, 33 injected processes with 30 active LOT=0.81.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.5292 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 3 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nVolatility3 memory analysis. 30 LOTL processes + code injection in 33 processes. The most operationally active compromised host in SRL-2018 corpus. 30 simultaneous LOTL processes is the signature of an active C2 framework with multiple concurrent beacons. Primary attacker pivot post-lateral-movement.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Primary C2 pivot identification changes incident narrative: the attack] z=0.855 conf=0.90 \u2014 \n  [30 simultaneous LOTL processes is 15x the maximum expected for legitim] z=0.807 conf=0.85 \u2014 \n  [33 injected processes with 30 active LOTL indicates nearly every LOLBA] z=0.807 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -198,7 +207,7 @@
           "confidence": "19/20",
           "mapped_verdict": "MALICIOUS_INTENT_DETECTED",
           "raw_verdict": "MALICIOUS_INTENT_DETECTED",
-          "score": "0"
+          "score": "247/300"
         },
         "devil_advocate_source": "deterministic_no_pattern_data_available",
         "meta": {
@@ -210,12 +219,15 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "Volatility3 memory analysis. 30 LOTL processes + code injection in 33 processes. The most operationally active compromised host in SRL-2018 corpus. 30 simultaneous LOTL processes is the signature of an active C2 framework with multiple concurrent beacons. Primary attacker pivot post-lateral-movement."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.5292 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 3 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Volatility3 memory analysis. 30 LOTL processes + code injection in 33 processes. The most operationally active compromised host in SRL-2018 corpus. 30 simultaneous LOTL processes is the signature of an active C2 framework with multiple concurrent beacons. Primary attacker pivot post-lateral-movement.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-REAL-SRL-RD04-MEMORY",
     "pipeline_meta": {
       "artifact_count": 3,
-      "avg_score": "0",
+      "avg_score": "247/300",
       "ebs_adapter_mode": "motor",
       "expected_verdict": "MALICE",
       "resolve": {
@@ -232,52 +244,53 @@
         "artifact_id": "ART-RD04-001",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "30 simultaneous LOTL processes is 15x the maximum expected for legitimate admin activity \u2014 no legitimate use case produces this count; Pattern matches Cobalt Strike beacon with sleep jitter spawning m",
+        "evidence_type": "memory_process",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 400,
+          "num": 323
         }
       },
       {
         "artifact_id": "ART-RD04-002",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "33 injected processes with 30 active LOTL indicates nearly every LOLBAS process is a shellcode container \u2014 systematic framework deployment, not selective targeting; Breadth of injection (33 processes)",
+        "evidence_type": "kernel_structure",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 400,
+          "num": 323
         }
       },
       {
         "artifact_id": "ART-RD04-003",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 10,
+          "num": 9
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "Primary C2 pivot identification changes incident narrative: the attacker operated primarily from RD-04, not the admin server; 30 concurrent beacons provides high resilience against partial cleanup \u2014 k",
+        "evidence_type": "network_flow",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 200,
+          "num": 171
         }
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

@@ -1,33 +1,34 @@
 {
   "agent_verdict": "ABSTAIN",
-  "analysis_timestamp": "2026-07-13T01:57:38.534306+00:00",
+  "analysis_timestamp": "2026-11-19T00:11:58.800017+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-ANDROID11-001",
-    "end_time": "2026-07-13T01:57:38.534311+00:00",
+    "end_time": "2026-11-19T00:11:58.800022+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-ANDROID11-001",
-        "entry_sha256": "229883ea9137773411e57b7695584ea8f7583cdb3be48a752e503877605b4044",
+        "entry_sha256": "b836d6ff1f737f994fc327c9068649b5743e739d7f61541f3f953084a7db7286",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-ANDROID11-001"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:38.156425+00:00",
+        "timestamp": "2026-11-19T00:11:58.428976+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-ANDROID11-001",
-        "entry_sha256": "e3902d179e9786c71c78e602235ae811b59f3c1fee8efa484d77ef05ecad1d3f",
+        "entry_sha256": "da503a229ac7d42cdc02f515025b04c3b31f967566f14e56c7b848777dc2da61",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-ANDROID11-001.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:38.156508+00:00",
+        "timestamp": "2026-11-19T00:11:58.429081+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-ANDROID11-001",
-        "entry_sha256": "95598ce0816bc455720415b3443dc3823c362d097f8a51a8da9fcb5d2ce5b0e7",
+        "entry_sha256": "df711b599a754ca77d22553b4d522ed71e16c6965b037f27f2b2a1c3f12e3b7c",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-ANDROID11-001.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "92939f5899ccbba8ad7c69d0213fedc0f5da64b39338dea65b3510d05611c1d3"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:38.156603+00:00",
+        "timestamp": "2026-11-19T00:11:58.429167+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-ANDROID11-001",
-        "entry_sha256": "dfa519dc542d452b90cffc4294b20a710cec3df8f275cac46e26b1853aea6657",
+        "entry_sha256": "8008e2bc0ed995e07a97ecf097ec841e5bde8c02485d65e85e9786bc9c230377",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-ANDROID11-001.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:38.156700+00:00",
+        "timestamp": "2026-11-19T00:11:58.429278+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-ANDROID11-001",
-        "entry_sha256": "ffaaf5f730a55347f25c9252d7993037cdfcdbbcb97ac13cedf4d928d2517e12",
+        "entry_sha256": "935cadd7f80f056def18fa63a6736ac58c362219adef565d184c1a9befe53f63",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "0",
             "confidence": "0",
             "is_conclusive": "False",
-            "narrative": "Forensic archive android_11.zip (SHA-256: abb27d4c5a57692d192a7619d179749abbd916d985d9fb4b10455d96d34d44a7, 10,944,907,975 bytes = 10.94GB). Contains nested archive: 'Android 11/Android 11 Image with ..."
+            "narrative": "[MOTOR] Label-blind selection: ABSTAIN_DETECTED. INTAKE / INCOMPLETE ANALYSIS: evidence acquired but its content was not extracted/analyzed, or no user evidence was recovered \u2014 insufficient analysis t...",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Forensic archive android_11.zip (SHA-256: abb27d4c5a57692d192a7619d179749abbd916d985d9fb4b10455d96d34d44a7, 10,944,907,975 bytes = 10.94GB). Contains nested archive: 'Android 11/Android 11 Image with ...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-ANDROID11-001",
           "pipeline_meta": {
@@ -122,30 +126,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:38.533890+00:00",
+        "timestamp": "2026-11-19T00:11:58.799655+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-ANDROID11-001",
-        "entry_sha256": "70ee99e4095e75f8b7e8a9120b76b36c16edc67907cf5c46164fa18daa71cfbb",
+        "entry_sha256": "7275e3fff3792167876f3579985ed539364aebb523428eadde9e94f6a6b96927",
         "inputs_summary": {
           "n_signals": "2"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:38.534022+00:00",
+        "timestamp": "2026-11-19T00:11:58.799775+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-ANDROID11-001",
-        "entry_sha256": "78777050916a01cea17fed84f1cd84caa5500673b8b47b4a6dac887f1731a0ef",
+        "entry_sha256": "bf5a2e3dfbcdc64bd6b98a3d0453ca2ddac121a71fff6b4fb371eff71e628aea",
         "inputs_summary": {
           "verdict": "ABSTAIN_DETECTED"
         },
@@ -156,18 +165,18 @@
           "exit_code": "4"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:38.534253+00:00",
+        "timestamp": "2026-11-19T00:11:58.799966+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:38.156205+00:00",
+    "start_time": "2026-11-19T00:11:58.407357+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-ANDROID11-001",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-ANDROID11-001.json",
   "evidence_sha256": "92939f5899ccbba8ad7c69d0213fedc0f5da64b39338dea65b3510d05611c1d3",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-ANDROID11-001 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-ANDROID11-001.json\nEvidence SHA-256: 92939f5899ccbba8ad7c69d0213fedc0f5da64b39338dea65b3510d05611c1d3\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: ABSTAIN_DETECTED\nPosterior confidence: 0\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['generate_forensic_hash', 'read_evidence'], 0 derivada(s)/no-analizada(s). Top z: Android 11 forensic archive. Outer archi=0.05, Zip directory listing only (no extractio=0.03.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: ABSTAIN_DETECTED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\nForensic archive android_11.zip (SHA-256: abb27d4c5a57692d192a7619d179749abbd916d985d9fb4b10455d96d34d44a7, 10,944,907,975 bytes = 10.94GB). Contains nested archive: 'Android 11/Android 11 Image with Documentation.zip' (10,973,972,708 bytes = 10.97GB). File date: 2022-09-04. ABSTAIN verdict for this intake record: the outer archive has been hashed and its chain of custody established, but the nested image has not yet been extracted and analyzed due to size constraints (full extraction requires ~\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Android 11 forensic archive. Outer archive SHA-256 computed and verifi] z=0.048 conf=0.95 \u2014 \n  [Zip directory listing only (no extraction). Inner file path: 'Android ] z=0.025 conf=0.50 \u2014 \n\n--- FINAL ALERT LEVEL ---\nINDETERMINATE \u2014 ABSTAIN verdict (ABSTAIN_DETECTED): the evidence was not (fully) analyzed, so no alert level can be asserted.\nReconciliation: ABSTAIN verdict \u2014 the per-signal magnitude level (LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.) describes only the analyzed portion and is not an assessment of the unanalyzed evidence.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 2 | Derived: 0 | Total: 2",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-ANDROID11-001 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-ANDROID11-001.json\nEvidence SHA-256: 92939f5899ccbba8ad7c69d0213fedc0f5da64b39338dea65b3510d05611c1d3\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: ABSTAIN_DETECTED\nPosterior confidence: 0\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['generate_forensic_hash', 'read_evidence'], 0 derivada(s)/no-analizada(s). Top z: Android 11 forensic archive. Outer archi=0.05, Zip directory listing only (no extractio=0.03.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: ABSTAIN_DETECTED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: ABSTAIN_DETECTED. INTAKE / INCOMPLETE ANALYSIS: evidence acquired but its content was not extracted/analyzed, or no user evidence was recovered \u2014 insufficient analysis to assert benignity. NOISE would overclaim a clean\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nForensic archive android_11.zip (SHA-256: abb27d4c5a57692d192a7619d179749abbd916d985d9fb4b10455d96d34d44a7, 10,944,907,975 bytes = 10.94GB). Contains nested archive: 'Android 11/Android 11 Image with Documentation.zip' (10,973,972,708 bytes = 10.97GB). File date: 2022-09-04. ABSTAIN verdict for this intake record: the outer archive has been hashed and its chain of custody established, but the nested image has not yet been extracted and analyzed due to size constraints (full extraction requires ~\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Android 11 forensic archive. Outer archive SHA-256 computed and verifi] z=0.048 conf=0.95 \u2014 \n  [Zip directory listing only (no extraction). Inner file path: 'Android ] z=0.025 conf=0.50 \u2014 \n\n--- FINAL ALERT LEVEL ---\nINDETERMINATE \u2014 ABSTAIN verdict (ABSTAIN_DETECTED): the evidence was not (fully) analyzed, so no alert level can be asserted.\nReconciliation: ABSTAIN verdict \u2014 the per-signal magnitude level (LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.) describes only the analyzed portion and is not an assessment of the unanalyzed evidence.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 2 | Derived: 0 | Total: 2",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "ABSTAIN_DETECTED",
@@ -178,7 +187,10 @@
         "num": 0
       },
       "is_conclusive": false,
-      "narrative": "Forensic archive android_11.zip (SHA-256: abb27d4c5a57692d192a7619d179749abbd916d985d9fb4b10455d96d34d44a7, 10,944,907,975 bytes = 10.94GB). Contains nested archive: 'Android 11/Android 11 Image with Documentation.zip' (10,973,972,708 bytes = 10.97GB). File date: 2022-09-04. ABSTAIN verdict for this intake record: the outer archive has been hashed and its chain of custody established, but the nested image has not yet been extracted and analyzed due to size constraints (full extraction requires ~"
+      "narrative": "[MOTOR] Label-blind selection: ABSTAIN_DETECTED. INTAKE / INCOMPLETE ANALYSIS: evidence acquired but its content was not extracted/analyzed, or no user evidence was recovered \u2014 insufficient analysis to assert benignity. NOISE would overclaim a clean",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Forensic archive android_11.zip (SHA-256: abb27d4c5a57692d192a7619d179749abbd916d985d9fb4b10455d96d34d44a7, 10,944,907,975 bytes = 10.94GB). Contains nested archive: 'Android 11/Android 11 Image with Documentation.zip' (10,973,972,708 bytes = 10.97GB). File date: 2022-09-04. ABSTAIN verdict for this intake record: the outer archive has been hashed and its chain of custody established, but the nested image has not yet been extracted and analyzed due to size constraints (full extraction requires ~",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-ANDROID11-001",
     "pipeline_meta": {
@@ -230,6 +242,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

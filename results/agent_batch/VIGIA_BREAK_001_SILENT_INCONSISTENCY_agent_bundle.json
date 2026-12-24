@@ -1,33 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:58:41.260433+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:12.699438+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA_BREAK_001_SILENT_INCONSISTENCY",
-    "end_time": "2026-07-13T01:58:41.260439+00:00",
+    "end_time": "2026-11-19T00:13:12.699444+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA_BREAK_001_SILENT_INCONSISTENCY",
-        "entry_sha256": "7827398c1b58bca6aa8baa830948e47a4240984c1e113dfdc6285b8c6494cf6a",
+        "entry_sha256": "5bfd41c61b82225e608824927383e44d06afae32eb24700061175b269f7e1ffe",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA_BREAK_001_SILENT_INCONSISTENCY"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 9909f70bd22fa55b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:40.882918+00:00",
+        "timestamp": "2026-11-19T00:13:11.985209+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA_BREAK_001_SILENT_INCONSISTENCY",
-        "entry_sha256": "09c14a3fe7fd48a155b779b251007ea7cb9355a767175a0963f17e4ac7998ec6",
+        "entry_sha256": "468297f93ae55352ac824175fb8410d5510aef546af383959f50996d8896cf6a",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_001_SILENT_INCONSISTENCY.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:40.883010+00:00",
+        "timestamp": "2026-11-19T00:13:11.985301+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA_BREAK_001_SILENT_INCONSISTENCY",
-        "entry_sha256": "968f57ac101b549aad94c2d91fe95f40ff2fe461385c513d415c57e06fb3069f",
+        "entry_sha256": "4395841043417bccf8f22fd2cfc3a8834718c58406404bf00688f424aaf460af",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_001_SILENT_INCONSISTENCY.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "6395f5831052b7941bfef5d14a6f9a2f0735e45a56a1470b8fafb795c065a847"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:40.883112+00:00",
+        "timestamp": "2026-11-19T00:13:11.985386+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA_BREAK_001_SILENT_INCONSISTENCY",
-        "entry_sha256": "e497b9524ecfcedf6e8927021eeffd876b3801a57b594773b74b005f989332e4",
+        "entry_sha256": "98d51be218e39313075eb255745572a939fcff4011aea16ae820c919cc6c841b",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_001_SILENT_INCONSISTENCY.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:40.883216+00:00",
+        "timestamp": "2026-11-19T00:13:11.985498+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA_BREAK_001_SILENT_INCONSISTENCY",
-        "entry_sha256": "d28d1612b2594335238b5e3b8270ec0248452ca3051e4b398939fde8a6c9a4e3",
+        "entry_sha256": "818ffae6f6f89c59c9224c128e4894982e9a5518ca71e75b36e86ffe82ac5fee",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "13/50",
             "confidence": "13/50",
             "is_conclusive": "False",
-            "narrative": "Un \u00fanico artefacto con timezone inconsistente en evento cr\u00edtico"
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1317)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Un \u00fanico artefacto con timezone inconsistente en evento cr\u00edtico",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA_BREAK_001_SILENT_INCONSISTENCY",
           "pipeline_meta": {
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:41.260052+00:00",
+        "timestamp": "2026-11-19T00:13:12.699048+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA_BREAK_001_SILENT_INCONSISTENCY",
-        "entry_sha256": "875a729ddbdc496b132ea0459293423ecd7401d0f4a8e2260d3c13d148c7d553",
+        "entry_sha256": "d43cd2bea683ec66ae7721f980c3e4a5179effff4c62eab69de64e7b46eda858",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:41.260187+00:00",
+        "timestamp": "2026-11-19T00:13:12.699186+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA_BREAK_001_SILENT_INCONSISTENCY",
-        "entry_sha256": "0073c72b7e87b50d6f7cf34169895c684c48a2562ab20e3b49570a2d201fe219",
+        "entry_sha256": "cf0442da5a9718c9a9ffe2954cfc88738d443d47a5bbf09c22dc70f6e3d440b8",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:41.260382+00:00",
+        "timestamp": "2026-11-19T00:13:12.699385+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:40.882671+00:00",
+    "start_time": "2026-11-19T00:13:11.963876+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA_BREAK_001_SILENT_INCONSISTENCY",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_001_SILENT_INCONSISTENCY.json",
   "evidence_sha256": "6395f5831052b7941bfef5d14a6f9a2f0735e45a56a1470b8fafb795c065a847",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA_BREAK_001_SILENT_INCONSISTENCY ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_001_SILENT_INCONSISTENCY.json\nEvidence SHA-256: 6395f5831052b7941bfef5d14a6f9a2f0735e45a56a1470b8fafb795c065a847\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 13/50\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: SSH login 10:00 UTC+3=0.64, connection 10:00 UTC+3=0.64, command execution 10:00 UTC+3=0.64.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\nUn \u00fanico artefacto con timezone inconsistente en evento cr\u00edtico\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [SSH login 10:00 UTC+3] z=0.637 conf=0.85 \u2014 \n  [connection 10:00 UTC+3] z=0.637 conf=0.85 \u2014 \n  [command execution 10:00 UTC+3] z=0.637 conf=0.85 \u2014 \n  [file accessed 10:00 UTC+2] z=0.637 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA_BREAK_001_SILENT_INCONSISTENCY ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_001_SILENT_INCONSISTENCY.json\nEvidence SHA-256: 6395f5831052b7941bfef5d14a6f9a2f0735e45a56a1470b8fafb795c065a847\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 13/50\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: SSH login 10:00 UTC+3=0.64, connection 10:00 UTC+3=0.64, command execution 10:00 UTC+3=0.64.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1317)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nUn \u00fanico artefacto con timezone inconsistente en evento cr\u00edtico\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [SSH login 10:00 UTC+3] z=0.637 conf=0.85 \u2014 \n  [connection 10:00 UTC+3] z=0.637 conf=0.85 \u2014 \n  [command execution 10:00 UTC+3] z=0.637 conf=0.85 \u2014 \n  [file accessed 10:00 UTC+2] z=0.637 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "SUSPICION_DETECTED",
@@ -194,7 +203,10 @@
         "num": 13
       },
       "is_conclusive": false,
-      "narrative": "Un \u00fanico artefacto con timezone inconsistente en evento cr\u00edtico"
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1317)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Un \u00fanico artefacto con timezone inconsistente en evento cr\u00edtico",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA_BREAK_001_SILENT_INCONSISTENCY",
     "pipeline_meta": {
@@ -278,6 +290,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

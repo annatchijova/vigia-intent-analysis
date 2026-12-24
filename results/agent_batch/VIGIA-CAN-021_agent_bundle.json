@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:57.026422+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:31.642747+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-CAN-021",
-    "end_time": "2026-07-13T01:58:57.026430+00:00",
+    "end_time": "2026-11-19T00:13:31.642754+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-CAN-021",
-        "entry_sha256": "ce08491b2c99db0c8552c95d4f82f361586f3c2c44d9cbb1fbd9cb5eabf2f5ed",
+        "entry_sha256": "1fb9335adfb3385256b22e26a3ee30f169df8df175e414c5aab5750fbb7b2e8b",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-CAN-021"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: e2235f1e4365ba6e...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:56.614718+00:00",
+        "timestamp": "2026-11-19T00:13:31.267597+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-021",
-        "entry_sha256": "40f97f8a98f0dfea945bf0578f226498c1bdd54f7e8dbd92489f8d7eecc25068",
+        "entry_sha256": "6081a24c8696333c16e632f52c233e884dbf6cd029fee57dcc2fc9cd98433e68",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-021.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:56.614800+00:00",
+        "timestamp": "2026-11-19T00:13:31.267692+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-021",
-        "entry_sha256": "2ed011510bd178dab32495538c53c312ac41e4ae1002ddeaeff0c281fe156e50",
+        "entry_sha256": "4beedeabcf9e45ae02182bcd473084be1f20412e3d540ec18bfb9322ffb0d173",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-021.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "a6117ec4c128aa38469aaa4d69528aa1f1a8d8ccda18b70afc312c05d9e079da"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:56.614890+00:00",
+        "timestamp": "2026-11-19T00:13:31.267779+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-CAN-021",
-        "entry_sha256": "9c63137f310dc736fc7d0e0ce7639b54626336608643883e33ba9f1a01ff9601",
+        "entry_sha256": "2b11208dbd7b6483b619857976dcfd3aa7c0b592cdc0092232174d1c0ce6dbff",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-021.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:56.614992+00:00",
+        "timestamp": "2026-11-19T00:13:31.267881+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-CAN-021",
-        "entry_sha256": "75eaac4f3bbe03a5b1975f2e06b49d3a3c677ab5e5c1aa0dd317e2e1866e5b38",
+        "entry_sha256": "70929a35c9081dbc6fba2c8081c289984ca8effc464cdda16f3880f8457d03f1",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "93/100",
             "confidence": "93/100",
             "is_conclusive": "True",
-            "narrative": "Admin self-reports accidentally open port 8080. SOC focuses there. Service credential svc_backup initiates lateral movement to 4 AD servers concurrently. svc_backup LSASS session precedes the report."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4642 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Admin self-reports accidentally open port 8080. SOC focuses there. Service credential svc_backup initiates lateral movement to 4 AD servers concurrently. svc_backup LSASS session precedes the report.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "case_103_cebo_vulnerabilidad_autoinfligida",
           "pipeline_meta": {
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:57.025752+00:00",
+        "timestamp": "2026-11-19T00:13:31.642217+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-CAN-021",
-        "entry_sha256": "a032d49d4696deb70de377751a122de837262ccf60c5eca3a19ec169285db38c",
+        "entry_sha256": "60b9c0e1b27d25c5681cd2c7679136b5470f0db886430f3039ae0de17ce2a5c6",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:57.025884+00:00",
+        "timestamp": "2026-11-19T00:13:31.642345+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-CAN-021",
-        "entry_sha256": "b45879df02609cdecaa67cc2703e32612e0da10249e3713c1ac797fd232b8b8d",
+        "entry_sha256": "2fe4524632fcccc7b588cf0f30150a4bf32f30f870f895da33f10989081268df",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:57.026121+00:00",
+        "timestamp": "2026-11-19T00:13:31.642567+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:56.614496+00:00",
+    "start_time": "2026-11-19T00:13:31.245572+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-CAN-021",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-021.json",
   "evidence_sha256": "a6117ec4c128aa38469aaa4d69528aa1f1a8d8ccda18b70afc312c05d9e079da",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-021 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-021.json\nEvidence SHA-256: a6117ec4c128aa38469aaa4d69528aa1f1a8d8ccda18b70afc312c05d9e079da\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 93/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_mimikatz', 'sift_netflow', 'sift_ticket_system', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: wmiexec.py using credential 'svc_backup'=0.89, LSASS session for svc_backup created 2 m=0.72, Email: 'I accidentally left port 8080 op=0.32.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nAdmin self-reports accidentally open port 8080. SOC focuses there. Service credential svc_backup initiates lateral movement to 4 AD servers concurrently. svc_backup LSASS session precedes the report.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [wmiexec.py using credential 'svc_backup' connecting to DC01, DC02, FS0] z=0.893 conf=0.95 \u2014 \n  [LSASS session for svc_backup created 2 minutes BEFORE the voluntary re] z=0.723 conf=0.85 \u2014 \n  [Email: 'I accidentally left port 8080 open while testing a microservic] z=0.322 conf=0.35 \u2014 \n  [Port 8080 open but only 3 local test connections in 48h. Real vector i] z=0.220 conf=0.40 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-021 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-021.json\nEvidence SHA-256: a6117ec4c128aa38469aaa4d69528aa1f1a8d8ccda18b70afc312c05d9e079da\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 93/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_mimikatz', 'sift_netflow', 'sift_ticket_system', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: wmiexec.py using credential 'svc_backup'=0.89, LSASS session for svc_backup created 2 m=0.72, Email: 'I accidentally left port 8080 op=0.32.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4642 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nAdmin self-reports accidentally open port 8080. SOC focuses there. Service credential svc_backup initiates lateral movement to 4 AD servers concurrently. svc_backup LSASS session precedes the report.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [wmiexec.py using credential 'svc_backup' connecting to DC01, DC02, FS0] z=0.893 conf=0.95 \u2014 \n  [LSASS session for svc_backup created 2 minutes BEFORE the voluntary re] z=0.723 conf=0.85 \u2014 \n  [Email: 'I accidentally left port 8080 open while testing a microservic] z=0.322 conf=0.35 \u2014 \n  [Port 8080 open but only 3 local test connections in 48h. Real vector i] z=0.220 conf=0.40 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -218,7 +227,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "Admin self-reports accidentally open port 8080. SOC focuses there. Service credential svc_backup initiates lateral movement to 4 AD servers concurrently. svc_backup LSASS session precedes the report."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4642 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Admin self-reports accidentally open port 8080. SOC focuses there. Service credential svc_backup initiates lateral movement to 4 AD servers concurrently. svc_backup LSASS session precedes the report.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "case_103_cebo_vulnerabilidad_autoinfligida",
     "pipeline_meta": {
@@ -302,6 +314,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

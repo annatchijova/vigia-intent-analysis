@@ -1,33 +1,34 @@
 {
   "agent_verdict": "ABSTAIN",
-  "analysis_timestamp": "2026-07-13T01:57:49.393513+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:10.958263+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-FP-001",
-    "end_time": "2026-07-13T01:57:49.393519+00:00",
+    "end_time": "2026-11-19T00:12:10.958269+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-FP-001",
-        "entry_sha256": "2ed42ad9a7720a32eccf7854e78cda0b7f15fe088c3adeac8c1125ab9ba03a42",
+        "entry_sha256": "a153de3636f5166f6db55889462604500fcd8c2380913961b85b606f61e3d9d7",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-FP-001"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:49.011232+00:00",
+        "timestamp": "2026-11-19T00:12:10.237645+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-FP-001",
-        "entry_sha256": "a00e0aacf971e757395cd52da95298b1d6c70032b9603f09b0dbf223f6c3d9e4",
+        "entry_sha256": "5d8b2238f53069471e3afb0040b3d0df532d405141ac04ede9f89c05b720da43",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FP-001.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:49.011318+00:00",
+        "timestamp": "2026-11-19T00:12:10.237739+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-FP-001",
-        "entry_sha256": "8aafc03cdeff0f89a50815dcad23cc38c9d8570faef57cb3900d26b3c6351f64",
+        "entry_sha256": "822f0dfae450b2a44bda2c8114388f0a5c15ced108470bcb83df9a9f20c1f468",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FP-001.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "513297b83acb8f32ecc44cbf4f0e6e4d990cf654256f292cd25b7bbfedbebcde"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:49.011409+00:00",
+        "timestamp": "2026-11-19T00:12:10.237823+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-FP-001",
-        "entry_sha256": "df5f0f12777f6b0c0e0b3573956678642560ad40c76f9dba44f3ba01395d8935",
+        "entry_sha256": "3c8e9da7dc4173b68900bff30f6b6163063dcaa0a05a282cee482a353c6ae30c",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FP-001.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:49.011508+00:00",
+        "timestamp": "2026-11-19T00:12:10.237923+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-FP-001",
-        "entry_sha256": "b4c59a8e0810df2b994c4ee63e71394f2ae2bae99d196b7dbd71b6a94a0e2709",
+        "entry_sha256": "3867097179ff7f4b059de9b47b059097f8f22d628a5e21e5dbc22140f8d9835e",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "4/25",
             "confidence": "4/25",
             "is_conclusive": "False",
-            "narrative": "Systems administrator with 12 years of tenure, impeccable track record. Runs nmap against his own IP range during business hours, justifying it as 'unscheduled internal audit'. Has domain credentials,..."
+            "narrative": "[MOTOR] Label-blind selection: UNDETERMINED. Anomaly without sufficient structural support (score=0.0804)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Systems administrator with 12 years of tenure, impeccable track record. Runs nmap against his own IP range during business hours, justifying it as 'unscheduled internal audit'. Has domain credentials,...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-FP-001",
           "pipeline_meta": {
@@ -122,30 +126,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:49.393084+00:00",
+        "timestamp": "2026-11-19T00:12:10.957854+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-FP-001",
-        "entry_sha256": "08ca7f494bd0a9aacca27d61f90748c59ee03b50597a682f0cc1dab45840bb71",
+        "entry_sha256": "504dbf7e4a9ba9e01d4d5b6df73fbfe6274497ea681a6358329ccd42c4a7a0e5",
         "inputs_summary": {
           "n_signals": "2"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:49.393215+00:00",
+        "timestamp": "2026-11-19T00:12:10.957990+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-FP-001",
-        "entry_sha256": "c91aabfdcfa009c6b8819d2a60c922dd01a42bcb680e6d8f4e24ddd03b81ea31",
+        "entry_sha256": "87ba221a3b29f432dc1cd76c419a2eea8b5222bc2cc986ddccd76810d2103ae2",
         "inputs_summary": {
           "verdict": "UNDETERMINED"
         },
@@ -156,18 +165,18 @@
           "exit_code": "4"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:49.393451+00:00",
+        "timestamp": "2026-11-19T00:12:10.958209+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:49.010989+00:00",
+    "start_time": "2026-11-19T00:12:10.215954+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-FP-001",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FP-001.json",
   "evidence_sha256": "513297b83acb8f32ecc44cbf4f0e6e4d990cf654256f292cd25b7bbfedbebcde",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-FP-001 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-FP-001.json\nEvidence SHA-256: 513297b83acb8f32ecc44cbf4f0e6e4d990cf654256f292cd25b7bbfedbebcde\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: UNDETERMINED\nPosterior confidence: 4/25\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['sift_bash_history', 'sift_ticket_system'], 0 derivada(s)/no-analizada(s). Top z: nmap -sS -p- 10.0.0.0/24 executed from a=0.74, Ticket self-created by admin_sys: 'Runni=0.04.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: UNDETERMINED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\nSystems administrator with 12 years of tenure, impeccable track record. Runs nmap against his own IP range during business hours, justifying it as 'unscheduled internal audit'. Has domain credentials, elevated permissions, and no other anomaly.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [nmap -sS -p- 10.0.0.0/24 executed from admin workstation] z=0.738 conf=0.90 \u2014 \n  [Ticket self-created by admin_sys: 'Running internal network reconnaiss] z=0.043 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nINDETERMINATE \u2014 ABSTAIN verdict (UNDETERMINED): the evidence was not (fully) analyzed, so no alert level can be asserted.\nReconciliation: ABSTAIN verdict \u2014 the per-signal magnitude level (LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.) describes only the analyzed portion and is not an assessment of the unanalyzed evidence.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 2 | Derived: 0 | Total: 2",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-FP-001 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-FP-001.json\nEvidence SHA-256: 513297b83acb8f32ecc44cbf4f0e6e4d990cf654256f292cd25b7bbfedbebcde\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: UNDETERMINED\nPosterior confidence: 4/25\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['sift_bash_history', 'sift_ticket_system'], 0 derivada(s)/no-analizada(s). Top z: nmap -sS -p- 10.0.0.0/24 executed from a=0.74, Ticket self-created by admin_sys: 'Runni=0.04.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: UNDETERMINED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: UNDETERMINED. Anomaly without sufficient structural support (score=0.0804)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nSystems administrator with 12 years of tenure, impeccable track record. Runs nmap against his own IP range during business hours, justifying it as 'unscheduled internal audit'. Has domain credentials, elevated permissions, and no other anomaly.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [nmap -sS -p- 10.0.0.0/24 executed from admin workstation] z=0.738 conf=0.90 \u2014 \n  [Ticket self-created by admin_sys: 'Running internal network reconnaiss] z=0.043 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nINDETERMINATE \u2014 ABSTAIN verdict (UNDETERMINED): the evidence was not (fully) analyzed, so no alert level can be asserted.\nReconciliation: ABSTAIN verdict \u2014 the per-signal magnitude level (LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.) describes only the analyzed portion and is not an assessment of the unanalyzed evidence.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 2 | Derived: 0 | Total: 2",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "UNDETERMINED",
@@ -178,7 +187,10 @@
         "num": 4
       },
       "is_conclusive": false,
-      "narrative": "Systems administrator with 12 years of tenure, impeccable track record. Runs nmap against his own IP range during business hours, justifying it as 'unscheduled internal audit'. Has domain credentials, elevated permissions, and no other anomaly."
+      "narrative": "[MOTOR] Label-blind selection: UNDETERMINED. Anomaly without sufficient structural support (score=0.0804)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Systems administrator with 12 years of tenure, impeccable track record. Runs nmap against his own IP range during business hours, justifying it as 'unscheduled internal audit'. Has domain credentials, elevated permissions, and no other anomaly.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-FP-001",
     "pipeline_meta": {
@@ -230,6 +242,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": false,

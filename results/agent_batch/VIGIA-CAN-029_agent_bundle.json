@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:59:00.973465+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:35.793902+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-CAN-029",
-    "end_time": "2026-07-13T01:59:00.973472+00:00",
+    "end_time": "2026-11-19T00:13:35.793909+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-CAN-029",
-        "entry_sha256": "3c07df3898b0f5e778bd4d1ddbfd51eeb63d28787e86466f1c4bf3beb525d8b8",
+        "entry_sha256": "f4200d33f35f7753722d0eec68530778109c91f6449c0a130a277b05fef4aab5",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-CAN-029"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: e2235f1e4365ba6e...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:59:00.589508+00:00",
+        "timestamp": "2026-11-19T00:13:35.415407+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-029",
-        "entry_sha256": "b9271f9a57c4fd3b00c744b0d4488b36244df5c13e400c6529e3a10c7a156e95",
+        "entry_sha256": "4441d1ea9f2524c4836d28f58f63c6e041fb593cccf4af81caad1f2c8a4b58fb",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-029.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:59:00.589591+00:00",
+        "timestamp": "2026-11-19T00:13:35.415505+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-029",
-        "entry_sha256": "83ce2d01169b63122d26b80c052002073afd958e3d60e81bb58397d09bec8fbb",
+        "entry_sha256": "0fcfaec16052880bb84448dea1dfbc7d598272b78774c72e5dc9e1aa5b3b7de4",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-029.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "e6fcff1df99175b90cddcdfcec920dc0cf6bb060b0de581677f2f8a9caf2afe6"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:59:00.589683+00:00",
+        "timestamp": "2026-11-19T00:13:35.415593+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-CAN-029",
-        "entry_sha256": "7e6b0ae8302daa8a97d7f47cefd49faaa00e0ca4304eea8d7fcb8fb5a1c4c8ba",
+        "entry_sha256": "aeba6533ee0d0ea76430ed8df8d33a49ccfc37604897b2add0cfa3d00372f302",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-029.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:59:00.589785+00:00",
+        "timestamp": "2026-11-19T00:13:35.415697+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-CAN-029",
-        "entry_sha256": "9f04e5818d8ec5a6ae5d242324380368bf5ff8c75c00eb177eb1f0d7ce92233c",
+        "entry_sha256": "816988b770636df581473885b2a5c326791799cd319e89f40cd54f92a6882e52",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "Noisy nmap scan (SYN flood, 65535 ports) generates 47 EDR alerts classified as low severity. Memory analysis reveals a C++ driver with SSDT hooks and a hollowed process with active C2. The nmap is the..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.7274 exceeds MALICE threshold \u2014 corroboration branch: hard-mass (2 hard type(s), 4 hard artifact(s) w/ spoofability<=0.30) (B-0...",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Noisy nmap scan (SYN flood, 65535 ports) generates 47 EDR alerts classified as low severity. Memory analysis reveals a C++ driver with SSDT hooks and a hollowed process with active C2. The nmap is the...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "case_111_falso_rastro_incompetencia",
           "pipeline_meta": {
@@ -155,30 +159,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:59:00.972879+00:00",
+        "timestamp": "2026-11-19T00:13:35.793359+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-CAN-029",
-        "entry_sha256": "1cd08a305c04250818df121d282fce90d90a2b5ff94c72eafe1ebe71ee93f7d8",
+        "entry_sha256": "579181cfdbef801891624c43daf9a91f8917a78b7bd37f86391db0705796766d",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:59:00.973007+00:00",
+        "timestamp": "2026-11-19T00:13:35.793494+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-CAN-029",
-        "entry_sha256": "8f93a6079eda4593d2260c9863f5b9902fe331a01858f14f96c78cbe0560175c",
+        "entry_sha256": "7bbda7ac5ba0d4f21b1a04f071ccb6909345811cf65d8088432dacb7c3618b13",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -189,18 +198,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:59:00.973257+00:00",
+        "timestamp": "2026-11-19T00:13:35.793723+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:59:00.589282+00:00",
+    "start_time": "2026-11-19T00:13:35.393837+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-CAN-029",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-029.json",
   "evidence_sha256": "e6fcff1df99175b90cddcdfcec920dc0cf6bb060b0de581677f2f8a9caf2afe6",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-029 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-029.json\nEvidence SHA-256: e6fcff1df99175b90cddcdfcec920dc0cf6bb060b0de581677f2f8a9caf2afe6\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_edr', 'sift_ids', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: Hidden process (SSDT hook). Persistent c=0.84, EDR classifies nmap as 'Reconnaissance \u2014=0.42, Noisy nmap scan: SYN scan of ports 1-655=0.28.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n. CAIE (viva): 1 fractura(s) cross-artefacto contribuyeron al veredicto (boost +0.3825).\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nNoisy nmap scan (SYN flood, 65535 ports) generates 47 EDR alerts classified as low severity. Memory analysis reveals a C++ driver with SSDT hooks and a hollowed process with active C2. The nmap is theater.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Hidden process (SSDT hook). Persistent connection to 185.220.101.42:44] z=0.836 conf=0.95 \u2014 \n  [EDR classifies nmap as 'Reconnaissance \u2014 Low Severity'. Tier-1 queue, ] z=0.418 conf=0.45 \u2014 \n  [Noisy nmap scan: SYN scan of ports 1-65535 from external IP. Trivially] z=0.276 conf=0.30 \u2014 \n  [Custom kernel driver: C++ with SSDT hooks, process hiding, memory inje] z=0.048 conf=0.96 \u2014 \n\n--- CAIE (Cross-Artifact Incongruence Engine \u2014 motor) ---\n  Fractures: 1 | Malice boost aplicado: +0.3825\n  Fracture: PROCESS_INJECTION_ANTIFORENSIC severity=0.85 [T1055.012] \u2014 PROCESS INJECTION / HIDING: injection technique 'process_hollowing'. The process executes code that is not its legitimat\n  1 fractura(s) CAIE viva(s) contribuyeron al veredicto (boost +0.3825 aplicado al composite del scorer). Fuente: vigia_scorer._vigia_score (B-094).\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-029 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-029.json\nEvidence SHA-256: e6fcff1df99175b90cddcdfcec920dc0cf6bb060b0de581677f2f8a9caf2afe6\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_edr', 'sift_ids', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: Hidden process (SSDT hook). Persistent c=0.84, EDR classifies nmap as 'Reconnaissance \u2014=0.42, Noisy nmap scan: SYN scan of ports 1-655=0.28.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n. CAIE (viva): 1 fractura(s) cross-artefacto contribuyeron al veredicto (boost +0.3825).\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.7274 exceeds MALICE threshold \u2014 corroboration branch: hard-mass (2 hard type(s), 4 hard artifact(s) w/ spoofability<=0.30) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nNoisy nmap scan (SYN flood, 65535 ports) generates 47 EDR alerts classified as low severity. Memory analysis reveals a C++ driver with SSDT hooks and a hollowed process with active C2. The nmap is theater.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Hidden process (SSDT hook). Persistent connection to 185.220.101.42:44] z=0.836 conf=0.95 \u2014 \n  [EDR classifies nmap as 'Reconnaissance \u2014 Low Severity'. Tier-1 queue, ] z=0.418 conf=0.45 \u2014 \n  [Noisy nmap scan: SYN scan of ports 1-65535 from external IP. Trivially] z=0.276 conf=0.30 \u2014 \n  [Custom kernel driver: C++ with SSDT hooks, process hiding, memory inje] z=0.048 conf=0.96 \u2014 \n\n--- CAIE (Cross-Artifact Incongruence Engine \u2014 motor) ---\n  Fractures: 1 | Malice boost aplicado: +0.3825\n  Fracture: PROCESS_INJECTION_ANTIFORENSIC severity=0.85 [T1055.012] \u2014 PROCESS INJECTION / HIDING: injection technique 'process_hollowing'. The process executes code that is not its legitimat\n  1 fractura(s) CAIE viva(s) contribuyeron al veredicto (boost +0.3825 aplicado al composite del scorer). Fuente: vigia_scorer._vigia_score (B-094).\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -235,7 +244,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "Noisy nmap scan (SYN flood, 65535 ports) generates 47 EDR alerts classified as low severity. Memory analysis reveals a C++ driver with SSDT hooks and a hollowed process with active C2. The nmap is theater."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.7274 exceeds MALICE threshold \u2014 corroboration branch: hard-mass (2 hard type(s), 4 hard artifact(s) w/ spoofability<=0.30) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Noisy nmap scan (SYN flood, 65535 ports) generates 47 EDR alerts classified as low severity. Memory analysis reveals a C++ driver with SSDT hooks and a hollowed process with active C2. The nmap is theater.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "case_111_falso_rastro_incompetencia",
     "pipeline_meta": {
@@ -336,6 +348,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

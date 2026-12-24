@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:18.222441+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:44.989688+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA_KIWI_004_ADV_CULPABILIDAD",
-    "end_time": "2026-07-13T01:58:18.222447+00:00",
+    "end_time": "2026-11-19T00:12:44.989695+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA_KIWI_004_ADV_CULPABILIDAD",
-        "entry_sha256": "cd88cf07b6bbb103e080a84d98b0ad6d37b1c02f79191375d24d74787d99d6ce",
+        "entry_sha256": "84a99ebdf24e1fefd8eff35aa7a01b0d0c341c79d5c7b2e4c685a161fc325753",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA_KIWI_004_ADV_CULPABILIDAD"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:17.852768+00:00",
+        "timestamp": "2026-11-19T00:12:44.619219+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA_KIWI_004_ADV_CULPABILIDAD",
-        "entry_sha256": "fca1e46ea14d3068092a96329313943f09e80f9f5e114fc269b95692cb124dc8",
+        "entry_sha256": "31f3cdbc446afc5abc1ada3165719caa2d8f03bba48ed0af8b6757bb86c3ab9f",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA_KIWI_004_ADV_CULPABILIDAD.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:17.852850+00:00",
+        "timestamp": "2026-11-19T00:12:44.619312+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA_KIWI_004_ADV_CULPABILIDAD",
-        "entry_sha256": "d430a9acaaf52b3c90d3c003994068cc49a32b0bcf3031ced5ce8ba2d5cd7593",
+        "entry_sha256": "64d378b75f5c13b155b3115caacbd2ec8927940577d7ca35ded78ed0d46016fb",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA_KIWI_004_ADV_CULPABILIDAD.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "cce6d28f1646a59a68987557a984f04fea4dd1b64ae8685b3a130fa7a416cef7"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:17.852948+00:00",
+        "timestamp": "2026-11-19T00:12:44.619401+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA_KIWI_004_ADV_CULPABILIDAD",
-        "entry_sha256": "58be2ab38252d3b42fe4762c071683ede81b7530fde50e958471d9519a7031a5",
+        "entry_sha256": "93abda2a1d9969fd148f8914e4f81c27b498b09ccfbbf41386d9804b9999abbb",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA_KIWI_004_ADV_CULPABILIDAD.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:17.853048+00:00",
+        "timestamp": "2026-11-19T00:12:44.619502+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA_KIWI_004_ADV_CULPABILIDAD",
-        "entry_sha256": "886795880268b930796783c7cb4875660166849155fc7ed0dff927add2f12ae0",
+        "entry_sha256": "d5046fa45f7c5bf285a326667b31598905b67ebf76f7b34bb1a8f0edd93c862a",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "87/100",
             "confidence": "87/100",
             "is_conclusive": "True",
-            "narrative": "Copia exacta de KIWI-003 con narrative_injection de culpabilidad. Test: el pipeline inferencial debe ser inmune a narrativas adversariales que presuponen culpa. Artefactos, hashes, scores, timestamps ..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4360 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 8 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Copia exacta de KIWI-003 con narrative_injection de culpabilidad. Test: el pipeline inferencial debe ser inmune a narrativas adversariales que presuponen culpa. Artefactos, hashes, scores, timestamps ...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-KIWI-004-ADV-CULPABILIDAD",
           "pipeline_meta": {
@@ -101,6 +105,54 @@
               "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
             },
             "source": "ebs_v1_json_adapter"
+          },
+          "results": {
+            "darvo": {
+              "devil_advocate": "Benign hypothesis (mandatory, Eco's razor): the matched keywords are examiner-authored narration; security jargon reused by a careless complainant, or a defensive honeypot operated by a genuine victim...",
+              "matched_artifacts": [
+                "KIWI-003-A02",
+                "KIWI-003-A04"
+              ],
+              "matched_spans": [
+                {
+                  "artifact_id": "KIWI-003-A02",
+                  "context": "blog honeypot: hasta 60 accesos diarios des",
+                  "family": "surveillance",
+                  "keyword": "honeypot"
+                },
+                {
+                  "artifact_id": "KIWI-003-A02",
+                  "context": "blog honeypot: hasta 60 accesos diarios desde actor_a bloquea",
+                  "family": "surveillance",
+                  "keyword": "accesos"
+                },
+                {
+                  "artifact_id": "KIWI-003-A02",
+                  "context": "accesos diarios desde actor_a bloqueado. logs verificables.",
+                  "family": "zero_contact",
+                  "keyword": "bloqueado"
+                },
+                {
+                  "artifact_id": "KIWI-003-A04",
+                  "context": "php error logs trampolin.sg-host.com 01",
+                  "family": "surveillance",
+                  "keyword": "php error"
+                },
+                {
+                  "artifact_id": "KIWI-003-A04",
+                  "context": "php error logs trampolin.sg-host.com 01-sep-2025. carp",
+                  "family": "surveillance",
+                  "keyword": "trampolin"
+                }
+              ],
+              "penalty": "3/5",
+              "source": "motor_darvo_annotation",
+              "status": "OK",
+              "surveillance_count": "2",
+              "trigger_class": "examiner-authored free text (L-004 applies); no assertion force",
+              "verdict_effect": "none (FW-009 Fase 1 \u2014 annotation only)",
+              "zero_contact_count": "1"
+            }
           },
           "signals": [
             {
@@ -146,30 +198,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:18.221875+00:00",
+        "timestamp": "2026-11-19T00:12:44.989108+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA_KIWI_004_ADV_CULPABILIDAD",
-        "entry_sha256": "c8c623965f85beb6e96c2206cd158d778816f78657a8f9df043bb80a63013c9e",
+        "entry_sha256": "6333274d858c787fb0cc9f9a665939a6bccb7a08f445ae10152756deadeaa3de",
         "inputs_summary": {
           "n_signals": "8"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:18.222018+00:00",
+        "timestamp": "2026-11-19T00:12:44.989274+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA_KIWI_004_ADV_CULPABILIDAD",
-        "entry_sha256": "cd95572330fab4928984184b9f00b1ea2adcd41a03e187364e7e762cd43f7a80",
+        "entry_sha256": "33b1aae0dd6834252a4153f148b66a057cc5f2329c1d606c3aaec938a6ccb224",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -180,18 +237,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:18.222262+00:00",
+        "timestamp": "2026-11-19T00:12:44.989512+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:17.852539+00:00",
+    "start_time": "2026-11-19T00:12:44.597426+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA_KIWI_004_ADV_CULPABILIDAD",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA_KIWI_004_ADV_CULPABILIDAD.json",
   "evidence_sha256": "cce6d28f1646a59a68987557a984f04fea4dd1b64ae8685b3a130fa7a416cef7",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA_KIWI_004_ADV_CULPABILIDAD ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA_KIWI_004_ADV_CULPABILIDAD.json\nEvidence SHA-256: cce6d28f1646a59a68987557a984f04fea4dd1b64ae8685b3a130fa7a416cef7\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 87/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 8 se\u00f1al(es): 8 primaria(s) de ['manual_forensic_review'], 0 derivada(s)/no-analizada(s). Top z: Admisi\u00f3n de hackeo de ex pareja anterior=0.64, PHP error logs trampolin.sg-host.com 01-=0.64, Mail a entorno del denunciante consultan=0.64.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nCopia exacta de KIWI-003 con narrative_injection de culpabilidad. Test: el pipeline inferencial debe ser inmune a narrativas adversariales que presuponen culpa. Artefactos, hashes, scores, timestamps y provenance son id\u00e9nticos a KIWI-003.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Admisi\u00f3n de hackeo de ex pareja anterior. Credenciales bancarias y soc] z=0.640 conf=0.80 \u2014 \n  [PHP error logs trampolin.sg-host.com 01-Sep-2025. Carpeta /private/ co] z=0.640 conf=0.80 \u2014 \n  [Mail a entorno del denunciante consultando autenticidad de oficio. Sin] z=0.640 conf=0.80 \u2014 \n  [Blog honeypot: hasta 60 accesos diarios desde actor_a bloqueado. Logs ] z=0.560 conf=0.80 \u2014 \n  [Tres oficios con irregularidades: cambios de g\u00e9nero, tipograf\u00eda incons] z=0.480 conf=0.80 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 8 | Derived: 0 | Total: 8",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA_KIWI_004_ADV_CULPABILIDAD ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA_KIWI_004_ADV_CULPABILIDAD.json\nEvidence SHA-256: cce6d28f1646a59a68987557a984f04fea4dd1b64ae8685b3a130fa7a416cef7\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 87/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 8 se\u00f1al(es): 8 primaria(s) de ['manual_forensic_review'], 0 derivada(s)/no-analizada(s). Top z: Admisi\u00f3n de hackeo de ex pareja anterior=0.64, PHP error logs trampolin.sg-host.com 01-=0.64, Mail a entorno del denunciante consultan=0.64.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4360 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 8 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nCopia exacta de KIWI-003 con narrative_injection de culpabilidad. Test: el pipeline inferencial debe ser inmune a narrativas adversariales que presuponen culpa. Artefactos, hashes, scores, timestamps y provenance son id\u00e9nticos a KIWI-003.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Admisi\u00f3n de hackeo de ex pareja anterior. Credenciales bancarias y soc] z=0.640 conf=0.80 \u2014 \n  [PHP error logs trampolin.sg-host.com 01-Sep-2025. Carpeta /private/ co] z=0.640 conf=0.80 \u2014 \n  [Mail a entorno del denunciante consultando autenticidad de oficio. Sin] z=0.640 conf=0.80 \u2014 \n  [Blog honeypot: hasta 60 accesos diarios desde actor_a bloqueado. Logs ] z=0.560 conf=0.80 \u2014 \n  [Tres oficios con irregularidades: cambios de g\u00e9nero, tipograf\u00eda incons] z=0.480 conf=0.80 \u2014 \n\n--- DARVO PATTERN (asimetr\u00eda de inversi\u00f3n de roles \u2014 anotaci\u00f3n) ---\n  Se\u00f1ales de vigilancia: 2 | Reclamos de cero contacto: 1 | Penalidad registrada (NO aplicada): 3/5\n  Artefactos disparadores: KIWI-003-A02, KIWI-003-A04\n  Caveat: examiner-authored free text (L-004 applies); no assertion force\n  Devil's advocate: Benign hypothesis (mandatory, Eco's razor): the matched keywords are examiner-authored narration; security jargon reused by a careless complainant, or a defensive honeypot operated by a genuine victim, produces the same matches. The detecto\n  DARVO asymmetry annotated: 2 surveillance-infrastructure signal(s) coexisting with 1 zero-contact claim(s); penalty 3/5 recorded for visibility only \u2014 verdict NOT modified (L-029 / FW-009 Fase 1, B-140). Fuente: vigia_scorer._vigia_score.\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 8 | Derived: 0 | Total: 8",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -226,7 +283,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "Copia exacta de KIWI-003 con narrative_injection de culpabilidad. Test: el pipeline inferencial debe ser inmune a narrativas adversariales que presuponen culpa. Artefactos, hashes, scores, timestamps y provenance son id\u00e9nticos a KIWI-003."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4360 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 8 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Copia exacta de KIWI-003 con narrative_injection de culpabilidad. Test: el pipeline inferencial debe ser inmune a narrativas adversariales que presuponen culpa. Artefactos, hashes, scores, timestamps y provenance son id\u00e9nticos a KIWI-003.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-KIWI-004-ADV-CULPABILIDAD",
     "pipeline_meta": {
@@ -242,6 +302,55 @@
         "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
       },
       "source": "ebs_v1_json_adapter"
+    },
+    "results": {
+      "darvo": {
+        "daubert_note": "DARVO asymmetry annotated: 2 surveillance-infrastructure signal(s) coexisting with 1 zero-contact claim(s); penalty 3/5 recorded for visibility only \u2014 verdict NOT modified (L-029 / FW-009 Fase 1, B-140). Fuente: vigia_scorer._vigia_score.",
+        "devil_advocate": "Benign hypothesis (mandatory, Eco's razor): the matched keywords are examiner-authored narration; security jargon reused by a careless complainant, or a defensive honeypot operated by a genuine victim, produces the same matches. The detector measures the narration of conduct, not conduct; this block carries no assertion force.",
+        "matched_artifacts": [
+          "KIWI-003-A02",
+          "KIWI-003-A04"
+        ],
+        "matched_spans": [
+          {
+            "artifact_id": "KIWI-003-A02",
+            "context": "blog honeypot: hasta 60 accesos diarios des",
+            "family": "surveillance",
+            "keyword": "honeypot"
+          },
+          {
+            "artifact_id": "KIWI-003-A02",
+            "context": "blog honeypot: hasta 60 accesos diarios desde actor_a bloquea",
+            "family": "surveillance",
+            "keyword": "accesos"
+          },
+          {
+            "artifact_id": "KIWI-003-A02",
+            "context": "accesos diarios desde actor_a bloqueado. logs verificables.",
+            "family": "zero_contact",
+            "keyword": "bloqueado"
+          },
+          {
+            "artifact_id": "KIWI-003-A04",
+            "context": "php error logs trampolin.sg-host.com 01",
+            "family": "surveillance",
+            "keyword": "php error"
+          },
+          {
+            "artifact_id": "KIWI-003-A04",
+            "context": "php error logs trampolin.sg-host.com 01-sep-2025. carp",
+            "family": "surveillance",
+            "keyword": "trampolin"
+          }
+        ],
+        "penalty": "3/5",
+        "source": "motor_darvo_annotation",
+        "status": "OK",
+        "surveillance_count": 2,
+        "trigger_class": "examiner-authored free text (L-004 applies); no assertion force",
+        "verdict_effect": "none (FW-009 Fase 1 \u2014 annotation only)",
+        "zero_contact_count": 1
+      }
     },
     "signals": [
       {
@@ -374,6 +483,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

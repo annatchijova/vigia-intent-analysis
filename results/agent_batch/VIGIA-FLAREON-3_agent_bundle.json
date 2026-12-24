@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:57:45.113950+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:05.957402+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-FLAREON-3",
-    "end_time": "2026-07-13T01:57:45.113957+00:00",
+    "end_time": "2026-11-19T00:12:05.957410+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-FLAREON-3",
-        "entry_sha256": "749b1f198f056b30444e84edd1117542b45e86df879fc7918d467ab05d071500",
+        "entry_sha256": "8a3f9a2e0a5e5bbfaa320a5bce5ecfd21973fde8ee4f721a357698b49441a211",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-FLAREON-3"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:44.743339+00:00",
+        "timestamp": "2026-11-19T00:12:05.587481+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-FLAREON-3",
-        "entry_sha256": "c82b1877307fe252b3542764e4adef30b186c1ed8df34b5a85114e3d8d22b21d",
+        "entry_sha256": "ee2461b69afd1a0addd3b9e32804856e83cfbd822a526d87bf4ca5dab7526f96",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FLAREON-3.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:44.743424+00:00",
+        "timestamp": "2026-11-19T00:12:05.587586+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-FLAREON-3",
-        "entry_sha256": "e02ce3e7c8666a40fdd3e98f94834054a8b7e095d21ebe5f4f02a8bc89c10ba6",
+        "entry_sha256": "fde8f621fd02c0927dd40e93889dfd56498a91dfe18facfedbc002c70bda4d05",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FLAREON-3.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "538f704888c636ac3dc3f5663b678f0345f638657df2ad61df80f1a7ecc95570"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:44.743544+00:00",
+        "timestamp": "2026-11-19T00:12:05.587687+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-FLAREON-3",
-        "entry_sha256": "fb8148dd4ba3e6b5284f3cdf90feb44174b4503caa014c2367e8a93a032bf110",
+        "entry_sha256": "16b81bb4f42bfb640684e182e88b8f61a2d35458afe00b18ee54a8ffb4a2baaa",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FLAREON-3.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:44.743646+00:00",
+        "timestamp": "2026-11-19T00:12:05.587793+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-FLAREON-3",
-        "entry_sha256": "62677006eedc7003fdf194b19907790738ff67084956f062c5c1fdb0d4432bef",
+        "entry_sha256": "a11ef3722334109455f10ac965af84a619a5daa137dc07cb7953bf565da1e425",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "FLARE-On 3 challenge set released in 2016 by FireEye FLARE team. The zip archive (21,103,076 bytes, SHA-256: 4b1c4c3086c4a6ebc1cfd4e61c1269fba7a01d68d4f65963d471a48a34d90211) contains 10 challenges ac..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6980 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 12 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "FLARE-On 3 challenge set released in 2016 by FireEye FLARE team. The zip archive (21,103,076 bytes, SHA-256: 4b1c4c3086c4a6ebc1cfd4e61c1269fba7a01d68d4f65963d471a48a34d90211) contains 10 challenges ac...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-FLAREON-3",
           "pipeline_meta": {
@@ -146,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:45.113343+00:00",
+        "timestamp": "2026-11-19T00:12:05.956777+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-FLAREON-3",
-        "entry_sha256": "a4610af1704fc4ff691f170d4b04f2ca73bc8345bad1070059afb61f7341f4f2",
+        "entry_sha256": "8453376f6f04f1b0b54cd9da8805158d7800e33669d7d53295bbe50225231a25",
         "inputs_summary": {
           "n_signals": "12"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:45.113508+00:00",
+        "timestamp": "2026-11-19T00:12:05.956948+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-FLAREON-3",
-        "entry_sha256": "6f5fe0eb25526580fd0d207554146af3252a61970e6cc69a09dff5a1dbb5862c",
+        "entry_sha256": "620cd21d05197bbb3008c4177029b6a9ca535ca1fd6ba15c4a4048f18ed0132c",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -180,18 +189,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:45.113761+00:00",
+        "timestamp": "2026-11-19T00:12:05.957220+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:44.743116+00:00",
+    "start_time": "2026-11-19T00:12:05.565391+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-FLAREON-3",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FLAREON-3.json",
   "evidence_sha256": "538f704888c636ac3dc3f5663b678f0345f638657df2ad61df80f1a7ecc95570",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-FLAREON-3 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-FLAREON-3.json\nEvidence SHA-256: 538f704888c636ac3dc3f5663b678f0345f638657df2ad61df80f1a7ecc95570\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 12 se\u00f1al(es): 12 primaria(s) de ['generate_forensic_hash'], 0 derivada(s)/no-analizada(s). Top z: Outer zip archive Flare-On3_Challenges.z=0.94, Challenge 10 \u2014 flava.pcap (22,263,502 by=0.81, Challenge 02a \u2014 DudeLocker.exe (142,336 =0.77.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nFLARE-On 3 challenge set released in 2016 by FireEye FLARE team. The zip archive (21,103,076 bytes, SHA-256: 4b1c4c3086c4a6ebc1cfd4e61c1269fba7a01d68d4f65963d471a48a34d90211) contains 10 challenges across folders 1\u201310. Notable artifacts: challenge 1 (challenge1.exe, 79,360 bytes) is a PE32 console crackme with password-check logic; challenge 2 introduces a ransomware simulator (DudeLocker.exe, 142,336 bytes) and an encrypted Word document (BusinessPapers.doc); challenge 6 (khaki.exe, 3,816,918 b\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Outer zip archive Flare-On3_Challenges.zip. SHA-256 verified against t] z=0.941 conf=0.99 \u2014 \n  [Challenge 10 \u2014 flava.pcap (22,263,502 bytes). libpcap v2.4 Ethernet ca] z=0.810 conf=0.90 \u2014 \n  [Challenge 02a \u2014 DudeLocker.exe (142,336 bytes). PE32 console Intel 803] z=0.765 conf=0.90 \u2014 \n  [Challenge 06 \u2014 khaki.exe (3,816,918 bytes). Identified by file(1) as '] z=0.765 conf=0.90 \u2014 \n  [Challenge 02b \u2014 BusinessPapers.doc (232,560 bytes). Identified as 'dat] z=0.720 conf=0.90 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 12 | Derived: 0 | Total: 12",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-FLAREON-3 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-FLAREON-3.json\nEvidence SHA-256: 538f704888c636ac3dc3f5663b678f0345f638657df2ad61df80f1a7ecc95570\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 12 se\u00f1al(es): 12 primaria(s) de ['generate_forensic_hash'], 0 derivada(s)/no-analizada(s). Top z: Outer zip archive Flare-On3_Challenges.z=0.94, Challenge 10 \u2014 flava.pcap (22,263,502 by=0.81, Challenge 02a \u2014 DudeLocker.exe (142,336 =0.77.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6980 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 12 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nFLARE-On 3 challenge set released in 2016 by FireEye FLARE team. The zip archive (21,103,076 bytes, SHA-256: 4b1c4c3086c4a6ebc1cfd4e61c1269fba7a01d68d4f65963d471a48a34d90211) contains 10 challenges across folders 1\u201310. Notable artifacts: challenge 1 (challenge1.exe, 79,360 bytes) is a PE32 console crackme with password-check logic; challenge 2 introduces a ransomware simulator (DudeLocker.exe, 142,336 bytes) and an encrypted Word document (BusinessPapers.doc); challenge 6 (khaki.exe, 3,816,918 b\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Outer zip archive Flare-On3_Challenges.zip. SHA-256 verified against t] z=0.941 conf=0.99 \u2014 \n  [Challenge 10 \u2014 flava.pcap (22,263,502 bytes). libpcap v2.4 Ethernet ca] z=0.810 conf=0.90 \u2014 \n  [Challenge 02a \u2014 DudeLocker.exe (142,336 bytes). PE32 console Intel 803] z=0.765 conf=0.90 \u2014 \n  [Challenge 06 \u2014 khaki.exe (3,816,918 bytes). Identified by file(1) as '] z=0.765 conf=0.90 \u2014 \n  [Challenge 02b \u2014 BusinessPapers.doc (232,560 bytes). Identified as 'dat] z=0.720 conf=0.90 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 12 | Derived: 0 | Total: 12",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -226,7 +235,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "FLARE-On 3 challenge set released in 2016 by FireEye FLARE team. The zip archive (21,103,076 bytes, SHA-256: 4b1c4c3086c4a6ebc1cfd4e61c1269fba7a01d68d4f65963d471a48a34d90211) contains 10 challenges across folders 1\u201310. Notable artifacts: challenge 1 (challenge1.exe, 79,360 bytes) is a PE32 console crackme with password-check logic; challenge 2 introduces a ransomware simulator (DudeLocker.exe, 142,336 bytes) and an encrypted Word document (BusinessPapers.doc); challenge 6 (khaki.exe, 3,816,918 b"
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6980 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 12 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "FLARE-On 3 challenge set released in 2016 by FireEye FLARE team. The zip archive (21,103,076 bytes, SHA-256: 4b1c4c3086c4a6ebc1cfd4e61c1269fba7a01d68d4f65963d471a48a34d90211) contains 10 challenges across folders 1\u201310. Notable artifacts: challenge 1 (challenge1.exe, 79,360 bytes) is a PE32 console crackme with password-check logic; challenge 2 introduces a ransomware simulator (DudeLocker.exe, 142,336 bytes) and an encrypted Word document (BusinessPapers.doc); challenge 6 (khaki.exe, 3,816,918 b",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-FLAREON-3",
     "pipeline_meta": {
@@ -438,6 +450,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

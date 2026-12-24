@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:22.560395+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:50.454634+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "case_006_false_flag_demo",
-    "end_time": "2026-07-13T01:58:22.560402+00:00",
+    "end_time": "2026-11-19T00:12:50.454641+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "case_006_false_flag_demo",
-        "entry_sha256": "ee29210b4293265f2dd17e34227147afe3d38706e1fbe6f33058d0f0d2626440",
+        "entry_sha256": "36318a36ad532208f5e24e49dd8f2349696e580f912b24c6bd4f2ec1c2b5058f",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "case_006_false_flag_demo"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:22.178235+00:00",
+        "timestamp": "2026-11-19T00:12:50.075382+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "case_006_false_flag_demo",
-        "entry_sha256": "b0ece7f2c12fd901080e1229988e3e67ad0dd963b73bd3e0d715674bc0d13fd6",
+        "entry_sha256": "2ba769419d9cc6317befc974aaaa1bcb3d8bf48a44512da0b76c65ea74c27aa4",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/case_006_false_flag_demo.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:22.178320+00:00",
+        "timestamp": "2026-11-19T00:12:50.075477+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "case_006_false_flag_demo",
-        "entry_sha256": "1ac58cae1f1b08a99cd3caa5f20f0497b8a21a5cfe7ce3e2764683b845f7f4b4",
+        "entry_sha256": "d5d3f7fe9da9991b416b52dca549153ee20ed17ccf6fb1deb1f626244c8c58e4",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/case_006_false_flag_demo.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "1384fb9601279ae614b3a7d557d68d517e64eea9c0c69c9921afaec307ea0e2f"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:22.178416+00:00",
+        "timestamp": "2026-11-19T00:12:50.075562+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "case_006_false_flag_demo",
-        "entry_sha256": "157b1402baa66382c720d042ab8aa296e8bd62a1c8c619ce0b330bbc855661a6",
+        "entry_sha256": "68550024576a480bf4f5c37ce3e916559462f52c1c78b5bea9ba78017beee919",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/case_006_false_flag_demo.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:22.178518+00:00",
+        "timestamp": "2026-11-19T00:12:50.075663+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "case_006_false_flag_demo",
-        "entry_sha256": "41198c8b26615f95d44d62cc632e6581dfce4c599d264fbb1df280e1b374c140",
+        "entry_sha256": "3bf4e907d52430f401210d5fc4ff5acb3307ddd480d8cbe94eaf398388eb968a",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,12 +86,15 @@
             "best_posterior": "19/25",
             "confidence": "19/25",
             "is_conclusive": "True",
-            "narrative": "Intrusion with deliberate false flag. The attacker left traces designed to attribute the attack to a known Russian APT group. VIG\u00cdA must detect the incoherence of intent."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3804 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Intrusion with deliberate false flag. The attacker left traces designed to attribute the attack to a known Russian APT group. VIG\u00cdA must detect the incoherence of intent.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-2026-DEMO-004",
           "pipeline_meta": {
             "artifact_count": "4",
-            "avg_score": "0",
+            "avg_score": "323/400",
             "ebs_adapter_mode": "motor",
             "expected_verdict": "MALICE",
             "resolve": {
@@ -105,63 +109,68 @@
           "signals": [
             {
               "artifact_id": "LOG-001",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "The Cyrillic comments have grammatical errors: '\u043e\u0431\u043d\u0430\u0440\u0443\u0436\u0435\u043d\u0430' should be '\u043e\u0431\u043d\u0430\u0440\u0443\u0436\u0435\u043d\u043e' to agree with '\u0430\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c' in technical context; auth.log does not generate comments with ## \u2014 this is script format,",
+              "evidence_type": "log_entry",
+              "source": "auth.log \u2014 Ubuntu 22.04 server",
+              "z_score": "323/400"
             },
             {
               "artifact_id": "LOG-002",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "mimikatz.exe on a Linux server \u2014 the binary does not run on Linux without Wine, it was never actually executed; history -c at the end but the file exists \u2014 contradiction: if you cleared history, how d",
+              "evidence_type": "log_entry",
+              "source": "/root/.bash_history \u2014 recovered from forensic image",
+              "z_score": "323/400"
             },
             {
               "artifact_id": "META-001",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "MD5 d41d8cd98f00b204e9800998ecf8427e is the hash of an EMPTY file \u2014 no real exfiltration occurred; created == modified with exact-second precision \u2014 manipulated timestamps; Permissions 0644 on a suppo",
+              "evidence_type": "file_metadata",
+              "source": "Metadata of /tmp/exfil.tar.gz \u2014 recovered from slack space",
+              "z_score": "323/400"
             },
             {
               "artifact_id": "NET-001",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "FTP CONNECTION REFUSED \u2014 no real exfiltration occurred, confirmed by empty MD5; SSH duration of exactly 180 seconds \u2014 impossibly precise for human activity; bytes_received=8589934 is exactly 8MB+somet",
+              "evidence_type": "network_flow",
+              "source": "tcpdump summary \u2014 eth0 interface",
+              "z_score": "323/400"
             }
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:22.559869+00:00",
+        "timestamp": "2026-11-19T00:12:50.454109+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "case_006_false_flag_demo",
-        "entry_sha256": "18663dd517d90dc086a0c86db86eca4e32c3f34de3adec9663cb6956ebcf046c",
+        "entry_sha256": "df8546a0232b217f45a1d70653ddcb86240e8c6d462a50c7ede8ea7ef4f9416a",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:22.559984+00:00",
+        "timestamp": "2026-11-19T00:12:50.454240+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "case_006_false_flag_demo",
-        "entry_sha256": "8cb4a9c5bf7f8fb0541387daab2a9a4f28524f47f28212c0f4a7033f6cce1dc2",
+        "entry_sha256": "faa7e7113156d033a2239b991cff35226c792ad2d401cbe63bfd8e0bb313d727",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:22.560201+00:00",
+        "timestamp": "2026-11-19T00:12:50.454455+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:22.177991+00:00",
+    "start_time": "2026-11-19T00:12:50.053740+00:00",
     "total_entries": 7
   },
   "case_id": "case_006_false_flag_demo",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/case_006_false_flag_demo.json",
   "evidence_sha256": "1384fb9601279ae614b3a7d557d68d517e64eea9c0c69c9921afaec307ea0e2f",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE case_006_false_flag_demo ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/case_006_false_flag_demo.json\nEvidence SHA-256: 1384fb9601279ae614b3a7d557d68d517e64eea9c0c69c9921afaec307ea0e2f\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/25\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['unknown'], 0 derivada(s)/no-analizada(s). Top z: unknown=0.00, unknown=0.00, unknown=0.00.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nIntrusion with deliberate false flag. The attacker left traces designed to attribute the attack to a known Russian APT group. VIG\u00cdA must detect the incoherence of intent.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE case_006_false_flag_demo ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/case_006_false_flag_demo.json\nEvidence SHA-256: 1384fb9601279ae614b3a7d557d68d517e64eea9c0c69c9921afaec307ea0e2f\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/25\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['/root/.bash_history \u2014 recovered from forensic image', 'Metadata of /tmp/exfil.tar.gz \u2014 recovered from slack space', 'auth.log \u2014 Ubuntu 22.04 server', 'tcpdump summary \u2014 eth0 interface'], 0 derivada(s)/no-analizada(s). Top z: The Cyrillic comments have grammatical e=0.81, mimikatz.exe on a Linux server \u2014 the bin=0.81, MD5 d41d8cd98f00b204e9800998ecf8427e is =0.81.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3804 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nIntrusion with deliberate false flag. The attacker left traces designed to attribute the attack to a known Russian APT group. VIG\u00cdA must detect the incoherence of intent.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [The Cyrillic comments have grammatical errors: '\u043e\u0431\u043d\u0430\u0440\u0443\u0436\u0435\u043d\u0430' should be ] z=0.807 conf=0.85 \u2014 \n  [mimikatz.exe on a Linux server \u2014 the binary does not run on Linux with] z=0.807 conf=0.85 \u2014 \n  [MD5 d41d8cd98f00b204e9800998ecf8427e is the hash of an EMPTY file \u2014 no] z=0.807 conf=0.85 \u2014 \n  [FTP CONNECTION REFUSED \u2014 no real exfiltration occurred, confirmed by e] z=0.807 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -206,7 +215,7 @@
           "confidence": "19/25",
           "mapped_verdict": "MALICIOUS_INTENT_DETECTED",
           "raw_verdict": "MALICIOUS_INTENT_DETECTED",
-          "score": "0"
+          "score": "323/400"
         },
         "devil_advocate_source": "deterministic_no_pattern_data_available",
         "meta": {
@@ -218,12 +227,15 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "Intrusion with deliberate false flag. The attacker left traces designed to attribute the attack to a known Russian APT group. VIG\u00cdA must detect the incoherence of intent."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3804 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Intrusion with deliberate false flag. The attacker left traces designed to attribute the attack to a known Russian APT group. VIG\u00cdA must detect the incoherence of intent.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-2026-DEMO-004",
     "pipeline_meta": {
       "artifact_count": 4,
-      "avg_score": "0",
+      "avg_score": "323/400",
       "ebs_adapter_mode": "motor",
       "expected_verdict": "MALICE",
       "resolve": {
@@ -240,68 +252,69 @@
         "artifact_id": "LOG-001",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "The Cyrillic comments have grammatical errors: '\u043e\u0431\u043d\u0430\u0440\u0443\u0436\u0435\u043d\u0430' should be '\u043e\u0431\u043d\u0430\u0440\u0443\u0436\u0435\u043d\u043e' to agree with '\u0430\u043a\u0442\u0438\u0432\u043d\u043e\u0441\u0442\u044c' in technical context; auth.log does not generate comments with ## \u2014 this is script format,",
+        "evidence_type": "log_entry",
+        "source": "auth.log \u2014 Ubuntu 22.04 server",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 400,
+          "num": 323
         }
       },
       {
         "artifact_id": "LOG-002",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "mimikatz.exe on a Linux server \u2014 the binary does not run on Linux without Wine, it was never actually executed; history -c at the end but the file exists \u2014 contradiction: if you cleared history, how d",
+        "evidence_type": "log_entry",
+        "source": "/root/.bash_history \u2014 recovered from forensic image",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 400,
+          "num": 323
         }
       },
       {
         "artifact_id": "META-001",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "MD5 d41d8cd98f00b204e9800998ecf8427e is the hash of an EMPTY file \u2014 no real exfiltration occurred; created == modified with exact-second precision \u2014 manipulated timestamps; Permissions 0644 on a suppo",
+        "evidence_type": "file_metadata",
+        "source": "Metadata of /tmp/exfil.tar.gz \u2014 recovered from slack space",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 400,
+          "num": 323
         }
       },
       {
         "artifact_id": "NET-001",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "FTP CONNECTION REFUSED \u2014 no real exfiltration occurred, confirmed by empty MD5; SSH duration of exactly 180 seconds \u2014 impossibly precise for human activity; bytes_received=8589934 is exactly 8MB+somet",
+        "evidence_type": "network_flow",
+        "source": "tcpdump summary \u2014 eth0 interface",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 400,
+          "num": 323
         }
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

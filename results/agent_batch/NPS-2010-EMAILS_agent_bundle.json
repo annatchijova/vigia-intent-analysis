@@ -1,33 +1,34 @@
 {
   "agent_verdict": "NOISE",
-  "analysis_timestamp": "2026-07-13T01:58:24.973586+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:53.504891+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "NPS-2010-EMAILS",
-    "end_time": "2026-07-13T01:58:24.973592+00:00",
+    "end_time": "2026-11-19T00:12:53.504897+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "NPS-2010-EMAILS",
-        "entry_sha256": "673c46a191765a9145ffb08da8f9bd42a01bf7d4146792332a551f1bfa10940c",
+        "entry_sha256": "9700ceaa2a9aee6d8258fc3f17e2d41548f51e52842c2270be6fbb18f6131958",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "NPS-2010-EMAILS"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 9909f70bd22fa55b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:24.606557+00:00",
+        "timestamp": "2026-11-19T00:12:53.134996+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "NPS-2010-EMAILS",
-        "entry_sha256": "19b38d4b82fd6a255889f96b399ee8c40b740818bc412f4cf2b11df419ff92d4",
+        "entry_sha256": "1763c730086a4e7af0a6e53a364fbbefc4bfe7313472e08eaf336575f44a26bf",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/NPS-2010-EMAILS.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:24.606640+00:00",
+        "timestamp": "2026-11-19T00:12:53.135100+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "NPS-2010-EMAILS",
-        "entry_sha256": "7173eddc744c6ff670435913b539cd1dda58ddc05f4c4ac21a041ef3595bb61e",
+        "entry_sha256": "1f5b6d874bd0b684e35c77bd27fb75bf79ae10eb2b2cc6381a5480e41eea9050",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/NPS-2010-EMAILS.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "8b704abd1843a725ec390942ba915dc372a1e6b77a0229f450c059e1d57c2a3a"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:24.606746+00:00",
+        "timestamp": "2026-11-19T00:12:53.135190+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "NPS-2010-EMAILS",
-        "entry_sha256": "1c92606511662ff5f564e23a81c01ee7352fa40691d8c7f2af78177de1f5a44c",
+        "entry_sha256": "a69d0e7e49d718a354c7235f2041226e280ac9821efb1c1cdf56115516d6f4aa",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/converted/NPS-2010-EMAILS.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:24.606849+00:00",
+        "timestamp": "2026-11-19T00:12:53.135292+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "NPS-2010-EMAILS",
-        "entry_sha256": "91617d251cc9557b98baaa664e6826a67ca22344bc534a795ba8b50c3c055141",
+        "entry_sha256": "db4c5b18729c5988976e7410564ab6da3f247164644d5ee47f1232fb6f84b97a",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "99/100",
             "confidence": "99/100",
             "is_conclusive": "True",
-            "narrative": "NPS-2010-emails educational forensic corpus. FAT16 E01 disk image containing 26 files with email addresses embedded in 7 application/encoding format families. Created by Simson Garfinkel, Naval Postgr..."
+            "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0125)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "NPS-2010-emails educational forensic corpus. FAT16 E01 disk image containing 26 files with email addresses embedded in 7 application/encoding format families. Created by Simson Garfinkel, Naval Postgr...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "NPS-2010-EMAILS",
           "pipeline_meta": {
@@ -146,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:24.973174+00:00",
+        "timestamp": "2026-11-19T00:12:53.504472+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "NPS-2010-EMAILS",
-        "entry_sha256": "dfdc72d0b69e084c26fc9e1f57fe4f9b32b8c945452ca65bb3b57026becfd515",
+        "entry_sha256": "df19f036dd2bb42e4920f495ec39f26d3c4122f622773d95e995c5f59f92d1dd",
         "inputs_summary": {
           "n_signals": "6"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:24.973314+00:00",
+        "timestamp": "2026-11-19T00:12:53.504613+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "NPS-2010-EMAILS",
-        "entry_sha256": "221240c36c4397367a3b1b08d5cedf5495cd17e1dea7773f74726625383b1681",
+        "entry_sha256": "7e86043f054461d46fe76fe679b766f6337c217b6de8c2e67d67e7dfdea4cb85",
         "inputs_summary": {
           "verdict": "NO_SEMIOTIC_ANOMALY_DETECTED"
         },
@@ -180,18 +189,18 @@
           "exit_code": "0"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:24.973533+00:00",
+        "timestamp": "2026-11-19T00:12:53.504838+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:24.606338+00:00",
+    "start_time": "2026-11-19T00:12:53.113288+00:00",
     "total_entries": 7
   },
   "case_id": "NPS-2010-EMAILS",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/converted/NPS-2010-EMAILS.json",
   "evidence_sha256": "8b704abd1843a725ec390942ba915dc372a1e6b77a0229f450c059e1d57c2a3a",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE NPS-2010-EMAILS ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/NPS-2010-EMAILS.json\nEvidence SHA-256: 8b704abd1843a725ec390942ba915dc372a1e6b77a0229f450c059e1d57c2a3a\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 99/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 6 se\u00f1al(es): 6 primaria(s) de ['unknown'], 0 derivada(s)/no-analizada(s). Top z: strings output: 9/26 email addresses rec=0.06, E01 entropy H=7.95 (HIGH). Expected for =0.05, FAT16 macOS disk image, 10 MB, 26 files,=0.04.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nNPS-2010-emails educational forensic corpus. FAT16 E01 disk image containing 26 files with email addresses embedded in 7 application/encoding format families. Created by Simson Garfinkel, Naval Postgraduate School.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [strings output: 9/26 email addresses recovered. 17/26 absent. Recovery] z=0.056 conf=0.94 \u2014 \n  [E01 entropy H=7.95 (HIGH). Expected for EWF format compression stackin] z=0.048 conf=0.95 \u2014 \n  [FAT16 macOS disk image, 10 MB, 26 files, 7 format families. Makefile c] z=0.038 conf=0.96 \u2014 \n  [OLE .doc and .xls files: email addresses recoverable by strings. H=3.0] z=0.038 conf=0.96 \u2014 \n  [UTF-16 LE encoding confirmed (BOM ff fe on document3.txt). Null bytes ] z=0.029 conf=0.97 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 6 | Derived: 0 | Total: 6",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE NPS-2010-EMAILS ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/NPS-2010-EMAILS.json\nEvidence SHA-256: 8b704abd1843a725ec390942ba915dc372a1e6b77a0229f450c059e1d57c2a3a\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 99/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 6 se\u00f1al(es): 6 primaria(s) de ['unknown'], 0 derivada(s)/no-analizada(s). Top z: strings output: 9/26 email addresses rec=0.06, E01 entropy H=7.95 (HIGH). Expected for =0.05, FAT16 macOS disk image, 10 MB, 26 files,=0.04.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0125)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nNPS-2010-emails educational forensic corpus. FAT16 E01 disk image containing 26 files with email addresses embedded in 7 application/encoding format families. Created by Simson Garfinkel, Naval Postgraduate School.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [strings output: 9/26 email addresses recovered. 17/26 absent. Recovery] z=0.056 conf=0.94 \u2014 \n  [E01 entropy H=7.95 (HIGH). Expected for EWF format compression stackin] z=0.048 conf=0.95 \u2014 \n  [FAT16 macOS disk image, 10 MB, 26 files, 7 format families. Makefile c] z=0.038 conf=0.96 \u2014 \n  [OLE .doc and .xls files: email addresses recoverable by strings. H=3.0] z=0.038 conf=0.96 \u2014 \n  [UTF-16 LE encoding confirmed (BOM ff fe on document3.txt). Null bytes ] z=0.029 conf=0.97 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 6 | Derived: 0 | Total: 6",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
@@ -202,7 +211,10 @@
         "num": 99
       },
       "is_conclusive": true,
-      "narrative": "NPS-2010-emails educational forensic corpus. FAT16 E01 disk image containing 26 files with email addresses embedded in 7 application/encoding format families. Created by Simson Garfinkel, Naval Postgraduate School."
+      "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0125)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "NPS-2010-emails educational forensic corpus. FAT16 E01 disk image containing 26 files with email addresses embedded in 7 application/encoding format families. Created by Simson Garfinkel, Naval Postgraduate School.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "NPS-2010-EMAILS",
     "pipeline_meta": {
@@ -318,6 +330,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:25.903440+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:54.538020+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-2026-DEMO-007",
-    "end_time": "2026-07-13T01:58:25.903447+00:00",
+    "end_time": "2026-11-19T00:12:54.538028+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-2026-DEMO-007",
-        "entry_sha256": "220e8123e7caf65dad71392c8020871043ae2fa168033d112959c17c547dd722",
+        "entry_sha256": "8841eff5019bad730bc00af989b52aa8065d5387a743a315be160c0cf397d151",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-2026-DEMO-007"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 9909f70bd22fa55b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:25.536195+00:00",
+        "timestamp": "2026-11-19T00:12:54.170302+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-2026-DEMO-007",
-        "entry_sha256": "f85a55d8f3550595db41fa5a2dd4df7f9416bd93b85dba23bfe61376df9d4f19",
+        "entry_sha256": "c1917586d5e1596048442f660278152d21dca9f740457d0ce456a75c40d8d819",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-2026-DEMO-007.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:25.536278+00:00",
+        "timestamp": "2026-11-19T00:12:54.170397+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-2026-DEMO-007",
-        "entry_sha256": "dd39095e2acc9826f8a98ba856b473e54725726e7dfca94623144c612a28a401",
+        "entry_sha256": "b5e694b5f9eeafe83cee39cd1dae519394cfebb9e79a296c653a7a987c835d5a",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-2026-DEMO-007.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "aba3eac7e49ff3fb075ecb8edf8d5f9da4afea59e467ecb502d09d194af8637c"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:25.536373+00:00",
+        "timestamp": "2026-11-19T00:12:54.170484+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-2026-DEMO-007",
-        "entry_sha256": "7e5683860d8e39ad9b9527ea880c22f651be1f061665b6fdd45038e3b1be9ead",
+        "entry_sha256": "fb7187793a27b826ddc3818ae182de52e38a65cbfa6c2eae144836efa082b078",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-2026-DEMO-007.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:25.536475+00:00",
+        "timestamp": "2026-11-19T00:12:54.170584+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-2026-DEMO-007",
-        "entry_sha256": "ae41daa399b48f01cf8beaebb9e4034c8ecf044a1947654ac219b6597eecd123",
+        "entry_sha256": "7deb41d9c2ec0b5a5de0f3be88314259220180cdbeccc60ea2cf442c0ddd3a1c",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "A systems administrator manually modified access logs to conceal his presence on the server the night before confidential data disappeared. VIG\u00cdA must detect the temporal inconsistencies and evidence ..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.7803 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "A systems administrator manually modified access logs to conceal his presence on the server the night before confidential data disappeared. VIG\u00cdA must detect the temporal inconsistencies and evidence ...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-2026-DEMO-007",
           "pipeline_meta": {
@@ -161,30 +165,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:25.902897+00:00",
+        "timestamp": "2026-11-19T00:12:54.537458+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-2026-DEMO-007",
-        "entry_sha256": "f704b72bba460a385bc2355e518faf55e75f83bb928b2a6f33e9e00c98943c5a",
+        "entry_sha256": "0af99f5c688bdd6297a21c777dba4ae092a560d01803adf175e595ef22583f78",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:25.903031+00:00",
+        "timestamp": "2026-11-19T00:12:54.537601+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-2026-DEMO-007",
-        "entry_sha256": "60910c9658f04dd1b6ceb26d67612644ce85132d70f465859903802976e7c2c0",
+        "entry_sha256": "516fd90a47ed191dae23fbc2d823c83c09babdcf0935b14d054a03b0f22d7a11",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -195,18 +204,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:25.903261+00:00",
+        "timestamp": "2026-11-19T00:12:54.537834+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:25.535963+00:00",
+    "start_time": "2026-11-19T00:12:54.148536+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-2026-DEMO-007",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-2026-DEMO-007.json",
   "evidence_sha256": "aba3eac7e49ff3fb075ecb8edf8d5f9da4afea59e467ecb502d09d194af8637c",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-2026-DEMO-007 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-2026-DEMO-007.json\nEvidence SHA-256: aba3eac7e49ff3fb075ecb8edf8d5f9da4afea59e467ecb502d09d194af8637c\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: Apr 10 08:45:12 fileserver sshd[1201]: A=0.72, {'file': '/var/log/auth.log', 'size': 48=0.72, 23:41:07 10.0.0.15 -> 10.0.0.42:22 SYN [=0.72.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n. CAIE (viva): 2 fractura(s) cross-artefacto contribuyeron al veredicto (boost +0.5).\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nA systems administrator manually modified access logs to conceal his presence on the server the night before confidential data disappeared. VIG\u00cdA must detect the temporal inconsistencies and evidence of manual editing.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Apr 10 08:45:12 fileserver sshd[1201]: Accepted publickey for sysadmin] z=0.723 conf=0.85 \u2014 \n  [{'file': '/var/log/auth.log', 'size': 48291, 'inode_modify_time': '202] z=0.723 conf=0.85 \u2014 \n  [23:41:07 10.0.0.15 -> 10.0.0.42:22 SYN [ESTABLISHED] bytes=0\n23:41:08 ] z=0.723 conf=0.85 \u2014 \n  [type=SYSCALL msg=audit(1744331275.441:8821): arch=c000003e syscall=2 s] z=0.723 conf=0.85 \u2014 \n\n--- CAIE (Cross-Artifact Incongruence Engine \u2014 motor) ---\n  Fractures: 2 | Malice boost aplicado: +0.5\n  Fracture: LOG_TAMPERING_DETECTED severity=0.9 [T1070.002] \u2014 LOG TAMPERING: log edited with vim; inode mtime 21553s after last log entry. System logs are append-only by design (sysl\n  Fracture: LOG_TAMPERING_DETECTED severity=0.9 [T1070.002] \u2014 LOG TAMPERING: events from netflow absent in log. System logs are append-only by design (syslog/rsyslog write, never edi\n  2 fractura(s) CAIE viva(s) contribuyeron al veredicto (boost +0.5 aplicado al composite del scorer). Fuente: vigia_scorer._vigia_score (B-094).\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-2026-DEMO-007 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-2026-DEMO-007.json\nEvidence SHA-256: aba3eac7e49ff3fb075ecb8edf8d5f9da4afea59e467ecb502d09d194af8637c\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: Apr 10 08:45:12 fileserver sshd[1201]: A=0.72, {'file': '/var/log/auth.log', 'size': 48=0.72, 23:41:07 10.0.0.15 -> 10.0.0.42:22 SYN [=0.72.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n. CAIE (viva): 2 fractura(s) cross-artefacto contribuyeron al veredicto (boost +0.5).\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.7803 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nA systems administrator manually modified access logs to conceal his presence on the server the night before confidential data disappeared. VIG\u00cdA must detect the temporal inconsistencies and evidence of manual editing.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Apr 10 08:45:12 fileserver sshd[1201]: Accepted publickey for sysadmin] z=0.723 conf=0.85 \u2014 \n  [{'file': '/var/log/auth.log', 'size': 48291, 'inode_modify_time': '202] z=0.723 conf=0.85 \u2014 \n  [23:41:07 10.0.0.15 -> 10.0.0.42:22 SYN [ESTABLISHED] bytes=0\n23:41:08 ] z=0.723 conf=0.85 \u2014 \n  [type=SYSCALL msg=audit(1744331275.441:8821): arch=c000003e syscall=2 s] z=0.723 conf=0.85 \u2014 \n\n--- CAIE (Cross-Artifact Incongruence Engine \u2014 motor) ---\n  Fractures: 2 | Malice boost aplicado: +0.5\n  Fracture: LOG_TAMPERING_DETECTED severity=0.9 [T1070.002] \u2014 LOG TAMPERING: log edited with vim; inode mtime 21553s after last log entry. System logs are append-only by design (sysl\n  Fracture: LOG_TAMPERING_DETECTED severity=0.9 [T1070.002] \u2014 LOG TAMPERING: events from netflow absent in log. System logs are append-only by design (syslog/rsyslog write, never edi\n  2 fractura(s) CAIE viva(s) contribuyeron al veredicto (boost +0.5 aplicado al composite del scorer). Fuente: vigia_scorer._vigia_score (B-094).\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -241,7 +250,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "A systems administrator manually modified access logs to conceal his presence on the server the night before confidential data disappeared. VIG\u00cdA must detect the temporal inconsistencies and evidence of manual editing."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.7803 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "A systems administrator manually modified access logs to conceal his presence on the server the night before confidential data disappeared. VIG\u00cdA must detect the temporal inconsistencies and evidence of manual editing.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-2026-DEMO-007",
     "pipeline_meta": {
@@ -348,6 +360,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

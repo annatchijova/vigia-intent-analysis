@@ -1,34 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-31T22:01:34.371747+00:00",
+  "analysis_timestamp": "2026-11-19T00:11:57.240776+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-AI-003",
-    "end_time": "2026-07-31T22:01:34.371751+00:00",
+    "end_time": "2026-11-19T00:11:57.240781+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-AI-003",
-        "entry_sha256": "17bf1708032f3ba96ca6cf5984663a15bcd17fedb9bc1cbd71a5128e5fe22f73",
+        "entry_sha256": "63f73f9afaced0029872d944a4704f6ea4351c8b34c9902d1832e88ac68cd10d",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-AI-003"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: beb127ad3f5b7a01...; runtime fingerprint: 060facbf6e834186...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "beb127ad3f5b7a016937d0adeb7fb756f28840e6d5be840c779a6a2285f99a8a",
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
           "agent_version": "1.0.0-SANS-2026",
-          "runtime_fingerprint": "060facbf6e83418622ed9dfb267a92d4644ec8030c651b4351c6a269ea7cae95"
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-31T22:01:34.013564+00:00",
+        "timestamp": "2026-11-19T00:11:56.860964+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-AI-003",
-        "entry_sha256": "d4aff4007d7c51bd03649e271b58263fb9cb32e9bcbcdd582f94af022192525a",
+        "entry_sha256": "3ed96f0ccee8dcef2ba47cdeb27105edb441a5e7f7914ed6a4051786eebda479",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-AI-003.json"
         },
@@ -36,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-31T22:01:34.013677+00:00",
+        "timestamp": "2026-11-19T00:11:56.861057+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-AI-003",
-        "entry_sha256": "7b604cc8cffa72d4234850bfbc6f4cb3427701ca464b0051f32583d22c0b36bf",
+        "entry_sha256": "f665633243f096b3ec203998ad7fbbbf7307fc1485b68d545bf62aaa50c826b1",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-AI-003.json"
         },
@@ -52,13 +52,13 @@
           "sha256": "d0518edafba855f0542e1f65254a6c7a7aa99c7e6eb17c786535ab3f5f6d087d"
         },
         "seq": 3,
-        "timestamp": "2026-07-31T22:01:34.013759+00:00",
+        "timestamp": "2026-11-19T00:11:56.861162+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-AI-003",
-        "entry_sha256": "ca8a5e49bd5e979b8db834c6a0e836ead0b52127377278064737dc6582d15cb1",
+        "entry_sha256": "b9b69650c1e163e8866d7a235f24d54fd88e16860bda20cc6ae14623579b9bf0",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-AI-003.json",
           "iteration": "0",
@@ -68,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-31T22:01:34.013845+00:00",
+        "timestamp": "2026-11-19T00:11:56.861266+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-AI-003",
-        "entry_sha256": "1f903a59d1f95c257ef60a63dca9694f3e1a9b2bd9dd96cc3513b11767a46e4d",
+        "entry_sha256": "da31053f4a71d5c55e9500cf4db5442803ae106f43210c47472e3169d1d707e5",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -150,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-31T22:01:34.371374+00:00",
+        "timestamp": "2026-11-19T00:11:57.240355+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-AI-003",
-        "entry_sha256": "942a5bd4eee5c9d405d5ef6965f4d0c55a1ec097f34d3b194cd23922d49b1c4d",
+        "entry_sha256": "d2d457b0847d410768d8c73c02302c3a7207ff1b8d3ef39db4f84bab1da19263",
         "inputs_summary": {
           "n_signals": "5"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-31T22:01:34.371501+00:00",
+        "timestamp": "2026-11-19T00:11:57.240507+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-AI-003",
-        "entry_sha256": "e813deab34c3467b96cd9eac6d5b78dd77193c3242fd48eb1e3e65b6c1068bff",
+        "entry_sha256": "89feed75f46442af699308b026665ee9edfa002fb270243fb7088f261cf0b5e7",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -184,11 +189,11 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-31T22:01:34.371700+00:00",
+        "timestamp": "2026-11-19T00:11:57.240723+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-31T22:01:33.993093+00:00",
+    "start_time": "2026-11-19T00:11:56.838914+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-AI-003",
@@ -309,7 +314,7 @@
       }
     ]
   },
-  "runtime_fingerprint": "060facbf6e83418622ed9dfb267a92d4644ec8030c651b4351c6a269ea7cae95",
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

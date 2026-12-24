@@ -1,33 +1,34 @@
 {
   "agent_verdict": "NOISE",
-  "analysis_timestamp": "2026-07-13T01:57:37.571344+00:00",
+  "analysis_timestamp": "2026-11-19T00:11:57.767765+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-AMB-001",
-    "end_time": "2026-07-13T01:57:37.571349+00:00",
+    "end_time": "2026-11-19T00:11:57.767771+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-AMB-001",
-        "entry_sha256": "c05bf4ecf4a3c99cc5eb8ca36d597b4a506c569a8e0ffade481bc3604fab1b98",
+        "entry_sha256": "3f09ff55a2df3de20c652a96362321dee0e946edbe53cb07cd04645e2497e102",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-AMB-001"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:37.192673+00:00",
+        "timestamp": "2026-11-19T00:11:57.384818+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-AMB-001",
-        "entry_sha256": "2c08eb037f083edf6888a77ce6dfc3ec059a4f60d0b3080de03f10f4b4ddada8",
+        "entry_sha256": "cd7a9ee0f3802e0ecfa4f9c80a6aea45a8ddeb835045ac6377efc16ccc7b4e1c",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-AMB-001.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:37.192756+00:00",
+        "timestamp": "2026-11-19T00:11:57.384925+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-AMB-001",
-        "entry_sha256": "bea4b6e9f9bce26e1fa24c309e513ee6e652d7b9b13bbbeb2d605e0fb2796d55",
+        "entry_sha256": "15d0c8bb59079f21f74a6309b2cf170da9a2c10fe7f3e3d90d9637c25557b10f",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-AMB-001.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "36ecf813ab87d5b5da1fc394d9ee9859095cbd20cea1e5e4479eff61c4d1b57b"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:37.192845+00:00",
+        "timestamp": "2026-11-19T00:11:57.385013+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-AMB-001",
-        "entry_sha256": "e4e5a4aac3cada8ac8fd687e25649d062293898fec581072abe6cdc2f73effe1",
+        "entry_sha256": "e0cc769ad66d4f72eff9ac787b6712a11fbf797415b412a4e18d6f7343ae2fac",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-AMB-001.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:37.192946+00:00",
+        "timestamp": "2026-11-19T00:11:57.385126+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-AMB-001",
-        "entry_sha256": "6154c2562137657de4e9b612b46bbad6072840cdfcfea3fcc685da3c9ca9bbdd",
+        "entry_sha256": "bed92299e679060e814748dcf17ac6c48a9abbcf227fc5b3af0553945f546066",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "97/100",
             "confidence": "97/100",
             "is_conclusive": "True",
-            "narrative": "Anonymous email alleges 'the finance manager is stealing data'. Manager denies. Logs show access to confidential files, but also show the manager had authorisation. No exfiltration detected. Could be:..."
+            "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0332)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Anonymous email alleges 'the finance manager is stealing data'. Manager denies. Logs show access to confidential files, but also show the manager had authorisation. No exfiltration detected. Could be:...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-AMB-001",
           "pipeline_meta": {
@@ -130,30 +134,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:37.570970+00:00",
+        "timestamp": "2026-11-19T00:11:57.767394+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-AMB-001",
-        "entry_sha256": "51235bac3e356261fde477060d2bf8fbfe36ef84cc483f6c12e016840d31122c",
+        "entry_sha256": "e24aef30aeb3b8a573ca4f5dd5bf44b98ce4baceb62fe34ee283f9f6b168262b",
         "inputs_summary": {
           "n_signals": "3"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:37.571089+00:00",
+        "timestamp": "2026-11-19T00:11:57.767507+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-AMB-001",
-        "entry_sha256": "b77570d274a350554283d383d48f118ca902b5998cdb1cb3d14197d1ebe3d3bc",
+        "entry_sha256": "46cead4a203a14b331a3721e44ebf88d29bfc26cc7d5ab325d3eabec5e3e4e39",
         "inputs_summary": {
           "verdict": "NO_SEMIOTIC_ANOMALY_DETECTED"
         },
@@ -164,18 +173,18 @@
           "exit_code": "0"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:37.571291+00:00",
+        "timestamp": "2026-11-19T00:11:57.767713+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:37.192450+00:00",
+    "start_time": "2026-11-19T00:11:57.363053+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-AMB-001",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-AMB-001.json",
   "evidence_sha256": "36ecf813ab87d5b5da1fc394d9ee9859095cbd20cea1e5e4479eff61c4d1b57b",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-AMB-001 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-AMB-001.json\nEvidence SHA-256: 36ecf813ab87d5b5da1fc394d9ee9859095cbd20cea1e5e4479eff61c4d1b57b\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 97/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['sift_file_audit', 'sift_mail_gateway', 'sift_netflow'], 0 derivada(s)/no-analizada(s). Top z: Finance manager accessed confidential cl=0.27, No exfiltration detected from finance ma=0.01, Anonymous email: 'The finance manager is=0.01.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nAnonymous email alleges 'the finance manager is stealing data'. Manager denies. Logs show access to confidential files, but also show the manager had authorisation. No exfiltration detected. Could be: (1) real theft, (2) employee error, (3) false accusation by a third party.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Finance manager accessed confidential client files] z=0.270 conf=0.60 \u2014 \n  [No exfiltration detected from finance manager workstation] z=0.015 conf=0.30 \u2014 \n  [Anonymous email: 'The finance manager is stealing data'] z=0.010 conf=0.20 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-AMB-001 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-AMB-001.json\nEvidence SHA-256: 36ecf813ab87d5b5da1fc394d9ee9859095cbd20cea1e5e4479eff61c4d1b57b\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 97/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['sift_file_audit', 'sift_mail_gateway', 'sift_netflow'], 0 derivada(s)/no-analizada(s). Top z: Finance manager accessed confidential cl=0.27, No exfiltration detected from finance ma=0.01, Anonymous email: 'The finance manager is=0.01.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0332)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nAnonymous email alleges 'the finance manager is stealing data'. Manager denies. Logs show access to confidential files, but also show the manager had authorisation. No exfiltration detected. Could be: (1) real theft, (2) employee error, (3) false accusation by a third party.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Finance manager accessed confidential client files] z=0.270 conf=0.60 \u2014 \n  [No exfiltration detected from finance manager workstation] z=0.015 conf=0.30 \u2014 \n  [Anonymous email: 'The finance manager is stealing data'] z=0.010 conf=0.20 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
@@ -186,7 +195,10 @@
         "num": 97
       },
       "is_conclusive": true,
-      "narrative": "Anonymous email alleges 'the finance manager is stealing data'. Manager denies. Logs show access to confidential files, but also show the manager had authorisation. No exfiltration detected. Could be: (1) real theft, (2) employee error, (3) false accusation by a third party."
+      "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0332)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Anonymous email alleges 'the finance manager is stealing data'. Manager denies. Logs show access to confidential files, but also show the manager had authorisation. No exfiltration detected. Could be: (1) real theft, (2) employee error, (3) false accusation by a third party.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-AMB-001",
     "pipeline_meta": {
@@ -254,6 +266,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

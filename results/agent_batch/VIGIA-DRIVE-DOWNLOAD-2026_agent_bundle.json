@@ -1,33 +1,34 @@
 {
   "agent_verdict": "NOISE",
-  "analysis_timestamp": "2026-07-13T01:57:42.768872+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:03.369422+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-DRIVE-DOWNLOAD-2026",
-    "end_time": "2026-07-13T01:57:42.768878+00:00",
+    "end_time": "2026-11-19T00:12:03.369428+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-DRIVE-DOWNLOAD-2026",
-        "entry_sha256": "65c0101b737b38f744a2e16dc45cb32d00dbee3c916e67220a5303d93a13f020",
+        "entry_sha256": "4430a202096d95c5188b3248d00e0152c5a355d73accc23cbaf58dba9bb3da92",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-DRIVE-DOWNLOAD-2026"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:42.401590+00:00",
+        "timestamp": "2026-11-19T00:12:03.001110+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-DRIVE-DOWNLOAD-2026",
-        "entry_sha256": "4274c781805945ae65d4f627237915e778b7980ad0ca3d58947c0a52df61b13a",
+        "entry_sha256": "a5ae294f9eeb4160543d1c77a18731472fb9061b8e672de863848a8dd88ebead",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-DRIVE-DOWNLOAD-2026.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:42.401676+00:00",
+        "timestamp": "2026-11-19T00:12:03.001203+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-DRIVE-DOWNLOAD-2026",
-        "entry_sha256": "00b649a84742f5d8c598bc40a79d57a2c2c2a0a0caca58e9657bc7ef6f45acc2",
+        "entry_sha256": "27b2b95f41cde172cfa3aba8b6bbdd5db142565a22d98d0534b21e3628ad5a81",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-DRIVE-DOWNLOAD-2026.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "ff0e50b8d8ef15df171631d1bcba7c79f4eb6761059a6c077b490839228c14bd"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:42.401770+00:00",
+        "timestamp": "2026-11-19T00:12:03.001291+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-DRIVE-DOWNLOAD-2026",
-        "entry_sha256": "95aab38f78543f328c896ba938c7e48f87d54c7df30c00ee5180cdd3b67f3dbb",
+        "entry_sha256": "c8338c2afadbe0f4a51bee8963f10a639d38fbd23d56d264107596c7b7e7dea0",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-DRIVE-DOWNLOAD-2026.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:42.401872+00:00",
+        "timestamp": "2026-11-19T00:12:03.001391+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-DRIVE-DOWNLOAD-2026",
-        "entry_sha256": "d0d2145d3124361df9cfeebab8309cd3ffabd2e49fdcf3054342a478ed5f8b2b",
+        "entry_sha256": "914936a93e53f2e69408a19bc8211b021c9e29776064ecf4009a25790c1f62bf",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "99/100",
             "confidence": "99/100",
             "is_conclusive": "True",
-            "narrative": "ZIP export from Google Drive (drive-download-20260123T060931Z-3-001.zip, SHA-256: e4f3915ca2dacfd125300e07e06201eaed7f784d153bf30970f56d79452fbedc) containing three PDF documents: vig\u00eda13enero.pdf (36..."
+            "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0092)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "ZIP export from Google Drive (drive-download-20260123T060931Z-3-001.zip, SHA-256: e4f3915ca2dacfd125300e07e06201eaed7f784d153bf30970f56d79452fbedc) containing three PDF documents: vig\u00eda13enero.pdf (36...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-DRIVE-DOWNLOAD-2026",
           "pipeline_meta": {
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:42.768496+00:00",
+        "timestamp": "2026-11-19T00:12:03.369006+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-DRIVE-DOWNLOAD-2026",
-        "entry_sha256": "dc5b266d3aecf06b54245854fb4492cb1f5959f76126b2728a1bf8889a75ce40",
+        "entry_sha256": "b83c5d108a346e079897058d7b41ca48754dc792694bb8927c2b8a730687b1db",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:42.768621+00:00",
+        "timestamp": "2026-11-19T00:12:03.369148+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-DRIVE-DOWNLOAD-2026",
-        "entry_sha256": "58f9abb960e8a98440d9b82eeefb9f732f0d6fce55a93501110de45f9dd10e08",
+        "entry_sha256": "2d185e751c8c35a1af3b1f283b4293aaca99fb73747a2b79dab7f87094480c82",
         "inputs_summary": {
           "verdict": "NO_SEMIOTIC_ANOMALY_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "0"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:42.768819+00:00",
+        "timestamp": "2026-11-19T00:12:03.369369+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:42.401354+00:00",
+    "start_time": "2026-11-19T00:12:02.979366+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-DRIVE-DOWNLOAD-2026",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-DRIVE-DOWNLOAD-2026.json",
   "evidence_sha256": "ff0e50b8d8ef15df171631d1bcba7c79f4eb6761059a6c077b490839228c14bd",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-DRIVE-DOWNLOAD-2026 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-DRIVE-DOWNLOAD-2026.json\nEvidence SHA-256: ff0e50b8d8ef15df171631d1bcba7c79f4eb6761059a6c077b490839228c14bd\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 99/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['generate_forensic_hash'], 0 derivada(s)/no-analizada(s). Top z: vig\u00eda13enero.pdf \u2014 personal AI conversat=0.02, vig\u00eda14enero.pdf \u2014 personal AI conversat=0.02, vig\u00eda15cursi.pdf \u2014 personal AI conversat=0.02.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nZIP export from Google Drive (drive-download-20260123T060931Z-3-001.zip, SHA-256: e4f3915ca2dacfd125300e07e06201eaed7f784d153bf30970f56d79452fbedc) containing three PDF documents: vig\u00eda13enero.pdf (367KB, 2026-01-12), vig\u00eda14enero.pdf (786KB, 2026-01-13), vig\u00eda15cursi.pdf (317KB, 2026-01-15). Content analysis confirms these are personal AI conversation archives in Spanish/Rioplatense register. The user (Anna) converses with AI assistants named 'Vig\u00eda', 'Leo', and 'General Pepinillo'. No technica\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [vig\u00eda13enero.pdf \u2014 personal AI conversation archive, 367KB, dated 2026] z=0.019 conf=0.95 \u2014 \n  [vig\u00eda14enero.pdf \u2014 personal AI conversation archive, 786KB, dated 2026] z=0.019 conf=0.95 \u2014 \n  [vig\u00eda15cursi.pdf \u2014 personal AI conversation archive, 317KB, dated 2026] z=0.019 conf=0.95 \u2014 \n  [Container ZIP: drive-download-20260123T060931Z-3-001.zip. Filename fol] z=0.019 conf=0.95 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-DRIVE-DOWNLOAD-2026 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-DRIVE-DOWNLOAD-2026.json\nEvidence SHA-256: ff0e50b8d8ef15df171631d1bcba7c79f4eb6761059a6c077b490839228c14bd\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 99/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['generate_forensic_hash'], 0 derivada(s)/no-analizada(s). Top z: vig\u00eda13enero.pdf \u2014 personal AI conversat=0.02, vig\u00eda14enero.pdf \u2014 personal AI conversat=0.02, vig\u00eda15cursi.pdf \u2014 personal AI conversat=0.02.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0092)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nZIP export from Google Drive (drive-download-20260123T060931Z-3-001.zip, SHA-256: e4f3915ca2dacfd125300e07e06201eaed7f784d153bf30970f56d79452fbedc) containing three PDF documents: vig\u00eda13enero.pdf (367KB, 2026-01-12), vig\u00eda14enero.pdf (786KB, 2026-01-13), vig\u00eda15cursi.pdf (317KB, 2026-01-15). Content analysis confirms these are personal AI conversation archives in Spanish/Rioplatense register. The user (Anna) converses with AI assistants named 'Vig\u00eda', 'Leo', and 'General Pepinillo'. No technica\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [vig\u00eda13enero.pdf \u2014 personal AI conversation archive, 367KB, dated 2026] z=0.019 conf=0.95 \u2014 \n  [vig\u00eda14enero.pdf \u2014 personal AI conversation archive, 786KB, dated 2026] z=0.019 conf=0.95 \u2014 \n  [vig\u00eda15cursi.pdf \u2014 personal AI conversation archive, 317KB, dated 2026] z=0.019 conf=0.95 \u2014 \n  [Container ZIP: drive-download-20260123T060931Z-3-001.zip. Filename fol] z=0.019 conf=0.95 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
@@ -194,7 +203,10 @@
         "num": 99
       },
       "is_conclusive": true,
-      "narrative": "ZIP export from Google Drive (drive-download-20260123T060931Z-3-001.zip, SHA-256: e4f3915ca2dacfd125300e07e06201eaed7f784d153bf30970f56d79452fbedc) containing three PDF documents: vig\u00eda13enero.pdf (367KB, 2026-01-12), vig\u00eda14enero.pdf (786KB, 2026-01-13), vig\u00eda15cursi.pdf (317KB, 2026-01-15). Content analysis confirms these are personal AI conversation archives in Spanish/Rioplatense register. The user (Anna) converses with AI assistants named 'Vig\u00eda', 'Leo', and 'General Pepinillo'. No technica"
+      "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0092)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "ZIP export from Google Drive (drive-download-20260123T060931Z-3-001.zip, SHA-256: e4f3915ca2dacfd125300e07e06201eaed7f784d153bf30970f56d79452fbedc) containing three PDF documents: vig\u00eda13enero.pdf (367KB, 2026-01-12), vig\u00eda14enero.pdf (786KB, 2026-01-13), vig\u00eda15cursi.pdf (317KB, 2026-01-15). Content analysis confirms these are personal AI conversation archives in Spanish/Rioplatense register. The user (Anna) converses with AI assistants named 'Vig\u00eda', 'Leo', and 'General Pepinillo'. No technica",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-DRIVE-DOWNLOAD-2026",
     "pipeline_meta": {
@@ -278,6 +290,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

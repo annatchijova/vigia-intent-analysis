@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:03.268486+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:26.732199+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-REAL-009",
-    "end_time": "2026-07-13T01:58:03.268494+00:00",
+    "end_time": "2026-11-19T00:12:26.732206+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-REAL-009",
-        "entry_sha256": "c2d680f9dbdc773ca1d962e5fd0dc0bd72168c053e8fe44bfec8d7bd431e1ab1",
+        "entry_sha256": "ac8e8e097aff7405e6f17b603a557bb7a79d421b5826d3dc6c5c0da6ebac6372",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-REAL-009"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:02.882793+00:00",
+        "timestamp": "2026-11-19T00:12:26.351469+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-009",
-        "entry_sha256": "61240d7a49908a97920263c3c65d3e9f1f733d7e80a0a795cf4b41af73c87be5",
+        "entry_sha256": "76062fcf88fb60de9a61cef6ceadd97ca54b40e85a6ae41e108f40387d1ae1d3",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-009.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:02.882875+00:00",
+        "timestamp": "2026-11-19T00:12:26.351565+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-009",
-        "entry_sha256": "2ed5c73bd6dd1c418c44a155dd4dd0da6c95c82c94c0d42144a6685858c2fd07",
+        "entry_sha256": "220275ae301eacd02a78a78c1ab17eeae80a78e1491b0f22bfea5d156b1637fb",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-009.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "a4390c72e6102f6f553742677de37001c8180e1880a4ee08abe082984126fd22"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:02.882966+00:00",
+        "timestamp": "2026-11-19T00:12:26.351649+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-REAL-009",
-        "entry_sha256": "4d630114f33d9de4099f3d23fbeabb3e707b89633960f0034d17c28023c20555",
+        "entry_sha256": "39d6559dd56d8a9027f0c844a44e7d4a66666f6dfded971ee211e032f2898455",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-009.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:02.883075+00:00",
+        "timestamp": "2026-11-19T00:12:26.351750+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-REAL-009",
-        "entry_sha256": "68666c951283ae09bf2fc7d75af612ff57ebeeb3d742c1a463d23c425566613c",
+        "entry_sha256": "a9ae962bc87ec29f62df5b9c1319a7244da00721ef2dcd43f6fea696c3d69250",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,12 +86,15 @@
             "best_posterior": "22/25",
             "confidence": "22/25",
             "is_conclusive": "True",
-            "narrative": "Steve Vogon, a company employee, attempted to exfiltrate confidential data by copying files from an administrative share, compressing them, and transferring them via a Perl script through an external ..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4386 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Steve Vogon, a company employee, attempted to exfiltrate confidential data by copying files from an administrative share, compressing them, and transferring them via a Perl script through an external ...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-REAL-009",
           "pipeline_meta": {
             "artifact_count": "4",
-            "avg_score": "0",
+            "avg_score": "589/800",
             "ebs_adapter_mode": "motor",
             "expected_verdict": "MALICE",
             "resolve": {
@@ -105,63 +109,68 @@
           "signals": [
             {
               "artifact_id": "ART-001",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "7/10",
+              "description": "Mass copy of files from administrative share (Admin_share) to personal directory; Deletion of xfer.pl script after use (covering tracks)",
+              "evidence_type": "log_entry",
+              "source": "legacy_import",
+              "z_score": "14/25"
             },
             {
               "artifact_id": "ART-002",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "Download of privilege escalation exploit from Metasploit; Configuration of external HTTP proxy (219.93.175.67) to channel exfiltration",
+              "evidence_type": "log_entry",
+              "source": "legacy_import",
+              "z_score": "153/200"
             },
             {
               "artifact_id": "ART-003",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "Use of external proxy to mask exfiltration destination; Transfer of zip file with confidential data via HTTP",
+              "evidence_type": "network_flow",
+              "source": "legacy_import",
+              "z_score": "153/200"
             },
             {
               "artifact_id": "ART-004",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "9/10",
+              "description": "All suspicious strings map to the same user (stevev, UID 501); Network packets with exfiltrated data still resident in RAM",
+              "evidence_type": "memory_process",
+              "source": "legacy_import",
+              "z_score": "171/200"
             }
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:03.267850+00:00",
+        "timestamp": "2026-11-19T00:12:26.731658+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-REAL-009",
-        "entry_sha256": "a92fde97fe627ea2973e25872c665e319d28e1319c50cf19a04a899629bfe295",
+        "entry_sha256": "847348ebd782698d18fda93efed3bbbda7232df7e6c9246eeb60e21f6d05222f",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:03.267987+00:00",
+        "timestamp": "2026-11-19T00:12:26.731789+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-REAL-009",
-        "entry_sha256": "31907b4db51d75c41d0c17febb49bdcfc753182790c08f1818f8bf821e25d655",
+        "entry_sha256": "0f62b2f4f56a17917a0ed688ff55b5c8e9b572b3e1cdab4a2e6e218360e2257c",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:03.268261+00:00",
+        "timestamp": "2026-11-19T00:12:26.732008+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:02.882576+00:00",
+    "start_time": "2026-11-19T00:12:26.329474+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-REAL-009",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-009.json",
   "evidence_sha256": "a4390c72e6102f6f553742677de37001c8180e1880a4ee08abe082984126fd22",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-009 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-009.json\nEvidence SHA-256: a4390c72e6102f6f553742677de37001c8180e1880a4ee08abe082984126fd22\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 22/25\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['unknown'], 0 derivada(s)/no-analizada(s). Top z: unknown=0.00, unknown=0.00, unknown=0.00.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nSteve Vogon, a company employee, attempted to exfiltrate confidential data by copying files from an administrative share, compressing them, and transferring them via a Perl script through an external HTTP proxy.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-009 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-009.json\nEvidence SHA-256: a4390c72e6102f6f553742677de37001c8180e1880a4ee08abe082984126fd22\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 22/25\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['legacy_import'], 0 derivada(s)/no-analizada(s). Top z: All suspicious strings map to the same u=0.85, Download of privilege escalation exploit=0.77, Use of external proxy to mask exfiltrati=0.77.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4386 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nSteve Vogon, a company employee, attempted to exfiltrate confidential data by copying files from an administrative share, compressing them, and transferring them via a Perl script through an external HTTP proxy.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [All suspicious strings map to the same user (stevev, UID 501); Network] z=0.855 conf=0.90 \u2014 \n  [Download of privilege escalation exploit from Metasploit; Configuratio] z=0.765 conf=0.85 \u2014 \n  [Use of external proxy to mask exfiltration destination; Transfer of zi] z=0.765 conf=0.85 \u2014 \n  [Mass copy of files from administrative share (Admin_share) to personal] z=0.560 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -206,7 +215,7 @@
           "confidence": "22/25",
           "mapped_verdict": "MALICIOUS_INTENT_DETECTED",
           "raw_verdict": "MALICIOUS_INTENT_DETECTED",
-          "score": "0"
+          "score": "589/800"
         },
         "devil_advocate_source": "deterministic_no_pattern_data_available",
         "meta": {
@@ -218,12 +227,15 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "Steve Vogon, a company employee, attempted to exfiltrate confidential data by copying files from an administrative share, compressing them, and transferring them via a Perl script through an external HTTP proxy."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4386 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Steve Vogon, a company employee, attempted to exfiltrate confidential data by copying files from an administrative share, compressing them, and transferring them via a Perl script through an external HTTP proxy.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-REAL-009",
     "pipeline_meta": {
       "artifact_count": 4,
-      "avg_score": "0",
+      "avg_score": "589/800",
       "ebs_adapter_mode": "motor",
       "expected_verdict": "MALICE",
       "resolve": {
@@ -240,68 +252,69 @@
         "artifact_id": "ART-001",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 10,
+          "num": 7
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "Mass copy of files from administrative share (Admin_share) to personal directory; Deletion of xfer.pl script after use (covering tracks)",
+        "evidence_type": "log_entry",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 25,
+          "num": 14
         }
       },
       {
         "artifact_id": "ART-002",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "Download of privilege escalation exploit from Metasploit; Configuration of external HTTP proxy (219.93.175.67) to channel exfiltration",
+        "evidence_type": "log_entry",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 200,
+          "num": 153
         }
       },
       {
         "artifact_id": "ART-003",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "Use of external proxy to mask exfiltration destination; Transfer of zip file with confidential data via HTTP",
+        "evidence_type": "network_flow",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 200,
+          "num": 153
         }
       },
       {
         "artifact_id": "ART-004",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 10,
+          "num": 9
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "All suspicious strings map to the same user (stevev, UID 501); Network packets with exfiltrated data still resident in RAM",
+        "evidence_type": "memory_process",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 200,
+          "num": 171
         }
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

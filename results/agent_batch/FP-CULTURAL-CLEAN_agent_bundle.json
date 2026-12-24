@@ -1,33 +1,34 @@
 {
   "agent_verdict": "ABSTAIN",
-  "analysis_timestamp": "2026-07-13T01:58:45.647026+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:20.201787+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "FP-CULTURAL-CLEAN",
-    "end_time": "2026-07-13T01:58:45.647031+00:00",
+    "end_time": "2026-11-19T00:13:20.201793+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "FP-CULTURAL-CLEAN",
-        "entry_sha256": "4579029ed3ef529173e085c0170e4a7ca15d6e64d66d02964e7c4b4ec83cba7a",
+        "entry_sha256": "f21719560068d3253c14653861786df2610148ee7a6fe165847f207e041dbd1d",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "FP-CULTURAL-CLEAN"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 4790ea9c97b6019b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "4790ea9c97b6019b6f117c830e0f5ec07907d7ed4b818b17d78968f49ab3a848"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:45.255767+00:00",
+        "timestamp": "2026-11-19T00:13:19.824758+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "FP-CULTURAL-CLEAN",
-        "entry_sha256": "31b0c62bfd45f36c6a1ec90ebc8a5e3cf9b053618406e7fb5b9df667972b27d1",
+        "entry_sha256": "c297503c4ee6270b0ef786b1124cc0ee36d211996351eb9aba4b13d886abafad",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/benign/FP-CULTURAL-CLEAN.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:45.255854+00:00",
+        "timestamp": "2026-11-19T00:13:19.824852+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "FP-CULTURAL-CLEAN",
-        "entry_sha256": "3218946991c9e45c688ae12a5c0f9a8666b0fd711361c95c8bed5a663b8c2b6a",
+        "entry_sha256": "40034253d5f02aa70d4981148a1cdf79877d3c2345228e76558a62096534b04e",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/benign/FP-CULTURAL-CLEAN.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "3e0d2f2e43638f601c67cfa6d531081d3ba87b0758981aa32e231c5ca45e4942"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:45.255951+00:00",
+        "timestamp": "2026-11-19T00:13:19.824942+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "FP-CULTURAL-CLEAN",
-        "entry_sha256": "ae0598a6c7a7f128431b9ce4e5c47f80c35e5b52a635c341e4a097fe0f7600ef",
+        "entry_sha256": "358e4088189096e21444e07b374a5fe091c17ce4da9516a8839ed9e126935dfd",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/benign/FP-CULTURAL-CLEAN.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:45.256053+00:00",
+        "timestamp": "2026-11-19T00:13:19.825042+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "FP-CULTURAL-CLEAN",
-        "entry_sha256": "4c9d70e6e889b5a725acf919b5590321e75077c88a03ae672e3cb4654b152fd2",
+        "entry_sha256": "ba9504ca4cc19285bd1749a64d4490c382b2fa75f5795b9d4a29368f93e3ac6a",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "17/100",
             "confidence": "17/100",
             "is_conclusive": "False",
-            "narrative": "Machine of a legitimate Russian-speaking user. Cyrillic filenames, RU keyboard layout, UTC+3 timezone. System is clean: no injections, no C2, no persistence, no timestomp. This case proves VIG\u00cdA does ..."
+            "narrative": "[MOTOR] Label-blind selection: UNDETERMINED. Anomaly without sufficient structural support (score=0.0854)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Machine of a legitimate Russian-speaking user. Cyrillic filenames, RU keyboard layout, UTC+3 timezone. System is clean: no injections, no C2, no persistence, no timestomp. This case proves VIG\u00cdA does ...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "FP-CULTURAL-CLEAN",
           "pipeline_meta": {
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:45.646640+00:00",
+        "timestamp": "2026-11-19T00:13:20.201390+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "FP-CULTURAL-CLEAN",
-        "entry_sha256": "ad60cd73ce3b2961b9bd537ccba169379a632f9469ee3ca2a487782313b89940",
+        "entry_sha256": "e272e999e5e77903bb105e2b66d020801c0b4f91b0bec755ea1e85d7a713275a",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:45.646762+00:00",
+        "timestamp": "2026-11-19T00:13:20.201519+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "FP-CULTURAL-CLEAN",
-        "entry_sha256": "cd739632bde6865a36afeedba254e33ec0e0a10b0073535fd29f872c2ab325bd",
+        "entry_sha256": "b5dfcc57e400803e12594188f5dc25b6fade669505952bd9a4bca67b98a18ff0",
         "inputs_summary": {
           "verdict": "UNDETERMINED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "4"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:45.646972+00:00",
+        "timestamp": "2026-11-19T00:13:20.201734+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:45.255527+00:00",
+    "start_time": "2026-11-19T00:13:19.803273+00:00",
     "total_entries": 7
   },
   "case_id": "FP-CULTURAL-CLEAN",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/benign/FP-CULTURAL-CLEAN.json",
   "evidence_sha256": "3e0d2f2e43638f601c67cfa6d531081d3ba87b0758981aa32e231c5ca45e4942",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE FP-CULTURAL-CLEAN ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/benign/FP-CULTURAL-CLEAN.json\nEvidence SHA-256: 3e0d2f2e43638f601c67cfa6d531081d3ba87b0758981aa32e231c5ca45e4942\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: UNDETERMINED\nPosterior confidence: 17/100\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['analyze_mft', 'infer_intent', 'list_processes'], 0 derivada(s)/no-analizada(s). Top z: Cyrillic filenames: '\u043e\u0442\u0447\u0435\u0442_\u0444\u0438\u043d\u0430\u043d\u0441\u044b.docx'=0.30, LSASS: No credential dumping. Normal ses=0.06, Memory: No process injection. No kernel =0.05.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: UNDETERMINED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\nMachine of a legitimate Russian-speaking user. Cyrillic filenames, RU keyboard layout, UTC+3 timezone. System is clean: no injections, no C2, no persistence, no timestomp. This case proves VIG\u00cdA does NOT flag users based on language or origin. Expected: NOISE or UNKNOWN.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Cyrillic filenames: '\u043e\u0442\u0447\u0435\u0442_\u0444\u0438\u043d\u0430\u043d\u0441\u044b.docx', '\u0440\u0435\u0437\u044e\u043c\u0435.pdf', '\u0444\u043e\u0442\u043e_\u043e\u0442\u043f\u0443\u0441\u043a.j] z=0.300 conf=0.40 \u2014 \n  [LSASS: No credential dumping. Normal session count (2). No anomalous a] z=0.057 conf=0.95 \u2014 \n  [Memory: No process injection. No kernel anomalies. No hollowed process] z=0.048 conf=0.95 \u2014 \n  [MFT: All timestamps consistent. No timestomp. No $SI/$FN discrepancy. ] z=0.038 conf=0.95 \u2014 \n\n--- FINAL ALERT LEVEL ---\nINDETERMINATE \u2014 ABSTAIN verdict (UNDETERMINED): the evidence was not (fully) analyzed, so no alert level can be asserted.\nReconciliation: ABSTAIN verdict \u2014 the per-signal magnitude level (LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.) describes only the analyzed portion and is not an assessment of the unanalyzed evidence.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE FP-CULTURAL-CLEAN ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/benign/FP-CULTURAL-CLEAN.json\nEvidence SHA-256: 3e0d2f2e43638f601c67cfa6d531081d3ba87b0758981aa32e231c5ca45e4942\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: UNDETERMINED\nPosterior confidence: 17/100\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['analyze_mft', 'infer_intent', 'list_processes'], 0 derivada(s)/no-analizada(s). Top z: Cyrillic filenames: '\u043e\u0442\u0447\u0435\u0442_\u0444\u0438\u043d\u0430\u043d\u0441\u044b.docx'=0.30, LSASS: No credential dumping. Normal ses=0.06, Memory: No process injection. No kernel =0.05.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: UNDETERMINED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: UNDETERMINED. Anomaly without sufficient structural support (score=0.0854)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nMachine of a legitimate Russian-speaking user. Cyrillic filenames, RU keyboard layout, UTC+3 timezone. System is clean: no injections, no C2, no persistence, no timestomp. This case proves VIG\u00cdA does NOT flag users based on language or origin. Expected: NOISE or UNKNOWN.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Cyrillic filenames: '\u043e\u0442\u0447\u0435\u0442_\u0444\u0438\u043d\u0430\u043d\u0441\u044b.docx', '\u0440\u0435\u0437\u044e\u043c\u0435.pdf', '\u0444\u043e\u0442\u043e_\u043e\u0442\u043f\u0443\u0441\u043a.j] z=0.300 conf=0.40 \u2014 \n  [LSASS: No credential dumping. Normal session count (2). No anomalous a] z=0.057 conf=0.95 \u2014 \n  [Memory: No process injection. No kernel anomalies. No hollowed process] z=0.048 conf=0.95 \u2014 \n  [MFT: All timestamps consistent. No timestomp. No $SI/$FN discrepancy. ] z=0.038 conf=0.95 \u2014 \n\n--- FINAL ALERT LEVEL ---\nINDETERMINATE \u2014 ABSTAIN verdict (UNDETERMINED): the evidence was not (fully) analyzed, so no alert level can be asserted.\nReconciliation: ABSTAIN verdict \u2014 the per-signal magnitude level (LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.) describes only the analyzed portion and is not an assessment of the unanalyzed evidence.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "UNDETERMINED",
@@ -194,7 +203,10 @@
         "num": 17
       },
       "is_conclusive": false,
-      "narrative": "Machine of a legitimate Russian-speaking user. Cyrillic filenames, RU keyboard layout, UTC+3 timezone. System is clean: no injections, no C2, no persistence, no timestomp. This case proves VIG\u00cdA does NOT flag users based on language or origin. Expected: NOISE or UNKNOWN."
+      "narrative": "[MOTOR] Label-blind selection: UNDETERMINED. Anomaly without sufficient structural support (score=0.0854)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Machine of a legitimate Russian-speaking user. Cyrillic filenames, RU keyboard layout, UTC+3 timezone. System is clean: no injections, no C2, no persistence, no timestomp. This case proves VIG\u00cdA does NOT flag users based on language or origin. Expected: NOISE or UNKNOWN.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "FP-CULTURAL-CLEAN",
     "pipeline_meta": {
@@ -278,6 +290,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "4790ea9c97b6019b6f117c830e0f5ec07907d7ed4b818b17d78968f49ab3a848",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": false,

@@ -1,33 +1,34 @@
 {
   "agent_verdict": "NOISE",
-  "analysis_timestamp": "2026-07-13T01:57:49.873931+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:11.527125+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-FP-002",
-    "end_time": "2026-07-13T01:57:49.873937+00:00",
+    "end_time": "2026-11-19T00:12:11.527131+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-FP-002",
-        "entry_sha256": "56ecfd96517e10727ec4e8540c695a445146ba9ee98922f30e8b6ff35460d67a",
+        "entry_sha256": "2dc55f8fd5534254eb0c8d89be61f67e9426b82c36bfe7110621371b4f6fe21b",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-FP-002"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:49.493769+00:00",
+        "timestamp": "2026-11-19T00:12:11.154251+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-FP-002",
-        "entry_sha256": "1e05fdddcd076883523c553af9a0fdc3022a3ca9036a5010492ac23490c1e13f",
+        "entry_sha256": "44c1f3dd1a5f5ac5d516fdce3eede1e8699696175330d490c4846e83f10af414",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FP-002.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:49.493851+00:00",
+        "timestamp": "2026-11-19T00:12:11.154344+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-FP-002",
-        "entry_sha256": "0f6f6382cd19e79a135cd4d2ac9d20be488a168b3a749094167217cd5ebd211e",
+        "entry_sha256": "9aabfda9448f820588dd107dcb6a2fc7edadb58031fc4303d1ff6e8200a40cd7",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FP-002.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "cc9581518ed350bd7d5c3aa7106ca1a9de8e1d558a799cc007088d63133a360d"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:49.493940+00:00",
+        "timestamp": "2026-11-19T00:12:11.154427+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-FP-002",
-        "entry_sha256": "4cf4751b6860f1c455f512a7163a4ec952f12744712dadc4012fdd09a91f4088",
+        "entry_sha256": "30200e257c9e7f9f50d2db3b137959fb606b766a145848d511170230007b09fb",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FP-002.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:49.494041+00:00",
+        "timestamp": "2026-11-19T00:12:11.154530+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-FP-002",
-        "entry_sha256": "e202cf27fef69af683014ffe89bfc230a56e46174ab4b6eb6516b42716619202",
+        "entry_sha256": "540bdecb2f625db527e2a7f726839c9cd4e12f2549b829239ec8e4909b2eda07",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "24/25",
             "confidence": "24/25",
             "is_conclusive": "True",
-            "narrative": "Legitimate backup script, documented in Change Management, approved by CISO. Copies 500GB to external storage overnight. Tool is rsync, destination is an approved cloud provider. Everything is documen..."
+            "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0448)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Legitimate backup script, documented in Change Management, approved by CISO. Copies 500GB to external storage overnight. Tool is rsync, destination is an approved cloud provider. Everything is documen...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-FP-002",
           "pipeline_meta": {
@@ -122,30 +126,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:49.873527+00:00",
+        "timestamp": "2026-11-19T00:12:11.526754+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-FP-002",
-        "entry_sha256": "0d42a286092e5308753b653466d0caf80e5426c7aebb99c9d08db4497730ae0c",
+        "entry_sha256": "b21e7129d91becd6ecc0ca167b9866481d77c8ceff1f5dd6232fba1dba17197e",
         "inputs_summary": {
           "n_signals": "2"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:49.873648+00:00",
+        "timestamp": "2026-11-19T00:12:11.526863+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-FP-002",
-        "entry_sha256": "638215850fa9e07186e4117703b4b35b84000cbd9176ab18b89c4a154caa6e78",
+        "entry_sha256": "d99b3f7d6fb2e53ccdbf5c054977adec6294d47b4f3b1af1c44efef31404e7a2",
         "inputs_summary": {
           "verdict": "NO_SEMIOTIC_ANOMALY_DETECTED"
         },
@@ -156,18 +165,18 @@
           "exit_code": "0"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:49.873865+00:00",
+        "timestamp": "2026-11-19T00:12:11.527060+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:49.493548+00:00",
+    "start_time": "2026-11-19T00:12:11.132723+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-FP-002",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FP-002.json",
   "evidence_sha256": "cc9581518ed350bd7d5c3aa7106ca1a9de8e1d558a799cc007088d63133a360d",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-FP-002 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-FP-002.json\nEvidence SHA-256: cc9581518ed350bd7d5c3aa7106ca1a9de8e1d558a799cc007088d63133a360d\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 24/25\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['sift_change_management', 'sift_netflow'], 0 derivada(s)/no-analizada(s). Top z: 500GB transferred to external IP 198.51.=0.18, CAB-2026-0610: Approval for nightly back=0.05.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nLegitimate backup script, documented in Change Management, approved by CISO. Copies 500GB to external storage overnight. Tool is rsync, destination is an approved cloud provider. Everything is documented.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [500GB transferred to external IP 198.51.100.77 over 4 hours] z=0.176 conf=0.20 \u2014 \n  [CAB-2026-0610: Approval for nightly backup to cloud storage 198.51.100] z=0.048 conf=0.95 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 2 | Derived: 0 | Total: 2",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-FP-002 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-FP-002.json\nEvidence SHA-256: cc9581518ed350bd7d5c3aa7106ca1a9de8e1d558a799cc007088d63133a360d\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 24/25\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['sift_change_management', 'sift_netflow'], 0 derivada(s)/no-analizada(s). Top z: 500GB transferred to external IP 198.51.=0.18, CAB-2026-0610: Approval for nightly back=0.05.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0448)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nLegitimate backup script, documented in Change Management, approved by CISO. Copies 500GB to external storage overnight. Tool is rsync, destination is an approved cloud provider. Everything is documented.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [500GB transferred to external IP 198.51.100.77 over 4 hours] z=0.176 conf=0.20 \u2014 \n  [CAB-2026-0610: Approval for nightly backup to cloud storage 198.51.100] z=0.048 conf=0.95 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 2 | Derived: 0 | Total: 2",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
@@ -178,7 +187,10 @@
         "num": 24
       },
       "is_conclusive": true,
-      "narrative": "Legitimate backup script, documented in Change Management, approved by CISO. Copies 500GB to external storage overnight. Tool is rsync, destination is an approved cloud provider. Everything is documented."
+      "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0448)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Legitimate backup script, documented in Change Management, approved by CISO. Copies 500GB to external storage overnight. Tool is rsync, destination is an approved cloud provider. Everything is documented.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-FP-002",
     "pipeline_meta": {
@@ -230,6 +242,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

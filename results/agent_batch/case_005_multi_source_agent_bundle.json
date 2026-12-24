@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:22.077706+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:49.927208+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "case_005_multi_source",
-    "end_time": "2026-07-13T01:58:22.077713+00:00",
+    "end_time": "2026-11-19T00:12:49.927214+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "case_005_multi_source",
-        "entry_sha256": "01e31b7aee091736090f5b72700204d3d2147e2b500b77d7d7e04f875dd114f8",
+        "entry_sha256": "321df686501148e671c7b166d2cc558ab02a7774df2195659e489c0fe2c117a8",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "case_005_multi_source"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:21.683192+00:00",
+        "timestamp": "2026-11-19T00:12:49.545832+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "case_005_multi_source",
-        "entry_sha256": "fbdc8192fc2fa8217ab5b0939d8ba892d40da76c2dc53c3ad0c52bec24b71af2",
+        "entry_sha256": "5d7c1c3fa2b9bef01cd8c8b06815067ae3eac444f698591192084e7c9232e1b4",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/case_005_multi_source.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:21.683277+00:00",
+        "timestamp": "2026-11-19T00:12:49.545924+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "case_005_multi_source",
-        "entry_sha256": "fde8c5754b2ebb5d02ae2dda82943e7dfceecb0a7e7e64134afa8e47eaf392c6",
+        "entry_sha256": "4546f6af15a37f5f03e85df1fc6d1c632308fabe3edd3fd14ad384d499a0b6e2",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/case_005_multi_source.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "5fdda1e6656fa6fb8b928829f3d3e33f28b8755e02305cde41302fc8513ea416"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:21.683373+00:00",
+        "timestamp": "2026-11-19T00:12:49.546010+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "case_005_multi_source",
-        "entry_sha256": "3ff9d1ec2b97bef87119c740a87a46781d446d7d406542527b023fefa77216e6",
+        "entry_sha256": "d478085fa6707359b55476859962a0819312b8e83ddaf0d9ac5317b63cbe4b20",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/case_005_multi_source.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:21.683475+00:00",
+        "timestamp": "2026-11-19T00:12:49.546121+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "case_005_multi_source",
-        "entry_sha256": "2d85e8bc44636ff39c408bdd117f3187216fc17bba6f647d11234a33a95c466b",
+        "entry_sha256": "51d9dfd160b8088b8cf572e17c05a0084cf84e044accf6a8c524886f60439397",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "Independent sources (memory, network, disk) with consistent timeline, intact provenance chains, and low cross-correlation. High composite trust. VIG\u00cdA confirms as reliable evidence."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6069 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Independent sources (memory, network, disk) with consistent timeline, intact provenance chains, and low cross-correlation. High composite trust. VIG\u00cdA confirms as reliable evidence.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "case_005_multi_source",
           "pipeline_meta": {
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:22.077188+00:00",
+        "timestamp": "2026-11-19T00:12:49.926591+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "case_005_multi_source",
-        "entry_sha256": "105b6aa5361efca328cec06d42e90b595806372785a80859c17c248eb27b2102",
+        "entry_sha256": "23b92fb2c1484c031733202102b430b314b77da4dfe3ed8aebf0b28a037f1669",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:22.077311+00:00",
+        "timestamp": "2026-11-19T00:12:49.926750+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "case_005_multi_source",
-        "entry_sha256": "5b456e669e63e81c45dace97b708780ddd9707ff0b56d964c100ac1f83e46e54",
+        "entry_sha256": "a1d192392ffeac2628998117d38ae0b09e63b57c3cdbaa21d639fe0f1acc2acb",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:22.077518+00:00",
+        "timestamp": "2026-11-19T00:12:49.927014+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:21.682953+00:00",
+    "start_time": "2026-11-19T00:12:49.523912+00:00",
     "total_entries": 7
   },
   "case_id": "case_005_multi_source",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/case_005_multi_source.json",
   "evidence_sha256": "5fdda1e6656fa6fb8b928829f3d3e33f28b8755e02305cde41302fc8513ea416",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE case_005_multi_source ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/case_005_multi_source.json\nEvidence SHA-256: 5fdda1e6656fa6fb8b928829f3d3e33f28b8755e02305cde41302fc8513ea416\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['audit_network', 'generate_forensic_hash', 'list_processes'], 0 derivada(s)/no-analizada(s). Top z: TPM PCR values confirm boot integrity wa=0.96, Memory: Process injection detected. PID =0.86, Disk: beacon DLL found in C:\\Windows\\Sys=0.81.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nIndependent sources (memory, network, disk) with consistent timeline, intact provenance chains, and low cross-correlation. High composite trust. VIG\u00cdA confirms as reliable evidence.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [TPM PCR values confirm boot integrity was NOT compromised. Attack is p] z=0.960 conf=0.99 \u2014 \n  [Memory: Process injection detected. PID 2244 injected into lsass.exe. ] z=0.865 conf=0.95 \u2014 \n  [Disk: beacon DLL found in C:\\Windows\\System32\\windef.dll (impersonatio] z=0.810 conf=0.92 \u2014 \n  [DNS: beacon to c2-domain.evil every 300s \u00b1 45s. Consistent with Cobalt] z=0.640 conf=0.82 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE case_005_multi_source ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/case_005_multi_source.json\nEvidence SHA-256: 5fdda1e6656fa6fb8b928829f3d3e33f28b8755e02305cde41302fc8513ea416\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['audit_network', 'generate_forensic_hash', 'list_processes'], 0 derivada(s)/no-analizada(s). Top z: TPM PCR values confirm boot integrity wa=0.96, Memory: Process injection detected. PID =0.86, Disk: beacon DLL found in C:\\Windows\\Sys=0.81.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6069 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nIndependent sources (memory, network, disk) with consistent timeline, intact provenance chains, and low cross-correlation. High composite trust. VIG\u00cdA confirms as reliable evidence.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [TPM PCR values confirm boot integrity was NOT compromised. Attack is p] z=0.960 conf=0.99 \u2014 \n  [Memory: Process injection detected. PID 2244 injected into lsass.exe. ] z=0.865 conf=0.95 \u2014 \n  [Disk: beacon DLL found in C:\\Windows\\System32\\windef.dll (impersonatio] z=0.810 conf=0.92 \u2014 \n  [DNS: beacon to c2-domain.evil every 300s \u00b1 45s. Consistent with Cobalt] z=0.640 conf=0.82 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -218,7 +227,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "Independent sources (memory, network, disk) with consistent timeline, intact provenance chains, and low cross-correlation. High composite trust. VIG\u00cdA confirms as reliable evidence."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6069 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Independent sources (memory, network, disk) with consistent timeline, intact provenance chains, and low cross-correlation. High composite trust. VIG\u00cdA confirms as reliable evidence.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "case_005_multi_source",
     "pipeline_meta": {
@@ -302,6 +314,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

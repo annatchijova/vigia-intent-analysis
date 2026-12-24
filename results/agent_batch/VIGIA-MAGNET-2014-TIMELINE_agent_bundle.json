@@ -1,33 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:57:55.066639+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:17.170045+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-MAGNET-2014-TIMELINE",
-    "end_time": "2026-07-13T01:57:55.066645+00:00",
+    "end_time": "2026-11-19T00:12:17.170050+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-MAGNET-2014-TIMELINE",
-        "entry_sha256": "cfd236c9899a8675324b334424df7987f987d7d3a503a009c585c24d0af63e4f",
+        "entry_sha256": "25b5d4b8c3a63a48bfe715ac225890caa21b0ba0ecd44f93a9c736a733b3601f",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-MAGNET-2014-TIMELINE"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:54.699102+00:00",
+        "timestamp": "2026-11-19T00:12:16.804020+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-MAGNET-2014-TIMELINE",
-        "entry_sha256": "7ebfff6ce8a5083d783b1b46aee8ed3e4021d5246f0d80c8f26d9fb5a6f289a5",
+        "entry_sha256": "eaafb72040d97115177825cd94be262c3f8c55e9b50ae920256570ecff1efebd",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-MAGNET-2014-TIMELINE.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:54.699187+00:00",
+        "timestamp": "2026-11-19T00:12:16.804127+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-MAGNET-2014-TIMELINE",
-        "entry_sha256": "3274e2ad03c6fdfb27b0932e5b3f01b95412bb31a2e7c71dd44bd310ee5b0342",
+        "entry_sha256": "c691e1a8a76ae0de348419415aa4318b09802c6ae20089c2747d8ed313052a21",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-MAGNET-2014-TIMELINE.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "7511d2353c65540f5b306ad7f4c4b779b078bc838d994726914ebe280f59d2c5"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:54.699280+00:00",
+        "timestamp": "2026-11-19T00:12:16.804214+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-MAGNET-2014-TIMELINE",
-        "entry_sha256": "efae56c7ba425fe35713956f80368a9519cf5259fd1191fd84eb9ff92cdec08f",
+        "entry_sha256": "1294a96a663f3b53ce5e25ffeee91513f265e97efaefe0bb17e6dfba8408d807",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-MAGNET-2014-TIMELINE.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:54.699379+00:00",
+        "timestamp": "2026-11-19T00:12:16.804314+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-MAGNET-2014-TIMELINE",
-        "entry_sha256": "6b25c47efe658e62d84096abe30b5ce452e46d4634a507249eca548d356b3c3b",
+        "entry_sha256": "812baed5f7d4556204138b9452a2c1e4fdc489612e3409650cac4645ba1b6326",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "2/5",
             "confidence": "2/5",
             "is_conclusive": "True",
-            "narrative": "Document named Hidden.docx with content 'Super secret document / Trade secrets worth millions' found at C:\\Users\\Public\\ on machine HENRY-PC. Author metadata wiped to literal '-'. LNK artifact records..."
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1992)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Document named Hidden.docx with content 'Super secret document / Trade secrets worth millions' found at C:\\Users\\Public\\ on machine HENRY-PC. Author metadata wiped to literal '-'. LNK artifact records...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-MAGNET-2014-TIMELINE",
           "pipeline_meta": {
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:55.066271+00:00",
+        "timestamp": "2026-11-19T00:12:17.169648+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-MAGNET-2014-TIMELINE",
-        "entry_sha256": "49a3d2fe2317fd46f61e2eaa2e10f51aad704a675e7bc7f777da2cf9676b09b8",
+        "entry_sha256": "b4914dad95baaaeb333a17283015f8c1e1ebcf021c4286e027bf280ca0f1c16e",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:55.066395+00:00",
+        "timestamp": "2026-11-19T00:12:17.169776+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-MAGNET-2014-TIMELINE",
-        "entry_sha256": "6731043027dacc1e705101308c310b6ad1e8e85c4a41989d7e30689b0a01f721",
+        "entry_sha256": "0437159725741dd410a6d3eafcd45e20f4a354e228d4dddc9b92de389e1ce67f",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:55.066588+00:00",
+        "timestamp": "2026-11-19T00:12:17.169992+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:54.698862+00:00",
+    "start_time": "2026-11-19T00:12:16.782305+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-MAGNET-2014-TIMELINE",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-MAGNET-2014-TIMELINE.json",
   "evidence_sha256": "7511d2353c65540f5b306ad7f4c4b779b078bc838d994726914ebe280f59d2c5",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-MAGNET-2014-TIMELINE ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-MAGNET-2014-TIMELINE.json\nEvidence SHA-256: 7511d2353c65540f5b306ad7f4c4b779b078bc838d994726914ebe280f59d2c5\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 2/5\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['read_evidence'], 0 derivada(s)/no-analizada(s). Top z: Hidden.docx at C:\\Users\\Public\\Hidden.do=0.66, LNK Windows-Recent/Removable Disk (D).ln=0.61, LNK Office-Recent/Hidden.docx.lnk \u2014 Wind=0.59.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nDocument named Hidden.docx with content 'Super secret document / Trade secrets worth millions' found at C:\\Users\\Public\\ on machine HENRY-PC. Author metadata wiped to literal '-'. LNK artifact records USB drive (D:\\) access. WINWORD.EXE Prefetch confirms execution. Four-artifact cluster consistent with insider threat data staging and possible exfiltration via removable media.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Hidden.docx at C:\\Users\\Public\\Hidden.docx. Content: 'Super secret doc] z=0.663 conf=0.85 \u2014 \n  [LNK Windows-Recent/Removable Disk (D).lnk \u2014 access to USB drive D:\\ ro] z=0.612 conf=0.85 \u2014 \n  [LNK Office-Recent/Hidden.docx.lnk \u2014 Windows Shell Link recording recen] z=0.595 conf=0.85 \u2014 \n  [WINWORD.EXE-CEA9B574.pf \u2014 Windows Prefetch file confirms Microsoft Wor] z=0.585 conf=0.90 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-MAGNET-2014-TIMELINE ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-MAGNET-2014-TIMELINE.json\nEvidence SHA-256: 7511d2353c65540f5b306ad7f4c4b779b078bc838d994726914ebe280f59d2c5\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 2/5\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['read_evidence'], 0 derivada(s)/no-analizada(s). Top z: Hidden.docx at C:\\Users\\Public\\Hidden.do=0.66, LNK Windows-Recent/Removable Disk (D).ln=0.61, LNK Office-Recent/Hidden.docx.lnk \u2014 Wind=0.59.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1992)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nDocument named Hidden.docx with content 'Super secret document / Trade secrets worth millions' found at C:\\Users\\Public\\ on machine HENRY-PC. Author metadata wiped to literal '-'. LNK artifact records USB drive (D:\\) access. WINWORD.EXE Prefetch confirms execution. Four-artifact cluster consistent with insider threat data staging and possible exfiltration via removable media.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Hidden.docx at C:\\Users\\Public\\Hidden.docx. Content: 'Super secret doc] z=0.663 conf=0.85 \u2014 \n  [LNK Windows-Recent/Removable Disk (D).lnk \u2014 access to USB drive D:\\ ro] z=0.612 conf=0.85 \u2014 \n  [LNK Office-Recent/Hidden.docx.lnk \u2014 Windows Shell Link recording recen] z=0.595 conf=0.85 \u2014 \n  [WINWORD.EXE-CEA9B574.pf \u2014 Windows Prefetch file confirms Microsoft Wor] z=0.585 conf=0.90 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "SUSPICION_DETECTED",
@@ -194,7 +203,10 @@
         "num": 2
       },
       "is_conclusive": true,
-      "narrative": "Document named Hidden.docx with content 'Super secret document / Trade secrets worth millions' found at C:\\Users\\Public\\ on machine HENRY-PC. Author metadata wiped to literal '-'. LNK artifact records USB drive (D:\\) access. WINWORD.EXE Prefetch confirms execution. Four-artifact cluster consistent with insider threat data staging and possible exfiltration via removable media."
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1992)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Document named Hidden.docx with content 'Super secret document / Trade secrets worth millions' found at C:\\Users\\Public\\ on machine HENRY-PC. Author metadata wiped to literal '-'. LNK artifact records USB drive (D:\\) access. WINWORD.EXE Prefetch confirms execution. Four-artifact cluster consistent with insider threat data staging and possible exfiltration via removable media.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-MAGNET-2014-TIMELINE",
     "pipeline_meta": {
@@ -278,6 +290,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

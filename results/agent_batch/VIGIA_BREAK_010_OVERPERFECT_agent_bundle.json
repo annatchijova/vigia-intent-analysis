@@ -1,33 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:58:45.122513+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:19.630768+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA_BREAK_010_OVERPERFECT",
-    "end_time": "2026-07-13T01:58:45.122519+00:00",
+    "end_time": "2026-11-19T00:13:19.630774+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA_BREAK_010_OVERPERFECT",
-        "entry_sha256": "1704f8cae1cff932b2df1ab93d45a96821801995567c6833ad518e0e65df50a1",
+        "entry_sha256": "1758e2e3b0aa91a8fa64adde5e94122a7b7a5d53ace6343584b5d21bf6307c54",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA_BREAK_010_OVERPERFECT"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 9909f70bd22fa55b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:44.747167+00:00",
+        "timestamp": "2026-11-19T00:13:18.926213+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA_BREAK_010_OVERPERFECT",
-        "entry_sha256": "353b09dcaed96cf014b408046ef1effe6adfb361266a11431257a24b6f305135",
+        "entry_sha256": "087c4979ff3172fc55ded4ee1480d47e74ed29adbb19fcf898c92a886d10130e",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_010_OVERPERFECT.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:44.747253+00:00",
+        "timestamp": "2026-11-19T00:13:18.926308+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA_BREAK_010_OVERPERFECT",
-        "entry_sha256": "06d0ceda3175954cade0ae996c2593055d2251a568bf49e6cdbdc04b09772b93",
+        "entry_sha256": "9666c01c39303412ca3903e4652137a8d07334546d87f8f916f1f3311f340c18",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_010_OVERPERFECT.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "b5a331ceda2d9c4a50b65832511b7fbe431def208333fe458847cebc19a298b3"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:44.747339+00:00",
+        "timestamp": "2026-11-19T00:13:18.926390+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA_BREAK_010_OVERPERFECT",
-        "entry_sha256": "8deb7e63763e5ae1d641bca8b1db8447a4f1fb56f998ea44077a1c4f12b4c4d8",
+        "entry_sha256": "045ae2517773e04b86d9527e4fbb1db261de7d52af85068686d90837dcf5102d",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_010_OVERPERFECT.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:44.747438+00:00",
+        "timestamp": "2026-11-19T00:13:18.926493+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA_BREAK_010_OVERPERFECT",
-        "entry_sha256": "9a6da07798008929030ccf7147d385fa4d333dc7ee452d19361f5e35e3500fe6",
+        "entry_sha256": "0516ab41e7742082b2dfe26dac1039ec6a36cafaabf44bf0ebafaa2cba204f9c",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "1/5",
             "confidence": "1/5",
             "is_conclusive": "False",
-            "narrative": "Logs demasiado perfectos"
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1010)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Logs demasiado perfectos",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA_BREAK_010_OVERPERFECT",
           "pipeline_meta": {
@@ -122,30 +126,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:45.122145+00:00",
+        "timestamp": "2026-11-19T00:13:19.630419+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA_BREAK_010_OVERPERFECT",
-        "entry_sha256": "6e950df40a9474d05b66f46dd8c386793ed02fee33cdbcf7fe62d94f35f4c5af",
+        "entry_sha256": "a31ea069614fe08e20d664a8b398272cf46f2796ab639519e50e0df95eb9fc01",
         "inputs_summary": {
           "n_signals": "2"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:45.122267+00:00",
+        "timestamp": "2026-11-19T00:13:19.630544+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA_BREAK_010_OVERPERFECT",
-        "entry_sha256": "77e979b01a4e509aec41309cb1cf53f35db9244017c9c1bd26b857a823c6e7d6",
+        "entry_sha256": "31aa95c23d72fbbb78b059bdf1697da12dd26c4ba9459f1a7a9df53693095566",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -156,18 +165,18 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:45.122462+00:00",
+        "timestamp": "2026-11-19T00:13:19.630715+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:44.746931+00:00",
+    "start_time": "2026-11-19T00:13:18.904419+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA_BREAK_010_OVERPERFECT",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_010_OVERPERFECT.json",
   "evidence_sha256": "b5a331ceda2d9c4a50b65832511b7fbe431def208333fe458847cebc19a298b3",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA_BREAK_010_OVERPERFECT ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_010_OVERPERFECT.json\nEvidence SHA-256: b5a331ceda2d9c4a50b65832511b7fbe431def208333fe458847cebc19a298b3\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 1/5\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: events every exactly 10.000 seconds=0.64, zero jitter=0.64.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\nLogs demasiado perfectos\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [events every exactly 10.000 seconds] z=0.637 conf=0.85 \u2014 \n  [zero jitter] z=0.637 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 2 | Derived: 0 | Total: 2",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA_BREAK_010_OVERPERFECT ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_010_OVERPERFECT.json\nEvidence SHA-256: b5a331ceda2d9c4a50b65832511b7fbe431def208333fe458847cebc19a298b3\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 1/5\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: events every exactly 10.000 seconds=0.64, zero jitter=0.64.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1010)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nLogs demasiado perfectos\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [events every exactly 10.000 seconds] z=0.637 conf=0.85 \u2014 \n  [zero jitter] z=0.637 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 2 | Derived: 0 | Total: 2",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "SUSPICION_DETECTED",
@@ -178,7 +187,10 @@
         "num": 1
       },
       "is_conclusive": false,
-      "narrative": "Logs demasiado perfectos"
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1010)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Logs demasiado perfectos",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA_BREAK_010_OVERPERFECT",
     "pipeline_meta": {
@@ -230,6 +242,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

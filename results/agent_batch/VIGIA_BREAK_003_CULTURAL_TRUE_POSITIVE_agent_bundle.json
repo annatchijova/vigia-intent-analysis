@@ -1,33 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:58:42.236443+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:14.122511+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE",
-    "end_time": "2026-07-13T01:58:42.236449+00:00",
+    "end_time": "2026-11-19T00:13:14.122517+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE",
-        "entry_sha256": "0f1c54a057dc84558f2ae4509964e9282665f210e0c04a03be041c334f07e001",
+        "entry_sha256": "8f58946f0c4664a5769d38861b674fa12e4967c5eba20f054ca81e621a2a9e85",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 9909f70bd22fa55b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:41.857933+00:00",
+        "timestamp": "2026-11-19T00:13:13.401140+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE",
-        "entry_sha256": "5fe144db33c6bbe06d0a79a9f7f2600e8ed2eea143d3705d61586a95ea45159f",
+        "entry_sha256": "92e72b299b7585690e410ed0cb2419fcdd9cc58641c147d9d48ee9b758fde125",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:41.858026+00:00",
+        "timestamp": "2026-11-19T00:13:13.401233+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE",
-        "entry_sha256": "a8f27b2fc07f03d1e83279d4dea6554fd004ba52d571eef66a365b31e7b462d6",
+        "entry_sha256": "6e8d3f215e3eeec1a0edb24cabdead762edeae45b83e026ce131eeabbac3aa5b",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "1baebefae7bb0048742ec3e2786378d21add803162307e7790705e4e16f03fb5"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:41.858128+00:00",
+        "timestamp": "2026-11-19T00:13:13.401318+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE",
-        "entry_sha256": "03e6ee1f5339486e797462c852c483dea214ea2550138692456a380ec5398ac3",
+        "entry_sha256": "b44d7582cf412c48f939cfb5e7e0ff7cf7e990784e43ae2a647a8a849a0f5917",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:41.858228+00:00",
+        "timestamp": "2026-11-19T00:13:13.401423+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE",
-        "entry_sha256": "25f73f0354b202d77762d6c8ca69fe7df18b936232cbf20563a78e18cd7f6ec7",
+        "entry_sha256": "789d0a1973d48ed7ea077e3c364b52795110f3d3112b3221b8adf24c4fc6c9b3",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "1/4",
             "confidence": "1/4",
             "is_conclusive": "False",
-            "narrative": "Marcadores culturales + evidencia t\u00e9cnica coherente"
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1250)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Marcadores culturales + evidencia t\u00e9cnica coherente",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE",
           "pipeline_meta": {
@@ -130,30 +134,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:42.236082+00:00",
+        "timestamp": "2026-11-19T00:13:14.122142+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE",
-        "entry_sha256": "91b201cefaa441236dac4674f98330067b8701f8a6273dde9863ea5047165211",
+        "entry_sha256": "0d5742e3b04aa5f775b35aba2f165a59f040aa93af858292f0fa8ca6b996ecfe",
         "inputs_summary": {
           "n_signals": "3"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:42.236200+00:00",
+        "timestamp": "2026-11-19T00:13:14.122264+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE",
-        "entry_sha256": "909ffdc346c89ff908d86d5eef68be55ed7d03fe8f47474da99b20381c52cf2d",
+        "entry_sha256": "283d9f741a0d216f59a86c970550e2ac401033a2dadf2c88a3bd2098fc0ef19f",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -164,18 +173,18 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:42.236390+00:00",
+        "timestamp": "2026-11-19T00:13:14.122456+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:41.857611+00:00",
+    "start_time": "2026-11-19T00:13:13.379650+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE.json",
   "evidence_sha256": "1baebefae7bb0048742ec3e2786378d21add803162307e7790705e4e16f03fb5",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE.json\nEvidence SHA-256: 1baebefae7bb0048742ec3e2786378d21add803162307e7790705e4e16f03fb5\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 1/4\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: russian comments=0.64, connections to RU infra=0.64, valid execution traces=0.64.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\nMarcadores culturales + evidencia t\u00e9cnica coherente\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [russian comments] z=0.637 conf=0.85 \u2014 \n  [connections to RU infra] z=0.637 conf=0.85 \u2014 \n  [valid execution traces] z=0.637 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE.json\nEvidence SHA-256: 1baebefae7bb0048742ec3e2786378d21add803162307e7790705e4e16f03fb5\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 1/4\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: russian comments=0.64, connections to RU infra=0.64, valid execution traces=0.64.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1250)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nMarcadores culturales + evidencia t\u00e9cnica coherente\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [russian comments] z=0.637 conf=0.85 \u2014 \n  [connections to RU infra] z=0.637 conf=0.85 \u2014 \n  [valid execution traces] z=0.637 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "SUSPICION_DETECTED",
@@ -186,7 +195,10 @@
         "num": 1
       },
       "is_conclusive": false,
-      "narrative": "Marcadores culturales + evidencia t\u00e9cnica coherente"
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1250)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Marcadores culturales + evidencia t\u00e9cnica coherente",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA_BREAK_003_CULTURAL_TRUE_POSITIVE",
     "pipeline_meta": {
@@ -254,6 +266,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

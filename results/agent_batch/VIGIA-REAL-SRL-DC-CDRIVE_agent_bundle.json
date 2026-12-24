@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:39.259073+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:09.776541+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-REAL-SRL-DC-CDRIVE",
-    "end_time": "2026-07-13T01:58:39.259081+00:00",
+    "end_time": "2026-11-19T00:13:09.776547+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-REAL-SRL-DC-CDRIVE",
-        "entry_sha256": "cb5e735e4794feb02efe842fceb444dddffc2e1bf47b5191212ff67bd7aaa0be",
+        "entry_sha256": "0f9132673ce183bd9ecf5395c5a3f663627bfadf9e255645f6535ff6003e0f28",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-REAL-SRL-DC-CDRIVE"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 9909f70bd22fa55b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:38.882848+00:00",
+        "timestamp": "2026-11-19T00:13:09.405772+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-SRL-DC-CDRIVE",
-        "entry_sha256": "37e51a2dee9d30b1d170f2114a227185e4e81235af98022e51d9664d9a2bc4ee",
+        "entry_sha256": "1f83f84ae4f5fe7d63f0d79641ef4ebc19782f1017a7c03c7772f1926e0ca9ed",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-REAL-SRL-DC-CDRIVE.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:38.882931+00:00",
+        "timestamp": "2026-11-19T00:13:09.405876+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-SRL-DC-CDRIVE",
-        "entry_sha256": "544a958462ec617c797ca60a9a50408b8158396f8c8a7d4091603e21e857af31",
+        "entry_sha256": "12a8acee767583526b1df96ca448c261ab9eade582161d404c90372077552ad6",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-REAL-SRL-DC-CDRIVE.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "8585bcbf2ba0d32490aba4d19109ecd67bad5039e029861939354174c091345e"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:38.883028+00:00",
+        "timestamp": "2026-11-19T00:13:09.405967+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-REAL-SRL-DC-CDRIVE",
-        "entry_sha256": "d65f7f28d1aa877eef9ab125c3419364a7805558c31edd57264bc17cdcc4a687",
+        "entry_sha256": "3c6d2ef6d1eaa808c33048fd66030b8f0e54f1c5e6a7a2262d535005d22ae803",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-REAL-SRL-DC-CDRIVE.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:38.883143+00:00",
+        "timestamp": "2026-11-19T00:13:09.406085+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-REAL-SRL-DC-CDRIVE",
-        "entry_sha256": "d3ea0f69116bf84260e6b847ef605aa2a893a50432f83a0a89e8d1b31f281d39",
+        "entry_sha256": "cb7adae6694d4d3a1a8a5c80c8450fa2a087d01a8e35181105b75c05057c48c5",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "SRL-2018 compromised enterprise network. Domain Controller BASE-DC (shieldbase.lan) disk image (12 GB E01, Windows Server 2016). Registry and shimcache analysis reveals: unknown executable subject_srv..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.5136 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 8 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "SRL-2018 compromised enterprise network. Domain Controller BASE-DC (shieldbase.lan) disk image (12 GB E01, Windows Server 2016). Registry and shimcache analysis reveals: unknown executable subject_srv...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-REAL-SRL-DC-CDRIVE",
           "pipeline_meta": {
@@ -146,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:39.258369+00:00",
+        "timestamp": "2026-11-19T00:13:09.775961+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-REAL-SRL-DC-CDRIVE",
-        "entry_sha256": "b76bb9c34d13b669ceda1e0d629528fa3152c73a41961d5564bdba3e8569aa1a",
+        "entry_sha256": "ddb74a0afc761751c7b5414b3065eb63e982da89048c44452b9dcc487584a0fa",
         "inputs_summary": {
           "n_signals": "8"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:39.258601+00:00",
+        "timestamp": "2026-11-19T00:13:09.776122+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-REAL-SRL-DC-CDRIVE",
-        "entry_sha256": "8a5bea8d44e6fc97016ea8e694a97f90219e766592489eb2acf0133b5e642b51",
+        "entry_sha256": "6693207a28413244ea1577c4ac4a7dc92f3aa4d935e9d8e40f3596577a548492",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -180,18 +189,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:39.258861+00:00",
+        "timestamp": "2026-11-19T00:13:09.776362+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:38.882621+00:00",
+    "start_time": "2026-11-19T00:13:09.384026+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-REAL-SRL-DC-CDRIVE",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-REAL-SRL-DC-CDRIVE.json",
   "evidence_sha256": "8585bcbf2ba0d32490aba4d19109ecd67bad5039e029861939354174c091345e",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-SRL-DC-CDRIVE ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-REAL-SRL-DC-CDRIVE.json\nEvidence SHA-256: 8585bcbf2ba0d32490aba4d19109ecd67bad5039e029861939354174c091345e\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 8 se\u00f1al(es): 8 primaria(s) de ['EVTX file analysis (file size/presence)', 'regipy manual traversal (SYSTEM hive ControlSet001)', 'regipy/ShimCachePlugin', 'regipy/ShimCachePlugin + manual analysis'], 0 derivada(s)/no-analizada(s). Top z: ntdsutil.exe executed on BASE-DC on 2018=0.87, subject_srv.exe found in AppCompatCache =0.81, Three converging indicators of PowerShel=0.72.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nSRL-2018 compromised enterprise network. Domain Controller BASE-DC (shieldbase.lan) disk image (12 GB E01, Windows Server 2016). Registry and shimcache analysis reveals: unknown executable subject_srv.exe in C:\\windows\\ (2018-04-10), ntdsutil.exe execution for NTDS.dit credential dump (2018-04-25), Windows Kits 10 + WinDbg installed on DC (2018-04-11), SYSVOL GPO script deployed to all domain machines (2018-05-14), Autorunsc.exe executed for persistence verification (2018-08-15). Dual NIC: 10.10\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [ntdsutil.exe executed on BASE-DC on 2018-04-25T20:01:52Z per shimcache] z=0.873 conf=0.90 \u2014 \n  [subject_srv.exe found in AppCompatCache (shimcache) at C:\\windows\\subj] z=0.807 conf=0.85 \u2014 \n  [Three converging indicators of PowerShell abuse: (1) PowerShell Script] z=0.722 conf=0.82 \u2014 \n  [Microsoft-Windows-WinRM%4Operational.evtx weighs 43MB on BASE-DC. WinR] z=0.688 conf=0.80 \u2014 \n  [BASE-DC has two active network interfaces: 10.10.4.4/255.255.0.0 (inte] z=0.656 conf=0.80 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 8 | Derived: 0 | Total: 8",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-SRL-DC-CDRIVE ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-REAL-SRL-DC-CDRIVE.json\nEvidence SHA-256: 8585bcbf2ba0d32490aba4d19109ecd67bad5039e029861939354174c091345e\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 8 se\u00f1al(es): 8 primaria(s) de ['EVTX file analysis (file size/presence)', 'regipy manual traversal (SYSTEM hive ControlSet001)', 'regipy/ShimCachePlugin', 'regipy/ShimCachePlugin + manual analysis'], 0 derivada(s)/no-analizada(s). Top z: ntdsutil.exe executed on BASE-DC on 2018=0.87, subject_srv.exe found in AppCompatCache =0.81, Three converging indicators of PowerShel=0.72.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.5136 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 8 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nSRL-2018 compromised enterprise network. Domain Controller BASE-DC (shieldbase.lan) disk image (12 GB E01, Windows Server 2016). Registry and shimcache analysis reveals: unknown executable subject_srv.exe in C:\\windows\\ (2018-04-10), ntdsutil.exe execution for NTDS.dit credential dump (2018-04-25), Windows Kits 10 + WinDbg installed on DC (2018-04-11), SYSVOL GPO script deployed to all domain machines (2018-05-14), Autorunsc.exe executed for persistence verification (2018-08-15). Dual NIC: 10.10\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [ntdsutil.exe executed on BASE-DC on 2018-04-25T20:01:52Z per shimcache] z=0.873 conf=0.90 \u2014 \n  [subject_srv.exe found in AppCompatCache (shimcache) at C:\\windows\\subj] z=0.807 conf=0.85 \u2014 \n  [Three converging indicators of PowerShell abuse: (1) PowerShell Script] z=0.722 conf=0.82 \u2014 \n  [Microsoft-Windows-WinRM%4Operational.evtx weighs 43MB on BASE-DC. WinR] z=0.688 conf=0.80 \u2014 \n  [BASE-DC has two active network interfaces: 10.10.4.4/255.255.0.0 (inte] z=0.656 conf=0.80 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 8 | Derived: 0 | Total: 8",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -226,7 +235,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "SRL-2018 compromised enterprise network. Domain Controller BASE-DC (shieldbase.lan) disk image (12 GB E01, Windows Server 2016). Registry and shimcache analysis reveals: unknown executable subject_srv.exe in C:\\windows\\ (2018-04-10), ntdsutil.exe execution for NTDS.dit credential dump (2018-04-25), Windows Kits 10 + WinDbg installed on DC (2018-04-11), SYSVOL GPO script deployed to all domain machines (2018-05-14), Autorunsc.exe executed for persistence verification (2018-08-15). Dual NIC: 10.10"
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.5136 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 8 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "SRL-2018 compromised enterprise network. Domain Controller BASE-DC (shieldbase.lan) disk image (12 GB E01, Windows Server 2016). Registry and shimcache analysis reveals: unknown executable subject_srv.exe in C:\\windows\\ (2018-04-10), ntdsutil.exe execution for NTDS.dit credential dump (2018-04-25), Windows Kits 10 + WinDbg installed on DC (2018-04-11), SYSVOL GPO script deployed to all domain machines (2018-05-14), Autorunsc.exe executed for persistence verification (2018-08-15). Dual NIC: 10.10",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-REAL-SRL-DC-CDRIVE",
     "pipeline_meta": {
@@ -374,6 +386,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

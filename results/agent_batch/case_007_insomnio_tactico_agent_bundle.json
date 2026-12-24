@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:59:13.163658+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:48.409580+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "case_007_insomnio_tactico",
-    "end_time": "2026-07-13T01:59:13.163665+00:00",
+    "end_time": "2026-11-19T00:13:48.409587+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "case_007_insomnio_tactico",
-        "entry_sha256": "bf418c0130a7a59c744f7237ca3b26a930050475a0148f5690f482ad48f6ccd2",
+        "entry_sha256": "6a3aae21753c8de64c406ef0fc0e3474c5da9e933efb7a227e75a5bf1c583944",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "case_007_insomnio_tactico"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: e2235f1e4365ba6e...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:59:12.774834+00:00",
+        "timestamp": "2026-11-19T00:13:48.037264+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "case_007_insomnio_tactico",
-        "entry_sha256": "dc5b422ad07a350e81f6eb814bdf7859e0a3b60afbe207f43f702e09cc007f35",
+        "entry_sha256": "664906a9d097d812ec38360770c7663399df0b82eab8868a2a96430b60449007",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/case_007_insomnio_tactico.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:59:12.774921+00:00",
+        "timestamp": "2026-11-19T00:13:48.037356+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "case_007_insomnio_tactico",
-        "entry_sha256": "3fbf5b456e178e35c226786ee645012553441c278309bc0b16fd0afcdecc25b9",
+        "entry_sha256": "0d061d23f126a8a04b7fb235fa1f9b706122f1376d626c95c4f03af4c0ebf5ce",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/case_007_insomnio_tactico.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "45c03f2548624dcd540bd8d64181c22bab650c4637dd5d1825111f4480dfa564"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:59:12.775016+00:00",
+        "timestamp": "2026-11-19T00:13:48.037442+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "case_007_insomnio_tactico",
-        "entry_sha256": "a0c8e0460f9a059a71ba2b769cbf388dbc9e72d7e7719cfe63f34373d1188964",
+        "entry_sha256": "bd6175634e28ef75e331de99ef47feea454ca536d55a17ba2f906a2148fe81f7",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/case_007_insomnio_tactico.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:59:12.775131+00:00",
+        "timestamp": "2026-11-19T00:13:48.037541+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "case_007_insomnio_tactico",
-        "entry_sha256": "e0c6e28a3853148c22e0ffab3b945bd129c6668e8dee8fb8f4b6a4445e1fd8fe",
+        "entry_sha256": "c39b326c0d751fc100f1963984d633d0b2fb5f3b4b7b5ab51c067abe54ad1071",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "18/25",
             "confidence": "18/25",
             "is_conclusive": "True",
-            "narrative": "finance_user con baseline de 847 d\u00edas de actividad estrictamente 08:30-18:00 L-V se loguea a las 03:15 AM de un domingo. Accede a archivo Excel de 500MB clasificado como confidencial-3. Proceso excel...."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3622 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "finance_user con baseline de 847 d\u00edas de actividad estrictamente 08:30-18:00 L-V se loguea a las 03:15 AM de un domingo. Accede a archivo Excel de 500MB clasificado como confidencial-3. Proceso excel....",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "case_007_insomnio_tactico",
           "pipeline_meta": {
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:59:13.163143+00:00",
+        "timestamp": "2026-11-19T00:13:48.409033+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "case_007_insomnio_tactico",
-        "entry_sha256": "f6f23cf85b3dad399526d2221a4adb0749ecaff3a1e5b79d43832ef1429e7930",
+        "entry_sha256": "6639e0ed4deccf456a452b63d62cbcdf01c63c49d3f2364ac4ad9e57d7000350",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:59:13.163263+00:00",
+        "timestamp": "2026-11-19T00:13:48.409172+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "case_007_insomnio_tactico",
-        "entry_sha256": "11246aa54993ecf4560f0364193555e6ce2a7cd1c19d5480fd4250eb38ba73bf",
+        "entry_sha256": "06307d31be8ee1935dab7d2faf76396e3dd0f8e3a5304d19a0c1bf3f4b457d36",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:59:13.163477+00:00",
+        "timestamp": "2026-11-19T00:13:48.409398+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:59:12.774599+00:00",
+    "start_time": "2026-11-19T00:13:48.015701+00:00",
     "total_entries": 7
   },
   "case_id": "case_007_insomnio_tactico",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/case_007_insomnio_tactico.json",
   "evidence_sha256": "45c03f2548624dcd540bd8d64181c22bab650c4637dd5d1825111f4480dfa564",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE case_007_insomnio_tactico ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/case_007_insomnio_tactico.json\nEvidence SHA-256: 45c03f2548624dcd540bd8d64181c22bab650c4637dd5d1825111f4480dfa564\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 18/25\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_file_audit', 'sift_ueba', 'sift_volatility', 'sift_vpn_log'], 0 derivada(s)/no-analizada(s). Top z: excel.exe en memoria con archivo mapeado=0.90, Baseline hist\u00f3rico: finance_user nunca h=0.46, Acceso a 'Q2_Financials_Forecast.xlsx' (=0.44.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nfinance_user con baseline de 847 d\u00edas de actividad estrictamente 08:30-18:00 L-V se loguea a las 03:15 AM de un domingo. Accede a archivo Excel de 500MB clasificado como confidencial-3. Proceso excel.exe escribe archivo upload.tmp de 500MB.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [excel.exe en memoria con archivo mapeado y handle de escritura a \\Temp] z=0.902 conf=0.95 \u2014 \n  [Baseline hist\u00f3rico: finance_user nunca hab\u00eda logueado fuera de 08:30-1] z=0.460 conf=0.50 \u2014 \n  [Acceso a 'Q2_Financials_Forecast.xlsx' (500MB), clasificaci\u00f3n confiden] z=0.440 conf=0.55 \u2014 \n  [Login VPN exitoso a las 03:15 AM de domingo. Credenciales correctas. M] z=0.368 conf=0.40 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE case_007_insomnio_tactico ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/case_007_insomnio_tactico.json\nEvidence SHA-256: 45c03f2548624dcd540bd8d64181c22bab650c4637dd5d1825111f4480dfa564\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 18/25\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_file_audit', 'sift_ueba', 'sift_volatility', 'sift_vpn_log'], 0 derivada(s)/no-analizada(s). Top z: excel.exe en memoria con archivo mapeado=0.90, Baseline hist\u00f3rico: finance_user nunca h=0.46, Acceso a 'Q2_Financials_Forecast.xlsx' (=0.44.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3622 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nfinance_user con baseline de 847 d\u00edas de actividad estrictamente 08:30-18:00 L-V se loguea a las 03:15 AM de un domingo. Accede a archivo Excel de 500MB clasificado como confidencial-3. Proceso excel.exe escribe archivo upload.tmp de 500MB.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [excel.exe en memoria con archivo mapeado y handle de escritura a \\Temp] z=0.902 conf=0.95 \u2014 \n  [Baseline hist\u00f3rico: finance_user nunca hab\u00eda logueado fuera de 08:30-1] z=0.460 conf=0.50 \u2014 \n  [Acceso a 'Q2_Financials_Forecast.xlsx' (500MB), clasificaci\u00f3n confiden] z=0.440 conf=0.55 \u2014 \n  [Login VPN exitoso a las 03:15 AM de domingo. Credenciales correctas. M] z=0.368 conf=0.40 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -218,7 +227,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "finance_user con baseline de 847 d\u00edas de actividad estrictamente 08:30-18:00 L-V se loguea a las 03:15 AM de un domingo. Accede a archivo Excel de 500MB clasificado como confidencial-3. Proceso excel.exe escribe archivo upload.tmp de 500MB."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3622 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "finance_user con baseline de 847 d\u00edas de actividad estrictamente 08:30-18:00 L-V se loguea a las 03:15 AM de un domingo. Accede a archivo Excel de 500MB clasificado como confidencial-3. Proceso excel.exe escribe archivo upload.tmp de 500MB.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "case_007_insomnio_tactico",
     "pipeline_meta": {
@@ -302,6 +314,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

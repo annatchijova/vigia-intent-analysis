@@ -1,50 +1,50 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-08-01T21:16:29.008657+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:33.526176+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-REAL-SONY-001",
-    "end_time": "2026-08-01T21:16:29.008663+00:00",
+    "end_time": "2026-11-19T00:12:33.526183+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-REAL-SONY-001",
-        "entry_sha256": "ffd4af7c9bcae2b253dc2029faf1cecf1ba59cc5663071f242bf812e457cb2f7",
+        "entry_sha256": "e339e994f6b3a5907d92c98179406d98a1f93782cd92928c732e64fdf0d0b02b",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-REAL-SONY-001"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: aaf9d220f681ce27...; runtime fingerprint: f2d94e95391fc828...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "aaf9d220f681ce2720749a524979a01363811def99b4f13c2454dc29bc00e80e",
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
           "agent_version": "1.0.0-SANS-2026",
-          "runtime_fingerprint": "f2d94e95391fc8282ba48e8a82c13355545908dde7980bf63ebf3ef40a59871f"
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-08-01T21:16:28.663342+00:00",
+        "timestamp": "2026-11-19T00:12:33.155888+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-SONY-001",
-        "entry_sha256": "3b0bff166cdb8e4221428c5f5d4fbde0a867633dd4304a9fa83bd67763be4b3a",
+        "entry_sha256": "de94f3923f18ad3b9cbbe608998b3cab2a05e49c116b13f440e4745373b61d68",
         "inputs_summary": {
-          "path": "/home/labestiadevigia/Downloads/VIGIA-REAL-SONY-001.json"
+          "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SONY-001.json"
         },
         "iteration": 0,
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-08-01T21:16:28.663424+00:00",
+        "timestamp": "2026-11-19T00:12:33.156001+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-SONY-001",
-        "entry_sha256": "a91541457ec226a71ff805e30a8e7aaa2cc86cc4da8f932bfba90d5b33c0e593",
+        "entry_sha256": "bfe420f4f6661d2a6b30b919bc476e6edefc2ad8faffef8d18277a2242cad74b",
         "inputs_summary": {
-          "path": "/home/labestiadevigia/Downloads/VIGIA-REAL-SONY-001.json"
+          "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SONY-001.json"
         },
         "iteration": 0,
         "note": "Evidence verified: 72c6bf2c0bf3daea...",
@@ -52,15 +52,15 @@
           "sha256": "72c6bf2c0bf3daea5716a920faf4c1040ea32eb0e4cfa4f62455c374d9f83506"
         },
         "seq": 3,
-        "timestamp": "2026-08-01T21:16:28.663499+00:00",
+        "timestamp": "2026-11-19T00:12:33.156108+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-REAL-SONY-001",
-        "entry_sha256": "91f956b91bf912bf29dfe240a5040f08363878f0b0f893d3b1d5acb437bff566",
+        "entry_sha256": "1ac6f10ff265238936ff96d620e2b348fa5a366b022c970988dc3621b8ff912b",
         "inputs_summary": {
-          "evidence": "/home/labestiadevigia/Downloads/VIGIA-REAL-SONY-001.json",
+          "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SONY-001.json",
           "iteration": "0",
           "params": {}
         },
@@ -68,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-08-01T21:16:28.663582+00:00",
+        "timestamp": "2026-11-19T00:12:33.156217+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-REAL-SONY-001",
-        "entry_sha256": "6239b15426e0b869f76a43dae5d27f3ac66121f4293ffb4ef1a98bd4bdadbd61",
+        "entry_sha256": "95e2f78a42a2a2a55be610da0377e405ae4b3b19d69c62f14f087a55037ef329",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -150,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-08-01T21:16:29.008156+00:00",
+        "timestamp": "2026-11-19T00:12:33.525599+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-REAL-SONY-001",
-        "entry_sha256": "f0db052998087b4f7111b8e7eb87456b75ed3b3d8aaa7baa9e57902817dd5eb8",
+        "entry_sha256": "30ec8d9f82e387d4d87ab5207800f17900c19c085bfb1cf7e08b25d9ef068760",
         "inputs_summary": {
           "n_signals": "6"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-08-01T21:16:29.008285+00:00",
+        "timestamp": "2026-11-19T00:12:33.525742+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-REAL-SONY-001",
-        "entry_sha256": "eae84c427cc725ddc921edea99e41d2750ddaffe66f76b5bc8454666a5f78f18",
+        "entry_sha256": "27733f2f38aa3cc6c3d7f9e74f3ef13232750f31af07c5a51ce5e33890cead9e",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -184,18 +189,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-08-01T21:16:29.008500+00:00",
+        "timestamp": "2026-11-19T00:12:33.525983+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-08-01T21:16:28.643075+00:00",
+    "start_time": "2026-11-19T00:12:33.133897+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-REAL-SONY-001",
-  "evidence_path": "/home/labestiadevigia/Downloads/VIGIA-REAL-SONY-001.json",
+  "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SONY-001.json",
   "evidence_sha256": "72c6bf2c0bf3daea5716a920faf4c1040ea32eb0e4cfa4f62455c374d9f83506",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-SONY-001 ===\nEvidence: /home/labestiadevigia/Downloads/VIGIA-REAL-SONY-001.json\nEvidence SHA-256: 72c6bf2c0bf3daea5716a920faf4c1040ea32eb0e4cfa4f62455c374d9f83506\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 7/10\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 6 se\u00f1al(es): 6 primaria(s) de ['public FBI infrastructure analysis', 'public malware analysis (FBI / Novetta / Kaspersky)', 'public reporting on The Interview controversy', 'public reporting on attribution disputes', 'public reporting on data leaks', 'public threat messages'], 0 derivada(s)/no-analizada(s). Top z: Physical violence threats against theate=0.77, Destructive wiper malware deployed acros=0.66, Massive data exfiltration \u2014 100+ TB clai=0.56.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3521 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 3 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nOn November 24, 2014, Sony Pictures Entertainment (SPE) suffered a catastrophic cyberattack by a group calling itself 'Guardians of Peace' (GOP). The attack combined data exfiltration (100+ TB claimed), destructive wiper malware (variant of Shamoon), and public threats of physical violence against theaters screening 'The Interview.' The FBI attributed the attack to North Korea; independent experts disputed this. The forensic question is not whether the attack occurred, but whether the totality o\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Physical violence threats against theaters \u2014 the escalation artifact. ] z=0.765 conf=0.85 \u2014 \n  [Destructive wiper malware deployed across Sony's global network. FIRST] z=0.663 conf=0.78 \u2014 \n  [Massive data exfiltration \u2014 100+ TB claimed, including unreleased film] z=0.562 conf=0.72 \u2014 \n  [The Interview \u2014 the motive anchor. FIRSTNESS: a comedy film depicting ] z=0.495 conf=0.90 \u2014 \n  [IP infrastructure overlap with known North Korean networks. FIRSTNESS:] z=0.468 conf=0.65 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 6 | Derived: 0 | Total: 6",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-SONY-001 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SONY-001.json\nEvidence SHA-256: 72c6bf2c0bf3daea5716a920faf4c1040ea32eb0e4cfa4f62455c374d9f83506\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 7/10\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 6 se\u00f1al(es): 6 primaria(s) de ['public FBI infrastructure analysis', 'public malware analysis (FBI / Novetta / Kaspersky)', 'public reporting on The Interview controversy', 'public reporting on attribution disputes', 'public reporting on data leaks', 'public threat messages'], 0 derivada(s)/no-analizada(s). Top z: Physical violence threats against theate=0.77, Destructive wiper malware deployed acros=0.66, Massive data exfiltration \u2014 100+ TB clai=0.56.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3521 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 3 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nOn November 24, 2014, Sony Pictures Entertainment (SPE) suffered a catastrophic cyberattack by a group calling itself 'Guardians of Peace' (GOP). The attack combined data exfiltration (100+ TB claimed), destructive wiper malware (variant of Shamoon), and public threats of physical violence against theaters screening 'The Interview.' The FBI attributed the attack to North Korea; independent experts disputed this. The forensic question is not whether the attack occurred, but whether the totality o\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Physical violence threats against theaters \u2014 the escalation artifact. ] z=0.765 conf=0.85 \u2014 \n  [Destructive wiper malware deployed across Sony's global network. FIRST] z=0.663 conf=0.78 \u2014 \n  [Massive data exfiltration \u2014 100+ TB claimed, including unreleased film] z=0.562 conf=0.72 \u2014 \n  [The Interview \u2014 the motive anchor. FIRSTNESS: a comedy film depicting ] z=0.495 conf=0.90 \u2014 \n  [IP infrastructure overlap with known North Korean networks. FIRSTNESS:] z=0.468 conf=0.65 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 6 | Derived: 0 | Total: 6",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -349,7 +354,7 @@
       }
     ]
   },
-  "runtime_fingerprint": "f2d94e95391fc8282ba48e8a82c13355545908dde7980bf63ebf3ef40a59871f",
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

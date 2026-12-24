@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:04.214729+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:28.289590+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-REAL-DEFI-DRAIN-001",
-    "end_time": "2026-07-13T01:58:04.214736+00:00",
+    "end_time": "2026-11-19T00:12:28.289597+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-REAL-DEFI-DRAIN-001",
-        "entry_sha256": "64f819930bd63b52af9156156ef51a1025634c1a801e7d67c922a97c9be40248",
+        "entry_sha256": "c1d94120021fe840c11d7fef4bd5834106a2b251fc4165b5a5b4ef5e366ecb98",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-REAL-DEFI-DRAIN-001"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:03.844287+00:00",
+        "timestamp": "2026-11-19T00:12:27.920268+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-DEFI-DRAIN-001",
-        "entry_sha256": "a3426d6f05a2452e75761ff626192607fee48c8c13f9eadb7ef1e285430504ff",
+        "entry_sha256": "7a23e225e551da16332b0e657cad00a2df8842eb447bcc3f896695004cd685a7",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-DEFI-DRAIN-001.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:03.844371+00:00",
+        "timestamp": "2026-11-19T00:12:27.920364+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-DEFI-DRAIN-001",
-        "entry_sha256": "c839d7564be0763f7f92e0e966be6dfa3fdaf4252debca59bc439bd9cfd3a6db",
+        "entry_sha256": "e35fb62b85955e3eb4a74245783a1d928979827ab3c5e3c4ee39c3df5e220a77",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-DEFI-DRAIN-001.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "919e68ed68710d55ec5f3aba7ff72566b777879bea253b975936dc664095904f"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:03.844460+00:00",
+        "timestamp": "2026-11-19T00:12:27.920449+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-REAL-DEFI-DRAIN-001",
-        "entry_sha256": "8a73004cf4c55c5af1e72ac3ce09bf81b2722fe5d76cba47900ae243d5600732",
+        "entry_sha256": "200a1bd99592994a3cd3750a9d908583ef752da8ee1739d46c57406b97c786ae",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-DEFI-DRAIN-001.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:03.844560+00:00",
+        "timestamp": "2026-11-19T00:12:27.920549+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-REAL-DEFI-DRAIN-001",
-        "entry_sha256": "945d16a6b392594a573e15f8c1db628abf3ec926cef4f7218b9468149a73c9c9",
+        "entry_sha256": "3b0626dc2aab3cb2ef021642bee64e91c1039ed3bd54258711138fdff9653b25",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "Multi-chain cryptocurrency drainer distributed via paid Instagram ads. Full attacker backend exposed in client-side JS bundle. Carnegie manipulation documented in source code."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4964 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Multi-chain cryptocurrency drainer distributed via paid Instagram ads. Full attacker backend exposed in client-side JS bundle. Carnegie manipulation documented in source code.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-REAL-DEFI-DRAIN-001",
           "pipeline_meta": {
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:04.214219+00:00",
+        "timestamp": "2026-11-19T00:12:28.289052+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-REAL-DEFI-DRAIN-001",
-        "entry_sha256": "627f572079c37786e1b6db7d6dca668c68815f9e8bb9bfba6e9611d2c75f2590",
+        "entry_sha256": "f59ec0b895a3bae795c856d957833d9907fad41f2a09fa462255946e6eebcf17",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:04.214345+00:00",
+        "timestamp": "2026-11-19T00:12:28.289194+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-REAL-DEFI-DRAIN-001",
-        "entry_sha256": "9a3c8313959784a50fb8c39bc19518aa35ccddb617fcb3b04fd90c97b28717eb",
+        "entry_sha256": "045108295e1551f0ef009c005627dabdd4ae6c022c3970c255aa87210e8589c4",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:04.214551+00:00",
+        "timestamp": "2026-11-19T00:12:28.289411+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:03.844047+00:00",
+    "start_time": "2026-11-19T00:12:27.898702+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-REAL-DEFI-DRAIN-001",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-DEFI-DRAIN-001.json",
   "evidence_sha256": "919e68ed68710d55ec5f3aba7ff72566b777879bea253b975936dc664095904f",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-DEFI-DRAIN-001 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-DEFI-DRAIN-001.json\nEvidence SHA-256: 919e68ed68710d55ec5f3aba7ff72566b777879bea253b975936dc664095904f\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['playwright_cdp_network_intercept', 'playwright_cdp_sandbox'], 0 derivada(s)/no-analizada(s). Top z: JS bundle index-BJT51uc1.js (578KB) cont=0.93, WalletConnect v2 modal auto-activates on=0.92, Active Instagram paid ad campaign (utm_i=0.83.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nMulti-chain cryptocurrency drainer distributed via paid Instagram ads. Full attacker backend exposed in client-side JS bundle. Carnegie manipulation documented in source code.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [JS bundle index-BJT51uc1.js (578KB) contains VITE_DRAINER_SECRET, EVM ] z=0.931 conf=0.95 \u2014 \n  [WalletConnect v2 modal auto-activates on page load. connectWallet() en] z=0.921 conf=0.95 \u2014 \n  [Active Instagram paid ad campaign (utm_id: 52525097425042) impersonati] z=0.828 conf=0.90 \u2014 \n  [WalletConnect project ID 5816c5bba147eba277e1575494697210 abused to di] z=0.810 conf=0.92 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-DEFI-DRAIN-001 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-DEFI-DRAIN-001.json\nEvidence SHA-256: 919e68ed68710d55ec5f3aba7ff72566b777879bea253b975936dc664095904f\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['playwright_cdp_network_intercept', 'playwright_cdp_sandbox'], 0 derivada(s)/no-analizada(s). Top z: JS bundle index-BJT51uc1.js (578KB) cont=0.93, WalletConnect v2 modal auto-activates on=0.92, Active Instagram paid ad campaign (utm_i=0.83.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4964 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nMulti-chain cryptocurrency drainer distributed via paid Instagram ads. Full attacker backend exposed in client-side JS bundle. Carnegie manipulation documented in source code.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [JS bundle index-BJT51uc1.js (578KB) contains VITE_DRAINER_SECRET, EVM ] z=0.931 conf=0.95 \u2014 \n  [WalletConnect v2 modal auto-activates on page load. connectWallet() en] z=0.921 conf=0.95 \u2014 \n  [Active Instagram paid ad campaign (utm_id: 52525097425042) impersonati] z=0.828 conf=0.90 \u2014 \n  [WalletConnect project ID 5816c5bba147eba277e1575494697210 abused to di] z=0.810 conf=0.92 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -218,7 +227,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "Multi-chain cryptocurrency drainer distributed via paid Instagram ads. Full attacker backend exposed in client-side JS bundle. Carnegie manipulation documented in source code."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4964 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Multi-chain cryptocurrency drainer distributed via paid Instagram ads. Full attacker backend exposed in client-side JS bundle. Carnegie manipulation documented in source code.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-REAL-DEFI-DRAIN-001",
     "pipeline_meta": {
@@ -302,6 +314,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

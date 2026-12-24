@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:40.742808+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:11.840790+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-REAL-VANKO",
-    "end_time": "2026-07-13T01:58:40.742815+00:00",
+    "end_time": "2026-11-19T00:13:11.840796+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-REAL-VANKO",
-        "entry_sha256": "df3924ecb63a987f5d13e6b2d7231a45d75408bd7d7951af7d2d458f71afd156",
+        "entry_sha256": "111d5b8a0ae872eb8f7dd9a3e4d58a2b6b6c9db77572e765e1f2fb706264ce8e",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-REAL-VANKO"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 9909f70bd22fa55b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:40.364032+00:00",
+        "timestamp": "2026-11-19T00:13:11.469116+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-VANKO",
-        "entry_sha256": "2523c44d90b98f3157271dc4c45f429c7222e294de245651045c12ca7be59495",
+        "entry_sha256": "d93b0c5d757f25d41e11f8c1c646f1c11291cfdacca704abadc7e227f16feaaa",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-REAL-VANKO.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:40.364132+00:00",
+        "timestamp": "2026-11-19T00:13:11.469210+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-VANKO",
-        "entry_sha256": "62afa382d82c4985b1acb41aabecf04dd941d40d58738292b5214a3fd8b8368e",
+        "entry_sha256": "341ca5674cbd0d3bff54ff252546c5c6e066274e7aa1523e0a0835ab9be3dc81",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-REAL-VANKO.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "01f388e319aeea9ac06022821f7b18f24baf96ac0ce9352d768513808fd129f1"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:40.364232+00:00",
+        "timestamp": "2026-11-19T00:13:11.469301+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-REAL-VANKO",
-        "entry_sha256": "0056419c4f7ea9c11afaab0133a8667a2db803e3adff3922a01835a19a025c0d",
+        "entry_sha256": "3d3cd38f5d49451dd48de7e67e93cc5c9484e11a6f2159220e0d4da95879d704",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-REAL-VANKO.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:40.364333+00:00",
+        "timestamp": "2026-11-19T00:13:11.469405+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-REAL-VANKO",
-        "entry_sha256": "0abcb889732906673d814d8b30cfd7c788ea8bd291c4331e3ac614ee81e0fcdf",
+        "entry_sha256": "370adbbc5083f266863a8e253c729238229a86176302c25216067158b320d0c1",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "9/10",
             "confidence": "9/10",
             "is_conclusive": "True",
-            "narrative": "FOR500 case. Anthony Vanko, lead biochemical engineer at Stark Enterprises DC R&D Facility, suspected of exfiltrating classified research (zebrafish DNA, rapid cell regeneration, weaponization researc..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4523 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 7 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "FOR500 case. Anthony Vanko, lead biochemical engineer at Stark Enterprises DC R&D Facility, suspected of exfiltrating classified research (zebrafish DNA, rapid cell regeneration, weaponization researc...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-REAL-VANKO",
           "pipeline_meta": {
@@ -146,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:40.742084+00:00",
+        "timestamp": "2026-11-19T00:13:11.840211+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-REAL-VANKO",
-        "entry_sha256": "858d556ad4e67f380c8fcbc72587ea2ae647296530214797341956c322bdf83d",
+        "entry_sha256": "1da3320e61b6f62aac44dbefd59d339ef3e9affbab80cd1e2b60523061406323",
         "inputs_summary": {
           "n_signals": "7"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:40.742262+00:00",
+        "timestamp": "2026-11-19T00:13:11.840359+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-REAL-VANKO",
-        "entry_sha256": "0ec7b540e8277da84c034c8be2f879e4662e584d19b0cabb9a432da62b00120f",
+        "entry_sha256": "b5f3f5b654eae8bf054dc96d59f3dc97f5e2a60cb06debd851ed3527ae1b1985",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -180,18 +189,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:40.742578+00:00",
+        "timestamp": "2026-11-19T00:13:11.840607+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:40.363804+00:00",
+    "start_time": "2026-11-19T00:13:11.447212+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-REAL-VANKO",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-REAL-VANKO.json",
   "evidence_sha256": "01f388e319aeea9ac06022821f7b18f24baf96ac0ce9352d768513808fd129f1",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-VANKO ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-REAL-VANKO.json\nEvidence SHA-256: 01f388e319aeea9ac06022821f7b18f24baf96ac0ce9352d768513808fd129f1\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 9/10\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 7 se\u00f1al(es): 7 primaria(s) de ['RegRipper ntuser plugin on NTUSER_defaultprinter.DAT', 'ntfs-3g read-only mount + directory listing', 'ntfs-3g read-only mount + manual analysis', 'tshark + strings analysis'], 0 derivada(s)/no-analizada(s). Top z: transfers.log at C:\\Users\\defaultprinter=0.90, Classified Stark Enterprises research do=0.87, ftpd.ini configuration file at C:\\Users\\=0.84.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nFOR500 case. Anthony Vanko, lead biochemical engineer at Stark Enterprises DC R&D Facility, suspected of exfiltrating classified research (zebrafish DNA, rapid cell regeneration, weaponization research) to a Chinese university server. Evidence: Microsoft Surface 3 (119GB physical EWF image, FTK Imager 2.9, examiner Ovie Carroll, 2016-11-04). Key findings: hidden 'defaultprinter' service account; smallftpd.exe FTP server (VT 1/72, packed); ftpd.ini with auto_run=1 exposing entire user directory; \n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [transfers.log at C:\\Users\\defaultprinter\\transfers.log. Single entry: ] z=0.902 conf=0.92 \u2014 \n  [Classified Stark Enterprises research documents found on device under ] z=0.873 conf=0.90 \u2014 \n  [ftpd.ini configuration file at C:\\Users\\defaultprinter\\ftpd.ini. Criti] z=0.845 conf=0.88 \u2014 \n  [Hidden user account 'defaultprinter' at C:\\Users\\defaultprinter\\. Acco] z=0.809 conf=0.87 \u2014 \n  [smallftpd.exe found at C:\\Users\\defaultprinter\\smallftpd.exe, SHA-256:] z=0.746 conf=0.82 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 7 | Derived: 0 | Total: 7",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-VANKO ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-REAL-VANKO.json\nEvidence SHA-256: 01f388e319aeea9ac06022821f7b18f24baf96ac0ce9352d768513808fd129f1\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 9/10\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 7 se\u00f1al(es): 7 primaria(s) de ['RegRipper ntuser plugin on NTUSER_defaultprinter.DAT', 'ntfs-3g read-only mount + directory listing', 'ntfs-3g read-only mount + manual analysis', 'tshark + strings analysis'], 0 derivada(s)/no-analizada(s). Top z: transfers.log at C:\\Users\\defaultprinter=0.90, Classified Stark Enterprises research do=0.87, ftpd.ini configuration file at C:\\Users\\=0.84.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4523 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 7 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nFOR500 case. Anthony Vanko, lead biochemical engineer at Stark Enterprises DC R&D Facility, suspected of exfiltrating classified research (zebrafish DNA, rapid cell regeneration, weaponization research) to a Chinese university server. Evidence: Microsoft Surface 3 (119GB physical EWF image, FTK Imager 2.9, examiner Ovie Carroll, 2016-11-04). Key findings: hidden 'defaultprinter' service account; smallftpd.exe FTP server (VT 1/72, packed); ftpd.ini with auto_run=1 exposing entire user directory; \n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [transfers.log at C:\\Users\\defaultprinter\\transfers.log. Single entry: ] z=0.902 conf=0.92 \u2014 \n  [Classified Stark Enterprises research documents found on device under ] z=0.873 conf=0.90 \u2014 \n  [ftpd.ini configuration file at C:\\Users\\defaultprinter\\ftpd.ini. Criti] z=0.845 conf=0.88 \u2014 \n  [Hidden user account 'defaultprinter' at C:\\Users\\defaultprinter\\. Acco] z=0.809 conf=0.87 \u2014 \n  [smallftpd.exe found at C:\\Users\\defaultprinter\\smallftpd.exe, SHA-256:] z=0.746 conf=0.82 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 7 | Derived: 0 | Total: 7",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -226,7 +235,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "FOR500 case. Anthony Vanko, lead biochemical engineer at Stark Enterprises DC R&D Facility, suspected of exfiltrating classified research (zebrafish DNA, rapid cell regeneration, weaponization research) to a Chinese university server. Evidence: Microsoft Surface 3 (119GB physical EWF image, FTK Imager 2.9, examiner Ovie Carroll, 2016-11-04). Key findings: hidden 'defaultprinter' service account; smallftpd.exe FTP server (VT 1/72, packed); ftpd.ini with auto_run=1 exposing entire user directory; "
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4523 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 7 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "FOR500 case. Anthony Vanko, lead biochemical engineer at Stark Enterprises DC R&D Facility, suspected of exfiltrating classified research (zebrafish DNA, rapid cell regeneration, weaponization research) to a Chinese university server. Evidence: Microsoft Surface 3 (119GB physical EWF image, FTK Imager 2.9, examiner Ovie Carroll, 2016-11-04). Key findings: hidden 'defaultprinter' service account; smallftpd.exe FTP server (VT 1/72, packed); ftpd.ini with auto_run=1 exposing entire user directory; ",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-REAL-VANKO",
     "pipeline_meta": {
@@ -358,6 +370,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

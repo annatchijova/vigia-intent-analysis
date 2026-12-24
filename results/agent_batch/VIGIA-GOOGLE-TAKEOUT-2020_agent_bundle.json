@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:57:50.832226+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:12.559257+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-GOOGLE-TAKEOUT-2020",
-    "end_time": "2026-07-13T01:57:50.832232+00:00",
+    "end_time": "2026-11-19T00:12:12.559264+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-GOOGLE-TAKEOUT-2020",
-        "entry_sha256": "6aede42830723cfea7ab76c382183dbe4706071928774caa2d728016fb05ac55",
+        "entry_sha256": "d1241616060063cc924f0df2e252abff202fbab6af0bab0623987f294f37c15e",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-GOOGLE-TAKEOUT-2020"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:50.458574+00:00",
+        "timestamp": "2026-11-19T00:12:12.191565+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-GOOGLE-TAKEOUT-2020",
-        "entry_sha256": "2f04dd707d7f1f811406f2164d617b2dde966fcf45df603eb5025990af5de121",
+        "entry_sha256": "29fb2585f20719b95822f4f2429d2373aa56f22b10e2c04703f789e95d19a5dc",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-GOOGLE-TAKEOUT-2020.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:50.458656+00:00",
+        "timestamp": "2026-11-19T00:12:12.191659+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-GOOGLE-TAKEOUT-2020",
-        "entry_sha256": "e19f50c05cebcd9fd1c1bcb25a4c3bd41d14fa62287b975dec7df93cc306fb6f",
+        "entry_sha256": "9aacfddb1ed10b905e7a7febc3d569f38d7d3e19a173114b577615df90699bd5",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-GOOGLE-TAKEOUT-2020.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "104531d7360cb6237558c79b9392b372958c3e05a77d0e3e06f8d83d73c7cc2a"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:50.458755+00:00",
+        "timestamp": "2026-11-19T00:12:12.191750+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-GOOGLE-TAKEOUT-2020",
-        "entry_sha256": "227b3502e59f5c9eb3e36a578fbb4f5b20218a5388ab40281365f98b153378af",
+        "entry_sha256": "fc8e069be3c792b0c473112f4bdb662f4f32f1423e864dd7561da4c554a71cd5",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-GOOGLE-TAKEOUT-2020.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:50.458855+00:00",
+        "timestamp": "2026-11-19T00:12:12.191850+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-GOOGLE-TAKEOUT-2020",
-        "entry_sha256": "92ef2331200500999c2cfa35d258e08dbd6d4003dd6f5b151c764f8ea4a15a50",
+        "entry_sha256": "90aea751d1de58a60659716e857600e3c537de69a2d007ce04872f8021288e51",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "77/100",
             "confidence": "77/100",
             "is_conclusive": "True",
-            "narrative": "Google Takeout export from Chester Russell (king.chester.802@gmail.com), Champlain College cybersecurity student, Google Pixel 3. Three convergent MALICE clusters: (1) Android exploitation research ca..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3851 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 5 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Google Takeout export from Chester Russell (king.chester.802@gmail.com), Champlain College cybersecurity student, Google Pixel 3. Three convergent MALICE clusters: (1) Android exploitation research ca...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-GOOGLE-TAKEOUT-2020",
           "pipeline_meta": {
@@ -146,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:50.831682+00:00",
+        "timestamp": "2026-11-19T00:12:12.558697+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-GOOGLE-TAKEOUT-2020",
-        "entry_sha256": "c636d214e20c6324074251a14153e09864464c10d3451335b67c403b9628d5ec",
+        "entry_sha256": "43ad40d61ff30bbcd954edad5adfc4ab9d52fa7d7f39a972fa88cc6140b2d1bd",
         "inputs_summary": {
           "n_signals": "5"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:50.831818+00:00",
+        "timestamp": "2026-11-19T00:12:12.558836+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-GOOGLE-TAKEOUT-2020",
-        "entry_sha256": "a66f5fc91ab883f82a23263f7de5082a35df0a8f06c1a166ebf93d22c1df4706",
+        "entry_sha256": "9ddff5f76eb950c6287b78f30854102fd89ea873c00609e9fbca0ae0b7ad20a4",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -180,18 +189,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:50.832030+00:00",
+        "timestamp": "2026-11-19T00:12:12.559066+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:50.458347+00:00",
+    "start_time": "2026-11-19T00:12:12.169867+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-GOOGLE-TAKEOUT-2020",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-GOOGLE-TAKEOUT-2020.json",
   "evidence_sha256": "104531d7360cb6237558c79b9392b372958c3e05a77d0e3e06f8d83d73c7cc2a",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-GOOGLE-TAKEOUT-2020 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-GOOGLE-TAKEOUT-2020.json\nEvidence SHA-256: 104531d7360cb6237558c79b9392b372958c3e05a77d0e3e06f8d83d73c7cc2a\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 77/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 5 se\u00f1al(es): 5 primaria(s) de ['generate_forensic_hash', 'read_evidence'], 0 derivada(s)/no-analizada(s). Top z: Chestnut_CV.exe \u2014 PE32+ executable (cons=0.92, Mail/All mail.mbox (97 emails): Mar 23 1=0.87, 2020 CTF - Takeout.zip: complete Google =0.85.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nGoogle Takeout export from Chester Russell (king.chester.802@gmail.com), Champlain College cybersecurity student, Google Pixel 3. Three convergent MALICE clusters: (1) Android exploitation research campaign starting Jan 25 2020 (Metasploit, Magisk hidden root, system partition modification); (2) pre-travel OPSEC implementation Mar 5-6 (Magisk, camera metadata stripping 'camera app no metadata Android', app encryption) immediately before Norway trip; (3) spear-phishing attack Mar 23 against Warre\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Chestnut_CV.exe \u2014 PE32+ executable (console) x86-64, 26,895,731 bytes,] z=0.921 conf=0.97 \u2014 \n  [Mail/All mail.mbox (97 emails): Mar 23 19:52 \u2014 Chester emailed warrenh] z=0.874 conf=0.95 \u2014 \n  [2020 CTF - Takeout.zip: complete Google account export for king.cheste] z=0.855 conf=0.95 \u2014 \n  [Contacts/All Contacts.vcf: Alan Brunswick listed as 'Mastermind (Alan)] z=0.810 conf=0.92 \u2014 \n  [My Activity/Search and Chrome: Jan 25 2020 \u2014 'how do i hack on an andr] z=0.765 conf=0.90 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 5 | Derived: 0 | Total: 5",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-GOOGLE-TAKEOUT-2020 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-GOOGLE-TAKEOUT-2020.json\nEvidence SHA-256: 104531d7360cb6237558c79b9392b372958c3e05a77d0e3e06f8d83d73c7cc2a\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 77/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 5 se\u00f1al(es): 5 primaria(s) de ['generate_forensic_hash', 'read_evidence'], 0 derivada(s)/no-analizada(s). Top z: Chestnut_CV.exe \u2014 PE32+ executable (cons=0.92, Mail/All mail.mbox (97 emails): Mar 23 1=0.87, 2020 CTF - Takeout.zip: complete Google =0.85.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3851 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 5 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nGoogle Takeout export from Chester Russell (king.chester.802@gmail.com), Champlain College cybersecurity student, Google Pixel 3. Three convergent MALICE clusters: (1) Android exploitation research campaign starting Jan 25 2020 (Metasploit, Magisk hidden root, system partition modification); (2) pre-travel OPSEC implementation Mar 5-6 (Magisk, camera metadata stripping 'camera app no metadata Android', app encryption) immediately before Norway trip; (3) spear-phishing attack Mar 23 against Warre\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Chestnut_CV.exe \u2014 PE32+ executable (console) x86-64, 26,895,731 bytes,] z=0.921 conf=0.97 \u2014 \n  [Mail/All mail.mbox (97 emails): Mar 23 19:52 \u2014 Chester emailed warrenh] z=0.874 conf=0.95 \u2014 \n  [2020 CTF - Takeout.zip: complete Google account export for king.cheste] z=0.855 conf=0.95 \u2014 \n  [Contacts/All Contacts.vcf: Alan Brunswick listed as 'Mastermind (Alan)] z=0.810 conf=0.92 \u2014 \n  [My Activity/Search and Chrome: Jan 25 2020 \u2014 'how do i hack on an andr] z=0.765 conf=0.90 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 5 | Derived: 0 | Total: 5",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -226,7 +235,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "Google Takeout export from Chester Russell (king.chester.802@gmail.com), Champlain College cybersecurity student, Google Pixel 3. Three convergent MALICE clusters: (1) Android exploitation research campaign starting Jan 25 2020 (Metasploit, Magisk hidden root, system partition modification); (2) pre-travel OPSEC implementation Mar 5-6 (Magisk, camera metadata stripping 'camera app no metadata Android', app encryption) immediately before Norway trip; (3) spear-phishing attack Mar 23 against Warre"
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3851 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 5 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Google Takeout export from Chester Russell (king.chester.802@gmail.com), Champlain College cybersecurity student, Google Pixel 3. Three convergent MALICE clusters: (1) Android exploitation research campaign starting Jan 25 2020 (Metasploit, Magisk hidden root, system partition modification); (2) pre-travel OPSEC implementation Mar 5-6 (Magisk, camera metadata stripping 'camera app no metadata Android', app encryption) immediately before Norway trip; (3) spear-phishing attack Mar 23 against Warre",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-GOOGLE-TAKEOUT-2020",
     "pipeline_meta": {
@@ -326,6 +338,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

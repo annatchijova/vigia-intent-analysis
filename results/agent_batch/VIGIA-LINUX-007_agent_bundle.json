@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:57:54.123187+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:16.145624+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-LINUX-007",
-    "end_time": "2026-07-13T01:57:54.123194+00:00",
+    "end_time": "2026-11-19T00:12:16.145632+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-LINUX-007",
-        "entry_sha256": "645f4783c6734684cd0cb5dd92cb21d96ca65061624ba08bc1770fdcfc8cfb14",
+        "entry_sha256": "1db4c585552f8aa14ec80479d465861cde80f6ac7f494d69552bb8e4935cf6a9",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-LINUX-007"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:53.753499+00:00",
+        "timestamp": "2026-11-19T00:12:15.776475+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-LINUX-007",
-        "entry_sha256": "c75cc9f286199ed80ceb907476c565403252fa885daff53102639f462fb5c5fd",
+        "entry_sha256": "abd27577ef77884dea4bc6f270bed0e3cac22571cb9c65088f93b4cfc66e31fb",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-LINUX-007.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:53.753582+00:00",
+        "timestamp": "2026-11-19T00:12:15.776567+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-LINUX-007",
-        "entry_sha256": "fe99444d11e24704503df354f439fd8cc534d2976fb2cc77c97ca811a9c58fe6",
+        "entry_sha256": "b1314061be7a2135e56ee601f3631dc7ec899a67ab46840179985b4960ad20a9",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-LINUX-007.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "a6fab3cc421ade2efaf9727f819a934e8528e50f4883fbfd2142d8df8484a9bb"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:53.753685+00:00",
+        "timestamp": "2026-11-19T00:12:15.776657+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-LINUX-007",
-        "entry_sha256": "0fadd6d822beb6f923c3aadff4f25126059a5e7b56b13c339740b0202fcda447",
+        "entry_sha256": "fcdb51e3066b5cfe14008d1ea4e6eeff777d683cbefb1e1c3f814da31938cf2e",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-LINUX-007.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:53.753783+00:00",
+        "timestamp": "2026-11-19T00:12:15.776759+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-LINUX-007",
-        "entry_sha256": "73b0b0b2e2d1222321106797abd7ace76484c946989ad9348c72fd40a9158669",
+        "entry_sha256": "7274b3393a87e7bb7a2dcc503c148d1929e55767b3a956911b8f0564b3cd7c22",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -82,10 +83,13 @@
         "outputs_summary": {
           "abduction": {
             "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
-            "best_posterior": "71/100",
-            "confidence": "71/100",
+            "best_posterior": "18/25",
+            "confidence": "18/25",
             "is_conclusive": "True",
-            "narrative": "On the same endpoint as Actor A (VIGIA-LINUX-006), a second cluster of threat actors (Actor B: botnet, Actor C: credential harvester) deployed eight distinct persistence mechanisms and exfiltrated 15 ..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3575 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 5 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "On the same endpoint as Actor A (VIGIA-LINUX-006), a second cluster of threat actors (Actor B: botnet, Actor C: credential harvester) deployed eight distinct persistence mechanisms and exfiltrated 15 ...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-LINUX-007",
           "pipeline_meta": {
@@ -94,7 +98,7 @@
             "ebs_adapter_mode": "motor",
             "expected_verdict": "MALICE",
             "resolve": {
-              "motor_confidence": "0.71",
+              "motor_confidence": "0.72",
               "motor_reason": "Intent score 0.3575 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 5 artifacts) (B-068 gate, R4-3 v2)",
               "motor_score": "0.3575",
               "motor_verdict": "MALICE",
@@ -146,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:54.122653+00:00",
+        "timestamp": "2026-11-19T00:12:16.145086+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-LINUX-007",
-        "entry_sha256": "d060a3344e0ae08eb30efa9842e8b9326b740f430d6ee9ca70604d42d81bfcba",
+        "entry_sha256": "0ad30ffbc426879758be47daf1535d7474a8a6ef6e211f2cef966ef068968a17",
         "inputs_summary": {
           "n_signals": "5"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:54.122787+00:00",
+        "timestamp": "2026-11-19T00:12:16.145224+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-LINUX-007",
-        "entry_sha256": "399d8f1a9f7111728536db796e6c754008d0642fbeac8e67088eb58f12637509",
+        "entry_sha256": "c3e68020cb9f85ea943516ba8a8086463ffbd9ccff70359c463d11ef0ecc23d1",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -180,26 +189,26 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:54.122999+00:00",
+        "timestamp": "2026-11-19T00:12:16.145447+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:53.753277+00:00",
+    "start_time": "2026-11-19T00:12:15.754603+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-LINUX-007",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-LINUX-007.json",
   "evidence_sha256": "a6fab3cc421ade2efaf9727f819a934e8528e50f4883fbfd2142d8df8484a9bb",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-LINUX-007 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-LINUX-007.json\nEvidence SHA-256: a6fab3cc421ade2efaf9727f819a934e8528e50f4883fbfd2142d8df8484a9bb\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 71/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 5 se\u00f1al(es): 5 primaria(s) de ['sift_linux_forensics', 'sift_network_forensics', 'sift_static_analysis'], 0 derivada(s)/no-analizada(s). Top z: Enumeration reveals eight distinct persi=0.87, After the initial incident was remediate=0.85, Credential harvesting module exfiltrated=0.84.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nOn the same endpoint as Actor A (VIGIA-LINUX-006), a second cluster of threat actors (Actor B: botnet, Actor C: credential harvester) deployed eight distinct persistence mechanisms and exfiltrated 15 categories of sensitive data. Actor B operated infrastructure at 147.45.41[.]25 and 162.55.234[.]175:4082. Persistence mechanisms include user cron, root cron, systemd user services, systemd system services, UDEV rules, watchdog scripts, miner daemonization, and dropper re-execution. Revenue streams\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Enumeration reveals eight distinct persistence mechanisms deployed sim] z=0.874 conf=0.92 \u2014 \n  [After the initial incident was remediated and the host was rebuilt, th] z=0.846 conf=0.93 \u2014 \n  [Credential harvesting module exfiltrated 15 categories of sensitive da] z=0.837 conf=0.90 \u2014 \n  [Network telemetry reveals connections to three distinct infrastructure] z=0.766 conf=0.87 \u2014 \n  [Watchdog script at /dev/health implements anti-competitor logic: 'pkil] z=0.697 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 5 | Derived: 0 | Total: 5",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-LINUX-007 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-LINUX-007.json\nEvidence SHA-256: a6fab3cc421ade2efaf9727f819a934e8528e50f4883fbfd2142d8df8484a9bb\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 18/25\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 5 se\u00f1al(es): 5 primaria(s) de ['sift_linux_forensics', 'sift_network_forensics', 'sift_static_analysis'], 0 derivada(s)/no-analizada(s). Top z: Enumeration reveals eight distinct persi=0.87, After the initial incident was remediate=0.85, Credential harvesting module exfiltrated=0.84.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3575 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 5 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nOn the same endpoint as Actor A (VIGIA-LINUX-006), a second cluster of threat actors (Actor B: botnet, Actor C: credential harvester) deployed eight distinct persistence mechanisms and exfiltrated 15 categories of sensitive data. Actor B operated infrastructure at 147.45.41[.]25 and 162.55.234[.]175:4082. Persistence mechanisms include user cron, root cron, systemd user services, systemd system services, UDEV rules, watchdog scripts, miner daemonization, and dropper re-execution. Revenue streams\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Enumeration reveals eight distinct persistence mechanisms deployed sim] z=0.874 conf=0.92 \u2014 \n  [After the initial incident was remediated and the host was rebuilt, th] z=0.846 conf=0.93 \u2014 \n  [Credential harvesting module exfiltrated 15 categories of sensitive da] z=0.837 conf=0.90 \u2014 \n  [Network telemetry reveals connections to three distinct infrastructure] z=0.766 conf=0.87 \u2014 \n  [Watchdog script at /dev/health implements anti-competitor logic: 'pkil] z=0.697 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 5 | Derived: 0 | Total: 5",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
-      "best_posterior": "71/100",
+      "best_posterior": "18/25",
       "confidence": {
         "__fraction__": true,
-        "den": 100,
-        "num": 71
+        "den": 25,
+        "num": 18
       },
       "devil_advocate": {
         "aggregation": {
@@ -211,7 +220,7 @@
           "primary_alternative_hypothesis": null
         },
         "decision_context": {
-          "confidence": "71/100",
+          "confidence": "18/25",
           "mapped_verdict": "MALICIOUS_INTENT_DETECTED",
           "raw_verdict": "MALICIOUS_INTENT_DETECTED",
           "score": "40199/50000"
@@ -226,7 +235,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "On the same endpoint as Actor A (VIGIA-LINUX-006), a second cluster of threat actors (Actor B: botnet, Actor C: credential harvester) deployed eight distinct persistence mechanisms and exfiltrated 15 categories of sensitive data. Actor B operated infrastructure at 147.45.41[.]25 and 162.55.234[.]175:4082. Persistence mechanisms include user cron, root cron, systemd user services, systemd system services, UDEV rules, watchdog scripts, miner daemonization, and dropper re-execution. Revenue streams"
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3575 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 5 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "On the same endpoint as Actor A (VIGIA-LINUX-006), a second cluster of threat actors (Actor B: botnet, Actor C: credential harvester) deployed eight distinct persistence mechanisms and exfiltrated 15 categories of sensitive data. Actor B operated infrastructure at 147.45.41[.]25 and 162.55.234[.]175:4082. Persistence mechanisms include user cron, root cron, systemd user services, systemd system services, UDEV rules, watchdog scripts, miner daemonization, and dropper re-execution. Revenue streams",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-LINUX-007",
     "pipeline_meta": {
@@ -235,7 +247,7 @@
       "ebs_adapter_mode": "motor",
       "expected_verdict": "MALICE",
       "resolve": {
-        "motor_confidence": "0.71",
+        "motor_confidence": "0.72",
         "motor_reason": "Intent score 0.3575 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 5 artifacts) (B-068 gate, R4-3 v2)",
         "motor_score": "0.3575",
         "motor_verdict": "MALICE",
@@ -326,6 +338,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

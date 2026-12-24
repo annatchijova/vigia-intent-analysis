@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:57.561747+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:32.163484+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-CAN-022",
-    "end_time": "2026-07-13T01:58:57.561754+00:00",
+    "end_time": "2026-11-19T00:13:32.163492+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-CAN-022",
-        "entry_sha256": "ee0324216123b5dc7e8759ea38a2829194d2b46f4d5ce1b6787c3b4bb983911e",
+        "entry_sha256": "f2ffba34d2c711594f96099a91280cee95725eb351a71ec788d2ef4a03436150",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-CAN-022"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: e2235f1e4365ba6e...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:57.148432+00:00",
+        "timestamp": "2026-11-19T00:13:31.784446+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-022",
-        "entry_sha256": "908b1678176f320517b6f95e0283d535064e02d9e00de333673163d58c78d162",
+        "entry_sha256": "3de33d386a0b84bc102cfbf3153e3b056f5252983d294e414db05e203f4f4007",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-022.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:57.148520+00:00",
+        "timestamp": "2026-11-19T00:13:31.784538+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-022",
-        "entry_sha256": "6bf1a76aa3504efd612617035f54d4a44ac437c52f69c4389db056257f5db19e",
+        "entry_sha256": "dc57ac3e3797272773388e9aae4dac50d9bcf9d69617bf83257b68ccc4366b93",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-022.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "ede30e3334fe501b0062039b23948a173d1d92f0a7186bf11134e1e55c5adcbb"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:57.148613+00:00",
+        "timestamp": "2026-11-19T00:13:31.784624+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-CAN-022",
-        "entry_sha256": "20ec747eca43dbac35f638289ec43c7642aa93b79ac6d36646a35a1ee034aa1c",
+        "entry_sha256": "13c61c37e0c45bccae2774a734d537bc2204aa7c3735dd8cc4ed6998dcbacf94",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-022.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:57.148713+00:00",
+        "timestamp": "2026-11-19T00:13:31.784725+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-CAN-022",
-        "entry_sha256": "6e9ebdc95bf451196cf163cd6821c511cc358a6c75746b48918588b370b1726a",
+        "entry_sha256": "414ddd1cae87249f81a08426a8d523e1a7e42972b51cea2a97cec7dc4da94cdb",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "Production script has a comment: '# TODO: fix the cnfnbz.py script'. The word 'cnfnbz' is '\u0441\u0442\u0430\u0442\u044c\u044f' (article) typed with active Russian layout. Commit from a machine with locale ru_RU and timezone Euro..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.5675 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Production script has a comment: '# TODO: fix the cnfnbz.py script'. The word 'cnfnbz' is '\u0441\u0442\u0430\u0442\u044c\u044f' (article) typed with active Russian layout. Commit from a machine with locale ru_RU and timezone Euro...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "case_104_error_layout_comentario",
           "pipeline_meta": {
@@ -155,30 +159,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:57.561202+00:00",
+        "timestamp": "2026-11-19T00:13:32.162936+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-CAN-022",
-        "entry_sha256": "83e20963bd2fe4113dd66856e3bac5939492e83e792c33fcb797af887eae3d85",
+        "entry_sha256": "ed84deb8a365bdbbd6be86f9571543311e87358e63f9ace6b24bb4c065f9513d",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:57.561325+00:00",
+        "timestamp": "2026-11-19T00:13:32.163066+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-CAN-022",
-        "entry_sha256": "ae4232ca4f43713b8a5f8287519172a04c15af23e203fb0e42dde8c12d6d0268",
+        "entry_sha256": "81f2fa3f18083889c46323bfe7975fc5ab71dfbcedfc28ae4febdc101ae27397",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -189,18 +198,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:57.561542+00:00",
+        "timestamp": "2026-11-19T00:13:32.163304+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:57.148181+00:00",
+    "start_time": "2026-11-19T00:13:31.762708+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-CAN-022",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-022.json",
   "evidence_sha256": "ede30e3334fe501b0062039b23948a173d1d92f0a7186bf11134e1e55c5adcbb",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-022 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-022.json\nEvidence SHA-256: ede30e3334fe501b0062039b23948a173d1d92f0a7186bf11134e1e55c5adcbb\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_code_audit', 'sift_git_audit', 'sift_linguistic', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: Comment in production script: '# TODO: f=0.57, Commit made from a machine with git conf=0.34, Keyboard slip: 'cnfnbz' maps exactly to =0.14.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n. CAIE (viva): 1 fractura(s) cross-artefacto contribuyeron al veredicto (boost +0.36).\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nProduction script has a comment: '# TODO: fix the cnfnbz.py script'. The word 'cnfnbz' is '\u0441\u0442\u0430\u0442\u044c\u044f' (article) typed with active Russian layout. Commit from a machine with locale ru_RU and timezone Europe/Moscow.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Comment in production script: '# TODO: fix the cnfnbz.py script'. Mean] z=0.572 conf=0.65 \u2014 \n  [Commit made from a machine with git config locale ru_RU.UTF-8, timezon] z=0.342 conf=0.45 \u2014 \n  [Keyboard slip: 'cnfnbz' maps exactly to '\u0441\u0442\u0430\u0442\u044c\u044f' (article) in active R] z=0.138 conf=0.15 \u2014 \n  [Development session from IP geolocated in St. Petersburg with a physic] z=0.048 conf=0.95 \u2014 \n\n--- CAIE (Cross-Artifact Incongruence Engine \u2014 motor) ---\n  Fractures: 1 | Malice boost aplicado: +0.36\n  Fracture: LINGUISTIC_ATTRIBUTION_SIGNAL severity=0.8 [T1036] \u2014 Involuntary linguistic or behavioral trace (keyboard-layout slip, semantic calque, stylometric deviation, authorship lin\n  1 fractura(s) CAIE viva(s) contribuyeron al veredicto (boost +0.36 aplicado al composite del scorer). Fuente: vigia_scorer._vigia_score (B-094).\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-022 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-022.json\nEvidence SHA-256: ede30e3334fe501b0062039b23948a173d1d92f0a7186bf11134e1e55c5adcbb\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_code_audit', 'sift_git_audit', 'sift_linguistic', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: Comment in production script: '# TODO: f=0.57, Commit made from a machine with git conf=0.34, Keyboard slip: 'cnfnbz' maps exactly to =0.14.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n. CAIE (viva): 1 fractura(s) cross-artefacto contribuyeron al veredicto (boost +0.36).\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.5675 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nProduction script has a comment: '# TODO: fix the cnfnbz.py script'. The word 'cnfnbz' is '\u0441\u0442\u0430\u0442\u044c\u044f' (article) typed with active Russian layout. Commit from a machine with locale ru_RU and timezone Europe/Moscow.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Comment in production script: '# TODO: fix the cnfnbz.py script'. Mean] z=0.572 conf=0.65 \u2014 \n  [Commit made from a machine with git config locale ru_RU.UTF-8, timezon] z=0.342 conf=0.45 \u2014 \n  [Keyboard slip: 'cnfnbz' maps exactly to '\u0441\u0442\u0430\u0442\u044c\u044f' (article) in active R] z=0.138 conf=0.15 \u2014 \n  [Development session from IP geolocated in St. Petersburg with a physic] z=0.048 conf=0.95 \u2014 \n\n--- CAIE (Cross-Artifact Incongruence Engine \u2014 motor) ---\n  Fractures: 1 | Malice boost aplicado: +0.36\n  Fracture: LINGUISTIC_ATTRIBUTION_SIGNAL severity=0.8 [T1036] \u2014 Involuntary linguistic or behavioral trace (keyboard-layout slip, semantic calque, stylometric deviation, authorship lin\n  1 fractura(s) CAIE viva(s) contribuyeron al veredicto (boost +0.36 aplicado al composite del scorer). Fuente: vigia_scorer._vigia_score (B-094).\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -235,7 +244,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "Production script has a comment: '# TODO: fix the cnfnbz.py script'. The word 'cnfnbz' is '\u0441\u0442\u0430\u0442\u044c\u044f' (article) typed with active Russian layout. Commit from a machine with locale ru_RU and timezone Europe/Moscow."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.5675 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Production script has a comment: '# TODO: fix the cnfnbz.py script'. The word 'cnfnbz' is '\u0441\u0442\u0430\u0442\u044c\u044f' (article) typed with active Russian layout. Commit from a machine with locale ru_RU and timezone Europe/Moscow.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "case_104_error_layout_comentario",
     "pipeline_meta": {
@@ -336,6 +348,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

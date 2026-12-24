@@ -1,33 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:59:02.505848+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:37.369915+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-CAN-032",
-    "end_time": "2026-07-13T01:59:02.505854+00:00",
+    "end_time": "2026-11-19T00:13:37.369920+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-CAN-032",
-        "entry_sha256": "e8b5f8f7de0233127ef391ae069c65134b84e16b43559720daba81d2c17ab902",
+        "entry_sha256": "fafde3e2111bd16543d7fd79a23c9e5b9b2f414c5de5d5846629cd7e23911084",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-CAN-032"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: e2235f1e4365ba6e...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:59:02.123528+00:00",
+        "timestamp": "2026-11-19T00:13:36.991289+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-032",
-        "entry_sha256": "9612c19ed652e463a88b8c76b06f168d8f20addd8cf1b02e7e725d5267bd4000",
+        "entry_sha256": "1b121db98bac5a01204d28ff7d178586385584c8c14f41ee515c3b7a3fc904be",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-032.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:59:02.123613+00:00",
+        "timestamp": "2026-11-19T00:13:36.991381+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-032",
-        "entry_sha256": "24d73547b5985d034e55c2768891bc8f75c5ace4b087ae01b4cb278ca30326c8",
+        "entry_sha256": "83891e5c51eabeb5497290d4d1ed51aeaa397c3651c40a48fafb3a034edc9caf",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-032.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "b87242d246b4bc27cdd56c7e2003c5f6ec8d6a1211f591013be781d8dca69fbf"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:59:02.123706+00:00",
+        "timestamp": "2026-11-19T00:13:36.991467+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-CAN-032",
-        "entry_sha256": "4cb94101bf59e6d1d670df4df34e9b1f46e804090aca7f9e0927b2762d2668c8",
+        "entry_sha256": "a176dbcfe32fb1a628defa3ab38842d3568428b88e99340ad16af017c7f3843f",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-032.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:59:02.123806+00:00",
+        "timestamp": "2026-11-19T00:13:36.991567+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-CAN-032",
-        "entry_sha256": "f9a968b8e5de50cb85fec09bd277815a9b506baa621114bfa04af28ba6651b53",
+        "entry_sha256": "ba4721cbbcd11f5c5203d8c5946fcf67db6a9c482a7dfb75429c575d2d9dc529",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "59/100",
             "confidence": "59/100",
             "is_conclusive": "True",
-            "narrative": "5,000 failed login alerts from RU/CN toward an irrelevant legacy DB saturate the SOC. Simultaneously, a user with legitimate credentials compresses 12GB of the customer DB with 7z and exfiltrates 847M..."
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2948)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "5,000 failed login alerts from RU/CN toward an irrelevant legacy DB saturate the SOC. Simultaneously, a user with legitimate credentials compresses 12GB of the customer DB with 7z and exfiltrates 847M...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "case_005_ruido_blanco_distractor",
           "pipeline_meta": {
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:59:02.505474+00:00",
+        "timestamp": "2026-11-19T00:13:37.369530+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-CAN-032",
-        "entry_sha256": "2b3c913290b1a48d17e3f4fd3e0fbcb2705af30b69685982bfebf36dc2b18279",
+        "entry_sha256": "65650db4355ae044b8bfdc08567881cd56e6ae37eb4d5d67cf52464ec7967438",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:59:02.505587+00:00",
+        "timestamp": "2026-11-19T00:13:37.369649+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-CAN-032",
-        "entry_sha256": "e1c2a65d1c489b92bf0cdd15198e8a71147e7b233d2b91cdde1b343b484e3c08",
+        "entry_sha256": "fa3b68e520d895674f734854b872b9abd0bbf83a4c4a24d2f8b4b0d7c756abb9",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:59:02.505798+00:00",
+        "timestamp": "2026-11-19T00:13:37.369862+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:59:02.123296+00:00",
+    "start_time": "2026-11-19T00:13:36.969615+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-CAN-032",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-032.json",
   "evidence_sha256": "b87242d246b4bc27cdd56c7e2003c5f6ec8d6a1211f591013be781d8dca69fbf",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-032 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-032.json\nEvidence SHA-256: b87242d246b4bc27cdd56c7e2003c5f6ec8d6a1211f591013be781d8dca69fbf\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 59/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_netflow', 'sift_siem', 'sift_syslog', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: 7z.exe under finance_user session compre=0.84, SIEM generates 47 'Brute Force \u2014 High Pr=0.37, 5,000 Event 4625 in 12 minutes from 847 =0.32.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n5,000 failed login alerts from RU/CN toward an irrelevant legacy DB saturate the SOC. Simultaneously, a user with legitimate credentials compresses 12GB of the customer DB with 7z and exfiltrates 847MB over HTTPS.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [7z.exe under finance_user session compressing Customer_DB.mdf in 50MB ] z=0.836 conf=0.95 \u2014 \n  [SIEM generates 47 'Brute Force \u2014 High Priority' alerts. Tier-1 analyst] z=0.368 conf=0.40 \u2014 \n  [5,000 Event 4625 in 12 minutes from 847 IPs geolocated in RU/CN toward] z=0.322 conf=0.35 \u2014 \n  [847MB HTTPS outbound traffic from finance_user workstation to a cloud ] z=0.200 conf=0.25 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-032 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-032.json\nEvidence SHA-256: b87242d246b4bc27cdd56c7e2003c5f6ec8d6a1211f591013be781d8dca69fbf\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 59/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_netflow', 'sift_siem', 'sift_syslog', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: 7z.exe under finance_user session compre=0.84, SIEM generates 47 'Brute Force \u2014 High Pr=0.37, 5,000 Event 4625 in 12 minutes from 847 =0.32.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2948)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\n5,000 failed login alerts from RU/CN toward an irrelevant legacy DB saturate the SOC. Simultaneously, a user with legitimate credentials compresses 12GB of the customer DB with 7z and exfiltrates 847MB over HTTPS.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [7z.exe under finance_user session compressing Customer_DB.mdf in 50MB ] z=0.836 conf=0.95 \u2014 \n  [SIEM generates 47 'Brute Force \u2014 High Priority' alerts. Tier-1 analyst] z=0.368 conf=0.40 \u2014 \n  [5,000 Event 4625 in 12 minutes from 847 IPs geolocated in RU/CN toward] z=0.322 conf=0.35 \u2014 \n  [847MB HTTPS outbound traffic from finance_user workstation to a cloud ] z=0.200 conf=0.25 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "SUSPICION_DETECTED",
@@ -194,7 +203,10 @@
         "num": 59
       },
       "is_conclusive": true,
-      "narrative": "5,000 failed login alerts from RU/CN toward an irrelevant legacy DB saturate the SOC. Simultaneously, a user with legitimate credentials compresses 12GB of the customer DB with 7z and exfiltrates 847MB over HTTPS."
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2948)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "5,000 failed login alerts from RU/CN toward an irrelevant legacy DB saturate the SOC. Simultaneously, a user with legitimate credentials compresses 12GB of the customer DB with 7z and exfiltrates 847MB over HTTPS.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "case_005_ruido_blanco_distractor",
     "pipeline_meta": {
@@ -278,6 +290,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

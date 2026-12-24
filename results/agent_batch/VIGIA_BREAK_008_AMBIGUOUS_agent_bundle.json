@@ -1,33 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:58:44.171834+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:17.817276+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA_BREAK_008_AMBIGUOUS",
-    "end_time": "2026-07-13T01:58:44.171839+00:00",
+    "end_time": "2026-11-19T00:13:17.817282+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA_BREAK_008_AMBIGUOUS",
-        "entry_sha256": "9f9e626441ff8206b01818101e48e8a16623ec0efc14da5b50582c44b5436f52",
+        "entry_sha256": "459f7007fb184b78188e9028b14ba986b6f227247e8af0a6bd4fafcc69c17424",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA_BREAK_008_AMBIGUOUS"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 9909f70bd22fa55b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:43.804009+00:00",
+        "timestamp": "2026-11-19T00:13:17.105510+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA_BREAK_008_AMBIGUOUS",
-        "entry_sha256": "a79a91334b2acc60a750b273a63485cd12a1103bb2472d3f4e734d34847a6a1f",
+        "entry_sha256": "e6b554a7006b1818142c0eeb553f85b3d80a36cb9fb9529b8a19d2642cd1b03e",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_008_AMBIGUOUS.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:43.804103+00:00",
+        "timestamp": "2026-11-19T00:13:17.105603+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA_BREAK_008_AMBIGUOUS",
-        "entry_sha256": "3137e90e880bbd391c17fb6ef6efdca854cc714ae53b4c0680f7b7cc7aaa90e1",
+        "entry_sha256": "21561ce3092c38319ea9939c7ed7b8ef55242effc1be2575515ad846a769f691",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_008_AMBIGUOUS.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "db5ebded3f4599aad1d8e9700779c038c9a4e980e2e5e7bb37b563652866a7e0"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:43.804194+00:00",
+        "timestamp": "2026-11-19T00:13:17.105686+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA_BREAK_008_AMBIGUOUS",
-        "entry_sha256": "06f296bb716c53bebd2c9226aa51a5d3db76fcb55bd6a80b6d03376aa3e20304",
+        "entry_sha256": "3be3347a75352764131ab432e008bc234e9aaf5c123f240b25b40dff6b56c69c",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_008_AMBIGUOUS.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:43.804297+00:00",
+        "timestamp": "2026-11-19T00:13:17.105786+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA_BREAK_008_AMBIGUOUS",
-        "entry_sha256": "20fca6ad4911c35696e1dc956600133e15d0d967938e79749aa846305e8750af",
+        "entry_sha256": "341e73fb68307ac599aced817b972f471078a11f86b8438c7de7dd9e630b14e8",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "1/5",
             "confidence": "1/5",
             "is_conclusive": "False",
-            "narrative": "Caso 50/50"
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1010)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Caso 50/50",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA_BREAK_008_AMBIGUOUS",
           "pipeline_meta": {
@@ -122,30 +126,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:44.171507+00:00",
+        "timestamp": "2026-11-19T00:13:17.816923+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA_BREAK_008_AMBIGUOUS",
-        "entry_sha256": "a2ba3ca48696b5a44eadec41140f4941dd00e849710751bba8ac568ff60871c5",
+        "entry_sha256": "5590a2beb8d4c6457338bdab727f43e002caf837a31837eb9a4b91aeaf45f580",
         "inputs_summary": {
           "n_signals": "2"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:44.171610+00:00",
+        "timestamp": "2026-11-19T00:13:17.817037+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA_BREAK_008_AMBIGUOUS",
-        "entry_sha256": "4d7064abbfbc274665d20f2c8d41272818346d21a2dcf350c5190c882ad247e1",
+        "entry_sha256": "19352af4cfcd08d36e2c026636e0be00b9e50a5c74b8eb1b3e24a53989051b07",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -156,18 +165,18 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:44.171783+00:00",
+        "timestamp": "2026-11-19T00:13:17.817222+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:43.803778+00:00",
+    "start_time": "2026-11-19T00:13:17.084268+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA_BREAK_008_AMBIGUOUS",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_008_AMBIGUOUS.json",
   "evidence_sha256": "db5ebded3f4599aad1d8e9700779c038c9a4e980e2e5e7bb37b563652866a7e0",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA_BREAK_008_AMBIGUOUS ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_008_AMBIGUOUS.json\nEvidence SHA-256: db5ebded3f4599aad1d8e9700779c038c9a4e980e2e5e7bb37b563652866a7e0\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 1/5\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: suspicious but explainable=0.64, possible benign explanation=0.64.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\nCaso 50/50\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [suspicious but explainable] z=0.637 conf=0.85 \u2014 \n  [possible benign explanation] z=0.637 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 2 | Derived: 0 | Total: 2",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA_BREAK_008_AMBIGUOUS ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_008_AMBIGUOUS.json\nEvidence SHA-256: db5ebded3f4599aad1d8e9700779c038c9a4e980e2e5e7bb37b563652866a7e0\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 1/5\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: suspicious but explainable=0.64, possible benign explanation=0.64.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1010)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nCaso 50/50\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [suspicious but explainable] z=0.637 conf=0.85 \u2014 \n  [possible benign explanation] z=0.637 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 2 | Derived: 0 | Total: 2",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "SUSPICION_DETECTED",
@@ -178,7 +187,10 @@
         "num": 1
       },
       "is_conclusive": false,
-      "narrative": "Caso 50/50"
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1010)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Caso 50/50",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA_BREAK_008_AMBIGUOUS",
     "pipeline_meta": {
@@ -230,6 +242,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

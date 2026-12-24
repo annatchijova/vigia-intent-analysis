@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:40.262757+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:10.812424+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-REAL-TDUNGAN",
-    "end_time": "2026-07-13T01:58:40.262765+00:00",
+    "end_time": "2026-11-19T00:13:10.812431+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-REAL-TDUNGAN",
-        "entry_sha256": "52cec60fc69ab2f12d76331f8447d913770b9b08a10a698ba53a5ab0a62eb1de",
+        "entry_sha256": "ab9e155fffa02c8c2bd4992a8fc9ed2822503b27f093f38e93fd1be043fa2543",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-REAL-TDUNGAN"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 9909f70bd22fa55b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:39.875171+00:00",
+        "timestamp": "2026-11-19T00:13:10.431510+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-TDUNGAN",
-        "entry_sha256": "876fe06f633b12a19e2db7a54c9b5fbd20bb444f1b17e767ecdb3f10627695f6",
+        "entry_sha256": "a9a73656f60d5e8b521e7c71a642c9c4c1932b20bb35a120c055fb06c010ef57",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-REAL-TDUNGAN.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:39.875257+00:00",
+        "timestamp": "2026-11-19T00:13:10.431609+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-TDUNGAN",
-        "entry_sha256": "b9d09f4a8cfa3e9f863cabe620db0e6bfab6e576ba08374f0dc821cd41b81058",
+        "entry_sha256": "eea58492b3097c63ab0b9045f6b9d1673a3612c459afc0acef07ab5d92693555",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-REAL-TDUNGAN.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "4abb051bafc7bc436dc2d0f23bef2675bdd63877a3f34f2c4318352a6bca7d51"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:39.875352+00:00",
+        "timestamp": "2026-11-19T00:13:10.431696+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-REAL-TDUNGAN",
-        "entry_sha256": "3bdfd2ba42be40bc5bb6ec327141ba91d007228cd299d32450cc8f2d3d0eb13c",
+        "entry_sha256": "297023e135838588ee3366660e5ea20ac8334fe37e8de8ea9c3ced77e51564c6",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-REAL-TDUNGAN.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:39.875458+00:00",
+        "timestamp": "2026-11-19T00:13:10.431797+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-REAL-TDUNGAN",
-        "entry_sha256": "af782c2ae7b3f221428be7a40beac09e7691eb447950e279e0008e70b305d097",
+        "entry_sha256": "97663448f30445675f9393f0a67781690da4bbde5c801c6758a277a699545b94",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "4/5",
             "confidence": "4/5",
             "is_conclusive": "True",
-            "narrative": "Timothy Dungan (tdungan), employee of Stark Research Labs, domain SHIELDBASE, authenticated via RDP from FALCONIII (10.3.98.10) at 18:20 EST on 2012-04-02. SeDebugPrivilege assigned at logon. SAM cred..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3975 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 5 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Timothy Dungan (tdungan), employee of Stark Research Labs, domain SHIELDBASE, authenticated via RDP from FALCONIII (10.3.98.10) at 18:20 EST on 2012-04-02. SeDebugPrivilege assigned at logon. SAM cred...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-REAL-TDUNGAN",
           "pipeline_meta": {
@@ -146,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:40.262085+00:00",
+        "timestamp": "2026-11-19T00:13:10.811867+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-REAL-TDUNGAN",
-        "entry_sha256": "331ec82579e6ecac43cfe2ede23cb01bbac5ce499ea56fa681947d3d5076916f",
+        "entry_sha256": "e33e5e700dd8b1e3bac72157ca5c73ce21382ead48093e77c2240cfd1ad0feae",
         "inputs_summary": {
           "n_signals": "5"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:40.262246+00:00",
+        "timestamp": "2026-11-19T00:13:10.812003+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-REAL-TDUNGAN",
-        "entry_sha256": "34a25f46a2061c59840bcb700c892e3cde3f122d50281a91dc0c2866209df8e2",
+        "entry_sha256": "f7571924e6e4ff36b39ff379bec688a007a448867cc451c40b7dda7d6b451d9e",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -180,18 +189,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:40.262512+00:00",
+        "timestamp": "2026-11-19T00:13:10.812241+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:39.874931+00:00",
+    "start_time": "2026-11-19T00:13:10.410047+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-REAL-TDUNGAN",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-REAL-TDUNGAN.json",
   "evidence_sha256": "4abb051bafc7bc436dc2d0f23bef2675bdd63877a3f34f2c4318352a6bca7d51",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-TDUNGAN ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-REAL-TDUNGAN.json\nEvidence SHA-256: 4abb051bafc7bc436dc2d0f23bef2675bdd63877a3f34f2c4318352a6bca7d51\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 4/5\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 5 se\u00f1al(es): 5 primaria(s) de ['Plaso/McAfee+NTFS', 'Plaso/WinEVT', 'Plaso/WinEVT+Firefox', 'Plaso/WinEVT+Volatility'], 0 derivada(s)/no-analizada(s). Top z: Event 560/562 (Records 90242-90245): Two=0.88, Event 576: Special privileges assigned t=0.86, Event 528: tdungan RDP logon to WKS-WINX=0.72.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nTimothy Dungan (tdungan), employee of Stark Research Labs, domain SHIELDBASE, authenticated via RDP from FALCONIII (10.3.98.10) at 18:20 EST on 2012-04-02. SeDebugPrivilege assigned at logon. SAM credential dump via lsass.exe at 20:50. Password-protected ZIP evading AV. Dropbox active as exfiltration vector. APT1 IOCs present in Redline analysis.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Event 560/562 (Records 90242-90245): Two sequential SAM_SERVER object ] z=0.883 conf=0.93 \u2014 \n  [Event 576: Special privileges assigned to tdungan at logon: SeDebugPri] z=0.856 conf=0.92 \u2014 \n  [Event 528: tdungan RDP logon to WKS-WINXP32BIT from FALCONIII (10.3.98] z=0.722 conf=0.88 \u2014 \n  [McAfee scan failure: password-protected 2011-W2.zip containing 2011-W2] z=0.680 conf=0.84 \u2014 \n  [TermDD Event 50: WARNING Device\\Termdd DATA ENCRYPTION anomaly at 20:0] z=0.632 conf=0.80 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 5 | Derived: 0 | Total: 5",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-TDUNGAN ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-REAL-TDUNGAN.json\nEvidence SHA-256: 4abb051bafc7bc436dc2d0f23bef2675bdd63877a3f34f2c4318352a6bca7d51\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 4/5\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 5 se\u00f1al(es): 5 primaria(s) de ['Plaso/McAfee+NTFS', 'Plaso/WinEVT', 'Plaso/WinEVT+Firefox', 'Plaso/WinEVT+Volatility'], 0 derivada(s)/no-analizada(s). Top z: Event 560/562 (Records 90242-90245): Two=0.88, Event 576: Special privileges assigned t=0.86, Event 528: tdungan RDP logon to WKS-WINX=0.72.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3975 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 5 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nTimothy Dungan (tdungan), employee of Stark Research Labs, domain SHIELDBASE, authenticated via RDP from FALCONIII (10.3.98.10) at 18:20 EST on 2012-04-02. SeDebugPrivilege assigned at logon. SAM credential dump via lsass.exe at 20:50. Password-protected ZIP evading AV. Dropbox active as exfiltration vector. APT1 IOCs present in Redline analysis.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Event 560/562 (Records 90242-90245): Two sequential SAM_SERVER object ] z=0.883 conf=0.93 \u2014 \n  [Event 576: Special privileges assigned to tdungan at logon: SeDebugPri] z=0.856 conf=0.92 \u2014 \n  [Event 528: tdungan RDP logon to WKS-WINXP32BIT from FALCONIII (10.3.98] z=0.722 conf=0.88 \u2014 \n  [McAfee scan failure: password-protected 2011-W2.zip containing 2011-W2] z=0.680 conf=0.84 \u2014 \n  [TermDD Event 50: WARNING Device\\Termdd DATA ENCRYPTION anomaly at 20:0] z=0.632 conf=0.80 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 5 | Derived: 0 | Total: 5",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -226,7 +235,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "Timothy Dungan (tdungan), employee of Stark Research Labs, domain SHIELDBASE, authenticated via RDP from FALCONIII (10.3.98.10) at 18:20 EST on 2012-04-02. SeDebugPrivilege assigned at logon. SAM credential dump via lsass.exe at 20:50. Password-protected ZIP evading AV. Dropbox active as exfiltration vector. APT1 IOCs present in Redline analysis."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.3975 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 5 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Timothy Dungan (tdungan), employee of Stark Research Labs, domain SHIELDBASE, authenticated via RDP from FALCONIII (10.3.98.10) at 18:20 EST on 2012-04-02. SeDebugPrivilege assigned at logon. SAM credential dump via lsass.exe at 20:50. Password-protected ZIP evading AV. Dropbox active as exfiltration vector. APT1 IOCs present in Redline analysis.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-REAL-TDUNGAN",
     "pipeline_meta": {
@@ -326,6 +338,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

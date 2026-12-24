@@ -1,33 +1,34 @@
 {
   "agent_verdict": "NOISE",
-  "analysis_timestamp": "2026-07-13T01:58:15.203690+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:41.378931+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-SKILL-EVALS-2026",
-    "end_time": "2026-07-13T01:58:15.203695+00:00",
+    "end_time": "2026-11-19T00:12:41.378937+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-SKILL-EVALS-2026",
-        "entry_sha256": "8d2943e547045640497159e8164948f8e3e1d36645d9193e57cb48a6847c333a",
+        "entry_sha256": "1827dfda520df721fb6a2092b1f47970971218a4c467828384386a1bdd570491",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-SKILL-EVALS-2026"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:14.837534+00:00",
+        "timestamp": "2026-11-19T00:12:41.010703+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-SKILL-EVALS-2026",
-        "entry_sha256": "3961bf4642bcb80ccd6db6338e0af40ab488b1a24cf5e628ea880a8386a00748",
+        "entry_sha256": "10678ea9a1a8f4861cd1d66ff3054315c02325b0bc8c3ef5b25e369ac3071108",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-SKILL-EVALS-2026.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:14.837618+00:00",
+        "timestamp": "2026-11-19T00:12:41.010798+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-SKILL-EVALS-2026",
-        "entry_sha256": "693145340a55ccb1201f55b6d6279ed811bd70ae02fa623c6fb48ea1cd764c38",
+        "entry_sha256": "c1e7390b4eee708139d75c51216c8ab032cfb3e94fd6027ab0f41447588c3ce4",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-SKILL-EVALS-2026.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "2ab82b2dd99136e219bc87618a2f7eaea9489baf46774db0a5699b3e391a75f6"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:14.837708+00:00",
+        "timestamp": "2026-11-19T00:12:41.010881+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-SKILL-EVALS-2026",
-        "entry_sha256": "92da2cd632de1ea5d045589c12b9698749e787b87633d01ce47c0e9487bd447d",
+        "entry_sha256": "0239bca4fa104aec431d8478b6c1ff83785188adaf0afad1558875a2918b089c",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-SKILL-EVALS-2026.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:14.837810+00:00",
+        "timestamp": "2026-11-19T00:12:41.010984+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-SKILL-EVALS-2026",
-        "entry_sha256": "a11acbf004417bc2d5894fec6dbefd5e26c7b26ffde14c022af1624ab9267825",
+        "entry_sha256": "0453b648d9b71f8f1fda5231242a8e8193eebbb4d45553977db8b4425a4a571e",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "99/100",
             "confidence": "99/100",
             "is_conclusive": "True",
-            "narrative": "ZIP archive skill-evals.zip (SHA-256: 92a8ca61230a8eb12dd07d3cc5320a7a22ab12f7e9dc87432f8ff4bd03bea332) containing 11 JSON trigger files for VIG\u00cdA skill evaluations, dated 2026-06-27. Triggers: atomic..."
+            "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0063)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "ZIP archive skill-evals.zip (SHA-256: 92a8ca61230a8eb12dd07d3cc5320a7a22ab12f7e9dc87432f8ff4bd03bea332) containing 11 JSON trigger files for VIG\u00cdA skill evaluations, dated 2026-06-27. Triggers: atomic...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-SKILL-EVALS-2026",
           "pipeline_meta": {
@@ -122,30 +126,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:15.203350+00:00",
+        "timestamp": "2026-11-19T00:12:41.378516+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-SKILL-EVALS-2026",
-        "entry_sha256": "1f9a70f7a9b8c03cf4f378791c5cbe3d14e45081e130d4b50902b4bcb1a5b757",
+        "entry_sha256": "7a9096903704b9191fed5a7a73aae58fbf67f109c948fddd367e765924609b6b",
         "inputs_summary": {
           "n_signals": "2"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:15.203460+00:00",
+        "timestamp": "2026-11-19T00:12:41.378632+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-SKILL-EVALS-2026",
-        "entry_sha256": "458913a557228916fca1e77ee734f6ad9c121650f08229f0726fa32967110862",
+        "entry_sha256": "119607c830ebe0334870099490445b443300faa58d67feb93e76d9e3ee43c194",
         "inputs_summary": {
           "verdict": "NO_SEMIOTIC_ANOMALY_DETECTED"
         },
@@ -156,18 +165,18 @@
           "exit_code": "0"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:15.203637+00:00",
+        "timestamp": "2026-11-19T00:12:41.378828+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:14.837311+00:00",
+    "start_time": "2026-11-19T00:12:40.988750+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-SKILL-EVALS-2026",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-SKILL-EVALS-2026.json",
   "evidence_sha256": "2ab82b2dd99136e219bc87618a2f7eaea9489baf46774db0a5699b3e391a75f6",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-SKILL-EVALS-2026 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-SKILL-EVALS-2026.json\nEvidence SHA-256: 2ab82b2dd99136e219bc87618a2f7eaea9489baf46774db0a5699b3e391a75f6\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 99/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['generate_forensic_hash', 'list_files'], 0 derivada(s)/no-analizada(s). Top z: skill-evals.zip \u2014 container archive with=0.02, Directory listing: 11 JSON files named a=0.02.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nZIP archive skill-evals.zip (SHA-256: 92a8ca61230a8eb12dd07d3cc5320a7a22ab12f7e9dc87432f8ff4bd03bea332) containing 11 JSON trigger files for VIG\u00cdA skill evaluations, dated 2026-06-27. Triggers: atomic-state-mutation, audit-before-patch, deterministic-core, git-discipline, honest-degradation, llm-out-of-the-loop, sql-aggregation-not-materialization, surgical-patcher, tamper-evident-audit-chain, validate-at-the-boundary, versioned-schema-evolution. These are VIG\u00cdA's own internal evaluation/testing\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [skill-evals.zip \u2014 container archive with 11 VIG\u00cdA skill evaluation tri] z=0.019 conf=0.95 \u2014 \n  [Directory listing: 11 JSON files named after VIG\u00cdA behavioral invarian] z=0.019 conf=0.95 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 2 | Derived: 0 | Total: 2",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-SKILL-EVALS-2026 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-SKILL-EVALS-2026.json\nEvidence SHA-256: 2ab82b2dd99136e219bc87618a2f7eaea9489baf46774db0a5699b3e391a75f6\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 99/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['generate_forensic_hash', 'list_files'], 0 derivada(s)/no-analizada(s). Top z: skill-evals.zip \u2014 container archive with=0.02, Directory listing: 11 JSON files named a=0.02.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0063)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nZIP archive skill-evals.zip (SHA-256: 92a8ca61230a8eb12dd07d3cc5320a7a22ab12f7e9dc87432f8ff4bd03bea332) containing 11 JSON trigger files for VIG\u00cdA skill evaluations, dated 2026-06-27. Triggers: atomic-state-mutation, audit-before-patch, deterministic-core, git-discipline, honest-degradation, llm-out-of-the-loop, sql-aggregation-not-materialization, surgical-patcher, tamper-evident-audit-chain, validate-at-the-boundary, versioned-schema-evolution. These are VIG\u00cdA's own internal evaluation/testing\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [skill-evals.zip \u2014 container archive with 11 VIG\u00cdA skill evaluation tri] z=0.019 conf=0.95 \u2014 \n  [Directory listing: 11 JSON files named after VIG\u00cdA behavioral invarian] z=0.019 conf=0.95 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 2 | Derived: 0 | Total: 2",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
@@ -178,7 +187,10 @@
         "num": 99
       },
       "is_conclusive": true,
-      "narrative": "ZIP archive skill-evals.zip (SHA-256: 92a8ca61230a8eb12dd07d3cc5320a7a22ab12f7e9dc87432f8ff4bd03bea332) containing 11 JSON trigger files for VIG\u00cdA skill evaluations, dated 2026-06-27. Triggers: atomic-state-mutation, audit-before-patch, deterministic-core, git-discipline, honest-degradation, llm-out-of-the-loop, sql-aggregation-not-materialization, surgical-patcher, tamper-evident-audit-chain, validate-at-the-boundary, versioned-schema-evolution. These are VIG\u00cdA's own internal evaluation/testing"
+      "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0063)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "ZIP archive skill-evals.zip (SHA-256: 92a8ca61230a8eb12dd07d3cc5320a7a22ab12f7e9dc87432f8ff4bd03bea332) containing 11 JSON trigger files for VIG\u00cdA skill evaluations, dated 2026-06-27. Triggers: atomic-state-mutation, audit-before-patch, deterministic-core, git-discipline, honest-degradation, llm-out-of-the-loop, sql-aggregation-not-materialization, surgical-patcher, tamper-evident-audit-chain, validate-at-the-boundary, versioned-schema-evolution. These are VIG\u00cdA's own internal evaluation/testing",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-SKILL-EVALS-2026",
     "pipeline_meta": {
@@ -230,6 +242,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

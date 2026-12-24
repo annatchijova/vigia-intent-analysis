@@ -1,33 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:58:06.587112+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:30.864547+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-REAL-MAGNET-2021-IOS-ELI",
-    "end_time": "2026-07-13T01:58:06.587118+00:00",
+    "end_time": "2026-11-19T00:12:30.864553+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-REAL-MAGNET-2021-IOS-ELI",
-        "entry_sha256": "9dbffa163e5d2778bf972d88eab054e8c3c8651e74662c8abfa224e214705359",
+        "entry_sha256": "d066f4a8f18e318470f0e9fef861d0785c88e20b02f1d06bd223f519d44ddf4e",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-REAL-MAGNET-2021-IOS-ELI"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:06.220644+00:00",
+        "timestamp": "2026-11-19T00:12:30.499389+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-MAGNET-2021-IOS-ELI",
-        "entry_sha256": "938b0bfc4fb478d01e095f529d48f24d93f780ca2a4fd74dc6fd8319181c5fdc",
+        "entry_sha256": "07fdc1af8451abb68dd9072b86116a62178d7a31cd179de0a8af42042e60e68e",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-MAGNET-2021-IOS-ELI.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:06.220728+00:00",
+        "timestamp": "2026-11-19T00:12:30.499482+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-MAGNET-2021-IOS-ELI",
-        "entry_sha256": "954fbfffa1320cafbaa5dde5e5054508a04454a11faa87c6bb45c488cced6574",
+        "entry_sha256": "a5904e43905feb8793fce205ecd900ca0a65dcc37fc8236dbec367024ac5f8f5",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-MAGNET-2021-IOS-ELI.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "d9d75afe2ba6bd3d52c4dce7554d79e65986d3c6d2775530c07ff8a10cbdd90b"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:06.220816+00:00",
+        "timestamp": "2026-11-19T00:12:30.499565+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-REAL-MAGNET-2021-IOS-ELI",
-        "entry_sha256": "e0dcadd16469d82969bd81c2d995fbe303ac7beae86e8982f08d603305ba8d0e",
+        "entry_sha256": "1619455d70ec37b11e199151da930ca64901f6086daa0f247299ae52f5cbd11b",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-MAGNET-2021-IOS-ELI.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:06.220915+00:00",
+        "timestamp": "2026-11-19T00:12:30.499672+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-REAL-MAGNET-2021-IOS-ELI",
-        "entry_sha256": "7da34f124cb629d5c2ddd4be75a1aee1c48ef1edcc594f8321a4abcd2ee79484",
+        "entry_sha256": "ab912278a03a7db572edb0ea62979d9ec089a472043fa978043aff3d8bed82df",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "57/100",
             "confidence": "57/100",
             "is_conclusive": "True",
-            "narrative": "iPhone 8 forensic extraction. Systematic communication evasion pattern: Wickr with Psiphon proxy (double-layer obfuscation), Signal, Snapchat. WickrID eflatt610 documented via SMS. Device WickrID hash..."
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2872)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "iPhone 8 forensic extraction. Systematic communication evasion pattern: Wickr with Psiphon proxy (double-layer obfuscation), Signal, Snapchat. WickrID eflatt610 documented via SMS. Device WickrID hash...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-REAL-MAGNET-2021-IOS-ELI",
           "pipeline_meta": {
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:06.586725+00:00",
+        "timestamp": "2026-11-19T00:12:30.864131+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-REAL-MAGNET-2021-IOS-ELI",
-        "entry_sha256": "de915736032243391e46f9e3f8396bcd018f692f3dca52114907d76b8cc385da",
+        "entry_sha256": "d3622bd2c280d324d4671a49c05e4cbf224b6daef96d8b72c0c63a0124862743",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:06.586850+00:00",
+        "timestamp": "2026-11-19T00:12:30.864264+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-REAL-MAGNET-2021-IOS-ELI",
-        "entry_sha256": "0f8b998ec006fa60f1b4b723f4425aa5100a3994938f055d578374522e20426b",
+        "entry_sha256": "4d62a49e8c17bdff0d92afc70816cc8532d6dd98b8b17866378d86b82d7f6b5d",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:06.587050+00:00",
+        "timestamp": "2026-11-19T00:12:30.864496+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:06.220423+00:00",
+    "start_time": "2026-11-19T00:12:30.477525+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-REAL-MAGNET-2021-IOS-ELI",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-MAGNET-2021-IOS-ELI.json",
   "evidence_sha256": "d9d75afe2ba6bd3d52c4dce7554d79e65986d3c6d2775530c07ff8a10cbdd90b",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-MAGNET-2021-IOS-ELI ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-MAGNET-2021-IOS-ELI.json\nEvidence SHA-256: d9d75afe2ba6bd3d52c4dce7554d79e65986d3c6d2775530c07ff8a10cbdd90b\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 57/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['plist_analysis', 'sqlite3_sms_db'], 0 derivada(s)/no-analizada(s). Top z: Wickr pushConfig.plist: Psiphon proxy co=0.74, SMS 2021-03-03: invitation to Wickr from=0.64, Multiple ephemeral/encrypted apps active=0.59.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\niPhone 8 forensic extraction. Systematic communication evasion pattern: Wickr with Psiphon proxy (double-layer obfuscation), Signal, Snapchat. WickrID eflatt610 documented via SMS. Device WickrID hash 282295af9e2a2d892890d0b4a937d774041dcd37. App content deleted.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Wickr pushConfig.plist: Psiphon proxy configured with 4 S3 server list] z=0.738 conf=0.90 \u2014 \n  [SMS 2021-03-03: invitation to Wickr from +15713106012 with WickrID efl] z=0.637 conf=0.85 \u2014 \n  [Multiple ephemeral/encrypted apps active: Signal (code SMS 2021-02-16)] z=0.595 conf=0.85 \u2014 \n  [Wickr device hash 282295af9e2a2d892890d0b4a937d774041dcd37, UUID 98A0F] z=0.552 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-MAGNET-2021-IOS-ELI ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-MAGNET-2021-IOS-ELI.json\nEvidence SHA-256: d9d75afe2ba6bd3d52c4dce7554d79e65986d3c6d2775530c07ff8a10cbdd90b\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 57/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['plist_analysis', 'sqlite3_sms_db'], 0 derivada(s)/no-analizada(s). Top z: Wickr pushConfig.plist: Psiphon proxy co=0.74, SMS 2021-03-03: invitation to Wickr from=0.64, Multiple ephemeral/encrypted apps active=0.59.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2872)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\niPhone 8 forensic extraction. Systematic communication evasion pattern: Wickr with Psiphon proxy (double-layer obfuscation), Signal, Snapchat. WickrID eflatt610 documented via SMS. Device WickrID hash 282295af9e2a2d892890d0b4a937d774041dcd37. App content deleted.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Wickr pushConfig.plist: Psiphon proxy configured with 4 S3 server list] z=0.738 conf=0.90 \u2014 \n  [SMS 2021-03-03: invitation to Wickr from +15713106012 with WickrID efl] z=0.637 conf=0.85 \u2014 \n  [Multiple ephemeral/encrypted apps active: Signal (code SMS 2021-02-16)] z=0.595 conf=0.85 \u2014 \n  [Wickr device hash 282295af9e2a2d892890d0b4a937d774041dcd37, UUID 98A0F] z=0.552 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "SUSPICION_DETECTED",
@@ -194,7 +203,10 @@
         "num": 57
       },
       "is_conclusive": true,
-      "narrative": "iPhone 8 forensic extraction. Systematic communication evasion pattern: Wickr with Psiphon proxy (double-layer obfuscation), Signal, Snapchat. WickrID eflatt610 documented via SMS. Device WickrID hash 282295af9e2a2d892890d0b4a937d774041dcd37. App content deleted."
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2872)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "iPhone 8 forensic extraction. Systematic communication evasion pattern: Wickr with Psiphon proxy (double-layer obfuscation), Signal, Snapchat. WickrID eflatt610 documented via SMS. Device WickrID hash 282295af9e2a2d892890d0b4a937d774041dcd37. App content deleted.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-REAL-MAGNET-2021-IOS-ELI",
     "pipeline_meta": {
@@ -278,6 +290,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

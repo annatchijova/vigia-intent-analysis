@@ -1,33 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:57:55.551242+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:17.685251+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN",
-    "end_time": "2026-07-13T01:57:55.551250+00:00",
+    "end_time": "2026-11-19T00:12:17.685257+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN",
-        "entry_sha256": "bbe22785e1f8579b36e4ec4353ca2ee32be6e42d8873b8114dddcc60b5593ef2",
+        "entry_sha256": "f678ec8119a749dcc3b0773b89543c0cdf45c38e13417481b89c32c95684a687",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:55.171235+00:00",
+        "timestamp": "2026-11-19T00:12:17.314721+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN",
-        "entry_sha256": "164d85113dc410512324c4dddad7f9a58e82ba64bd560df57f28885c24c7e9c0",
+        "entry_sha256": "282edd766cbc07288f01bebeb4512eece7baa1df08e3adcf4e84283efb5e6e87",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:55.171324+00:00",
+        "timestamp": "2026-11-19T00:12:17.314819+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN",
-        "entry_sha256": "bbcb8ce23c3b0cfe3f169e20d327878a8ad9356cdd1eedacb75216e41ec066a7",
+        "entry_sha256": "9d5b5223425035404ddc2567eb9b625848dcc4960e450e137e5e1fad9d02ace8",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "248a06a58cd0342f6782f73fa1ef5657026771723013cb324045671dd1dad5a1"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:55.171417+00:00",
+        "timestamp": "2026-11-19T00:12:17.314907+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN",
-        "entry_sha256": "26b9f49252acd751e76dbc154d964f1773c682614e3059cd19aec0fc5b335eb9",
+        "entry_sha256": "a7ee5447735081184679acc4ad2807168f44a8b98ad6ecf2fe9479794da6fdb6",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:55.171519+00:00",
+        "timestamp": "2026-11-19T00:12:17.315008+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN",
-        "entry_sha256": "ddbc122cb15b7f7f23ff4c1d9fe6610a1575ddc60301da860e4a2e41c0750210",
+        "entry_sha256": "7d4d3297e6a4b90b088eb1befb7bf511a976dda8f39c926f870bbad7e9a6b5eb",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "57/100",
             "confidence": "57/100",
             "is_conclusive": "True",
-            "narrative": "Supplement to prior INTENT verdict (VIGIA-MAGNET-2022-IOS-JESS). Three new artifacts: GrayKey extraction report PDF, keychain password dump TXT (1301 lines), raw keychain plist. Key findings: (1) Cham..."
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2844)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Supplement to prior INTENT verdict (VIGIA-MAGNET-2022-IOS-JESS). Three new artifacts: GrayKey extraction report PDF, keychain password dump TXT (1301 lines), raw keychain plist. Key findings: (1) Cham...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN",
           "pipeline_meta": {
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:55.550846+00:00",
+        "timestamp": "2026-11-19T00:12:17.684838+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN",
-        "entry_sha256": "58f84272804ac1515362d900667f0f4a689bc362489746f118933c48d80b4d4e",
+        "entry_sha256": "1888899a6a5244138b9fc7ca4d0b8985ece3fc0d78a0857494de1557e30fb4cc",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:55.550974+00:00",
+        "timestamp": "2026-11-19T00:12:17.684969+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN",
-        "entry_sha256": "c861acb11d99ce61421572cf03b62d595f93006e1ecec7da92f0730548f1dcb1",
+        "entry_sha256": "e91397f50e75f0ed0339524892445e10a28809221a336f0027913a281a338dd1",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:55.551190+00:00",
+        "timestamp": "2026-11-19T00:12:17.685197+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:55.170991+00:00",
+    "start_time": "2026-11-19T00:12:17.293518+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN.json",
   "evidence_sha256": "248a06a58cd0342f6782f73fa1ef5657026771723013cb324045671dd1dad5a1",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN.json\nEvidence SHA-256: 248a06a58cd0342f6782f73fa1ef5657026771723013cb324045671dd1dad5a1\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 57/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['read_evidence'], 0 derivada(s)/no-analizada(s). Top z: GrayKey Progress Report PDF. Device: Pat=0.93, Keychain AirPort entry: Label/Account=Ch=0.78, Keychain entry for Wire (com.wearezeta.z=0.63.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nSupplement to prior INTENT verdict (VIGIA-MAGNET-2022-IOS-JESS). Three new artifacts: GrayKey extraction report PDF, keychain password dump TXT (1301 lines), raw keychain plist. Key findings: (1) ChamplainPSK WiFi credential with password 'letusdare' (Champlain College motto) \u2014 places Bentley at a major cybersecurity school; (2) Wire encrypted messaging app installed (E2E OPSEC channel); (3) GrayKey confirms passcode 782677 recovered, device BFU at seizure, extraction 2022-02-14; (4) cleartext C\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [GrayKey Progress Report PDF. Device: Patrick Bentley, iPhone 8 (Global] z=0.931 conf=0.98 \u2014 \n  [Keychain AirPort entry: Label/Account=ChamplainPSK, Item value='letusd] z=0.782 conf=0.92 \u2014 \n  [Keychain entry for Wire (com.wearezeta.zclient.ios), Access Group EDF3] z=0.634 conf=0.88 \u2014 \n  [Keychain Chess.com (com.chess.iphone): Account=ChessGod0107, Item valu] z=0.495 conf=0.90 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN.json\nEvidence SHA-256: 248a06a58cd0342f6782f73fa1ef5657026771723013cb324045671dd1dad5a1\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 57/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['read_evidence'], 0 derivada(s)/no-analizada(s). Top z: GrayKey Progress Report PDF. Device: Pat=0.93, Keychain AirPort entry: Label/Account=Ch=0.78, Keychain entry for Wire (com.wearezeta.z=0.63.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2844)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nSupplement to prior INTENT verdict (VIGIA-MAGNET-2022-IOS-JESS). Three new artifacts: GrayKey extraction report PDF, keychain password dump TXT (1301 lines), raw keychain plist. Key findings: (1) ChamplainPSK WiFi credential with password 'letusdare' (Champlain College motto) \u2014 places Bentley at a major cybersecurity school; (2) Wire encrypted messaging app installed (E2E OPSEC channel); (3) GrayKey confirms passcode 782677 recovered, device BFU at seizure, extraction 2022-02-14; (4) cleartext C\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [GrayKey Progress Report PDF. Device: Patrick Bentley, iPhone 8 (Global] z=0.931 conf=0.98 \u2014 \n  [Keychain AirPort entry: Label/Account=ChamplainPSK, Item value='letusd] z=0.782 conf=0.92 \u2014 \n  [Keychain entry for Wire (com.wearezeta.zclient.ios), Access Group EDF3] z=0.634 conf=0.88 \u2014 \n  [Keychain Chess.com (com.chess.iphone): Account=ChessGod0107, Item valu] z=0.495 conf=0.90 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "SUSPICION_DETECTED",
@@ -194,7 +203,10 @@
         "num": 57
       },
       "is_conclusive": true,
-      "narrative": "Supplement to prior INTENT verdict (VIGIA-MAGNET-2022-IOS-JESS). Three new artifacts: GrayKey extraction report PDF, keychain password dump TXT (1301 lines), raw keychain plist. Key findings: (1) ChamplainPSK WiFi credential with password 'letusdare' (Champlain College motto) \u2014 places Bentley at a major cybersecurity school; (2) Wire encrypted messaging app installed (E2E OPSEC channel); (3) GrayKey confirms passcode 782677 recovered, device BFU at seizure, extraction 2022-02-14; (4) cleartext C"
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2844)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Supplement to prior INTENT verdict (VIGIA-MAGNET-2022-IOS-JESS). Three new artifacts: GrayKey extraction report PDF, keychain password dump TXT (1301 lines), raw keychain plist. Key findings: (1) ChamplainPSK WiFi credential with password 'letusdare' (Champlain College motto) \u2014 places Bentley at a major cybersecurity school; (2) Wire encrypted messaging app installed (E2E OPSEC channel); (3) GrayKey confirms passcode 782677 recovered, device BFU at seizure, extraction 2022-02-14; (4) cleartext C",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-MAGNET-2022-IOS-JESS-KEYCHAIN",
     "pipeline_meta": {
@@ -278,6 +290,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

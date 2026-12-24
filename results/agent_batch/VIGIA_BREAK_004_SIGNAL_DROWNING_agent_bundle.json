@@ -1,33 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:58:42.736599+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:15.045887+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA_BREAK_004_SIGNAL_DROWNING",
-    "end_time": "2026-07-13T01:58:42.736605+00:00",
+    "end_time": "2026-11-19T00:13:15.045893+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA_BREAK_004_SIGNAL_DROWNING",
-        "entry_sha256": "4f0ebd80a1fe27125da8d30b9fc8f092610cacb6ca8ce86e262d962e9c562b34",
+        "entry_sha256": "c6189b136f3ce43a53e0e3cee00d600ddee33162eb3735163f259072879bcd7b",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA_BREAK_004_SIGNAL_DROWNING"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 9909f70bd22fa55b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:42.346918+00:00",
+        "timestamp": "2026-11-19T00:13:14.330709+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA_BREAK_004_SIGNAL_DROWNING",
-        "entry_sha256": "22c2f05dd89926be334824a439e536ee9cbb5a13e6fd7f6ad2d4ab0b77600f90",
+        "entry_sha256": "97ac110cf5a9447d5d6cc13c1a6d9afb9f7ad741cff69e2aa8af17b392b02e1f",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_004_SIGNAL_DROWNING.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:42.347003+00:00",
+        "timestamp": "2026-11-19T00:13:14.330803+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA_BREAK_004_SIGNAL_DROWNING",
-        "entry_sha256": "7d7c0771a737156fc6be5bb3f366664a44fd3f35de958b5758b77c3dbcab7b38",
+        "entry_sha256": "c1ebd37855f5f6d35591b6edab3985a48654415bceed20ac20bf958c34b4fc00",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_004_SIGNAL_DROWNING.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "28063a88e918d111a6124ad0da5bbecb3fdf7a4748b9c5e6223c4e7ff53b73c8"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:42.347107+00:00",
+        "timestamp": "2026-11-19T00:13:14.330886+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA_BREAK_004_SIGNAL_DROWNING",
-        "entry_sha256": "0ed03daad1a0f35cfcde8fd635d89cc832b4febbc0187914f2ed7cc6b5b00b23",
+        "entry_sha256": "8a7726042e1845c6871511fdf8ad9269014384f517f69b578c8af6f7b89c20c3",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_004_SIGNAL_DROWNING.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:42.347208+00:00",
+        "timestamp": "2026-11-19T00:13:14.330987+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA_BREAK_004_SIGNAL_DROWNING",
-        "entry_sha256": "33ba93b692efa342556a8c24be4b0e21ab030d1328e6f96c634d55d57355080c",
+        "entry_sha256": "87f5799ff664d50ad913c5dcb867c8bb70afbe06076e6e506d92418f18525903",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "13/50",
             "confidence": "13/50",
             "is_conclusive": "False",
-            "narrative": "Mucho ruido irrelevante + pocos artefactos cr\u00edticos"
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1317)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Mucho ruido irrelevante + pocos artefactos cr\u00edticos",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA_BREAK_004_SIGNAL_DROWNING",
           "pipeline_meta": {
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:42.736211+00:00",
+        "timestamp": "2026-11-19T00:13:15.045519+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA_BREAK_004_SIGNAL_DROWNING",
-        "entry_sha256": "ea8337ca04bfa219a87b19b6ddc52b0067d73c13ac4cb1d83d4b5e41f59bf4b9",
+        "entry_sha256": "dde29191f55ec95db5f35303d3367a551fe1488da97eb20e957e8cac9832a394",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:42.736335+00:00",
+        "timestamp": "2026-11-19T00:13:15.045645+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA_BREAK_004_SIGNAL_DROWNING",
-        "entry_sha256": "1615dc49ef28cad35034f110417562f64c9198ba63ee4f853a9a6fa697a22b4e",
+        "entry_sha256": "f9bfbd3f70783a5d86560725a6e5cbc5784ab7d317027593c3d1eb1326b06fd4",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:42.736547+00:00",
+        "timestamp": "2026-11-19T00:13:15.045834+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:42.346685+00:00",
+    "start_time": "2026-11-19T00:13:14.309041+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA_BREAK_004_SIGNAL_DROWNING",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_004_SIGNAL_DROWNING.json",
   "evidence_sha256": "28063a88e918d111a6124ad0da5bbecb3fdf7a4748b9c5e6223c4e7ff53b73c8",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA_BREAK_004_SIGNAL_DROWNING ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_004_SIGNAL_DROWNING.json\nEvidence SHA-256: 28063a88e918d111a6124ad0da5bbecb3fdf7a4748b9c5e6223c4e7ff53b73c8\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 13/50\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: irrelevant=0.64, irrelevant=0.64, exfiltration=0.64.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\nMucho ruido irrelevante + pocos artefactos cr\u00edticos\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [irrelevant] z=0.637 conf=0.85 \u2014 \n  [irrelevant] z=0.637 conf=0.85 \u2014 \n  [exfiltration] z=0.637 conf=0.85 \u2014 \n  [data dump] z=0.637 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA_BREAK_004_SIGNAL_DROWNING ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA_BREAK_004_SIGNAL_DROWNING.json\nEvidence SHA-256: 28063a88e918d111a6124ad0da5bbecb3fdf7a4748b9c5e6223c4e7ff53b73c8\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 13/50\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: irrelevant=0.64, irrelevant=0.64, exfiltration=0.64.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1317)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nMucho ruido irrelevante + pocos artefactos cr\u00edticos\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [irrelevant] z=0.637 conf=0.85 \u2014 \n  [irrelevant] z=0.637 conf=0.85 \u2014 \n  [exfiltration] z=0.637 conf=0.85 \u2014 \n  [data dump] z=0.637 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "SUSPICION_DETECTED",
@@ -194,7 +203,10 @@
         "num": 13
       },
       "is_conclusive": false,
-      "narrative": "Mucho ruido irrelevante + pocos artefactos cr\u00edticos"
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1317)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Mucho ruido irrelevante + pocos artefactos cr\u00edticos",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA_BREAK_004_SIGNAL_DROWNING",
     "pipeline_meta": {
@@ -278,6 +290,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

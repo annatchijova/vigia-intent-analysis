@@ -1,33 +1,34 @@
 {
   "agent_verdict": "NOISE",
-  "analysis_timestamp": "2026-07-13T01:57:58.925175+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:22.001577+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-PAGINA-WEB-PAPA-2026",
-    "end_time": "2026-07-13T01:57:58.925181+00:00",
+    "end_time": "2026-11-19T00:12:22.001582+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-PAGINA-WEB-PAPA-2026",
-        "entry_sha256": "d122ca7365bd139c9e4bacfff4ac8427d0b5d81fdd4a941cc7be2380fa86198c",
+        "entry_sha256": "101e10e3bca1ea205fb43675074d3e92070e24c79981e798bbb04b99c59d0af9",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-PAGINA-WEB-PAPA-2026"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:58.548143+00:00",
+        "timestamp": "2026-11-19T00:12:21.631709+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-PAGINA-WEB-PAPA-2026",
-        "entry_sha256": "3496e2bc7ba03c2c2c9e02aaaeac0deb0d02627b4371631811d5b1d8228b8061",
+        "entry_sha256": "be5f941b84e2636a1430ffb49c40d0fbd9ace274aa23ab44945e957f1087e662",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-PAGINA-WEB-PAPA-2026.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:58.548228+00:00",
+        "timestamp": "2026-11-19T00:12:21.631800+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-PAGINA-WEB-PAPA-2026",
-        "entry_sha256": "e8b4eb911597cbd6d2591d2342592a4a394026c548769c0abdca9801d7a5f9dc",
+        "entry_sha256": "86587a7363db48e1de53797e3037b41c119e5707777da4c69a5f804e7069f6aa",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-PAGINA-WEB-PAPA-2026.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "be804f9bb937e18b7b5b4e5b40661e3ebee2cde923f8ef5da6e08c264d0bff31"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:58.548319+00:00",
+        "timestamp": "2026-11-19T00:12:21.631881+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-PAGINA-WEB-PAPA-2026",
-        "entry_sha256": "82d1e563db666d607e2cf7b0577bdcf2ea2ebbc062392bc1b93b9b5689931705",
+        "entry_sha256": "8f5bbc47aea5a79c3ec33f92e6ccbfe2d89456a85fd784a00da28ff948575c9c",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-PAGINA-WEB-PAPA-2026.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:58.548421+00:00",
+        "timestamp": "2026-11-19T00:12:21.631978+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-PAGINA-WEB-PAPA-2026",
-        "entry_sha256": "b18000a02a84606da206dda09c905454ff2e4476cd6b9f5436580d6c1f8a81e5",
+        "entry_sha256": "80d7b62a91b13e9261c5f5a3fdbb535e3c9a7ec6291110b28498548cdbe80b09",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "99/100",
             "confidence": "99/100",
             "is_conclusive": "True",
-            "narrative": "ZIP archive 'P\u00e1gina web para pap\u00e1.zip' (SHA-256: 166dc64e978a53aef82993fe7132f64ba0b825c92c7cc194dec2dd4e3059b9df) containing a React web application dated 2026-06-26. Contents: Admin-Categorias.dc.ht..."
+            "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0063)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "ZIP archive 'P\u00e1gina web para pap\u00e1.zip' (SHA-256: 166dc64e978a53aef82993fe7132f64ba0b825c92c7cc194dec2dd4e3059b9df) containing a React web application dated 2026-06-26. Contents: Admin-Categorias.dc.ht...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-PAGINA-WEB-PAPA-2026",
           "pipeline_meta": {
@@ -122,30 +126,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:58.924814+00:00",
+        "timestamp": "2026-11-19T00:12:22.001218+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-PAGINA-WEB-PAPA-2026",
-        "entry_sha256": "63b740552390f0169102a733f38018ee4bb14f29b5b1263762e7c891e4d39593",
+        "entry_sha256": "139df4fe4755dcb82ee997aad820f5bfae4adb436af024e23b9605912b267485",
         "inputs_summary": {
           "n_signals": "2"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:58.924928+00:00",
+        "timestamp": "2026-11-19T00:12:22.001332+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-PAGINA-WEB-PAPA-2026",
-        "entry_sha256": "239107a640d6222f5453e921f9ba9ec8d8ed191b9c3ccadf73b618c6a1a014d5",
+        "entry_sha256": "f49c99bd5c380eb22f22707e166db7bec34cca4fdec71517fad2b4fc8ddd76f6",
         "inputs_summary": {
           "verdict": "NO_SEMIOTIC_ANOMALY_DETECTED"
         },
@@ -156,18 +165,18 @@
           "exit_code": "0"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:58.925121+00:00",
+        "timestamp": "2026-11-19T00:12:22.001525+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:58.547908+00:00",
+    "start_time": "2026-11-19T00:12:21.610241+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-PAGINA-WEB-PAPA-2026",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-PAGINA-WEB-PAPA-2026.json",
   "evidence_sha256": "be804f9bb937e18b7b5b4e5b40661e3ebee2cde923f8ef5da6e08c264d0bff31",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-PAGINA-WEB-PAPA-2026 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-PAGINA-WEB-PAPA-2026.json\nEvidence SHA-256: be804f9bb937e18b7b5b4e5b40661e3ebee2cde923f8ef5da6e08c264d0bff31\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 99/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['generate_forensic_hash', 'list_files'], 0 derivada(s)/no-analizada(s). Top z: P\u00e1gina web para pap\u00e1.zip \u2014 personal fami=0.02, Directory structure: root HTML pages (.d=0.02.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nZIP archive 'P\u00e1gina web para pap\u00e1.zip' (SHA-256: 166dc64e978a53aef82993fe7132f64ba0b825c92c7cc194dec2dd4e3059b9df) containing a React web application dated 2026-06-26. Contents: Admin-Categorias.dc.html, Catalogo.dc.html, Foro*.dc.html (forum pages), Inicio.dc.html, Publicacion.dc.html, Publicar.dc.html, support.js (34KB), uploads/AdminCategorias.jsx, CatalogoPage.jsx, HomePage.jsx, ListingDetalle.jsx, NuevoListing.jsx, .thumbnail (2KB). The project name 'para pap\u00e1' (Spanish: 'for dad') indicate\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [P\u00e1gina web para pap\u00e1.zip \u2014 personal family React web application. Cont] z=0.019 conf=0.95 \u2014 \n  [Directory structure: root HTML pages (.dc.html format), uploads/ subdi] z=0.019 conf=0.95 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 2 | Derived: 0 | Total: 2",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-PAGINA-WEB-PAPA-2026 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-PAGINA-WEB-PAPA-2026.json\nEvidence SHA-256: be804f9bb937e18b7b5b4e5b40661e3ebee2cde923f8ef5da6e08c264d0bff31\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 99/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['generate_forensic_hash', 'list_files'], 0 derivada(s)/no-analizada(s). Top z: P\u00e1gina web para pap\u00e1.zip \u2014 personal fami=0.02, Directory structure: root HTML pages (.d=0.02.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0063)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nZIP archive 'P\u00e1gina web para pap\u00e1.zip' (SHA-256: 166dc64e978a53aef82993fe7132f64ba0b825c92c7cc194dec2dd4e3059b9df) containing a React web application dated 2026-06-26. Contents: Admin-Categorias.dc.html, Catalogo.dc.html, Foro*.dc.html (forum pages), Inicio.dc.html, Publicacion.dc.html, Publicar.dc.html, support.js (34KB), uploads/AdminCategorias.jsx, CatalogoPage.jsx, HomePage.jsx, ListingDetalle.jsx, NuevoListing.jsx, .thumbnail (2KB). The project name 'para pap\u00e1' (Spanish: 'for dad') indicate\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [P\u00e1gina web para pap\u00e1.zip \u2014 personal family React web application. Cont] z=0.019 conf=0.95 \u2014 \n  [Directory structure: root HTML pages (.dc.html format), uploads/ subdi] z=0.019 conf=0.95 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 2 | Derived: 0 | Total: 2",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
@@ -178,7 +187,10 @@
         "num": 99
       },
       "is_conclusive": true,
-      "narrative": "ZIP archive 'P\u00e1gina web para pap\u00e1.zip' (SHA-256: 166dc64e978a53aef82993fe7132f64ba0b825c92c7cc194dec2dd4e3059b9df) containing a React web application dated 2026-06-26. Contents: Admin-Categorias.dc.html, Catalogo.dc.html, Foro*.dc.html (forum pages), Inicio.dc.html, Publicacion.dc.html, Publicar.dc.html, support.js (34KB), uploads/AdminCategorias.jsx, CatalogoPage.jsx, HomePage.jsx, ListingDetalle.jsx, NuevoListing.jsx, .thumbnail (2KB). The project name 'para pap\u00e1' (Spanish: 'for dad') indicate"
+      "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0063)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "ZIP archive 'P\u00e1gina web para pap\u00e1.zip' (SHA-256: 166dc64e978a53aef82993fe7132f64ba0b825c92c7cc194dec2dd4e3059b9df) containing a React web application dated 2026-06-26. Contents: Admin-Categorias.dc.html, Catalogo.dc.html, Foro*.dc.html (forum pages), Inicio.dc.html, Publicacion.dc.html, Publicar.dc.html, support.js (34KB), uploads/AdminCategorias.jsx, CatalogoPage.jsx, HomePage.jsx, ListingDetalle.jsx, NuevoListing.jsx, .thumbnail (2KB). The project name 'para pap\u00e1' (Spanish: 'for dad') indicate",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-PAGINA-WEB-PAPA-2026",
     "pipeline_meta": {
@@ -230,6 +242,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

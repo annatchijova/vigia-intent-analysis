@@ -1,33 +1,34 @@
 {
   "agent_verdict": "NOISE",
-  "analysis_timestamp": "2026-07-13T01:58:08.522784+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:33.006380+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC",
-    "end_time": "2026-07-13T01:58:08.522790+00:00",
+    "end_time": "2026-11-19T00:12:33.006385+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC",
-        "entry_sha256": "6e5c1801e6dd31463e9b64f5f7b37b7d7d418f12f5d3b716900dce7e375755e9",
+        "entry_sha256": "0cc8a1bb77f2b8c9de682b1aff73ba02f652142b442c294442f256f2d57d6002",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:08.155519+00:00",
+        "timestamp": "2026-11-19T00:12:32.639208+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC",
-        "entry_sha256": "7096bd9436bed17dafcc6f99494b35723d64d89f513b9666f23445f4488cdff0",
+        "entry_sha256": "daaddaaff404dadb84581d0747220fb474a9a5b5fd4b79c6fa5a14d961145143",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:08.155603+00:00",
+        "timestamp": "2026-11-19T00:12:32.639305+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC",
-        "entry_sha256": "f045725308435af5e12560592e3a459e268b42f4f6d179f812ddda67085e858d",
+        "entry_sha256": "e847c5cb33082b97d83adf85f159b4c7f809b4b92496b115427c2f5d2f2a6fb6",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "0734b4c4de73295dc90564a60333fb5ce7c7f68bfc6e92a1cd9010b7b6fa7400"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:08.155694+00:00",
+        "timestamp": "2026-11-19T00:12:32.639391+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC",
-        "entry_sha256": "c9aa28db36f699bc3d5dfc6e1b0942b87510ab1c7e07c4cfba50050f814b2d0f",
+        "entry_sha256": "5389c20ae89b299cb0c94e6b068c678f2af50041c9839a99a784f58df9a65d1b",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:08.155792+00:00",
+        "timestamp": "2026-11-19T00:12:32.639493+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC",
-        "entry_sha256": "2ee7af74af7bbb6b3a2b2fab345dec463f6791206906bc0464c19576223da701",
+        "entry_sha256": "67251bf60bf23113704e592e9f5e400f4cf0b74cab17f4e04575eda36bf26c0a",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "97/100",
             "confidence": "97/100",
             "is_conclusive": "True",
-            "narrative": "NPS-2014 USB non-deterministic corpus. Transcend JetFlash V10 1GB (D33193). Four E01 images (two Linux dc3dd, two Windows FTK Imager) of the same unchanged USB device. All four images have different h..."
+            "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0254)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "NPS-2014 USB non-deterministic corpus. Transcend JetFlash V10 1GB (D33193). Four E01 images (two Linux dc3dd, two Windows FTK Imager) of the same unchanged USB device. All four images have different h...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC",
           "pipeline_meta": {
@@ -95,8 +99,8 @@
             "expected_verdict": "NOISE",
             "resolve": {
               "motor_confidence": "0.97",
-              "motor_reason": "Insufficient evidence of malicious intent (score=0.0253)",
-              "motor_score": "0.0253",
+              "motor_reason": "Insufficient evidence of malicious intent (score=0.0254)",
+              "motor_score": "0.0254",
               "motor_verdict": "NOISE",
               "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
             },
@@ -146,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:08.522379+00:00",
+        "timestamp": "2026-11-19T00:12:33.005943+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC",
-        "entry_sha256": "1a30c362933ac92215f18ff88eee4725258923635c9ee8fc57333df2112a6bf0",
+        "entry_sha256": "dd9760ef06140af9b999c3ef811eb407e35b51e4e56926fba6981a7d30baffc5",
         "inputs_summary": {
           "n_signals": "6"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:08.522517+00:00",
+        "timestamp": "2026-11-19T00:12:33.006098+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC",
-        "entry_sha256": "2df065f8a556ff5bf7d9d7cf4c5f8e4baa5839bf9d9131df33430a16524605a8",
+        "entry_sha256": "80f07f98c29450f637017f8ee00549062776dbee5e3b8606f750bb447e17e601",
         "inputs_summary": {
           "verdict": "NO_SEMIOTIC_ANOMALY_DETECTED"
         },
@@ -180,18 +189,18 @@
           "exit_code": "0"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:08.522733+00:00",
+        "timestamp": "2026-11-19T00:12:33.006326+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:08.155296+00:00",
+    "start_time": "2026-11-19T00:12:32.617279+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC.json",
   "evidence_sha256": "0734b4c4de73295dc90564a60333fb5ce7c7f68bfc6e92a1cd9010b7b6fa7400",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC.json\nEvidence SHA-256: 0734b4c4de73295dc90564a60333fb5ce7c7f68bfc6e92a1cd9010b7b6fa7400\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 97/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 6 se\u00f1al(es): 6 primaria(s) de ['unknown'], 0 derivada(s)/no-analizada(s). Top z: linux-dc3dd-first.E01 SHA-256: c473e8886=0.07, windows-ftkimager-first.E01 SHA-256: d42=0.07, Disk: Transcend JetFlash V10 1GB, 197222=0.05.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nNPS-2014 USB non-deterministic corpus. Transcend JetFlash V10 1GB (D33193). Four E01 images (two Linux dc3dd, two Windows FTK Imager) of the same unchanged USB device. All four images have different hashes due to USB firmware returning SCSI READ(10) command content in non-written flash sectors. Hardware non-determinism \u2014 not anti-forensics.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [linux-dc3dd-first.E01 SHA-256: c473e88868c26423bb908f7cb4feede8c015c27] z=0.065 conf=0.93 \u2014 \n  [windows-ftkimager-first.E01 SHA-256: d423e721ef568202462f4d030c46348b6] z=0.065 conf=0.93 \u2014 \n  [Disk: Transcend JetFlash V10 1GB, 1972224 sectors x 512 bytes = 963 MB] z=0.048 conf=0.95 \u2014 \n  [Cross-acquisition sector diff at sector 100005: linux-first Tag=940600] z=0.038 conf=0.96 \u2014 \n  [dc3dd firstrun: 1972224 sectors in, 0 bad sectors, completed 2014-05-2] z=0.029 conf=0.97 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 6 | Derived: 0 | Total: 6",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC.json\nEvidence SHA-256: 0734b4c4de73295dc90564a60333fb5ce7c7f68bfc6e92a1cd9010b7b6fa7400\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 97/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 6 se\u00f1al(es): 6 primaria(s) de ['unknown'], 0 derivada(s)/no-analizada(s). Top z: linux-dc3dd-first.E01 SHA-256: c473e8886=0.07, windows-ftkimager-first.E01 SHA-256: d42=0.07, Disk: Transcend JetFlash V10 1GB, 197222=0.05.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0254)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nNPS-2014 USB non-deterministic corpus. Transcend JetFlash V10 1GB (D33193). Four E01 images (two Linux dc3dd, two Windows FTK Imager) of the same unchanged USB device. All four images have different hashes due to USB firmware returning SCSI READ(10) command content in non-written flash sectors. Hardware non-determinism \u2014 not anti-forensics.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [linux-dc3dd-first.E01 SHA-256: c473e88868c26423bb908f7cb4feede8c015c27] z=0.065 conf=0.93 \u2014 \n  [windows-ftkimager-first.E01 SHA-256: d423e721ef568202462f4d030c46348b6] z=0.065 conf=0.93 \u2014 \n  [Disk: Transcend JetFlash V10 1GB, 1972224 sectors x 512 bytes = 963 MB] z=0.048 conf=0.95 \u2014 \n  [Cross-acquisition sector diff at sector 100005: linux-first Tag=940600] z=0.038 conf=0.96 \u2014 \n  [dc3dd firstrun: 1972224 sectors in, 0 bad sectors, completed 2014-05-2] z=0.029 conf=0.97 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 6 | Derived: 0 | Total: 6",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
@@ -202,7 +211,10 @@
         "num": 97
       },
       "is_conclusive": true,
-      "narrative": "NPS-2014 USB non-deterministic corpus. Transcend JetFlash V10 1GB (D33193). Four E01 images (two Linux dc3dd, two Windows FTK Imager) of the same unchanged USB device. All four images have different hashes due to USB firmware returning SCSI READ(10) command content in non-written flash sectors. Hardware non-determinism \u2014 not anti-forensics."
+      "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0254)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "NPS-2014 USB non-deterministic corpus. Transcend JetFlash V10 1GB (D33193). Four E01 images (two Linux dc3dd, two Windows FTK Imager) of the same unchanged USB device. All four images have different hashes due to USB firmware returning SCSI READ(10) command content in non-written flash sectors. Hardware non-determinism \u2014 not anti-forensics.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-REAL-NPS-2014-USB-NONDETERMINISTIC",
     "pipeline_meta": {
@@ -212,8 +224,8 @@
       "expected_verdict": "NOISE",
       "resolve": {
         "motor_confidence": "0.97",
-        "motor_reason": "Insufficient evidence of malicious intent (score=0.0253)",
-        "motor_score": "0.0253",
+        "motor_reason": "Insufficient evidence of malicious intent (score=0.0254)",
+        "motor_score": "0.0254",
         "motor_verdict": "NOISE",
         "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
       },
@@ -318,6 +330,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

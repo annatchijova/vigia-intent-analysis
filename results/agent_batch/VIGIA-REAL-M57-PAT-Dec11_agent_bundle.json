@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:05.631316+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:29.832296+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-REAL-M57-PAT-Dec11",
-    "end_time": "2026-07-13T01:58:05.631323+00:00",
+    "end_time": "2026-11-19T00:12:29.832304+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-REAL-M57-PAT-Dec11",
-        "entry_sha256": "9adb7018ca11b7975a348320d3aee1394a78b1a4d79e5c92fcdc830037172e2b",
+        "entry_sha256": "f3048e3266a1dca9bb9f544469fe10d9c628b37cade8088cd45832adb41175f2",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-REAL-M57-PAT-Dec11"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:05.251822+00:00",
+        "timestamp": "2026-11-19T00:12:29.458666+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-M57-PAT-Dec11",
-        "entry_sha256": "fe60ef9dd75cf918bbedc7915c3fa8c7e57e4d5e65462b4175846e24193158ea",
+        "entry_sha256": "8809df6891078dae60eb71a7f63abdd88bb058dd084bd5a4a4362e20be9c92f1",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-M57-PAT-Dec11.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:05.251905+00:00",
+        "timestamp": "2026-11-19T00:12:29.458762+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-M57-PAT-Dec11",
-        "entry_sha256": "9c834d5c20797007eb5f6eeb80aad695ef5ef039bc968f9afc58738e93a2888c",
+        "entry_sha256": "40e7d6aad63e0bca44d2ea9b1e1c79afb69638d2d5ff91d3b75f50f612ca9e5b",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-M57-PAT-Dec11.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "0c589e46a91d48b6c1795d6b513b0e1a820a69a85c0c3ef6ee491aea38d3f29a"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:05.251990+00:00",
+        "timestamp": "2026-11-19T00:12:29.458844+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-REAL-M57-PAT-Dec11",
-        "entry_sha256": "a293abfcfb789361b4a8f479bd4f3d74f42b34157c16ea28f4af75b20ef6dac0",
+        "entry_sha256": "9da0a30f84a6ad1f67a1b25fa047951f852362d23927cc882b0d462f75d16b33",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-M57-PAT-Dec11.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:05.252102+00:00",
+        "timestamp": "2026-11-19T00:12:29.458944+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-REAL-M57-PAT-Dec11",
-        "entry_sha256": "64643248b189fe144b2714584ca70188a347ce561c6d873b1abb28899f544222",
+        "entry_sha256": "e8319da8d9ab79e51b2fdd88e3413d0fd979ac351ad95569569d525de867fdda",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "81/100",
             "confidence": "81/100",
             "is_conclusive": "True",
-            "narrative": "M57-Patents scenario. Pat (insider threat). Dec-11: msimn.exe (Outlook Express) spawns scalc.exe (spreadsheet) \u2014 email attachment opened. Known exfiltration vector in scenario. cmd.exe spawns mdd_1.3...."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4057 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 3 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "M57-Patents scenario. Pat (insider threat). Dec-11: msimn.exe (Outlook Express) spawns scalc.exe (spreadsheet) \u2014 email attachment opened. Known exfiltration vector in scenario. cmd.exe spawns mdd_1.3....",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-REAL-M57-PAT-Dec11",
           "pipeline_meta": {
@@ -130,30 +134,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:05.630798+00:00",
+        "timestamp": "2026-11-19T00:12:29.831751+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-REAL-M57-PAT-Dec11",
-        "entry_sha256": "e0105394b4beffd0e63922396ecbebcf79c05f117f1038940f69e693cc4b3490",
+        "entry_sha256": "c5dc5da995c9ec49939e4a46fffc31b7e1c05e7b2e18ba23fc15be563d48a066",
         "inputs_summary": {
           "n_signals": "3"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:05.630917+00:00",
+        "timestamp": "2026-11-19T00:12:29.831877+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-REAL-M57-PAT-Dec11",
-        "entry_sha256": "4ac8cf4b1d439cbfb51b58f36ba44c54c685448609a9b9bd829190d24d0401e8",
+        "entry_sha256": "cef20a33918c65ae7d846e10825a94a5da0e785cf28663652299f9ad25cff000",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -164,18 +173,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:05.631129+00:00",
+        "timestamp": "2026-11-19T00:12:29.832112+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:05.251595+00:00",
+    "start_time": "2026-11-19T00:12:29.436970+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-REAL-M57-PAT-Dec11",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-M57-PAT-Dec11.json",
   "evidence_sha256": "0c589e46a91d48b6c1795d6b513b0e1a820a69a85c0c3ef6ee491aea38d3f29a",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-M57-PAT-Dec11 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-M57-PAT-Dec11.json\nEvidence SHA-256: 0c589e46a91d48b6c1795d6b513b0e1a820a69a85c0c3ef6ee491aea38d3f29a\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 81/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['vol3_windows_pslist'], 0 derivada(s)/no-analizada(s). Top z: pslist: msimn.exe PID 3020 (Outlook Expr=0.72, Process termination correlation: scalc.e=0.64, pslist: cmd.exe PID 3880 spawned mdd_1.3=0.42.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nM57-Patents scenario. Pat (insider threat). Dec-11: msimn.exe (Outlook Express) spawns scalc.exe (spreadsheet) \u2014 email attachment opened. Known exfiltration vector in scenario. cmd.exe spawns mdd_1.3.exe at end of session.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [pslist: msimn.exe PID 3020 (Outlook Express) spawned scalc.exe PID 327] z=0.723 conf=0.85 \u2014 \n  [Process termination correlation: scalc.exe PID 3272 and soffice.bin PI] z=0.637 conf=0.85 \u2014 \n  [pslist: cmd.exe PID 3880 spawned mdd_1.3.exe PID 3772 at 2009-12-11T16] z=0.425 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-M57-PAT-Dec11 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-M57-PAT-Dec11.json\nEvidence SHA-256: 0c589e46a91d48b6c1795d6b513b0e1a820a69a85c0c3ef6ee491aea38d3f29a\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 81/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['vol3_windows_pslist'], 0 derivada(s)/no-analizada(s). Top z: pslist: msimn.exe PID 3020 (Outlook Expr=0.72, Process termination correlation: scalc.e=0.64, pslist: cmd.exe PID 3880 spawned mdd_1.3=0.42.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4057 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 3 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nM57-Patents scenario. Pat (insider threat). Dec-11: msimn.exe (Outlook Express) spawns scalc.exe (spreadsheet) \u2014 email attachment opened. Known exfiltration vector in scenario. cmd.exe spawns mdd_1.3.exe at end of session.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [pslist: msimn.exe PID 3020 (Outlook Express) spawned scalc.exe PID 327] z=0.723 conf=0.85 \u2014 \n  [Process termination correlation: scalc.exe PID 3272 and soffice.bin PI] z=0.637 conf=0.85 \u2014 \n  [pslist: cmd.exe PID 3880 spawned mdd_1.3.exe PID 3772 at 2009-12-11T16] z=0.425 conf=0.85 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -210,7 +219,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "M57-Patents scenario. Pat (insider threat). Dec-11: msimn.exe (Outlook Express) spawns scalc.exe (spreadsheet) \u2014 email attachment opened. Known exfiltration vector in scenario. cmd.exe spawns mdd_1.3.exe at end of session."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4057 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 3 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "M57-Patents scenario. Pat (insider threat). Dec-11: msimn.exe (Outlook Express) spawns scalc.exe (spreadsheet) \u2014 email attachment opened. Known exfiltration vector in scenario. cmd.exe spawns mdd_1.3.exe at end of session.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-REAL-M57-PAT-Dec11",
     "pipeline_meta": {
@@ -278,6 +290,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

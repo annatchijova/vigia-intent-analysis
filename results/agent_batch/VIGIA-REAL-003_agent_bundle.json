@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:00.380443+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:23.583382+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-REAL-003",
-    "end_time": "2026-07-13T01:58:00.380449+00:00",
+    "end_time": "2026-11-19T00:12:23.583390+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-REAL-003",
-        "entry_sha256": "9c8d82cc08192547a18b68cb9627a902ec2bd146c0522a4b2a00cf3715cb4125",
+        "entry_sha256": "b5794c56821ba651f6dadb6cf2d612366b3098c1fffae1d8e1cc101466dd0ad1",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-REAL-003"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:59.998845+00:00",
+        "timestamp": "2026-11-19T00:12:23.201350+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-003",
-        "entry_sha256": "aab74852aab787b1420c7e6fc5a51a9054c2017235e2b49d27f0a7b539fabf25",
+        "entry_sha256": "6defc6147597e7fad8d8eeb754b5415f1ab7b1903eb43e7b45f976851e7a4dbe",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-003.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:59.998928+00:00",
+        "timestamp": "2026-11-19T00:12:23.201449+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-003",
-        "entry_sha256": "b66a03ee5396bd480e01ad1feae23d7fa692dfefa77c534ac124c39561627ae3",
+        "entry_sha256": "8052f6b6eee9baa10085b292aa3c49c867717ef39f7fb3cedae448b0457f084d",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-003.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "e4951d4a4f629b4b1f7f146c9f8772687d56f4cdca3f43801d5ab3897148fcf8"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:59.999019+00:00",
+        "timestamp": "2026-11-19T00:12:23.201532+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-REAL-003",
-        "entry_sha256": "00088d4510bca47b9a595fd934c6bbc2de817f8f5fb5b6d8fcc031fa50646bc1",
+        "entry_sha256": "7cbc432f2e1dbdda778ddb04d77c525fadfbe35e6d8dbb6766977f75fcb5bccf",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-003.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:59.999140+00:00",
+        "timestamp": "2026-11-19T00:12:23.201633+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-REAL-003",
-        "entry_sha256": "61a586a17b0ee31d174e19a22b6c1887eca65b1610a4998a9afabe1f14c454af",
+        "entry_sha256": "bd0b3d9f66c35c38b03ab09047063c98c614b6e9b3a5847f7bb296633303ae53",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,18 +86,21 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "The web server of a company running Windows Server 2008 Standard and XAMPP was compromised through SQL injection in DVWA. The attacker deployed PHP webshells, created user accounts, and configured RDP..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4786 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "The web server of a company running Windows Server 2008 Standard and XAMPP was compromised through SQL injection in DVWA. The attacker deployed PHP webshells, created user accounts, and configured RDP...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-REAL-003",
           "pipeline_meta": {
             "artifact_count": "4",
-            "avg_score": "0",
+            "avg_score": "571/800",
             "ebs_adapter_mode": "motor",
             "expected_verdict": "MALICE",
             "resolve": {
               "motor_confidence": "0.95",
-              "motor_reason": "Intent score 0.4785 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
-              "motor_score": "0.4785",
+              "motor_reason": "Intent score 0.4786 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+              "motor_score": "0.4786",
               "motor_verdict": "MALICE",
               "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
             },
@@ -105,63 +109,68 @@
           "signals": [
             {
               "artifact_id": "ART-001",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "7/10",
+              "description": "Presence of sqlmap User-Agent indicating automated SQL injection attack; IP 192.168.56.102 is typical of Kali Linux virtual machines in VirtualBox",
+              "evidence_type": "network_flow",
+              "source": "legacy_import",
+              "z_score": "14/25"
             },
             {
               "artifact_id": "ART-002",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "Simultaneous creation of two unauthorized user accounts (user1 and hacker); Firewall modification to allow RDP from attacker's specific subnet",
+              "evidence_type": "log_entry",
+              "source": "legacy_import",
+              "z_score": "153/200"
             },
             {
               "artifact_id": "ART-003",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "httpd.exe processes contain system command strings in memory; Temporary PHP files with random names indicate dropped webshells",
+              "evidence_type": "memory_process",
+              "source": "legacy_import",
+              "z_score": "153/200"
             },
             {
               "artifact_id": "ART-004",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "Two new users with consecutive SIDs created at the same timestamp; Presence of C99 shell in webshells.zip archive",
+              "evidence_type": "file_metadata",
+              "source": "legacy_import",
+              "z_score": "153/200"
             }
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:00.379931+00:00",
+        "timestamp": "2026-11-19T00:12:23.582843+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-REAL-003",
-        "entry_sha256": "e60389b7732dd1c8e455ef9718007e7f44bddab2b326cf15e168cbce6903a2fe",
+        "entry_sha256": "3162839b410a205377a604280b3f674bfe298594f7feade74e6e86d2c332e261",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:00.380044+00:00",
+        "timestamp": "2026-11-19T00:12:23.582972+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-REAL-003",
-        "entry_sha256": "2a9998353e3541c92176c5c88005f529cd9ce2ac0d1a3ef826f864714fe1f287",
+        "entry_sha256": "b8515c9d296a65af0930d25bd3b58e4356c83e76ed4e86b54d8f1c27552d5e6b",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:00.380254+00:00",
+        "timestamp": "2026-11-19T00:12:23.583203+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:59.998621+00:00",
+    "start_time": "2026-11-19T00:12:23.179611+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-REAL-003",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-003.json",
   "evidence_sha256": "e4951d4a4f629b4b1f7f146c9f8772687d56f4cdca3f43801d5ab3897148fcf8",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-003 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-003.json\nEvidence SHA-256: e4951d4a4f629b4b1f7f146c9f8772687d56f4cdca3f43801d5ab3897148fcf8\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['unknown'], 0 derivada(s)/no-analizada(s). Top z: unknown=0.00, unknown=0.00, unknown=0.00.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nThe web server of a company running Windows Server 2008 Standard and XAMPP was compromised through SQL injection in DVWA. The attacker deployed PHP webshells, created user accounts, and configured RDP access from the internal subnet.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-003 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-003.json\nEvidence SHA-256: e4951d4a4f629b4b1f7f146c9f8772687d56f4cdca3f43801d5ab3897148fcf8\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['legacy_import'], 0 derivada(s)/no-analizada(s). Top z: Simultaneous creation of two unauthorize=0.77, httpd.exe processes contain system comma=0.77, Two new users with consecutive SIDs crea=0.77.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4786 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nThe web server of a company running Windows Server 2008 Standard and XAMPP was compromised through SQL injection in DVWA. The attacker deployed PHP webshells, created user accounts, and configured RDP access from the internal subnet.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Simultaneous creation of two unauthorized user accounts (user1 and hac] z=0.765 conf=0.85 \u2014 \n  [httpd.exe processes contain system command strings in memory; Temporar] z=0.765 conf=0.85 \u2014 \n  [Two new users with consecutive SIDs created at the same timestamp; Pre] z=0.765 conf=0.85 \u2014 \n  [Presence of sqlmap User-Agent indicating automated SQL injection attac] z=0.560 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -206,7 +215,7 @@
           "confidence": "19/20",
           "mapped_verdict": "MALICIOUS_INTENT_DETECTED",
           "raw_verdict": "MALICIOUS_INTENT_DETECTED",
-          "score": "0"
+          "score": "571/800"
         },
         "devil_advocate_source": "deterministic_no_pattern_data_available",
         "meta": {
@@ -218,18 +227,21 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "The web server of a company running Windows Server 2008 Standard and XAMPP was compromised through SQL injection in DVWA. The attacker deployed PHP webshells, created user accounts, and configured RDP access from the internal subnet."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4786 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "The web server of a company running Windows Server 2008 Standard and XAMPP was compromised through SQL injection in DVWA. The attacker deployed PHP webshells, created user accounts, and configured RDP access from the internal subnet.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-REAL-003",
     "pipeline_meta": {
       "artifact_count": 4,
-      "avg_score": "0",
+      "avg_score": "571/800",
       "ebs_adapter_mode": "motor",
       "expected_verdict": "MALICE",
       "resolve": {
         "motor_confidence": "0.95",
-        "motor_reason": "Intent score 0.4785 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
-        "motor_score": "0.4785",
+        "motor_reason": "Intent score 0.4786 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (4 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+        "motor_score": "0.4786",
         "motor_verdict": "MALICE",
         "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
       },
@@ -240,68 +252,69 @@
         "artifact_id": "ART-001",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 10,
+          "num": 7
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "Presence of sqlmap User-Agent indicating automated SQL injection attack; IP 192.168.56.102 is typical of Kali Linux virtual machines in VirtualBox",
+        "evidence_type": "network_flow",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 25,
+          "num": 14
         }
       },
       {
         "artifact_id": "ART-002",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "Simultaneous creation of two unauthorized user accounts (user1 and hacker); Firewall modification to allow RDP from attacker's specific subnet",
+        "evidence_type": "log_entry",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 200,
+          "num": 153
         }
       },
       {
         "artifact_id": "ART-003",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "httpd.exe processes contain system command strings in memory; Temporary PHP files with random names indicate dropped webshells",
+        "evidence_type": "memory_process",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 200,
+          "num": 153
         }
       },
       {
         "artifact_id": "ART-004",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "Two new users with consecutive SIDs created at the same timestamp; Presence of C99 shell in webshells.zip archive",
+        "evidence_type": "file_metadata",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 200,
+          "num": 153
         }
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

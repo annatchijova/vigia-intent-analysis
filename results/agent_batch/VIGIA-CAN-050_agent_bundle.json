@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:59:11.518679+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:46.839274+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-CAN-050",
-    "end_time": "2026-07-13T01:59:11.518688+00:00",
+    "end_time": "2026-11-19T00:13:46.839281+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-CAN-050",
-        "entry_sha256": "64a24ef7b1ea4c12b27fc139b5dfe2fad8553f343a5023aacf581e186d5d8d25",
+        "entry_sha256": "a92cc8d0511c0602a438af6b563164ccde70d34664e4695aa244f88d50becbc9",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-CAN-050"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: e2235f1e4365ba6e...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:59:11.122460+00:00",
+        "timestamp": "2026-11-19T00:13:46.458852+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-050",
-        "entry_sha256": "df40bb24d3dbebfeb86047813840c5177498a29f63a8a4f79dd22cc326b6e72a",
+        "entry_sha256": "7f380522f30e73e64f7da36164fe0b716f500da9ab295b3da45350f83d9d9865",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-050.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:59:11.122547+00:00",
+        "timestamp": "2026-11-19T00:13:46.458989+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-050",
-        "entry_sha256": "674db6f400df387bf0594806f9f2c72211343a570a421aeff4e649a6f32af897",
+        "entry_sha256": "bb8dfb8448e5ad23d1628238e67de241c2f88723cee941779e6399c1843d1f56",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-050.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "f131f925af6e524ab9a7e653e574b0b4bb61aaf0c24318a764f0ad8b0f171a67"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:59:11.122641+00:00",
+        "timestamp": "2026-11-19T00:13:46.459091+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-CAN-050",
-        "entry_sha256": "d5dab87e63724208597191ab78f3b9cd3271b2934ca81329f46f92207f695a60",
+        "entry_sha256": "fdccb07c6b6aba6eabcc2d10d8f7d235d7986617019e05b048dd641f84dc2776",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-050.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:59:11.122741+00:00",
+        "timestamp": "2026-11-19T00:13:46.459197+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-CAN-050",
-        "entry_sha256": "ca999c569f074a3fb7696e803efbb03f0ab1f72dd2fde5aec82e2c236660e7c0",
+        "entry_sha256": "b5176690a8dd3a80c1a881d5520da225706b7218b51b91a402a9eb4b1a40f928",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "21/25",
             "confidence": "21/25",
             "is_conclusive": "True",
-            "narrative": "Systematic normalization messages ('this is normal', 'everyone does it') in contexts where technical warnings or security alerts are expected."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4200 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Systematic normalization messages ('this is normal', 'everyone does it') in contexts where technical warnings or security alerts are expected.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "case_fusion_normalizacion_maliciosa",
           "pipeline_meta": {
@@ -155,30 +159,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:59:11.517886+00:00",
+        "timestamp": "2026-11-19T00:13:46.838726+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-CAN-050",
-        "entry_sha256": "8074b12ff85b8f0a9ce542346ecfee337e2a0282d5febc258450df3c02dfe007",
+        "entry_sha256": "61acdf97d93d8d29aa02564644230660c019c333bc9b412e4200ab378c0e5d35",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:59:11.518037+00:00",
+        "timestamp": "2026-11-19T00:13:46.838856+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-CAN-050",
-        "entry_sha256": "5e394d6bf3952334051115af17a7a08cef3e3287b09775f54440a58bcb7a8bb1",
+        "entry_sha256": "25e6f9503c58ab8f79422e334cb84539a756a3b0388bc772bfaa8176d3d53f49",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -189,18 +198,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:59:11.518390+00:00",
+        "timestamp": "2026-11-19T00:13:46.839092+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:59:11.122220+00:00",
+    "start_time": "2026-11-19T00:13:46.437389+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-CAN-050",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-050.json",
   "evidence_sha256": "f131f925af6e524ab9a7e653e574b0b4bb61aaf0c24318a764f0ad8b0f171a67",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-050 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-050.json\nEvidence SHA-256: f131f925af6e524ab9a7e653e574b0b4bb61aaf0c24318a764f0ad8b0f171a67\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 21/25\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_slack_export', 'sift_syslog', 'sift_ueba'], 0 derivada(s)/no-analizada(s). Top z: Behavioral baseline: both senders had NE=0.41, Message in #security: 'This is normal, s=0.02, Real DLP alert: 847 client files exfiltr=0.02.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n. CAIE (viva): 1 fractura(s) cross-artefacto contribuyeron al veredicto (boost +0.36).\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nSystematic normalization messages ('this is normal', 'everyone does it') in contexts where technical warnings or security alerts are expected.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Behavioral baseline: both senders had NEVER previously normalized secu] z=0.409 conf=0.45 \u2014 \n  [Message in #security: 'This is normal, servers always throw CPU alerts] z=0.021 conf=0.30 \u2014 \n  [Real DLP alert: 847 client files exfiltrated via WhatsApp Web over 3 d] z=0.020 conf=0.40 \u2014 \n  [Message in response to DLP alert: 'Everyone does it, it's common to se] z=0.018 conf=0.30 \u2014 \n\n--- CAIE (Cross-Artifact Incongruence Engine \u2014 motor) ---\n  Fractures: 1 | Malice boost aplicado: +0.36\n  Fracture: SOCIAL_ENGINEERING_PATTERN severity=0.8 [T1656] \u2014 Systematic interpersonal-manipulation pattern targeting the human control layer (Carnegie taxonomy: mirroring, normaliza\n  1 fractura(s) CAIE viva(s) contribuyeron al veredicto (boost +0.36 aplicado al composite del scorer). Fuente: vigia_scorer._vigia_score (B-094).\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-050 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-050.json\nEvidence SHA-256: f131f925af6e524ab9a7e653e574b0b4bb61aaf0c24318a764f0ad8b0f171a67\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 21/25\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_slack_export', 'sift_syslog', 'sift_ueba'], 0 derivada(s)/no-analizada(s). Top z: Behavioral baseline: both senders had NE=0.41, Message in #security: 'This is normal, s=0.02, Real DLP alert: 847 client files exfiltr=0.02.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n. CAIE (viva): 1 fractura(s) cross-artefacto contribuyeron al veredicto (boost +0.36).\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4200 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nSystematic normalization messages ('this is normal', 'everyone does it') in contexts where technical warnings or security alerts are expected.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Behavioral baseline: both senders had NEVER previously normalized secu] z=0.409 conf=0.45 \u2014 \n  [Message in #security: 'This is normal, servers always throw CPU alerts] z=0.021 conf=0.30 \u2014 \n  [Real DLP alert: 847 client files exfiltrated via WhatsApp Web over 3 d] z=0.020 conf=0.40 \u2014 \n  [Message in response to DLP alert: 'Everyone does it, it's common to se] z=0.018 conf=0.30 \u2014 \n\n--- CAIE (Cross-Artifact Incongruence Engine \u2014 motor) ---\n  Fractures: 1 | Malice boost aplicado: +0.36\n  Fracture: SOCIAL_ENGINEERING_PATTERN severity=0.8 [T1656] \u2014 Systematic interpersonal-manipulation pattern targeting the human control layer (Carnegie taxonomy: mirroring, normaliza\n  1 fractura(s) CAIE viva(s) contribuyeron al veredicto (boost +0.36 aplicado al composite del scorer). Fuente: vigia_scorer._vigia_score (B-094).\n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -235,7 +244,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "Systematic normalization messages ('this is normal', 'everyone does it') in contexts where technical warnings or security alerts are expected."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4200 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Systematic normalization messages ('this is normal', 'everyone does it') in contexts where technical warnings or security alerts are expected.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "case_fusion_normalizacion_maliciosa",
     "pipeline_meta": {
@@ -336,6 +348,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

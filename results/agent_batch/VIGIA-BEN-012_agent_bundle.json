@@ -1,33 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:58:32.797282+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:02.521357+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-BEN-012",
-    "end_time": "2026-07-13T01:58:32.797288+00:00",
+    "end_time": "2026-11-19T00:13:02.521363+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-BEN-012",
-        "entry_sha256": "c6a4722110eee9ac0dae6e4f4540f7d1b3e474749c46571e6fdcd4729e984031",
+        "entry_sha256": "04fee3cc89fd57ee611bf48f8b68b9ee31620fe412cc929ef8f3a05d328d79b3",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-BEN-012"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 9909f70bd22fa55b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:32.374193+00:00",
+        "timestamp": "2026-11-19T00:13:02.154307+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-BEN-012",
-        "entry_sha256": "cfc30526ead60e29629a45d1e9893b1cbb8cc5796e1ea01bc6093ff0d3e90766",
+        "entry_sha256": "0531e2687b7c0ffa70700ac2c82c04277c1ca883a1815833ee24801210d2eabd",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-012.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:32.374280+00:00",
+        "timestamp": "2026-11-19T00:13:02.154402+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-BEN-012",
-        "entry_sha256": "38c6a673792ecb3cc141297ada12d00b2a47346f524d72f2b93b0de4b7ec9bb8",
+        "entry_sha256": "42be56c178dea0b14eb9324a5afa72ef1d28ed8149b3cb8bebed49e7ecaea434",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-012.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "4e0f7ed0b1cc297adfc814bce8d1196fac836130ee24c03c0dd149631931db8c"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:32.374376+00:00",
+        "timestamp": "2026-11-19T00:13:02.154487+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-BEN-012",
-        "entry_sha256": "906ac0b0b4fc6dedf3fd386c30f856e048851d7a5687b2514392f1e80f203b4d",
+        "entry_sha256": "8922ed92a8062e8d4cf6e9040003fe404cb1353d27696c247cc553dc81c3e10d",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-012.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:32.374478+00:00",
+        "timestamp": "2026-11-19T00:13:02.154589+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-BEN-012",
-        "entry_sha256": "d62148ae106396159711f28f7f31ac818f0343c0fe71ee7162ade45a72380693",
+        "entry_sha256": "d19a2edbf8a875362f840c6e17dae3796ef7d7388e7da15268e2eb6705322043",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "1/4",
             "confidence": "1/4",
             "is_conclusive": "False",
-            "narrative": "Proceso kworker/0:1H aparece sin parent en pslist. Es un kernel worker thread de Linux, normal en sistemas con I/O intensivo, documentado en kernel.org y presente en todas las distribuciones."
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1248)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Proceso kworker/0:1H aparece sin parent en pslist. Es un kernel worker thread de Linux, normal en sistemas con I/O intensivo, documentado en kernel.org y presente en todas las distribuciones.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-BEN-012",
           "pipeline_meta": {
@@ -130,30 +134,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:32.796792+00:00",
+        "timestamp": "2026-11-19T00:13:02.520940+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-BEN-012",
-        "entry_sha256": "6dc7f472b076202aaf844432c4750ef5092093ae7a6d4c11d17580a67d37d654",
+        "entry_sha256": "a9e51fb1337bc13a29493d4a0c23f1548455480bbddbb12f5937e6dfb7a846ec",
         "inputs_summary": {
           "n_signals": "3"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:32.796910+00:00",
+        "timestamp": "2026-11-19T00:13:02.521062+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-BEN-012",
-        "entry_sha256": "7e7ec5e903a04a25bdea9974e6070900df3d713837c26998934552225fad68ef",
+        "entry_sha256": "a4bd8e0ad24c6658bf2b63cc0e8d1a1a9f4c8681cee41a8a75da38bd18b0d34e",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -164,18 +173,18 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:32.797207+00:00",
+        "timestamp": "2026-11-19T00:13:02.521303+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:32.373949+00:00",
+    "start_time": "2026-11-19T00:13:02.132540+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-BEN-012",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-012.json",
   "evidence_sha256": "4e0f7ed0b1cc297adfc814bce8d1196fac836130ee24c03c0dd149631931db8c",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-BEN-012 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-012.json\nEvidence SHA-256: 4e0f7ed0b1cc297adfc814bce8d1196fac836130ee24c03c0dd149631931db8c\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 1/4\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: System: Ubuntu 22.04 LTS | Kernel: 5.15.=0.85, Parent in kernel space: kthreadd (PID 2)=0.72, PID: 7 | Name: kworker/0:1H | PPID: 2 (k=0.49.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\nProceso kworker/0:1H aparece sin parent en pslist. Es un kernel worker thread de Linux, normal en sistemas con I/O intensivo, documentado en kernel.org y presente en todas las distribuciones.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [System: Ubuntu 22.04 LTS | Kernel: 5.15.0-generic | Uptime: 45 days | ] z=0.855 conf=0.90 \u2014 \n  [Parent in kernel space: kthreadd (PID 2) | All kernel threads children] z=0.723 conf=0.85 \u2014 \n  [PID: 7 | Name: kworker/0:1H | PPID: 2 (kthreadd) | User: root | CPU: 0] z=0.490 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-BEN-012 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-012.json\nEvidence SHA-256: 4e0f7ed0b1cc297adfc814bce8d1196fac836130ee24c03c0dd149631931db8c\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 1/4\nConclusive: NO \u2014 requires human review\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: System: Ubuntu 22.04 LTS | Kernel: 5.15.=0.85, Parent in kernel space: kthreadd (PID 2)=0.72, PID: 7 | Name: kworker/0:1H | PPID: 2 (k=0.49.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: no \u2014 requiere revisi\u00f3n humana.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1248)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nProceso kworker/0:1H aparece sin parent en pslist. Es un kernel worker thread de Linux, normal en sistemas con I/O intensivo, documentado en kernel.org y presente en todas las distribuciones.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [System: Ubuntu 22.04 LTS | Kernel: 5.15.0-generic | Uptime: 45 days | ] z=0.855 conf=0.90 \u2014 \n  [Parent in kernel space: kthreadd (PID 2) | All kernel threads children] z=0.723 conf=0.85 \u2014 \n  [PID: 7 | Name: kworker/0:1H | PPID: 2 (kthreadd) | User: root | CPU: 0] z=0.490 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "SUSPICION_DETECTED",
@@ -186,7 +195,10 @@
         "num": 1
       },
       "is_conclusive": false,
-      "narrative": "Proceso kworker/0:1H aparece sin parent en pslist. Es un kernel worker thread de Linux, normal en sistemas con I/O intensivo, documentado en kernel.org y presente en todas las distribuciones."
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.1248)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Proceso kworker/0:1H aparece sin parent en pslist. Es un kernel worker thread de Linux, normal en sistemas con I/O intensivo, documentado en kernel.org y presente en todas las distribuciones.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-BEN-012",
     "pipeline_meta": {
@@ -254,6 +266,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

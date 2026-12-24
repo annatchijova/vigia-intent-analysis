@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:57:46.525674+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:07.501094+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-FLAREON-7",
-    "end_time": "2026-07-13T01:57:46.525680+00:00",
+    "end_time": "2026-11-19T00:12:07.501102+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-FLAREON-7",
-        "entry_sha256": "7fdeec9b4728b56f591d7d28cc6d3a08b2ca6256eb578dfe863a559630ea3e42",
+        "entry_sha256": "13bacd98c0e6646bfc412f181d1b1b4f9320159305fc8c88d292ca122595e0f9",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-FLAREON-7"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:46.148223+00:00",
+        "timestamp": "2026-11-19T00:12:07.131608+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-FLAREON-7",
-        "entry_sha256": "fcd7ab39ef432e60ab6f41df308d629e621594a205fd15449db264bf287672d3",
+        "entry_sha256": "df94c8fb813bead9651cb543bb79df907e8d9a1e5f3d94dd840f4a7aa9edbd26",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FLAREON-7.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:46.148304+00:00",
+        "timestamp": "2026-11-19T00:12:07.131703+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-FLAREON-7",
-        "entry_sha256": "9dd6d8cdb12d64b38a67f0ee2ef8330b7ce321e509cbd5c392825e5c44a44c37",
+        "entry_sha256": "9a22c7a59dca13b4f1ea4766042bb2417ee4eb95725f052ec21160169d193e42",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FLAREON-7.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "17c2e0032496c3024fb0e46293bf59fbe4767bbbc091b08c288f561b559b2e81"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:46.148417+00:00",
+        "timestamp": "2026-11-19T00:12:07.131799+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-FLAREON-7",
-        "entry_sha256": "f3eaf55f3250d727f74c42c0be837f042644a8688a665c74220d3c1f3df334db",
+        "entry_sha256": "1d51e0a71561f8ad1dfa7668ce40b13f86f8757a6f2ab68276b3e1a0c240f915",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FLAREON-7.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:46.148517+00:00",
+        "timestamp": "2026-11-19T00:12:07.131897+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-FLAREON-7",
-        "entry_sha256": "86c8050cc7e690ab89d7b7646d8b78960a1de7fcf374868fe453cec1c8427fc4",
+        "entry_sha256": "3e61bc30f07c5dac89f340dd5641412d087f1cd56bd95fc0b1036cf2acf47637",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "FLARE-On 7 challenge set released in September 2020 by FireEye FLARE team. The zip archive (25,655,653 bytes, SHA-256: bafa1659743bbf55c015ebe7c72d2809f763c498d429505c6c8cee467cdcd877) contains 11 CTF..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6841 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 12 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "FLARE-On 7 challenge set released in September 2020 by FireEye FLARE team. The zip archive (25,655,653 bytes, SHA-256: bafa1659743bbf55c015ebe7c72d2809f763c498d429505c6c8cee467cdcd877) contains 11 CTF...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-FLAREON-7",
           "pipeline_meta": {
@@ -146,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:46.525054+00:00",
+        "timestamp": "2026-11-19T00:12:07.500454+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-FLAREON-7",
-        "entry_sha256": "8a47aa257eb3ca43aa1ac07e9999a50d0ab860be8a98329260912e0e054d87f5",
+        "entry_sha256": "917fe7cc2dc14599957772f0714f89132af4cc15a95d7d4b0a54dc40a4762740",
         "inputs_summary": {
           "n_signals": "12"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:46.525231+00:00",
+        "timestamp": "2026-11-19T00:12:07.500630+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-FLAREON-7",
-        "entry_sha256": "7ea5967ce4f3cc81c167027bbb4f737fed3f163e20a157ae25bf9c5ede820b12",
+        "entry_sha256": "dd8f073bb145d6d7747bea7806f26b81b405cf8e79fb2d0266ff3cc407dfa092",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -180,18 +189,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:46.525490+00:00",
+        "timestamp": "2026-11-19T00:12:07.500905+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:46.147995+00:00",
+    "start_time": "2026-11-19T00:12:07.109900+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-FLAREON-7",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FLAREON-7.json",
   "evidence_sha256": "17c2e0032496c3024fb0e46293bf59fbe4767bbbc091b08c288f561b559b2e81",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-FLAREON-7 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-FLAREON-7.json\nEvidence SHA-256: 17c2e0032496c3024fb0e46293bf59fbe4767bbbc091b08c288f561b559b2e81\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 12 se\u00f1al(es): 12 primaria(s) de ['generate_forensic_hash', 'list_files'], 0 derivada(s)/no-analizada(s). Top z: Outer zip archive Flare-On7_Challenges.z=0.94, Challenge 11 \u2014 rabbithole (557,952 bytes=0.81, Challenge 05 \u2014 TKApp (1,749,312 bytes). =0.77.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nFLARE-On 7 challenge set released in September 2020 by FireEye FLARE team. The zip archive (25,655,653 bytes, SHA-256: bafa1659743bbf55c015ebe7c72d2809f763c498d429505c6c8cee467cdcd877) contains 11 CTF challenges (numbered 1\u201311) plus a 7zip_password.txt. 2020 edition is notable for the Tizen smartwatch challenge (TKApp, ch5) and a corrupted-file challenge (garbage, ch2). Challenges range from a Python game (fidler, 11 MB) to a deep rabbit-hole reversing chain (rabbithole, ch11). FLARE-On 7 was he\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Outer zip archive Flare-On7_Challenges.zip. SHA-256 verified against t] z=0.941 conf=0.99 \u2014 \n  [Challenge 11 \u2014 rabbithole (557,952 bytes). Final challenge. 'Rabbithol] z=0.810 conf=0.90 \u2014 \n  [Challenge 05 \u2014 TKApp (1,749,312 bytes). Tizen OS application (.tpk) fo] z=0.765 conf=0.90 \u2014 \n  [Challenge 09 \u2014 crackinstaller (114,336 bytes). Windows kernel driver /] z=0.765 conf=0.90 \u2014 \n  [Challenge 04 \u2014 report (789,856 bytes). Name 'report' and size suggest ] z=0.720 conf=0.90 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 12 | Derived: 0 | Total: 12",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-FLAREON-7 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-FLAREON-7.json\nEvidence SHA-256: 17c2e0032496c3024fb0e46293bf59fbe4767bbbc091b08c288f561b559b2e81\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 12 se\u00f1al(es): 12 primaria(s) de ['generate_forensic_hash', 'list_files'], 0 derivada(s)/no-analizada(s). Top z: Outer zip archive Flare-On7_Challenges.z=0.94, Challenge 11 \u2014 rabbithole (557,952 bytes=0.81, Challenge 05 \u2014 TKApp (1,749,312 bytes). =0.77.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6841 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 12 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nFLARE-On 7 challenge set released in September 2020 by FireEye FLARE team. The zip archive (25,655,653 bytes, SHA-256: bafa1659743bbf55c015ebe7c72d2809f763c498d429505c6c8cee467cdcd877) contains 11 CTF challenges (numbered 1\u201311) plus a 7zip_password.txt. 2020 edition is notable for the Tizen smartwatch challenge (TKApp, ch5) and a corrupted-file challenge (garbage, ch2). Challenges range from a Python game (fidler, 11 MB) to a deep rabbit-hole reversing chain (rabbithole, ch11). FLARE-On 7 was he\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Outer zip archive Flare-On7_Challenges.zip. SHA-256 verified against t] z=0.941 conf=0.99 \u2014 \n  [Challenge 11 \u2014 rabbithole (557,952 bytes). Final challenge. 'Rabbithol] z=0.810 conf=0.90 \u2014 \n  [Challenge 05 \u2014 TKApp (1,749,312 bytes). Tizen OS application (.tpk) fo] z=0.765 conf=0.90 \u2014 \n  [Challenge 09 \u2014 crackinstaller (114,336 bytes). Windows kernel driver /] z=0.765 conf=0.90 \u2014 \n  [Challenge 04 \u2014 report (789,856 bytes). Name 'report' and size suggest ] z=0.720 conf=0.90 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 12 | Derived: 0 | Total: 12",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -226,7 +235,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "FLARE-On 7 challenge set released in September 2020 by FireEye FLARE team. The zip archive (25,655,653 bytes, SHA-256: bafa1659743bbf55c015ebe7c72d2809f763c498d429505c6c8cee467cdcd877) contains 11 CTF challenges (numbered 1\u201311) plus a 7zip_password.txt. 2020 edition is notable for the Tizen smartwatch challenge (TKApp, ch5) and a corrupted-file challenge (garbage, ch2). Challenges range from a Python game (fidler, 11 MB) to a deep rabbit-hole reversing chain (rabbithole, ch11). FLARE-On 7 was he"
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.6841 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 12 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "FLARE-On 7 challenge set released in September 2020 by FireEye FLARE team. The zip archive (25,655,653 bytes, SHA-256: bafa1659743bbf55c015ebe7c72d2809f763c498d429505c6c8cee467cdcd877) contains 11 CTF challenges (numbered 1\u201311) plus a 7zip_password.txt. 2020 edition is notable for the Tizen smartwatch challenge (TKApp, ch5) and a corrupted-file challenge (garbage, ch2). Challenges range from a Python game (fidler, 11 MB) to a deep rabbit-hole reversing chain (rabbithole, ch11). FLARE-On 7 was he",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-FLAREON-7",
     "pipeline_meta": {
@@ -438,6 +450,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

@@ -1,33 +1,34 @@
 {
   "agent_verdict": "NOISE",
-  "analysis_timestamp": "2026-07-13T01:58:16.153449+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:42.414158+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-WEDLM-2025",
-    "end_time": "2026-07-13T01:58:16.153458+00:00",
+    "end_time": "2026-11-19T00:12:42.414163+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-WEDLM-2025",
-        "entry_sha256": "b71cb805d4ba87816c4a914bc0353b1fa3e56d97fa5f2864fcc4d1fee8230878",
+        "entry_sha256": "8d312acf93cd9795530db6090a87365de8e8710488e5c2e8e0e217bdc93b2ec7",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-WEDLM-2025"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:15.781574+00:00",
+        "timestamp": "2026-11-19T00:12:42.043157+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-WEDLM-2025",
-        "entry_sha256": "9c11a1fa16554056aab57475e2da1c1be892dcfbba18e279a037e50ee2e95c25",
+        "entry_sha256": "e790244e931f4e0708cf9fa1af672651ee814263c0874f5274fa293c4d8d4024",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-WEDLM-2025.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:15.781660+00:00",
+        "timestamp": "2026-11-19T00:12:42.043249+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-WEDLM-2025",
-        "entry_sha256": "8ca381d0293e84f23bda6929fa0b912c58c0ab7accd932fc49f425e18f2347da",
+        "entry_sha256": "c064575746cd8b2e3afa8212d3c3d5a86eef97f7c063619b7996fd4017e0480d",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-WEDLM-2025.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "72a5dae314ae969f9bcf5ec25d6da6828b98b2e97b2a03cc597af015a4360dc2"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:15.781758+00:00",
+        "timestamp": "2026-11-19T00:12:42.043332+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-WEDLM-2025",
-        "entry_sha256": "af77cb6e7f382940d7ade314171be3c7b224fda49e7bfe98a6661f14063426a8",
+        "entry_sha256": "a5d002de8feab6eab10ca5db4341b6126ec05a9adfd46eb7ff3be287e719949a",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-WEDLM-2025.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:15.781862+00:00",
+        "timestamp": "2026-11-19T00:12:42.043432+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-WEDLM-2025",
-        "entry_sha256": "a9df74acdced8e63423638aa7d6f7c5564aa04d23fb7b1206752cb3356d19c87",
+        "entry_sha256": "dcd78b0818769d6f6e70a9de137d5b2dc4cc8c0a4bf6cbe35d5a76707261fe4e",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "99/100",
             "confidence": "99/100",
             "is_conclusive": "True",
-            "narrative": "ZIP archive WeDLM-main.zip (SHA-256: edf227d6d95fde1d1b8e92047eaafe6e40322a8b007202793acb38cdefb99d64) containing a Python LLM evaluation framework dated 2025-12-30. Structure: evaluation/dataset_down..."
+            "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0063)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "ZIP archive WeDLM-main.zip (SHA-256: edf227d6d95fde1d1b8e92047eaafe6e40322a8b007202793acb38cdefb99d64) containing a Python LLM evaluation framework dated 2025-12-30. Structure: evaluation/dataset_down...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-WEDLM-2025",
           "pipeline_meta": {
@@ -122,30 +126,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:16.152995+00:00",
+        "timestamp": "2026-11-19T00:12:42.413755+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-WEDLM-2025",
-        "entry_sha256": "8a991bb2159741605274aab1e0a500cd74f54c006e8f00083ee8c99928762cc8",
+        "entry_sha256": "6c9fd56fafa6423c63cad15f4ab4e0371b940b4c7f50f20df9d06f4bbf6b3283",
         "inputs_summary": {
           "n_signals": "2"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:16.153130+00:00",
+        "timestamp": "2026-11-19T00:12:42.413882+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-WEDLM-2025",
-        "entry_sha256": "57b614cfe178e246267d5c54ef4c7a79c551ddf46a0ba1373d79e9622621c453",
+        "entry_sha256": "c1ebce54bb88a4fbc78f47bcb3a2a92ef8a27654401a265bd91e0eab473b1ed3",
         "inputs_summary": {
           "verdict": "NO_SEMIOTIC_ANOMALY_DETECTED"
         },
@@ -156,18 +165,18 @@
           "exit_code": "0"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:16.153388+00:00",
+        "timestamp": "2026-11-19T00:12:42.414100+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:15.781351+00:00",
+    "start_time": "2026-11-19T00:12:42.021448+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-WEDLM-2025",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-WEDLM-2025.json",
   "evidence_sha256": "72a5dae314ae969f9bcf5ec25d6da6828b98b2e97b2a03cc597af015a4360dc2",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-WEDLM-2025 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-WEDLM-2025.json\nEvidence SHA-256: 72a5dae314ae969f9bcf5ec25d6da6828b98b2e97b2a03cc597af015a4360dc2\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 99/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['generate_forensic_hash', 'list_files'], 0 derivada(s)/no-analizada(s). Top z: WeDLM-main.zip \u2014 container archive. GitH=0.02, Directory structure of WeDLM-main/: eval=0.02.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nZIP archive WeDLM-main.zip (SHA-256: edf227d6d95fde1d1b8e92047eaafe6e40322a8b007202793acb38cdefb99d64) containing a Python LLM evaluation framework dated 2025-12-30. Structure: evaluation/dataset_download/ with benchmark download scripts for ARC, GPQA, GSM8K, HumanEval, MATH, MBPP, MMLU, HellaSwag; README.md (9.7KB), MANIFEST.in. The '-main' suffix indicates a GitHub archive. The benchmark names (ARC, GPQA, GSM8K, HumanEval, MATH, MBPP, MMLU, HellaSwag) are all publicly documented academic LLM e\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [WeDLM-main.zip \u2014 container archive. GitHub 'Download ZIP' naming conve] z=0.019 conf=0.95 \u2014 \n  [Directory structure of WeDLM-main/: evaluation/dataset_download/ conta] z=0.019 conf=0.95 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 2 | Derived: 0 | Total: 2",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-WEDLM-2025 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-WEDLM-2025.json\nEvidence SHA-256: 72a5dae314ae969f9bcf5ec25d6da6828b98b2e97b2a03cc597af015a4360dc2\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 99/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['generate_forensic_hash', 'list_files'], 0 derivada(s)/no-analizada(s). Top z: WeDLM-main.zip \u2014 container archive. GitH=0.02, Directory structure of WeDLM-main/: eval=0.02.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0063)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nZIP archive WeDLM-main.zip (SHA-256: edf227d6d95fde1d1b8e92047eaafe6e40322a8b007202793acb38cdefb99d64) containing a Python LLM evaluation framework dated 2025-12-30. Structure: evaluation/dataset_download/ with benchmark download scripts for ARC, GPQA, GSM8K, HumanEval, MATH, MBPP, MMLU, HellaSwag; README.md (9.7KB), MANIFEST.in. The '-main' suffix indicates a GitHub archive. The benchmark names (ARC, GPQA, GSM8K, HumanEval, MATH, MBPP, MMLU, HellaSwag) are all publicly documented academic LLM e\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [WeDLM-main.zip \u2014 container archive. GitHub 'Download ZIP' naming conve] z=0.019 conf=0.95 \u2014 \n  [Directory structure of WeDLM-main/: evaluation/dataset_download/ conta] z=0.019 conf=0.95 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 2 | Derived: 0 | Total: 2",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
@@ -178,7 +187,10 @@
         "num": 99
       },
       "is_conclusive": true,
-      "narrative": "ZIP archive WeDLM-main.zip (SHA-256: edf227d6d95fde1d1b8e92047eaafe6e40322a8b007202793acb38cdefb99d64) containing a Python LLM evaluation framework dated 2025-12-30. Structure: evaluation/dataset_download/ with benchmark download scripts for ARC, GPQA, GSM8K, HumanEval, MATH, MBPP, MMLU, HellaSwag; README.md (9.7KB), MANIFEST.in. The '-main' suffix indicates a GitHub archive. The benchmark names (ARC, GPQA, GSM8K, HumanEval, MATH, MBPP, MMLU, HellaSwag) are all publicly documented academic LLM e"
+      "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0063)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "ZIP archive WeDLM-main.zip (SHA-256: edf227d6d95fde1d1b8e92047eaafe6e40322a8b007202793acb38cdefb99d64) containing a Python LLM evaluation framework dated 2025-12-30. Structure: evaluation/dataset_download/ with benchmark download scripts for ARC, GPQA, GSM8K, HumanEval, MATH, MBPP, MMLU, HellaSwag; README.md (9.7KB), MANIFEST.in. The '-main' suffix indicates a GitHub archive. The benchmark names (ARC, GPQA, GSM8K, HumanEval, MATH, MBPP, MMLU, HellaSwag) are all publicly documented academic LLM e",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-WEDLM-2025",
     "pipeline_meta": {
@@ -230,6 +242,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

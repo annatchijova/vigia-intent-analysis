@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:57:47.002968+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:08.016523+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-FLAREON-8",
-    "end_time": "2026-07-13T01:57:47.002975+00:00",
+    "end_time": "2026-11-19T00:12:08.016530+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-FLAREON-8",
-        "entry_sha256": "b5bdbbe9cd722c9daf8e149774b8695d873ac22141701ab8664b22d8ad570664",
+        "entry_sha256": "3ecd0fed6e17a6b900553f336dab081bba2e5986c547e15564d4cfea0470ad3d",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-FLAREON-8"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:46.625890+00:00",
+        "timestamp": "2026-11-19T00:12:07.647726+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-FLAREON-8",
-        "entry_sha256": "c8e74961a1686beed9278b5836a53d2e917c300d08b99889509ffae6e18aaca5",
+        "entry_sha256": "85abaae26b0660b4fb6a3ac38a7aab37dbbfc761301b24db294a25b89613156e",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FLAREON-8.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:46.625977+00:00",
+        "timestamp": "2026-11-19T00:12:07.647819+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-FLAREON-8",
-        "entry_sha256": "593eed5c1dc9e3cf5eca0fd474c0b7c3fa417f7e7aa1978d47ad416def14d3fb",
+        "entry_sha256": "7b883c7ce93ffd975dd1d8915e466a3f0e50ef383af49d749684ab915f1bb935",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FLAREON-8.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "d1549bcac1708d980738e6650f9a95e8bbebe74524f249408ed18500b8b874a8"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:46.626096+00:00",
+        "timestamp": "2026-11-19T00:12:07.647914+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-FLAREON-8",
-        "entry_sha256": "1533066ad208b0712c8a2dc6ac2d95595dd954cb3a11d4fe331370300c11eafc",
+        "entry_sha256": "b2e745558dba8fcbd227959f696e7ae010ec7e7a248932e6a02226a680adbb24",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FLAREON-8.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:46.626200+00:00",
+        "timestamp": "2026-11-19T00:12:07.648024+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-FLAREON-8",
-        "entry_sha256": "017e6b6e849032b427dc4797aff62d6239e81080dea05a115c2717e4f12694bf",
+        "entry_sha256": "9f2f8d94ca1a448a9e67b4e9f370e97ee57130c0d20c76fab4329ee970c78eca",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "FLARE-On 8 challenge set released in September 2021 by FireEye FLARE team. The zip archive (333,676,259 bytes, SHA-256: ae776be9dbdff5bddacd19cf367d662c112dccf29c87d38355e56f2d7e6daafb) contains 10 CT..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.7203 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 11 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "FLARE-On 8 challenge set released in September 2021 by FireEye FLARE team. The zip archive (333,676,259 bytes, SHA-256: ae776be9dbdff5bddacd19cf367d662c112dccf29c87d38355e56f2d7e6daafb) contains 10 CT...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-FLAREON-8",
           "pipeline_meta": {
@@ -95,8 +99,8 @@
             "expected_verdict": "INTENT",
             "resolve": {
               "motor_confidence": "0.95",
-              "motor_reason": "Intent score 0.7204 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 11 artifacts) (B-068 gate, R4-3 v2)",
-              "motor_score": "0.7204",
+              "motor_reason": "Intent score 0.7203 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 11 artifacts) (B-068 gate, R4-3 v2)",
+              "motor_score": "0.7203",
               "motor_verdict": "MALICE",
               "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
             },
@@ -146,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:47.002369+00:00",
+        "timestamp": "2026-11-19T00:12:08.015911+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-FLAREON-8",
-        "entry_sha256": "08d425ab25439f2054469f1ad89c86308a2e3a8891ec3829059dff884cc73ee4",
+        "entry_sha256": "8f63489ad44ac6142aa6a23e6847a488140c2c0d4f152f8dee6a332d99cd656b",
         "inputs_summary": {
           "n_signals": "11"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:47.002530+00:00",
+        "timestamp": "2026-11-19T00:12:08.016083+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-FLAREON-8",
-        "entry_sha256": "40dda8ac4fa86ce7a52c363ef65a9ad897d127006c2ea86efb3799c018e7ceb5",
+        "entry_sha256": "25ac13675225df0bf9bd003fb7866b7b1c837e63f0a196d942749cfcd8be66c0",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -180,18 +189,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:47.002786+00:00",
+        "timestamp": "2026-11-19T00:12:08.016345+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:46.625656+00:00",
+    "start_time": "2026-11-19T00:12:07.626319+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-FLAREON-8",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-FLAREON-8.json",
   "evidence_sha256": "d1549bcac1708d980738e6650f9a95e8bbebe74524f249408ed18500b8b874a8",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-FLAREON-8 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-FLAREON-8.json\nEvidence SHA-256: d1549bcac1708d980738e6650f9a95e8bbebe74524f249408ed18500b8b874a8\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 11 se\u00f1al(es): 11 primaria(s) de ['generate_forensic_hash', 'list_files'], 0 derivada(s)/no-analizada(s). Top z: Outer zip archive Flare-On8_Challenges.z=0.94, Challenge 05 \u2014 FLARE_Linux_VM (321,916,2=0.81, Challenge 10 \u2014 wizardcult (3,856,291 byt=0.81.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nFLARE-On 8 challenge set released in September 2021 by FireEye FLARE team. The zip archive (333,676,259 bytes, SHA-256: ae776be9dbdff5bddacd19cf367d662c112dccf29c87d38355e56f2d7e6daafb) contains 10 CTF challenges (01\u201310) plus a 7zip_password.txt. Naming convention changed from 2019/2020 to zero-padded numeric prefix + underscore + name. Most notable: challenge 05 is a full Linux VM (321 MB, FLARE_Linux_VM.7z). Other highlights: credchecker (credential checker logic reversal), known (file signatu\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Outer zip archive Flare-On8_Challenges.zip. SHA-256 verified against t] z=0.941 conf=0.99 \u2014 \n  [Challenge 05 \u2014 FLARE_Linux_VM (321,916,242 bytes). Dominant artifact a] z=0.810 conf=0.90 \u2014 \n  [Challenge 10 \u2014 wizardcult (3,856,291 bytes). Final boss challenge. 'Wi] z=0.810 conf=0.90 \u2014 \n  [Challenge 09 \u2014 evil (1,383,970 bytes). The name 'evil' directly signal] z=0.792 conf=0.90 \u2014 \n  [Challenge 07 \u2014 spel (1,041,938 bytes). 'Spel' is Swedish/Dutch for 'ga] z=0.720 conf=0.90 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 11 | Derived: 0 | Total: 11",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-FLAREON-8 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-FLAREON-8.json\nEvidence SHA-256: d1549bcac1708d980738e6650f9a95e8bbebe74524f249408ed18500b8b874a8\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 11 se\u00f1al(es): 11 primaria(s) de ['generate_forensic_hash', 'list_files'], 0 derivada(s)/no-analizada(s). Top z: Outer zip archive Flare-On8_Challenges.z=0.94, Challenge 05 \u2014 FLARE_Linux_VM (321,916,2=0.81, Challenge 10 \u2014 wizardcult (3,856,291 byt=0.81.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.7203 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 11 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nFLARE-On 8 challenge set released in September 2021 by FireEye FLARE team. The zip archive (333,676,259 bytes, SHA-256: ae776be9dbdff5bddacd19cf367d662c112dccf29c87d38355e56f2d7e6daafb) contains 10 CTF challenges (01\u201310) plus a 7zip_password.txt. Naming convention changed from 2019/2020 to zero-padded numeric prefix + underscore + name. Most notable: challenge 05 is a full Linux VM (321 MB, FLARE_Linux_VM.7z). Other highlights: credchecker (credential checker logic reversal), known (file signatu\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Outer zip archive Flare-On8_Challenges.zip. SHA-256 verified against t] z=0.941 conf=0.99 \u2014 \n  [Challenge 05 \u2014 FLARE_Linux_VM (321,916,242 bytes). Dominant artifact a] z=0.810 conf=0.90 \u2014 \n  [Challenge 10 \u2014 wizardcult (3,856,291 bytes). Final boss challenge. 'Wi] z=0.810 conf=0.90 \u2014 \n  [Challenge 09 \u2014 evil (1,383,970 bytes). The name 'evil' directly signal] z=0.792 conf=0.90 \u2014 \n  [Challenge 07 \u2014 spel (1,041,938 bytes). 'Spel' is Swedish/Dutch for 'ga] z=0.720 conf=0.90 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 11 | Derived: 0 | Total: 11",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -226,7 +235,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "FLARE-On 8 challenge set released in September 2021 by FireEye FLARE team. The zip archive (333,676,259 bytes, SHA-256: ae776be9dbdff5bddacd19cf367d662c112dccf29c87d38355e56f2d7e6daafb) contains 10 CTF challenges (01\u201310) plus a 7zip_password.txt. Naming convention changed from 2019/2020 to zero-padded numeric prefix + underscore + name. Most notable: challenge 05 is a full Linux VM (321 MB, FLARE_Linux_VM.7z). Other highlights: credchecker (credential checker logic reversal), known (file signatu"
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.7203 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 11 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "FLARE-On 8 challenge set released in September 2021 by FireEye FLARE team. The zip archive (333,676,259 bytes, SHA-256: ae776be9dbdff5bddacd19cf367d662c112dccf29c87d38355e56f2d7e6daafb) contains 10 CTF challenges (01\u201310) plus a 7zip_password.txt. Naming convention changed from 2019/2020 to zero-padded numeric prefix + underscore + name. Most notable: challenge 05 is a full Linux VM (321 MB, FLARE_Linux_VM.7z). Other highlights: credchecker (credential checker logic reversal), known (file signatu",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-FLAREON-8",
     "pipeline_meta": {
@@ -236,8 +248,8 @@
       "expected_verdict": "INTENT",
       "resolve": {
         "motor_confidence": "0.95",
-        "motor_reason": "Intent score 0.7204 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 11 artifacts) (B-068 gate, R4-3 v2)",
-        "motor_score": "0.7204",
+        "motor_reason": "Intent score 0.7203 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 11 artifacts) (B-068 gate, R4-3 v2)",
+        "motor_score": "0.7203",
         "motor_verdict": "MALICE",
         "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
       },
@@ -422,6 +434,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

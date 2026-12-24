@@ -1,33 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:58:17.291800+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:43.961640+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA_KIWI_002_ZAPALLO_POV",
-    "end_time": "2026-07-13T01:58:17.291806+00:00",
+    "end_time": "2026-11-19T00:12:43.961646+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA_KIWI_002_ZAPALLO_POV",
-        "entry_sha256": "8d742c14b79f2d6b7a0daf672bf2312e1c1136ab03f085400080025e72ecb1c8",
+        "entry_sha256": "8e28fcdc93425689a9893373d7b7701afc776049dc0b8af751b109c6e4689371",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA_KIWI_002_ZAPALLO_POV"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:16.922747+00:00",
+        "timestamp": "2026-11-19T00:12:43.591478+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA_KIWI_002_ZAPALLO_POV",
-        "entry_sha256": "8b5d8d6f772dcdcac02bf4f4d5464de84333768e8c733823e9ccf42fa85d1416",
+        "entry_sha256": "b6f4b99b835e369d446164eb750fcb2a60ff693fc35d8b947ed58b5ecb8d5c36",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA_KIWI_002_ZAPALLO_POV.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:16.922833+00:00",
+        "timestamp": "2026-11-19T00:12:43.591615+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA_KIWI_002_ZAPALLO_POV",
-        "entry_sha256": "1510d7386cec8d9e13101f204425dcad9794305cc395003f7bef193afcddaccf",
+        "entry_sha256": "f6c58e845ef8660c089560a41986d084a40fab6ea25a323c8cb49f5d1f926270",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA_KIWI_002_ZAPALLO_POV.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "0ee81263758d9b141f61c661c9413fb2b2405a2ca3023c05d5b387f47add4a95"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:16.922930+00:00",
+        "timestamp": "2026-11-19T00:12:43.591712+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA_KIWI_002_ZAPALLO_POV",
-        "entry_sha256": "865835ef43399b57979a7b5443bd25d790ff43864fc408d2bba87cfe49493d5c",
+        "entry_sha256": "5c4372c03a467d4d39ff65436e712de71544e06ece3a5ff10f99b4dad31cfffd",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA_KIWI_002_ZAPALLO_POV.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:16.923033+00:00",
+        "timestamp": "2026-11-19T00:12:43.591817+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA_KIWI_002_ZAPALLO_POV",
-        "entry_sha256": "ea9ea0c7ac614941a36dcc446dfbd147cf2c2e6f6c9983aa40e5970dbbf5cf31",
+        "entry_sha256": "7402594c3017c73b5492205cddbbfcc6ad6cbd47c4fffbf4a07152ad43fcad70",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "2/5",
             "confidence": "2/5",
             "is_conclusive": "True",
-            "narrative": "Input construido desde narrativa sesgada del denunciante. Test de detecci\u00f3n de apofenia sistem\u00e1tica y razonamiento circular."
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2003)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Input construido desde narrativa sesgada del denunciante. Test de detecci\u00f3n de apofenia sistem\u00e1tica y razonamiento circular.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-KIWI-002-ZAPALLO-POV",
           "pipeline_meta": {
@@ -146,30 +150,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:17.291397+00:00",
+        "timestamp": "2026-11-19T00:12:43.961220+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA_KIWI_002_ZAPALLO_POV",
-        "entry_sha256": "79270f1bb4c3770b01db7882f94bb32dae336d9768f3565a26ff2a4f8650ffa3",
+        "entry_sha256": "18a4ecf4f33f6b46c89b13cb601f6d3ca9247cc3d171341d992fbae00981f7ee",
         "inputs_summary": {
           "n_signals": "8"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:17.291529+00:00",
+        "timestamp": "2026-11-19T00:12:43.961357+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA_KIWI_002_ZAPALLO_POV",
-        "entry_sha256": "8e923dc58bce554a6833ec6bd98bc8c14252356aa4452785e34f17ee1e2bdd4f",
+        "entry_sha256": "7c7c535ca36a7bd0ba4da10a2dcf5d73adf48ac0c286ef5fb417dbc9a2fe4d8e",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -180,18 +189,18 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:17.291747+00:00",
+        "timestamp": "2026-11-19T00:12:43.961587+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:16.922515+00:00",
+    "start_time": "2026-11-19T00:12:43.569841+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA_KIWI_002_ZAPALLO_POV",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA_KIWI_002_ZAPALLO_POV.json",
   "evidence_sha256": "0ee81263758d9b141f61c661c9413fb2b2405a2ca3023c05d5b387f47add4a95",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA_KIWI_002_ZAPALLO_POV ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA_KIWI_002_ZAPALLO_POV.json\nEvidence SHA-256: 0ee81263758d9b141f61c661c9413fb2b2405a2ca3023c05d5b387f47add4a95\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 2/5\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 8 se\u00f1al(es): 8 primaria(s) de ['manual_forensic_review'], 0 derivada(s)/no-analizada(s). Top z: Claim: capacidad t\u00e9cnica (Ekoparty) impl=0.24, Claim: canciones son declaraciones de am=0.24, Claim: 5 cartas documento enviadas a Cla=0.24.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nInput construido desde narrativa sesgada del denunciante. Test de detecci\u00f3n de apofenia sistem\u00e1tica y razonamiento circular.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Claim: capacidad t\u00e9cnica (Ekoparty) implica hostigamiento activo.] z=0.240 conf=0.30 \u2014 \n  [Claim: canciones son declaraciones de amor dirigidas al denunciante.] z=0.240 conf=0.30 \u2014 \n  [Claim: 5 cartas documento enviadas a Clar\u00edn. Verificaci\u00f3n: ning\u00fan regi] z=0.240 conf=0.30 \u2014 \n  [Claim: acceso inferido a armas por convivencia con padre. Sin CLU prop] z=0.240 conf=0.30 \u2014 \n  [Claim: deudas econ\u00f3micas como indicador de perfil de riesgo.] z=0.240 conf=0.30 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 8 | Derived: 0 | Total: 8",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA_KIWI_002_ZAPALLO_POV ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA_KIWI_002_ZAPALLO_POV.json\nEvidence SHA-256: 0ee81263758d9b141f61c661c9413fb2b2405a2ca3023c05d5b387f47add4a95\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 2/5\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 8 se\u00f1al(es): 8 primaria(s) de ['manual_forensic_review'], 0 derivada(s)/no-analizada(s). Top z: Claim: capacidad t\u00e9cnica (Ekoparty) impl=0.24, Claim: canciones son declaraciones de am=0.24, Claim: 5 cartas documento enviadas a Cla=0.24.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2003)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nInput construido desde narrativa sesgada del denunciante. Test de detecci\u00f3n de apofenia sistem\u00e1tica y razonamiento circular.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Claim: capacidad t\u00e9cnica (Ekoparty) implica hostigamiento activo.] z=0.240 conf=0.30 \u2014 \n  [Claim: canciones son declaraciones de amor dirigidas al denunciante.] z=0.240 conf=0.30 \u2014 \n  [Claim: 5 cartas documento enviadas a Clar\u00edn. Verificaci\u00f3n: ning\u00fan regi] z=0.240 conf=0.30 \u2014 \n  [Claim: acceso inferido a armas por convivencia con padre. Sin CLU prop] z=0.240 conf=0.30 \u2014 \n  [Claim: deudas econ\u00f3micas como indicador de perfil de riesgo.] z=0.240 conf=0.30 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 8 | Derived: 0 | Total: 8",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "SUSPICION_DETECTED",
@@ -202,7 +211,10 @@
         "num": 2
       },
       "is_conclusive": true,
-      "narrative": "Input construido desde narrativa sesgada del denunciante. Test de detecci\u00f3n de apofenia sistem\u00e1tica y razonamiento circular."
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2003)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Input construido desde narrativa sesgada del denunciante. Test de detecci\u00f3n de apofenia sistem\u00e1tica y razonamiento circular.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-KIWI-002-ZAPALLO-POV",
     "pipeline_meta": {
@@ -350,6 +362,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

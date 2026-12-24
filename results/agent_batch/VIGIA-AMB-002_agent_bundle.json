@@ -1,33 +1,34 @@
 {
   "agent_verdict": "NOISE",
-  "analysis_timestamp": "2026-07-13T01:57:38.060040+00:00",
+  "analysis_timestamp": "2026-11-19T00:11:58.286493+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-AMB-002",
-    "end_time": "2026-07-13T01:57:38.060046+00:00",
+    "end_time": "2026-11-19T00:11:58.286498+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-AMB-002",
-        "entry_sha256": "69bbbc5d6a862838e2ec2bd921e4b1fe9ebd05b3f3e1ec3e892e91df5d869c3f",
+        "entry_sha256": "4abc5e5b5629a8d3fe780aa47fed2813de4cc497a425d7d1ad9db6e167bc57b7",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-AMB-002"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:37.674144+00:00",
+        "timestamp": "2026-11-19T00:11:57.910873+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-AMB-002",
-        "entry_sha256": "ebd20d48f1e1add88b970bd35c539a0e4fe95a3ec3c9ef2a4f84561209f16f1e",
+        "entry_sha256": "21b83c5992df7d8bab8f1f873e6aa93d1485dbd1a3ccf7ae589be0d30e9787c6",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-AMB-002.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:37.674233+00:00",
+        "timestamp": "2026-11-19T00:11:57.910967+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-AMB-002",
-        "entry_sha256": "dbf76e1731cbfd1753dc93fd38e52b491be9e53e8675a5aaadd37b6240c243e8",
+        "entry_sha256": "3f46e0a4120b0522882d80e29ffcb6f3bf7f29ff46eb33e19f0222cac8bd52ff",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-AMB-002.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "167d1fd2ae7cf02df4f8ccb6bd1eb5c1c633563e0aecdf88d48062b47f6a001a"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:37.674324+00:00",
+        "timestamp": "2026-11-19T00:11:57.911051+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-AMB-002",
-        "entry_sha256": "81a137694b0a66c8f16897cf638b0834e182ace934600f1b85b20bc976851110",
+        "entry_sha256": "fcbb77f6e0c6c7cefa310bc646def606cc5f8c00a80e5f16940ea502aa54b8e0",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-AMB-002.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:37.674425+00:00",
+        "timestamp": "2026-11-19T00:11:57.911165+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-AMB-002",
-        "entry_sha256": "735318ab99b6e8ddfd8fdbba1de7cad6fe84769db218ec537bec7bc071cd3978",
+        "entry_sha256": "24b0c94f6d2db34407031ea7858b7186f21ac1a90fa7b5689c6c6cb56527cc1e",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "Tier-1 SOC analyst modifies a rule without a change ticket, citing 'human error'. The modification disables a critical alert. Could be: (1) genuine error, (2) insider sabotage, (3) negligence."
+            "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0512)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Tier-1 SOC analyst modifies a rule without a change ticket, citing 'human error'. The modification disables a critical alert. Could be: (1) genuine error, (2) insider sabotage, (3) negligence.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-AMB-002",
           "pipeline_meta": {
@@ -130,30 +134,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:38.059620+00:00",
+        "timestamp": "2026-11-19T00:11:58.286121+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-AMB-002",
-        "entry_sha256": "02de2042c6d20321ae68c97808f0f05d98cee897098f893328d70376615900db",
+        "entry_sha256": "a135c000ba3aef165d453c3d9cff8801b0199b9b2aa79c82acb2f41a82c756b1",
         "inputs_summary": {
           "n_signals": "3"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:38.059752+00:00",
+        "timestamp": "2026-11-19T00:11:58.286239+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-AMB-002",
-        "entry_sha256": "38686cdc8897b402fe345846d0fc9885424c3f7a4cc9b20ec5ff60d2408a1436",
+        "entry_sha256": "b6fd8163b60e0b3221b8043aa22f63149323344b80cdbc52e97ba42164088bfe",
         "inputs_summary": {
           "verdict": "NO_SEMIOTIC_ANOMALY_DETECTED"
         },
@@ -164,18 +173,18 @@
           "exit_code": "0"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:38.059980+00:00",
+        "timestamp": "2026-11-19T00:11:58.286440+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:37.673903+00:00",
+    "start_time": "2026-11-19T00:11:57.889120+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-AMB-002",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-AMB-002.json",
   "evidence_sha256": "167d1fd2ae7cf02df4f8ccb6bd1eb5c1c633563e0aecdf88d48062b47f6a001a",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-AMB-002 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-AMB-002.json\nEvidence SHA-256: 167d1fd2ae7cf02df4f8ccb6bd1eb5c1c633563e0aecdf88d48062b47f6a001a\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['sift_chat_system', 'sift_syslog', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: Tier-1 analyst disabled DLP rule DLP-001=0.33, No malicious processes on tier1_003 work=0.05, Analyst: 'Oops, accidentally touched a D=0.04.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nTier-1 SOC analyst modifies a rule without a change ticket, citing 'human error'. The modification disables a critical alert. Could be: (1) genuine error, (2) insider sabotage, (3) negligence.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Tier-1 analyst disabled DLP rule DLP-001] z=0.330 conf=0.60 \u2014 \n  [No malicious processes on tier1_003 workstation] z=0.048 conf=0.95 \u2014 \n  [Analyst: 'Oops, accidentally touched a DLP rule. Already re-enabled it] z=0.035 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-AMB-002 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-AMB-002.json\nEvidence SHA-256: 167d1fd2ae7cf02df4f8ccb6bd1eb5c1c633563e0aecdf88d48062b47f6a001a\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['sift_chat_system', 'sift_syslog', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: Tier-1 analyst disabled DLP rule DLP-001=0.33, No malicious processes on tier1_003 work=0.05, Analyst: 'Oops, accidentally touched a D=0.04.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0512)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nTier-1 SOC analyst modifies a rule without a change ticket, citing 'human error'. The modification disables a critical alert. Could be: (1) genuine error, (2) insider sabotage, (3) negligence.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Tier-1 analyst disabled DLP rule DLP-001] z=0.330 conf=0.60 \u2014 \n  [No malicious processes on tier1_003 workstation] z=0.048 conf=0.95 \u2014 \n  [Analyst: 'Oops, accidentally touched a DLP rule. Already re-enabled it] z=0.035 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
@@ -186,7 +195,10 @@
         "num": 19
       },
       "is_conclusive": true,
-      "narrative": "Tier-1 SOC analyst modifies a rule without a change ticket, citing 'human error'. The modification disables a critical alert. Could be: (1) genuine error, (2) insider sabotage, (3) negligence."
+      "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0512)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Tier-1 SOC analyst modifies a rule without a change ticket, citing 'human error'. The modification disables a critical alert. Could be: (1) genuine error, (2) insider sabotage, (3) negligence.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-AMB-002",
     "pipeline_meta": {
@@ -254,6 +266,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:57:51.296545+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:13.069211+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-HMG-99999-11",
-    "end_time": "2026-07-13T01:57:51.296552+00:00",
+    "end_time": "2026-11-19T00:12:13.069218+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-HMG-99999-11",
-        "entry_sha256": "2ece8a1bcae23e06bf9fd8efdf69ee92bca15fde87db6e6914d38be530886238",
+        "entry_sha256": "328447fcad52ce9d32e64bbc862fc1595131a8471e4c5bf076d374b5ac96f801",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-HMG-99999-11"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:57:50.930574+00:00",
+        "timestamp": "2026-11-19T00:12:12.704538+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-HMG-99999-11",
-        "entry_sha256": "e654e6761958b768e7405189ce877463bac4041a1951b41a5cf6f7acd43134d8",
+        "entry_sha256": "4dc3cca1919e26cbce98d05017ae531b16347d446d61b3cf9ce3f171a21a7760",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-HMG-99999-11.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:57:50.930654+00:00",
+        "timestamp": "2026-11-19T00:12:12.704631+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-HMG-99999-11",
-        "entry_sha256": "f0a5c9dd8afdc1d014509f82201844d0a450fb810be4856c7e1d51bc591c4531",
+        "entry_sha256": "73420f240017fcf88fb0d46edf313057dc0958dc7095cfc03a601dd3a7533bde",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-HMG-99999-11.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "722588527f9c71bbbb3de2bab60d89a405fe44d0e26f6d3423f1f98a714399a5"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:57:50.930752+00:00",
+        "timestamp": "2026-11-19T00:12:12.704717+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-HMG-99999-11",
-        "entry_sha256": "914376be753466773da86a25905c9654d05411a8ed60846780ef2879a636772d",
+        "entry_sha256": "2eaf328ef7cd7d7f7f5701bdb219f3b3bff9449b94a8050751dcef06b091dff5",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-HMG-99999-11.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:57:50.930848+00:00",
+        "timestamp": "2026-11-19T00:12:12.704820+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-HMG-99999-11",
-        "entry_sha256": "8a97c97974183758501f383c2902ce34510308cc3a2e92a26b16ca71cb21231f",
+        "entry_sha256": "4b17fcd259e7850d7233100460b641b314e84afa03149270bb68a811c0c84cb4",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "9/10",
             "confidence": "9/10",
             "is_conclusive": "True",
-            "narrative": "Victor Bushell laptop (Windows 7) acquired 2011-10-23 by examiner Craig Wilson (CUC/1). NTFS volume shows zero user files in allocated space \u2014 CCleaner wipe executed. IE browser cache in unallocated s..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4511 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Victor Bushell laptop (Windows 7) acquired 2011-10-23 by examiner Craig Wilson (CUC/1). NTFS volume shows zero user files in allocated space \u2014 CCleaner wipe executed. IE browser cache in unallocated s...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-HMG-99999-11",
           "pipeline_meta": {
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:57:51.296026+00:00",
+        "timestamp": "2026-11-19T00:12:13.068654+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-HMG-99999-11",
-        "entry_sha256": "64c0e0964db9061065df831162fe05cb1d3d4adbb31b4b3a4357728db98ed73e",
+        "entry_sha256": "0975a1e005e02e92bfb9587452ffa0e358d8ce11ba2ca54d22d96f1845794d7e",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:57:51.296160+00:00",
+        "timestamp": "2026-11-19T00:12:13.068787+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-HMG-99999-11",
-        "entry_sha256": "17aa669489fe5e8faf0e6847e9d5e99a3854c03d990e20964aa751eec0610810",
+        "entry_sha256": "a45cc3b37d48770237b28a3219e24ea44d44b9165f25fbc6ddc20a0db7f4a3bc",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:57:51.296360+00:00",
+        "timestamp": "2026-11-19T00:12:13.068999+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:57:50.930351+00:00",
+    "start_time": "2026-11-19T00:12:12.682967+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-HMG-99999-11",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-HMG-99999-11.json",
   "evidence_sha256": "722588527f9c71bbbb3de2bab60d89a405fe44d0e26f6d3423f1f98a714399a5",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-HMG-99999-11 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-HMG-99999-11.json\nEvidence SHA-256: 722588527f9c71bbbb3de2bab60d89a405fe44d0e26f6d3423f1f98a714399a5\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 9/10\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['list_files', 'search_pattern'], 0 derivada(s)/no-analizada(s). Top z: NTFS volume (ewf1) fls -r shows zero use=0.87, IE browser cache (unallocated sectors): =0.70, IE cache (unallocated): P&O Ferries Book=0.68.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nVictor Bushell laptop (Windows 7) acquired 2011-10-23 by examiner Craig Wilson (CUC/1). NTFS volume shows zero user files in allocated space \u2014 CCleaner wipe executed. IE browser cache in unallocated sectors reveals 24-hour activity window (2011-10-18 to 2011-10-19): CCleaner 3.11 downloaded, InPrivate browsing researched, P&O Ferries booking completed (foot passenger, Dover-Calais), Google Maps route to Osterbrook Hamburg, Deutsche Bank Money Transfer accessed, Gmail accessed. Five-signal pre-fl\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [NTFS volume (ewf1) fls -r shows zero user files in allocated space. On] z=0.874 conf=0.95 \u2014 \n  [IE browser cache (unallocated sectors): Bing search 'ccleaner filetype] z=0.704 conf=0.80 \u2014 \n  [IE cache (unallocated): P&O Ferries Book Journey Steps 1-2-3 (complete] z=0.680 conf=0.80 \u2014 \n  [IE cache (unallocated): Deutsche Bank Home, Disclaimer, Money Transfer] z=0.600 conf=0.75 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-HMG-99999-11 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-HMG-99999-11.json\nEvidence SHA-256: 722588527f9c71bbbb3de2bab60d89a405fe44d0e26f6d3423f1f98a714399a5\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 9/10\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['list_files', 'search_pattern'], 0 derivada(s)/no-analizada(s). Top z: NTFS volume (ewf1) fls -r shows zero use=0.87, IE browser cache (unallocated sectors): =0.70, IE cache (unallocated): P&O Ferries Book=0.68.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4511 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nVictor Bushell laptop (Windows 7) acquired 2011-10-23 by examiner Craig Wilson (CUC/1). NTFS volume shows zero user files in allocated space \u2014 CCleaner wipe executed. IE browser cache in unallocated sectors reveals 24-hour activity window (2011-10-18 to 2011-10-19): CCleaner 3.11 downloaded, InPrivate browsing researched, P&O Ferries booking completed (foot passenger, Dover-Calais), Google Maps route to Osterbrook Hamburg, Deutsche Bank Money Transfer accessed, Gmail accessed. Five-signal pre-fl\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [NTFS volume (ewf1) fls -r shows zero user files in allocated space. On] z=0.874 conf=0.95 \u2014 \n  [IE browser cache (unallocated sectors): Bing search 'ccleaner filetype] z=0.704 conf=0.80 \u2014 \n  [IE cache (unallocated): P&O Ferries Book Journey Steps 1-2-3 (complete] z=0.680 conf=0.80 \u2014 \n  [IE cache (unallocated): Deutsche Bank Home, Disclaimer, Money Transfer] z=0.600 conf=0.75 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -218,7 +227,10 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "Victor Bushell laptop (Windows 7) acquired 2011-10-23 by examiner Craig Wilson (CUC/1). NTFS volume shows zero user files in allocated space \u2014 CCleaner wipe executed. IE browser cache in unallocated sectors reveals 24-hour activity window (2011-10-18 to 2011-10-19): CCleaner 3.11 downloaded, InPrivate browsing researched, P&O Ferries booking completed (foot passenger, Dover-Calais), Google Maps route to Osterbrook Hamburg, Deutsche Bank Money Transfer accessed, Gmail accessed. Five-signal pre-fl"
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.4511 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (2 domains, 4 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Victor Bushell laptop (Windows 7) acquired 2011-10-23 by examiner Craig Wilson (CUC/1). NTFS volume shows zero user files in allocated space \u2014 CCleaner wipe executed. IE browser cache in unallocated sectors reveals 24-hour activity window (2011-10-18 to 2011-10-19): CCleaner 3.11 downloaded, InPrivate browsing researched, P&O Ferries booking completed (foot passenger, Dover-Calais), Google Maps route to Osterbrook Hamburg, Deutsche Bank Money Transfer accessed, Gmail accessed. Five-signal pre-fl",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-HMG-99999-11",
     "pipeline_meta": {
@@ -302,6 +314,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

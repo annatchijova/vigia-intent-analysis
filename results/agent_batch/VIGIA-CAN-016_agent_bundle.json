@@ -1,33 +1,34 @@
 {
   "agent_verdict": "SUSPICION",
-  "analysis_timestamp": "2026-07-13T01:58:54.423405+00:00",
+  "analysis_timestamp": "2026-11-19T00:13:29.061114+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-CAN-016",
-    "end_time": "2026-07-13T01:58:54.423410+00:00",
+    "end_time": "2026-11-19T00:13:29.061121+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-CAN-016",
-        "entry_sha256": "b16b63fda2ee93310a0222b38e3bcb628522e475d8279cebcbcc0e72fd89667a",
+        "entry_sha256": "3c7d9657594acc8454d99116473270a26c276f46700631a638ec472205fa6058",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-CAN-016"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: e2235f1e4365ba6e...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:54.010824+00:00",
+        "timestamp": "2026-11-19T00:13:28.685472+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-016",
-        "entry_sha256": "a21090b9db72b51f172b03a6bd233229922bd9cfcc710b9cdfceafd2c743d6fe",
+        "entry_sha256": "a634005964723099485e2e06bd81cac179093b7dd8edcb2ef54817b0e004f7bd",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-016.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:54.010910+00:00",
+        "timestamp": "2026-11-19T00:13:28.685565+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-CAN-016",
-        "entry_sha256": "b75ac6c7f2fddf50bc8779b755d073614760e85d8defbe10ba60b60865d985ac",
+        "entry_sha256": "2a7918c291e95ff83a022a12ccb9ad23d5a476be052320770b2a493684a09061",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-016.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "45986df05d53df6ca82c11a704812f9c1c9d9965bae8016492d6014dc1b0915d"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:54.011003+00:00",
+        "timestamp": "2026-11-19T00:13:28.685651+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-CAN-016",
-        "entry_sha256": "24630993ce562cece9cca42ee6a943ded44ce45c8d2e431a39d3b9a3f31c92ac",
+        "entry_sha256": "3e79396ce5e25b79c680e2b6e03099d5e3b7a198914ef089e6412f70549e0c4e",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-016.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:54.011114+00:00",
+        "timestamp": "2026-11-19T00:13:28.685755+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-CAN-016",
-        "entry_sha256": "a89fa5b0db7dd96a7799fc21548546d8fda02c310a99c1f64b3a84ee83929bc7",
+        "entry_sha256": "f38b9fcd041ef294dc2b71edafe913acf167f34e2b0e2c4b30487707ce4a517e",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "11/20",
             "confidence": "11/20",
             "is_conclusive": "True",
-            "narrative": "User types 'ipconfig /all' on an Ubuntu 24.04 LTS server. Fails with 'command not found'. Corrects to 'ip addr' 1.3 seconds later. Cross-platform muscle memory contamination reveals a Windows origin e..."
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2733)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "User types 'ipconfig /all' on an Ubuntu 24.04 LTS server. Fails with 'command not found'. Corrects to 'ip addr' 1.3 seconds later. Cross-platform muscle memory contamination reveals a Windows origin e...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "case_098_anacronismo_plataforma",
           "pipeline_meta": {
@@ -138,30 +142,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:54.423015+00:00",
+        "timestamp": "2026-11-19T00:13:29.060714+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-CAN-016",
-        "entry_sha256": "5db9137f3ed8a679485a7ec62ffb602cce281b20796a44a7a40e2d624a0320d1",
+        "entry_sha256": "499002135a425e4a3515471e09733f2a34ccd34b35c85d3a82ea52e412058fd8",
         "inputs_summary": {
           "n_signals": "4"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:54.423140+00:00",
+        "timestamp": "2026-11-19T00:13:29.060836+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-CAN-016",
-        "entry_sha256": "08bc40212d1cda26e42b97df7131ee422aab98249c4a571a57a5d89dd7c3a8c7",
+        "entry_sha256": "26bd7721660c7abacf8ad1e5465b50273fa65f176bd81c113e75195dfc77d95e",
         "inputs_summary": {
           "verdict": "SUSPICION_DETECTED"
         },
@@ -172,18 +181,18 @@
           "exit_code": "5"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:54.423354+00:00",
+        "timestamp": "2026-11-19T00:13:29.061048+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:54.010587+00:00",
+    "start_time": "2026-11-19T00:13:28.663912+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-CAN-016",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-016.json",
   "evidence_sha256": "45986df05d53df6ca82c11a704812f9c1c9d9965bae8016492d6014dc1b0915d",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-016 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-016.json\nEvidence SHA-256: 45986df05d53df6ca82c11a704812f9c1c9d9965bae8016492d6014dc1b0915d\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 11/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_keylogger', 'sift_syslog', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: SSH session from Windows 11 (PuTTY/0.81)=0.83, Failed command: 'ipconfig /all' in Ubunt=0.32, Correction 1.3 seconds later: 'ip addr'.=0.32.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nUser types 'ipconfig /all' on an Ubuntu 24.04 LTS server. Fails with 'command not found'. Corrects to 'ip addr' 1.3 seconds later. Cross-platform muscle memory contamination reveals a Windows origin environment.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [SSH session from Windows 11 (PuTTY/0.81) connected to Ubuntu 24.04 Lin] z=0.827 conf=0.95 \u2014 \n  [Failed command: 'ipconfig /all' in Ubuntu 24.04 bash. Exit code 127: c] z=0.322 conf=0.35 \u2014 \n  [Correction 1.3 seconds later: 'ip addr'. Native Linux command.] z=0.322 conf=0.35 \u2014 \n  [Keystroke sequence: 'ipconfig' space '/' TAB (failed autocomplete) Ctr] z=0.055 conf=0.50 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-CAN-016 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/consolidated_canonical/VIGIA-CAN-016.json\nEvidence SHA-256: 45986df05d53df6ca82c11a704812f9c1c9d9965bae8016492d6014dc1b0915d\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 11/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 4 se\u00f1al(es): 4 primaria(s) de ['sift_keylogger', 'sift_syslog', 'sift_volatility'], 0 derivada(s)/no-analizada(s). Top z: SSH session from Windows 11 (PuTTY/0.81)=0.83, Failed command: 'ipconfig /all' in Ubunt=0.32, Correction 1.3 seconds later: 'ip addr'.=0.32.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2733)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nUser types 'ipconfig /all' on an Ubuntu 24.04 LTS server. Fails with 'command not found'. Corrects to 'ip addr' 1.3 seconds later. Cross-platform muscle memory contamination reveals a Windows origin environment.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [SSH session from Windows 11 (PuTTY/0.81) connected to Ubuntu 24.04 Lin] z=0.827 conf=0.95 \u2014 \n  [Failed command: 'ipconfig /all' in Ubuntu 24.04 bash. Exit code 127: c] z=0.322 conf=0.35 \u2014 \n  [Correction 1.3 seconds later: 'ip addr'. Native Linux command.] z=0.322 conf=0.35 \u2014 \n  [Keystroke sequence: 'ipconfig' space '/' TAB (failed autocomplete) Ctr] z=0.055 conf=0.50 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 4 | Derived: 0 | Total: 4",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "SUSPICION_DETECTED",
@@ -194,7 +203,10 @@
         "num": 11
       },
       "is_conclusive": true,
-      "narrative": "User types 'ipconfig /all' on an Ubuntu 24.04 LTS server. Fails with 'command not found'. Corrects to 'ip addr' 1.3 seconds later. Cross-platform muscle memory contamination reveals a Windows origin environment."
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2733)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "User types 'ipconfig /all' on an Ubuntu 24.04 LTS server. Fails with 'command not found'. Corrects to 'ip addr' 1.3 seconds later. Cross-platform muscle memory contamination reveals a Windows origin environment.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "case_098_anacronismo_plataforma",
     "pipeline_meta": {
@@ -278,6 +290,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "e2235f1e4365ba6e147469c452bdf4652c5b8419e2dad1e09a2c60bf65d9f993",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

@@ -1,33 +1,34 @@
 {
   "agent_verdict": "NOISE",
-  "analysis_timestamp": "2026-07-13T01:58:30.182955+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:59.942511+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-BEN-007",
-    "end_time": "2026-07-13T01:58:30.182961+00:00",
+    "end_time": "2026-11-19T00:12:59.942517+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-BEN-007",
-        "entry_sha256": "7cc218fba03444b08109b7f4e1e7e72886f21679c9100b49a1d752903fff8787",
+        "entry_sha256": "3e0a9ec1cf7c97415a28c67d43a1c15876bb489a18c0441699682c25012b92e4",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-BEN-007"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 9909f70bd22fa55b...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:29.807547+00:00",
+        "timestamp": "2026-11-19T00:12:59.574878+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-BEN-007",
-        "entry_sha256": "e5215a0504717f6ccf96f93e19888e9e59fea94ecc488b76eb974eeb788331bd",
+        "entry_sha256": "5fd2fa1b0260f41a1b8144510b4ad2ef9f5da4e2c2dfa257256d3d2a2d2a1819",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-007.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:29.807628+00:00",
+        "timestamp": "2026-11-19T00:12:59.574972+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-BEN-007",
-        "entry_sha256": "ca6ac837e3676d59d7833126e1e5ebbfd35d990401d2d082b29005aed35f04fe",
+        "entry_sha256": "a307da348228238dc8a3a4ccd5efa2974ae484b150d21c68ffc51c1f7106e983",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-007.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "54bfbbbfe2800b00c40c056d2c0a5659e1d499ab35f806f579f73ebf45381d8c"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:29.807723+00:00",
+        "timestamp": "2026-11-19T00:12:59.575055+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-BEN-007",
-        "entry_sha256": "1afad3c363e2fb7241f0ee25362036b3010bebaecdaefd7e9d1e4ebce1b0a3cc",
+        "entry_sha256": "1a253c1c974e05ecda9ca7e11df9160f4fd2d2f0ed3445b7cd8ba3f59432112a",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-007.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:29.807824+00:00",
+        "timestamp": "2026-11-19T00:12:59.575169+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-BEN-007",
-        "entry_sha256": "8bacf2f48304fe8980354258c99019b9cacea20ebec87b85d58042957c5a83a9",
+        "entry_sha256": "7eaf0b4ac540d8277f7fcddd9eaf3b0f5ed164878d56ffad8acab0528ef8b156",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,7 +86,10 @@
             "best_posterior": "93/100",
             "confidence": "93/100",
             "is_conclusive": "True",
-            "narrative": "Archivo 'salaries_2024_confidential.pdf' aparece en Desktop de empleado. Es la gu\u00eda de compensaci\u00f3n anual distribuida por RRHH a todos los managers, con email de distribuci\u00f3n y lista de destinatarios."
+            "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0666)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Archivo 'salaries_2024_confidential.pdf' aparece en Desktop de empleado. Es la gu\u00eda de compensaci\u00f3n anual distribuida por RRHH a todos los managers, con email de distribuci\u00f3n y lista de destinatarios.",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-BEN-007",
           "pipeline_meta": {
@@ -130,30 +134,35 @@
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:30.182587+00:00",
+        "timestamp": "2026-11-19T00:12:59.942130+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-BEN-007",
-        "entry_sha256": "b69848b00c0a04403c4363a6a95c9b7e2765c63308394b83268c92755927147a",
+        "entry_sha256": "4edfdacd0806039345917554a8925d1ce76a2bc54e690b080de1a2242e213ad2",
         "inputs_summary": {
           "n_signals": "3"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:30.182706+00:00",
+        "timestamp": "2026-11-19T00:12:59.942251+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-BEN-007",
-        "entry_sha256": "135aebe5ce5323137143f7e499a7937f258b478ba52b09a1921f2f26eb079673",
+        "entry_sha256": "685c20addfab3bf5a669fd71b5a7ef1266e9625961c11b994ae5d5aa0e8bb25e",
         "inputs_summary": {
           "verdict": "NO_SEMIOTIC_ANOMALY_DETECTED"
         },
@@ -164,18 +173,18 @@
           "exit_code": "0"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:30.182902+00:00",
+        "timestamp": "2026-11-19T00:12:59.942458+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:29.807323+00:00",
+    "start_time": "2026-11-19T00:12:59.553319+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-BEN-007",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-007.json",
   "evidence_sha256": "54bfbbbfe2800b00c40c056d2c0a5659e1d499ab35f806f579f73ebf45381d8c",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-BEN-007 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-007.json\nEvidence SHA-256: 54bfbbbfe2800b00c40c056d2c0a5659e1d499ab35f806f579f73ebf45381d8c\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 93/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: HR policy HR-2023-044: 'Gu\u00eda de compensa=0.85, From: hr@company.com | To: managers@comp=0.72, File: salaries_2024_confidential.pdf | O=0.49.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nArchivo 'salaries_2024_confidential.pdf' aparece en Desktop de empleado. Es la gu\u00eda de compensaci\u00f3n anual distribuida por RRHH a todos los managers, con email de distribuci\u00f3n y lista de destinatarios.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [HR policy HR-2023-044: 'Gu\u00eda de compensaci\u00f3n se distribuye anualmente ] z=0.855 conf=0.90 \u2014 \n  [From: hr@company.com | To: managers@company.com (distribution list, 45] z=0.723 conf=0.85 \u2014 \n  [File: salaries_2024_confidential.pdf | Owner: juan.manager | Location:] z=0.490 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-BEN-007 ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/converted/VIGIA-BEN-007.json\nEvidence SHA-256: 54bfbbbfe2800b00c40c056d2c0a5659e1d499ab35f806f579f73ebf45381d8c\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 93/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['legacy_converter'], 0 derivada(s)/no-analizada(s). Top z: HR policy HR-2023-044: 'Gu\u00eda de compensa=0.85, From: hr@company.com | To: managers@comp=0.72, File: salaries_2024_confidential.pdf | O=0.49.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0666)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nArchivo 'salaries_2024_confidential.pdf' aparece en Desktop de empleado. Es la gu\u00eda de compensaci\u00f3n anual distribuida por RRHH a todos los managers, con email de distribuci\u00f3n y lista de destinatarios.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [HR policy HR-2023-044: 'Gu\u00eda de compensaci\u00f3n se distribuye anualmente ] z=0.855 conf=0.90 \u2014 \n  [From: hr@company.com | To: managers@company.com (distribution list, 45] z=0.723 conf=0.85 \u2014 \n  [File: salaries_2024_confidential.pdf | Owner: juan.manager | Location:] z=0.490 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
@@ -186,7 +195,10 @@
         "num": 93
       },
       "is_conclusive": true,
-      "narrative": "Archivo 'salaries_2024_confidential.pdf' aparece en Desktop de empleado. Es la gu\u00eda de compensaci\u00f3n anual distribuida por RRHH a todos los managers, con email de distribuci\u00f3n y lista de destinatarios."
+      "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0666)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Archivo 'salaries_2024_confidential.pdf' aparece en Desktop de empleado. Es la gu\u00eda de compensaci\u00f3n anual distribuida por RRHH a todos los managers, con email de distribuci\u00f3n y lista de destinatarios.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-BEN-007",
     "pipeline_meta": {
@@ -254,6 +266,7 @@
       }
     ]
   },
+  "runtime_fingerprint": "9909f70bd22fa55be61e1934be7a715a935513eef4ab3c358441ed4206e2e39a",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,

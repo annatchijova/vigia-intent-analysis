@@ -1,33 +1,34 @@
 {
   "agent_verdict": "MALICE",
-  "analysis_timestamp": "2026-07-13T01:58:09.007249+00:00",
+  "analysis_timestamp": "2026-11-19T00:12:34.056620+00:00",
   "audit_trail": {
     "agent_version": "1.0.0-SANS-2026",
     "case_id": "VIGIA-REAL-SRL-DMZ-FTP",
-    "end_time": "2026-07-13T01:58:09.007256+00:00",
+    "end_time": "2026-11-19T00:12:34.056627+00:00",
     "entries": [
       {
         "action": "AGENT_INITIALIZED",
         "case_id": "VIGIA-REAL-SRL-DMZ-FTP",
-        "entry_sha256": "8b900c16ef3cb28dd73c7fcae6aa1fbeb4d8fe0cd96ef91f32a268fddbb39b91",
+        "entry_sha256": "b9c30234962a27bfdea169f2627c5497c481cecc1dc78d958b1be37a6e54289e",
         "inputs_summary": {
           "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
           "case_id": "VIGIA-REAL-SRL-DMZ-FTP"
         },
         "iteration": 0,
-        "note": "Agent initialized \u2014 source SHA-256: 303875284b7873bf...",
+        "note": "Agent initialized \u2014 source SHA-256: 006e82ff2ad04044...; runtime fingerprint: 6eca9e13193893fa...",
         "outputs_summary": {
-          "agent_sha256": "303875284b7873bffed00aa0ec5a56462cf23cf359f4158378b7cd37d2b13120",
-          "agent_version": "1.0.0-SANS-2026"
+          "agent_sha256": "006e82ff2ad04044ecda880876c36a41fa9a756e75ecd19bdb115ce2cb1b8712",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543"
         },
         "seq": 1,
-        "timestamp": "2026-07-13T01:58:08.622600+00:00",
+        "timestamp": "2026-11-19T00:12:33.673416+00:00",
         "tool": "vigia_agent"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-SRL-DMZ-FTP",
-        "entry_sha256": "68546fe4282d1df16b8b65707d3bbdf30f15ed5eda561d56ab23dd9d6c59f5b5",
+        "entry_sha256": "36548bd5300718a4208c05b760782eb4f4ec200df53fa484ca499ec0411abbb0",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SRL-DMZ-FTP.json"
         },
@@ -35,13 +36,13 @@
         "note": "Computing SHA-256 of original evidence",
         "outputs_summary": {},
         "seq": 2,
-        "timestamp": "2026-07-13T01:58:08.622686+00:00",
+        "timestamp": "2026-11-19T00:12:33.673509+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "EVIDENCE_INTEGRITY_CHECK",
         "case_id": "VIGIA-REAL-SRL-DMZ-FTP",
-        "entry_sha256": "7e1741b2beff3ca9ddac546b007bb75203cf202f602bffc0307664cdb9578076",
+        "entry_sha256": "8d8c78fb1515eb842b0725275411dcfc2f69df84053a0387661d5ccbbe681307",
         "inputs_summary": {
           "path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SRL-DMZ-FTP.json"
         },
@@ -51,13 +52,13 @@
           "sha256": "7df8e13e8f35e8569a69111e97ae82cf2240688b1070e3ca6c86bb960b4111d5"
         },
         "seq": 3,
-        "timestamp": "2026-07-13T01:58:08.622778+00:00",
+        "timestamp": "2026-11-19T00:12:33.673594+00:00",
         "tool": "sha256_hasher"
       },
       {
         "action": "PIPELINE_EXECUTE",
         "case_id": "VIGIA-REAL-SRL-DMZ-FTP",
-        "entry_sha256": "63d23094318308df48add855bb6f21d5dafec0ddfe7a0ecc737d9bc518b0e545",
+        "entry_sha256": "166a5a377deb9ac9e823a9fdbc12be179d41e1b3e8a0dfb6ecf74d51a6d59d93",
         "inputs_summary": {
           "evidence": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SRL-DMZ-FTP.json",
           "iteration": "0",
@@ -67,13 +68,13 @@
         "note": "Executing pipeline \u2014 iteration 0",
         "outputs_summary": {},
         "seq": 4,
-        "timestamp": "2026-07-13T01:58:08.622882+00:00",
+        "timestamp": "2026-11-19T00:12:33.673694+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "PIPELINE_COMPLETE",
         "case_id": "VIGIA-REAL-SRL-DMZ-FTP",
-        "entry_sha256": "a3601f53bdc5770318ba4f575a9abd723993bb24446b926d85b3eb28fae00132",
+        "entry_sha256": "c14cd3d94c6b0f1b0420b211015725da7cb47ef8a529318db91d70e0d60ce766",
         "inputs_summary": {
           "iteration": "0"
         },
@@ -85,12 +86,15 @@
             "best_posterior": "19/20",
             "confidence": "19/20",
             "is_conclusive": "True",
-            "narrative": "IIS 8.5 FTP server in DMZ (172.16.10.12). External attackers attempted malware upload and conducted coordinated credential stuffing using valid domain usernames. Server also served as DFIR response in..."
+            "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.5023 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 5 artifacts) (B-068 gate, R4-3 v2)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "IIS 8.5 FTP server in DMZ (172.16.10.12). External attackers attempted malware upload and conducted coordinated credential stuffing using valid domain usernames. Server also served as DFIR response in...",
+            "scenario_context_provenance": "case_description_unverified"
           },
           "case_id": "VIGIA-REAL-SRL-DMZ-FTP",
           "pipeline_meta": {
             "artifact_count": "5",
-            "avg_score": "0",
+            "avg_score": "399/500",
             "ebs_adapter_mode": "motor",
             "expected_verdict": "MALICE",
             "resolve": {
@@ -105,71 +109,76 @@
           "signals": [
             {
               "artifact_id": "ART-DMZ-001",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "Two geographically distinct IPs (Kenya 197.248.26.30, India 117.204.242.121) attempted to upload the same file Photo.scr \u2014 Windows screensaver executable used as malware vector; Coordinated identical ",
+              "evidence_type": "network_flow",
+              "source": "legacy_import",
+              "z_score": "323/400"
             },
             {
               "artifact_id": "ART-DMZ-002",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "9/10",
+              "description": "Attacker used exact internal domain usernames (nromanoff, tdungan) \u2014 requires prior OSINT or credential leak from the organization; Same usernames appear in NROMANOFF and TDUNGAN workstation cases \u2014 c",
+              "evidence_type": "log_entry",
+              "source": "legacy_import",
+              "z_score": "171/200"
             },
             {
               "artifact_id": "ART-DMZ-003",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "17/20",
+              "description": "Mnemosyne.sys and F-Response present \u2014 server was DFIR distribution point, explaining memory dump acquisition across SRL-2018 corpus; Agent filename sub-win-x64_base-hunt_5682_3262.exe links this serv",
+              "evidence_type": "file_metadata",
+              "source": "legacy_import",
+              "z_score": "323/400"
             },
             {
               "artifact_id": "ART-DMZ-004",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "7/10",
+              "description": "Domain admin account rsydow-a present on DMZ-facing server \u2014 violates network segmentation principles, creates attack bridge between DMZ and internal AD; Same rsydow-a account found in DC registry as ",
+              "evidence_type": "registry_key",
+              "source": "legacy_import",
+              "z_score": "133/200"
             },
             {
               "artifact_id": "ART-DMZ-005",
-              "confidence": "1/2",
-              "description": "",
-              "evidence_type": "unknown",
-              "source": "unknown",
-              "z_score": "0"
+              "confidence": "9/10",
+              "description": "Attack progression from anonymous enumeration to targeted credential stuffing indicates attacker learned usernames between July and August 2018; Shodan and University of Michigan IPs confirm server wa",
+              "evidence_type": "network_flow",
+              "source": "legacy_import",
+              "z_score": "171/200"
             }
           ]
         },
         "seq": 5,
-        "timestamp": "2026-07-13T01:58:09.006677+00:00",
+        "timestamp": "2026-11-19T00:12:34.056049+00:00",
         "tool": "vigia_pipeline"
       },
       {
         "action": "CONTRADICTION_CHECK",
         "case_id": "VIGIA-REAL-SRL-DMZ-FTP",
-        "entry_sha256": "4b63b5d00274ff391bc3baf89f12f9df0c17a9907597e656ea770a6e3dd09cd1",
+        "entry_sha256": "e6624242c349de7eaa6c8b800265278573dbfb1773c05b2f2b2ab2b4c30c3056",
         "inputs_summary": {
           "n_signals": "5"
         },
         "iteration": 0,
-        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
         "outputs_summary": {
           "contradictions_found": "0",
-          "threshold": "2"
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
         },
         "seq": 6,
-        "timestamp": "2026-07-13T01:58:09.006798+00:00",
+        "timestamp": "2026-11-19T00:12:34.056197+00:00",
         "tool": "contradiction_detector"
       },
       {
         "action": "AGENT_EXIT",
         "case_id": "VIGIA-REAL-SRL-DMZ-FTP",
-        "entry_sha256": "a7bd38c6b91f9f29be1e8ef16f2c86dd71a84f4199d25640ac67f1f643144d44",
+        "entry_sha256": "708bf196b89f7b42afaabf8c8429a975e80b374c656f494ac8a82d451c613d15",
         "inputs_summary": {
           "verdict": "MALICIOUS_INTENT_DETECTED"
         },
@@ -180,18 +189,18 @@
           "exit_code": "1"
         },
         "seq": 7,
-        "timestamp": "2026-07-13T01:58:09.007022+00:00",
+        "timestamp": "2026-11-19T00:12:34.056438+00:00",
         "tool": "vigia_agent"
       }
     ],
-    "start_time": "2026-07-13T01:58:08.622374+00:00",
+    "start_time": "2026-11-19T00:12:33.651912+00:00",
     "total_entries": 7
   },
   "case_id": "VIGIA-REAL-SRL-DMZ-FTP",
   "evidence_path": "/home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SRL-DMZ-FTP.json",
   "evidence_sha256": "7df8e13e8f35e8569a69111e97ae82cf2240688b1070e3ca6c86bb960b4111d5",
   "iterations_executed": 1,
-  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-SRL-DMZ-FTP ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SRL-DMZ-FTP.json\nEvidence SHA-256: 7df8e13e8f35e8569a69111e97ae82cf2240688b1070e3ca6c86bb960b4111d5\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 5 se\u00f1al(es): 5 primaria(s) de ['unknown'], 0 derivada(s)/no-analizada(s). Top z: unknown=0.00, unknown=0.00, unknown=0.00.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\nIIS 8.5 FTP server in DMZ (172.16.10.12). External attackers attempted malware upload and conducted coordinated credential stuffing using valid domain usernames. Server also served as DFIR response infrastructure. Attack blocked at perimeter \u2014 internal compromise used different vector.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n  [unknown] z=0.000 conf=0.50 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 5 | Derived: 0 | Total: 5",
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE VIGIA-REAL-SRL-DMZ-FTP ===\nEvidence: /home/labestiadevigia/vigia-repo/data/cases/VIGIA-REAL-SRL-DMZ-FTP.json\nEvidence SHA-256: 7df8e13e8f35e8569a69111e97ae82cf2240688b1070e3ca6c86bb960b4111d5\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: MALICIOUS_INTENT_DETECTED\nPosterior confidence: 19/20\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 5 se\u00f1al(es): 5 primaria(s) de ['legacy_import'], 0 derivada(s)/no-analizada(s). Top z: Attacker used exact internal domain user=0.85, Attack progression from anonymous enumer=0.85, Two geographically distinct IPs (Kenya 1=0.81.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: MALICIOUS_INTENT_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.5023 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 5 artifacts) (B-068 gate, R4-3 v2)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nIIS 8.5 FTP server in DMZ (172.16.10.12). External attackers attempted malware upload and conducted coordinated credential stuffing using valid domain usernames. Server also served as DFIR response infrastructure. Attack blocked at perimeter \u2014 internal compromise used different vector.\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Attacker used exact internal domain usernames (nromanoff, tdungan) \u2014 r] z=0.855 conf=0.90 \u2014 \n  [Attack progression from anonymous enumeration to targeted credential s] z=0.855 conf=0.90 \u2014 \n  [Two geographically distinct IPs (Kenya 197.248.26.30, India 117.204.24] z=0.807 conf=0.85 \u2014 \n  [Mnemosyne.sys and F-Response present \u2014 server was DFIR distribution po] z=0.807 conf=0.85 \u2014 \n  [Domain admin account rsydow-a present on DMZ-facing server \u2014 violates ] z=0.665 conf=0.70 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 MALICE verdict from Bayesian posterior aggregation. Individual z-scores below threshold (distributed evidence pattern: no single dominant signal, but aggregate posterior is decisive). Alert floored (B-028/B-065).\nReconciliation: verdict MALICE rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 5 | Derived: 0 | Total: 5",
   "pipeline_results": {
     "abduction": {
       "best_hypothesis": "MALICIOUS_INTENT_DETECTED",
@@ -214,7 +223,7 @@
           "confidence": "19/20",
           "mapped_verdict": "MALICIOUS_INTENT_DETECTED",
           "raw_verdict": "MALICIOUS_INTENT_DETECTED",
-          "score": "0"
+          "score": "399/500"
         },
         "devil_advocate_source": "deterministic_no_pattern_data_available",
         "meta": {
@@ -226,12 +235,15 @@
         "version": "r7-da-v1"
       },
       "is_conclusive": true,
-      "narrative": "IIS 8.5 FTP server in DMZ (172.16.10.12). External attackers attempted malware upload and conducted coordinated credential stuffing using valid domain usernames. Server also served as DFIR response infrastructure. Attack blocked at perimeter \u2014 internal compromise used different vector."
+      "narrative": "[MOTOR] Label-blind selection: MALICIOUS_INTENT_DETECTED. Intent score 0.5023 exceeds MALICE threshold \u2014 corroboration branch: cross-domain (3 domains, 5 artifacts) (B-068 gate, R4-3 v2)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "IIS 8.5 FTP server in DMZ (172.16.10.12). External attackers attempted malware upload and conducted coordinated credential stuffing using valid domain usernames. Server also served as DFIR response infrastructure. Attack blocked at perimeter \u2014 internal compromise used different vector.",
+      "scenario_context_provenance": "case_description_unverified"
     },
     "case_id": "VIGIA-REAL-SRL-DMZ-FTP",
     "pipeline_meta": {
       "artifact_count": 5,
-      "avg_score": "0",
+      "avg_score": "399/500",
       "ebs_adapter_mode": "motor",
       "expected_verdict": "MALICE",
       "resolve": {
@@ -248,84 +260,85 @@
         "artifact_id": "ART-DMZ-001",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "Two geographically distinct IPs (Kenya 197.248.26.30, India 117.204.242.121) attempted to upload the same file Photo.scr \u2014 Windows screensaver executable used as malware vector; Coordinated identical ",
+        "evidence_type": "network_flow",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 400,
+          "num": 323
         }
       },
       {
         "artifact_id": "ART-DMZ-002",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 10,
+          "num": 9
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "Attacker used exact internal domain usernames (nromanoff, tdungan) \u2014 requires prior OSINT or credential leak from the organization; Same usernames appear in NROMANOFF and TDUNGAN workstation cases \u2014 c",
+        "evidence_type": "log_entry",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 200,
+          "num": 171
         }
       },
       {
         "artifact_id": "ART-DMZ-003",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 20,
+          "num": 17
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "Mnemosyne.sys and F-Response present \u2014 server was DFIR distribution point, explaining memory dump acquisition across SRL-2018 corpus; Agent filename sub-win-x64_base-hunt_5682_3262.exe links this serv",
+        "evidence_type": "file_metadata",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 400,
+          "num": 323
         }
       },
       {
         "artifact_id": "ART-DMZ-004",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 10,
+          "num": 7
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "Domain admin account rsydow-a present on DMZ-facing server \u2014 violates network segmentation principles, creates attack bridge between DMZ and internal AD; Same rsydow-a account found in DC registry as ",
+        "evidence_type": "registry_key",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 200,
+          "num": 133
         }
       },
       {
         "artifact_id": "ART-DMZ-005",
         "confidence": {
           "__fraction__": true,
-          "den": 2,
-          "num": 1
+          "den": 10,
+          "num": 9
         },
-        "description": "",
-        "evidence_type": "unknown",
-        "source": "unknown",
+        "description": "Attack progression from anonymous enumeration to targeted credential stuffing indicates attacker learned usernames between July and August 2018; Shodan and University of Michigan IPs confirm server wa",
+        "evidence_type": "network_flow",
+        "source": "legacy_import",
         "z_score": {
           "__fraction__": true,
-          "den": 1,
-          "num": 0
+          "den": 200,
+          "num": 171
         }
       }
     ]
   },
+  "runtime_fingerprint": "6eca9e13193893fa87fbe4bdfbf82f1e81e3a22f0c2a228cdc165837f0d19543",
   "sans_compliance": {
     "accuracy_validation": true,
     "analytical_reasoning": true,
