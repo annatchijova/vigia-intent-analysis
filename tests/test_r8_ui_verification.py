@@ -37,11 +37,11 @@ from pathlib import Path
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-CROSS = REPO_ROOT / "vigia" / "results" / "mode1_crosscheck"
+CROSS = REPO_ROOT / "results" / "legacy-vigia-package" / "mode1_crosscheck"
 MALICE_BUNDLE = CROSS / "FLAREON-2017_mode1_bundle.json"
 MALICE_TRACE = CROSS / "FLAREON-2017_mode1_bundle_reasoning_trace.json"
 SUSPICION_TRACE = CROSS / "JESS_mode1_bundle_reasoning_trace.json"
-CHAIN_BUNDLE = REPO_ROOT / "vigia" / "results" / "ROCBA-CDRIVE_bundle_claude_fable.json"
+CHAIN_BUNDLE = REPO_ROOT / "results" / "legacy-vigia-package" / "ROCBA-CDRIVE_bundle_claude_fable.json"
 
 FAKE_KEY = "ab12cd34" * 8   # 64 hex, ficticia
 

@@ -54,7 +54,7 @@ from vigia.forensics.vigia_chain_of_custody import _declared_hash_mismatch
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 KEY = b"a" * 32
-REAL_BUNDLE = REPO_ROOT / "vigia" / "results" / "OWL-COMPLETE_bundle_claude_fable.json"
+REAL_BUNDLE = REPO_ROOT / "results" / "legacy-vigia-package" / "OWL-COMPLETE_bundle_claude_fable.json"
 
 FORENSIC_CHAIN = {
     "sequence": 1, "chain_hash": "ab" * 32, "previous_bundle_hash": "00" * 32,

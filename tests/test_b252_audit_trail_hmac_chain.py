@@ -38,7 +38,7 @@ TEST_HMAC_KEY_HEX = "11" * 32  # 32 bytes, valid per resolve_hmac_key()
 
 def _find_case():
     candidates = [
-        os.path.join(REPO_ROOT, "data", "cases", "VIGIA-BREAK-016.json"),
+        os.path.join(REPO_ROOT, "cases", "corpus", "VIGIA-BREAK-016.json"),
         os.path.join(REPO_ROOT, "cases", "input", "VIGIA-BREAK-016.json"),
     ]
     return next((c for c in candidates if os.path.isfile(c)), None)

@@ -29,7 +29,7 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 class TestB251SidecarRelativePath:
     def test_sidecar_records_bare_filename_not_absolute_path(self):
         candidates = [
-            os.path.join(REPO_ROOT, "data", "cases", "VIGIA-BREAK-016.json"),
+            os.path.join(REPO_ROOT, "cases", "corpus", "VIGIA-BREAK-016.json"),
             os.path.join(REPO_ROOT, "cases", "input", "VIGIA-BREAK-016.json"),
         ]
         case = next((c for c in candidates if os.path.isfile(c)), None)

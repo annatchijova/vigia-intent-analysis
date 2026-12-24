@@ -28,7 +28,6 @@ logger = logging.getLogger("vigia.ui.bundle_index")
 DEFAULT_SCAN_ROOTS = (
     ("results",),
     ("cases",),
-    ("vigia", "results"),
 )
 
 SCHEMA_UNPARSEABLE = "unparseable"

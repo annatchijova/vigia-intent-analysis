@@ -98,7 +98,7 @@ def build_dataset(repo_root: str) -> list:
     records = []
 
     # Casos REAL (maliciosos)
-    real_dir = os.path.join(repo_root, "data", "cases")
+    real_dir = os.path.join(repo_root, "cases", "corpus")
     for i in range(1, 11):
         path = os.path.join(real_dir, f"VIGIA-REAL-{i:03d}.json")
         if os.path.exists(path):
@@ -108,7 +108,7 @@ def build_dataset(repo_root: str) -> list:
                 print(f"  REAL-{i:03d}: {r['ground_truth']} z={list(r['z_scores'].values())[:3]}")
 
     # Casos BEN (benignos)
-    ben_dir = os.path.join(repo_root, "data", "cases", "benign")
+    ben_dir = os.path.join(repo_root, "cases", "corpus", "benign")
     for i in range(1, 16):
         path = os.path.join(ben_dir, f"VIGIA-BEN-{i:03d}.json")
         if os.path.exists(path):
