@@ -1892,17 +1892,16 @@ contra el corpus completo antes de decidirse, no asumirse.
 ### Avance (2026-12-24)
 
 `resolve_meta` declara ahora `caie_fractures_source`. Es disclosure: no cambia
-ningún veredicto. Reproducido: REAL-009 da MALICE con `live_caie` y SUSPICION
-con `json_fallback` al bloquear CAIE
+ningún veredicto. Reproducido: REAL-009, KIWI-004 y KIWI-005 dan MALICE con
+CAIE y SUSPICION con `json_fallback` al bloquearlo
 (`tests/test_b249_caie_source_disclosure.py`).
 
 **Corrección a la predicción:** `json_fallback` no aparece "exactamente en esos
 3 casos". Describe el régimen, no la caída del veredicto, así que con CAIE
 bloqueado aparece también donde el veredicto no baja.
 
-**No verificado:** KIWI-004 y KIWI-005 (no están en `data/` ni `cases/`), y la
-presencia del campo en el bundle sellado final, que no se comprobó aparte de
-`pipeline_meta.resolve`.
+**No verificado:** la presencia del campo en el bundle sellado final, que no se
+comprobó aparte de `pipeline_meta.resolve`.
 
 **Sigue abierto:** qué puede reclamar un veredicto calculado sin CAIE.
 
@@ -2093,6 +2092,10 @@ Magnet), más difíciles y con etiquetas quizá discutibles: la tabla muestra
 asociación, no mide cuánto aportó la filtración. En DEMO-008 y LINUX-005 el
 resultado discrepó pese a tenerla. No se comprobó si esas corridas leyeron el
 archivo ciego o el original. No afecta a Mode 1, que no usa estos archivos.
+
+Los archivos ciegos de KIWI-006 y KIWI-007 (fuera del manifiesto) no contienen
+ninguno de los campos filtrados que se buscaron. KIWI-001 a 005 no tienen
+archivo ciego y no se evaluaron.
 
 ### Decisión pendiente
 

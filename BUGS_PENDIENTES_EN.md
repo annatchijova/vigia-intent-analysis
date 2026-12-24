@@ -1516,15 +1516,14 @@ CAIE did not run.
 ### Progress (2026-12-24)
 
 `resolve_meta` now declares `caie_fractures_source`. This is disclosure only:
-no verdict changes. Reproduced: REAL-009 yields MALICE under `live_caie` and
-SUSPICION under `json_fallback` when CAIE is blocked
+no verdict changes. Reproduced: REAL-009, KIWI-004 and KIWI-005 yield MALICE
+with CAIE and SUSPICION under `json_fallback` when it is blocked
 (`tests/test_b249_caie_source_disclosure.py`).
 
 `json_fallback` describes the regime, not the verdict drop, so with CAIE
 blocked it also appears on cases whose verdict does not change.
 
-**Not verified:** KIWI-004 and KIWI-005 (not present under `data/` or
-`cases/`), and the field's presence in the final sealed bundle, which was not
+**Not verified:** the field's presence in the final sealed bundle, which was not
 checked separately from `pipeline_meta.resolve`.
 
 **Still open:** what a verdict computed without CAIE may claim.
@@ -1679,6 +1678,10 @@ with possibly debatable labels: the table shows association and does not
 measure how much the leak contributed. DEMO-008 and LINUX-005 disagreed
 despite the leak. Whether those runs read the blind file or the original was
 not established. Mode 1 is unaffected; it does not use these files.
+
+The blind files for KIWI-006 and KIWI-007 (outside the manifest) contain none
+of the leaked fields searched for. KIWI-001 to 005 have no blind file and were
+not assessed.
 
 ### Pending decision
 
