@@ -6,6 +6,17 @@ and carries only a short summary.
 
 ---
 
+> **Under review (2026-12-24, B-260).** The Mode 2 (Claude/MCP) "100%" below is
+> not currently supported by an independent contrast. The files prepared for
+> blind runs still carried answer fields (B-257, now fixed). Of the 46 cases
+> with a recorded Claude result, 35 results cite such a field and 7 disagree
+> with the expected verdict. It is not established which file those runs read,
+> or whether the raw-evidence investigations were exposed too. Read every
+> Mode 2 "100%" in this document as provisional until the blind cases are
+> re-run. Mode 1 figures are unaffected.
+
+---
+
 ## Dataset Availability
 
 The original forensic images used during evaluation (memory dumps, E01 images,

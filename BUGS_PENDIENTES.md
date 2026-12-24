@@ -2055,82 +2055,6 @@ origen exacto del campo (git blame más profundo, o los autores del commit
 
 ---
 
-## B-257 — Los casos "ciegos" de Mode 2 contienen la respuesta, y los resultados la citan
-
-| Campo | Valor |
-|-------|-------|
-| **Estado** | PARCIALMENTE RESUELTO — generador corregido el 2026-12-24; siguen abiertas la re-corrida y las métricas publicadas |
-| **Severidad** | P1 — invalida estos casos como contraste independiente |
-| **Archivos** | `make_blind_cases.py`, `blind_cases_for_mcp/`, `results/*_claude.json` |
-| **Detectado en** | Sesión 2026-12-24, pasada RACCOON. Misma clase que B-250. |
-
-### Observado
-
-`make_blind_cases.py` borra cinco claves de primer nivel y deja otras:
-`metadata.original_verdict` (13 archivos, coincide 13 de 13 con el veredicto
-oculto), `_expected_verdict_correction_note`, `peirce_expected`,
-`expected_confidence`, `confidence_expected`, `ground_truth` y notas libres
-que dicen "expected_verdict: MALICE→SUSPICION". `_manifest.json`, con todas
-las respuestas, está en el mismo directorio.
-
-De los 46 casos del manifiesto con `results/<caso>_claude.json`, 35 citan uno
-de esos campos. En tres (ASCIISTUDIO, PAGINA-WEB-PAPA, WEDLM) la nota dice que
-el análisis da NOISE y emite ABSTAIN citando la nota del caso, que declara
-correcto ABSTAIN, junto con el gate `n_signals<3` que esa nota describe.
-NOISE y BENIGN se cuentan como iguales en la tabla.
-
-| Contenido del archivo ciego | Coincide con el esperado |
-|---|---|
-| Veredicto escrito literalmente | 21 de 22 |
-| Solo pistas (confianza o razonamiento esperado) | 18 de 19 |
-| Sin filtración | 0 de 5 |
-
-### Límites
-
-Los cinco casos sin filtración son todos imágenes públicas reales (M57,
-Magnet), más difíciles y con etiquetas quizá discutibles: la tabla muestra
-asociación, no mide cuánto aportó la filtración. En DEMO-008 y LINUX-005 el
-resultado discrepó pese a tenerla. No se comprobó si esas corridas leyeron el
-archivo ciego o el original. No afecta a Mode 1, que no usa estos archivos.
-
-Los archivos ciegos de KIWI-006 y KIWI-007 (fuera del manifiesto) no contienen
-ninguno de los campos filtrados que se buscaron. KIWI-001 a 005 no tienen
-archivo ciego y no se evaluaron.
-
-### Corregido (2026-12-24)
-
-- `make_blind_cases.py` copia solo los nombres listados en
-  `blind_case_fields.json`; cualquier otro campo se descarta. A nivel de caso
-  sobrevive únicamente `artifacts`.
-- Los ids de caso y de artefacto son opacos: `FP-*`, `VIGIA-BEN-*` y
-  `VIGIA_BREAK_006_PERFECT_ATTACK` nombraban la clase.
-- Una oración con lenguaje de veredicto se retiene y queda anotada en la
-  clave. Solo hizo falta en un caso: NGDC-003.
-- También sale `raw_score`. La media por caso va de 0,02 a 0,33 en seis de los
-  ocho casos NOISE, y promedia 0,69 en los SUSPICION.
-- La clave pasó a `blind_key/manifest.json`, fuera de las raíces de evidencia.
-- La carpeta tiene 52 casos. Se excluyó VIGIA-AI-001: las descripciones de sus
-  artefactos argumentan el veredicto en prosa. Su informe de contraste todavía
-  cita el archivo retirado, que sigue en el historial de git.
-- `tests/test_b257_blind_cases.py` regenera la carpeta y la compara con la
-  commiteada, así que un archivo sobrante rompe la suite.
-
-Límites del arreglo: los originales con sus etiquetas siguen en `data/cases`,
-así que un contraste real tiene que correrse fuera del repo (`--out`). Algunas
-descripciones todavía interpretan la evidencia ("the malicious binary", "clean
-system state"); el filtro solo detecta lenguaje de veredicto. Las imágenes
-públicas pueden reconocerse por su contenido. Los resultados anteriores a esta
-fecha usaron los archivos viejos.
-
-### Decisión pendiente
-
-1. Re-correr en sesiones nuevas antes de usarlos como contraste.
-2. Revisar en `docs/ACCURACY.md` el "100%" de Mode 2: cinco resultados
-   discrepan del veredicto esperado del manifiesto en imágenes públicas. Falta
-   determinar cuál de los dos es el correcto en cada caso.
-
----
-
 ## B-258 — `autonomous_investigation` no puede ejecutarse: dos caídas en cadena y ningún llamador
 
 | Campo | Valor |
@@ -2190,3 +2114,35 @@ literales del bridge no contienen etiquetas.
 
 Excluir del mapa fonético las dos secciones de taxonomía, o darles un tipo de
 señal propio sin peso de evasión.
+
+---
+
+## B-260 — El "100%" publicado de Mode 2 se apoya en corridas que pudieron ver la respuesta
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | ABIERTO — cifra marcada en revisión el 2026-12-24; falta re-correr |
+| **Severidad** | P1 — cifra publicada sin contraste independiente |
+| **Archivos** | `docs/ACCURACY.md`, `docs/ACCURACY_ES.md`, `README.md`, `README_ES.md`, `results/*_claude.json` |
+| **Detectado en** | Sesión 2026-12-24. Resto de B-257, cuyo generador ya está corregido. |
+
+### Observado
+
+De los 46 casos ciegos con `results/<caso>_claude.json`, 35 citan un campo que
+contiene o sugiere la respuesta, y 7 discrepan del veredicto esperado: 5 en
+imágenes públicas sin filtración, más DEMO-008 y LINUX-005. Las mediciones
+están en B-257 (`BUGS_HISTORICO.md`).
+
+### Límites
+
+No se comprobó si esas corridas leyeron el archivo ciego o el original, ni si
+las investigaciones sobre evidencia raw tuvieron la misma exposición. En las
+discrepancias puede estar equivocada la etiqueta y no el resultado. La cifra no
+está refutada: está sin respaldo independiente. No afecta a Mode 1.
+
+### Decisión pendiente
+
+1. Re-correr los casos ciegos en sesiones nuevas, fuera del repo (`--out`).
+2. Determinar en cada una de las 7 discrepancias cuál de los dos lados es el
+   correcto.
+3. Reemplazar la cifra o retirar el aviso según el resultado.

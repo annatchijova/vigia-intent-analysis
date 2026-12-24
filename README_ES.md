@@ -127,7 +127,8 @@ en sí mismo una forma de overclaim:
   negativos, 5 falsos positivos). Esto es el scorer determinista corriendo
   solo, sin la capa de razonamiento del agente.
 - **Claude Code / MCP, investigación asistida por LLM (Dominio A)** — **100%
-  de veredictos correctos en toda investigación corrida hasta la fecha**,
+  de veredictos correctos en toda investigación corrida hasta la fecha** (**en revisión**: ver
+  B-260 en [`docs/ACCURACY_ES.md`](docs/ACCURACY_ES.md)),
   evaluado por caso, no como cifra agregada de corpus. Este es el modo sobre
   el que realmente se construye la reescritura con IA protagonista. Si la
   señal de un caso cae en algo que VIGÍA no contempla, la arquitectura está
