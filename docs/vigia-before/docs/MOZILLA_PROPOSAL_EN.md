@@ -1,5 +1,18 @@
 # VIGÍA for Mozilla — the honest, extended account
 
+> **Correction, 2026-12-24.** This document says that Claude Code / MCP (Mode 2)
+> got "100% of verdicts correct on every investigation run to date". That figure
+> is now under review and should not be relied on. A later audit of this
+> repository found that the files prepared for blind runs still carried fields
+> that gave away the answer (B-257, now fixed). Of the 46 of those cases with a
+> recorded Claude result, 35 results cite such a field and 7 disagree with the
+> expected verdict. Which file those runs read has not been established, so the
+> figure is neither confirmed nor refuted: it lacks independent support until
+> the cases are re-run (B-260). The original sentence is kept below, marked, so
+> the change is visible. This issue does not affect the Mode 1 (Python-only)
+> figures. Details: [`ACCURACY.md`](./ACCURACY.md) and
+> [`BUGS_PENDIENTES_EN.md`](../../../BUGS_PENDIENTES_EN.md).
+
 This document exists because a submission form can't be edited after the
 fact, and a short pitch can't carry the full context a technical reviewer —
 or a curious grant committee — deserves. If you're reading this because you
@@ -69,7 +82,7 @@ other under false pretenses.
   Grice's cooperative principle, Carnegie's manipulation taxonomy.
 - The Kassandra Protocol (`vigia/vigia_sift_bridge.py`) and the Hallucination
   Guard (`vigia/llm/hallucination_guard.py`) — both detailed in the main
-  [`README.md`](../README.md) with correct file attribution. These aren't
+  [`README.md`](../../../README.md) with correct file attribution. These aren't
   decorative; they're the specific reason an AI-protagonist VIGÍA doesn't
   have to mean an unverifiable one.
 - The commitment to a public bug registry (`BUGS_HISTORICO.md`) instead of
@@ -125,7 +138,8 @@ awkward decisions in this document and in the main README:
   label-blind detection corpus and 187/199 (94.0%) on the mixed adversarial
   corpus, both from the **Python-only agent, zero LLM calls** (Domain B);
   and a separate **100% of verdicts correct on every investigation run to
-  date**, evaluated per case rather than as a corpus aggregate, from
+  date** (**under review since 2026-12-24, see the correction at the top**),
+  evaluated per case rather than as a corpus aggregate, from
   **Claude Code / MCP** (Domain A) — the mode this rewrite actually builds
   on. If a case's signal falls outside what VIGÍA currently contemplates,
   the design calls for degrading to `ABSTAIN` instead of guessing, which
@@ -218,5 +232,5 @@ that produced FRACTURE in the first place.
 
 *This document is maintained alongside the rewrite it describes. Where it
 says something is unfinished or unverified, check the dated commit history
-and [`KNOWN_LIMITATIONS.md`](./KNOWN_LIMITATIONS.md) before assuming it still
+and [`KNOWN_LIMITATIONS.md`](../../../KNOWN_LIMITATIONS.md) before assuming it still
 is.*
