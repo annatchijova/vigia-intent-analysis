@@ -11491,3 +11491,73 @@ entry, that forging an entry without the key cannot produce a valid
 Red-first verified: all 3 fail against the code without the fix
 (`KeyError: 'prev_hash'`, then `assert False` in the no-key mode) and pass
 with it. Full suite: 2504 passed, 0 failed.
+
+---
+
+## B-243 — The phonetic loader mishandles `_meta` and makes `homoglyph_patterns` unreachable [RESOLVED — Claude 2026-12-24]
+
+| Field | Value |
+|-------|-------|
+| **Status** | RESOLVED — Claude 2026-12-24 |
+| **Severity** | P2 — map contract violation and silent loss of homoglyph signals |
+| **Files** | `phonetic_dict.json`, `vigia/phonetic_loader.py` |
+| **Detected in** | Session 2026-11-18. External finding verified against the live files. |
+
+### Observation and contract comparison
+
+The real JSON uses `_meta`, but `_SKIP_SECTIONS` ignores only `_metadata` and
+`homoglyph_patterns`. When the root `phonetic_dict.json` is loaded, the loader
+flattens `_meta` as if it were a pattern section: `version` and `sections` enter
+`PHONETIC_MAP` (`description` is filtered by a separate rule). The observed run
+produces 81 entries instead of the expected 79 phonetic entries, and
+`get_stats()` reports `_meta` as a section.
+
+In addition, `homoglyph_patterns` is included in `_SKIP_SECTIONS`. The `continue`
+runs before the block that builds `HOMOGLYPH_NOTES`, making that block
+unreachable and discarding the homoglyph table from the JSON. The real run leaves
+`HOMOGLYPH_NOTES` empty and reports `get_stats()["homoglyph_notes"] == 0`,
+including the Cyrillic `а` entry.
+
+### Required regression before fixing
+
+Add a test that loads the real JSON and asserts that:
+
+1. `version`, `description`, and `sections` are absent from `PHONETIC_MAP`.
+2. `HOMOGLYPH_NOTES` contains Cyrillic `а` (`U+0430`) and is not empty.
+3. `get_stats()["homoglyph_notes"] > 0`.
+4. `len(PHONETIC_MAP)` matches the expected number of entries from the phonetic
+   sections, excluding metadata and the homoglyph reference table.
+
+### Preserved architectural context
+
+This entry does not propose replacing the existing architecture: `SemioticDetectorV2`
+already produces hard semantic signals; CAIE already models independence,
+provenance, artificial correlation, and unanalyzed evidence;
+`sift_orchestrator` already degrades unanalyzable artifacts to `ABSTAIN`; and the
+bridge already concentrates MCP, sandboxing, telemetry/auditing, Kassandra,
+transport control, and input limits. For the AI fork, CAIE should remain a
+deterministic barrier that can force `ABSTAIN`, not an LLM opinion.
+
+### Resolution (2026-12-24)
+
+The working hypothesis (a one-line change to `_SKIP_SECTIONS`) was partly
+refuted. There were three chained causes, each hiding the next:
+
+1. `_SKIP_SECTIONS` held `_metadata` instead of `_meta`, plus
+   `homoglyph_patterns`.
+2. The homoglyph branch iterated the section directly, but the real data is
+   nested under `entries`.
+3. All 21 JSON keys were double-escaped (six ASCII characters), not the JSON
+   escape, so none could match a Cyrillic character.
+
+The "Cyrillic Ve" row also pointed at U+0392 (Greek Beta); it now points at
+U+0412. Both `phonetic_dict.json` and `data/phonetic_dict.json` were corrected
+(`data/` is not in the loader's cascade).
+
+**The impact was understated.** `infer_intent` reported the ordinary words
+"version" and "sections" as `RUSSIAN_PHONETIC_EVASION`, +15 each.
+
+**Verification:** `tests/test_b243_phonetic_loader_sections.py`, 13 tests; 8
+fail without the fix.
+
+---

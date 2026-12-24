@@ -1362,49 +1362,6 @@ needed no change: it already converted its input to `Fraction` correctly
 
 ---
 
-## B-243 — The phonetic loader mishandles `_meta` and makes `homoglyph_patterns` unreachable
-
-| Field | Value |
-|-------|-------|
-| **Status** | OPEN — documented, no fix applied |
-| **Severity** | P2 — map contract violation and silent loss of homoglyph signals |
-| **Files** | `phonetic_dict.json`, `vigia/phonetic_loader.py` |
-| **Detected in** | Session 2026-11-18. External finding verified against the live files. |
-
-### Observation and contract comparison
-
-The real JSON uses `_meta`, but `_SKIP_SECTIONS` ignores only `_metadata` and
-`homoglyph_patterns`. When the root `phonetic_dict.json` is loaded, the loader
-flattens `_meta` as if it were a pattern section: `version` and `sections` enter
-`PHONETIC_MAP` (`description` is filtered by a separate rule). The observed run
-produces 81 entries instead of the expected 79 phonetic entries, and
-`get_stats()` reports `_meta` as a section.
-
-In addition, `homoglyph_patterns` is included in `_SKIP_SECTIONS`. The `continue`
-runs before the block that builds `HOMOGLYPH_NOTES`, making that block
-unreachable and discarding the homoglyph table from the JSON. The real run leaves
-`HOMOGLYPH_NOTES` empty and reports `get_stats()["homoglyph_notes"] == 0`,
-including the Cyrillic `а` entry.
-
-### Required regression before fixing
-
-Add a test that loads the real JSON and asserts that:
-
-1. `version`, `description`, and `sections` are absent from `PHONETIC_MAP`.
-2. `HOMOGLYPH_NOTES` contains Cyrillic `а` (`U+0430`) and is not empty.
-3. `get_stats()["homoglyph_notes"] > 0`.
-4. `len(PHONETIC_MAP)` matches the expected number of entries from the phonetic
-   sections, excluding metadata and the homoglyph reference table.
-
-### Preserved architectural context
-
-This entry does not propose replacing the existing architecture: `SemioticDetectorV2`
-already produces hard semantic signals; CAIE already models independence,
-provenance, artificial correlation, and unanalyzed evidence;
-`sift_orchestrator` already degrades unanalyzable artifacts to `ABSTAIN`; and the
-bridge already concentrates MCP, sandboxing, telemetry/auditing, Kassandra,
-transport control, and input limits. For the AI fork, CAIE should remain a
-deterministic barrier that can force `ABSTAIN`, not an LLM opinion.
 
 ---
 
@@ -1422,6 +1379,8 @@ in a 100k+ LOC Python codebase. If it's relatively simple, yes."
   `sift_orchestrator.py::_resolve_hypothesis`, which already produced
   B-075, B-127 and B-170/L-063 — not a quiet corner of the code. A real
   architecture decision (where the detector lives), not a mechanical fix.
+- *(Update 2026-12-24: the B-249 disclosure is now applied; the doctrine is
+  still pending.)*
 - **B-249** (add `caie_fractures_source` to `resolve_meta`) *looks* like
   one line, but lives in the same high-subtle-bug-mortality function.
   Verifying a new field doesn't break some downstream consumer (narrative,
@@ -1513,7 +1472,7 @@ bundle honestly reports whether the gate ran.
 
 | Field | Value |
 |-------|-------|
-| **Status** | OPEN |
+| **Status** | OPEN — disclosure applied 2026-12-24; doctrine pending |
 | **Severity** | P1 — same dishonest-degradation pattern as B-248, on the CAIE path |
 | **File** | `vigia_scorer.py` (`_vigia_score`, CAIE-unavailable path), `sift_orchestrator.py` (`_resolve_hypothesis`) |
 | **Detected in** | Session 2026-11-30, fault injection over 10 fresh cases (`fracture-frontend` reconnaissance), verified against this repo's code |
@@ -1553,6 +1512,22 @@ Carry `caie_fractures_source` through `_resolve_hypothesis` into the sealed
 bundle (same surgical fix pattern as B-170, extended to the undeclared case).
 Define what "standalone mode" is allowed to claim about its own verdict when
 CAIE did not run.
+
+### Progress (2026-12-24)
+
+`resolve_meta` now declares `caie_fractures_source`. This is disclosure only:
+no verdict changes. Reproduced: REAL-009 yields MALICE under `live_caie` and
+SUSPICION under `json_fallback` when CAIE is blocked
+(`tests/test_b249_caie_source_disclosure.py`).
+
+`json_fallback` describes the regime, not the verdict drop, so with CAIE
+blocked it also appears on cases whose verdict does not change.
+
+**Not verified:** KIWI-004 and KIWI-005 (not present under `data/` or
+`cases/`), and the field's presence in the final sealed bundle, which was not
+checked separately from `pipeline_meta.resolve`.
+
+**Still open:** what a verdict computed without CAIE may claim.
 
 ---
 

@@ -1650,82 +1650,6 @@ cuando `x` ya es `Fraction`).
 
 ---
 
-## B-243 — El loader fonético no respeta `_meta` y vuelve inalcanzable `homoglyph_patterns`
-
-| Campo | Valor |
-|-------|-------|
-| **Estado** | ABIERTO — documentado, sin fix aplicado |
-| **Severidad** | P2 — contrato roto del mapa y pérdida silenciosa de señales de homoglifos |
-| **Archivos** | `phonetic_dict.json`, `vigia/phonetic_loader.py` |
-| **Detectado en** | Sesión 2026-11-18. Hallazgo externo verificado contra los archivos vivos. |
-
-### Observación y contraste con el contrato
-
-El JSON real usa `_meta`, pero `_SKIP_SECTIONS` solo ignora `_metadata` y
-`homoglyph_patterns`. Al cargar `phonetic_dict.json` desde la raíz, el loader
-aplana `_meta` como si fuera una sección de patrones: `version` y `sections`
-terminan en `PHONETIC_MAP` (la clave `description` se filtra por otra regla).
-La corrida observada produce 81 entradas en lugar de las 79 entradas fonéticas
-esperadas y `get_stats()` reporta `_meta` entre las secciones.
-
-Además, `homoglyph_patterns` está incluido en `_SKIP_SECTIONS`. El `continue`
-ocurre antes del bloque que construye `HOMOGLYPH_NOTES`, por lo que ese bloque
-es inalcanzable y la tabla de homoglifos del JSON se pierde. La corrida real
-deja `HOMOGLYPH_NOTES` vacío y `get_stats()["homoglyph_notes"] == 0`, incluida
-la entrada de la `а` cirílica.
-
-### Regresión requerida antes del fix
-
-Agregar un test que cargue el JSON real y compruebe que:
-
-1. `version`, `description` y `sections` no aparecen en `PHONETIC_MAP`.
-2. `HOMOGLYPH_NOTES` contiene la `а` cirílica (`U+0430`) y no está vacío.
-3. `get_stats()["homoglyph_notes"] > 0`.
-4. `len(PHONETIC_MAP)` coincide con el número esperado de entradas de las
-   secciones fonéticas, sin metadatos ni la tabla de referencia de homoglifos.
-
-### Contexto arquitectónico preservado
-
-Este registro no propone reemplazar la arquitectura existente: `SemioticDetectorV2`
-ya produce señales semánticas duras; CAIE ya modela independencia, procedencia,
-correlación artificial y evidencia no analizada; `sift_orchestrator` ya degrada
-artefactos no analizables a `ABSTAIN`; y el bridge ya concentra MCP, sandbox,
-telemetría/auditoría, Kassandra, control de transporte y límites de entrada.
-Para el fork AI, CAIE debe seguir siendo una barrera determinista capaz de
-forzar `ABSTAIN`, no una opinión LLM.
-
-### Hipótesis de trabajo (rama `claude/hypotheses-b243-b248-b249-b250`, 2026-12-24)
-
-**H1 (abducción).** `_SKIP_SECTIONS` fue escrito contra un esquema anterior
-que usaba la clave `_metadata`; cuando el JSON real migró a `_meta` (ambos
-`phonetic_dict.json` de la raíz y de `data/` ya usan `_meta` hoy, confirmado
-por lectura directa), el loader quedó desincronizado sin que nadie lo
-notara porque el fallo es silencioso (entradas espurias, no una excepción).
-`homoglyph_patterns` nunca tuvo motivo para estar en `_SKIP_SECTIONS` — ya
-tiene su propio branch dedicado en la línea 163, que el `continue` de la
-línea 161 vuelve inalcanzable.
-
-**Predicción (deducción).** Si H1 es correcta, el único cambio necesario es
-`_SKIP_SECTIONS = frozenset({"_meta"})` (sacar `"_metadata"`, sacar
-`"homoglyph_patterns"`). Con ese cambio: `PHONETIC_MAP` deja de contener
-`version`/`sections`; `HOMOGLYPH_NOTES` deja de estar vacío y contiene la
-`а` cirílica (U+0430); `get_stats()["homoglyph_notes"] > 0`; y
-`len(PHONETIC_MAP)` cae al número de entradas fonéticas reales (sin el
-ruido de `_meta`). Nada más en el loader necesita tocarse — las otras tres
-ramas (`if not isinstance(section, dict)`, extracción de `entries`,
-umbral HIGH RISK) no participan de esta causa.
-
-**Falsificador.** Si tras el cambio `get_stats()["homoglyph_notes"]`
-sigue en 0, o `version`/`sections` siguen apareciendo en `PHONETIC_MAP`,
-H1 queda refutada y hay una segunda causa no identificada (por ejemplo,
-otro llamador que reconstruye `_SKIP_SECTIONS` por su cuenta, o un tercer
-`phonetic_dict*.json` con un esquema distinto a los dos ya inspeccionados).
-
-**Plan si se confirma:** el fix de una línea arriba, más los 4 tests de
-regresión que esta misma entrada ya especifica (sección "Regresión
-requerida antes del fix"), cargando el JSON real, no un fixture sintético
-— el bug nunca se habría visto en un fixture que ya asumiera el esquema
-correcto.
 
 ---
 
@@ -1743,6 +1667,8 @@ estudiar el código y es sensible y pequeño error puede meter lío en más de
   `sift_orchestrator.py::_resolve_hypothesis`, que ya produjo B-075, B-127 y
   B-170/L-063 — no es una zona tranquila del código. Decisión de diseño real
   (dónde vive el detector), no un fix mecánico.
+- *(Actualización 2026-12-24: el disclosure de B-249 ya está aplicado; la
+  doctrina sigue pendiente.)*
 - **B-249** (agregar `caie_fractures_source` a `resolve_meta`) *parece* una
   línea, pero vive en la misma función de alta mortalidad de bugs sutiles
   del repo. Verificar que un campo nuevo no rompe algún consumidor downstream
@@ -1882,7 +1808,7 @@ distintos.
 
 | Campo | Valor |
 |-------|-------|
-| **Estado** | ABIERTO |
+| **Estado** | ABIERTO — disclosure aplicado 2026-12-24; doctrina pendiente |
 | **Severidad** | P1 — mismo patrón de degradación deshonesta que B-248, en el camino CAIE |
 | **Archivo** | `vigia_scorer.py` (`_vigia_score`, camino CAIE no disponible), `sift_orchestrator.py` (`_resolve_hypothesis`) |
 | **Detectado en** | Sesión 2026-11-30, inyección de fallas sobre 10 casos frescos (reconocimiento `fracture-frontend`), verificado contra el código de este repo |
@@ -1962,6 +1888,23 @@ reconocida; extender ese capeo a todo caso sin declaración sería un cambio
 de comportamiento mucho más amplio (afecta cualquier corrida en modo
 standalone, no solo las que ya mencionan una fractura) y debería medirse
 contra el corpus completo antes de decidirse, no asumirse.
+
+### Avance (2026-12-24)
+
+`resolve_meta` declara ahora `caie_fractures_source`. Es disclosure: no cambia
+ningún veredicto. Reproducido: REAL-009 da MALICE con `live_caie` y SUSPICION
+con `json_fallback` al bloquear CAIE
+(`tests/test_b249_caie_source_disclosure.py`).
+
+**Corrección a la predicción:** `json_fallback` no aparece "exactamente en esos
+3 casos". Describe el régimen, no la caída del veredicto, así que con CAIE
+bloqueado aparece también donde el veredicto no baja.
+
+**No verificado:** KIWI-004 y KIWI-005 (no están en `data/` ni `cases/`), y la
+presencia del campo en el bundle sellado final, que no se comprobó aparte de
+`pipeline_meta.resolve`.
+
+**Sigue abierto:** qué puede reclamar un veredicto calculado sin CAIE.
 
 ---
 

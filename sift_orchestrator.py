@@ -1216,6 +1216,9 @@ class SIFTOrchestrator:
             "motor_score": str(motor.get("score", "")),
             "motor_confidence": str(motor.get("confidence", "")),
             "motor_reason": str(motor.get("reason", ""))[:200],
+            # B-249: régimen CAIE con el que se calculó el veredicto. Disclosure
+            # puro: no participa en hypothesis, confidence ni is_conclusive.
+            "caie_fractures_source": str(motor.get("caie_fractures_source", "unknown")),
         }
         if error:
             resolve_meta["error"] = error

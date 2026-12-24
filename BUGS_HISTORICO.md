@@ -12073,3 +12073,107 @@ clave no puede producir un `entry_hmac` válido, y que el modo sin clave
 sigue funcionando sin error. Rojo-primero verificado: las 3 fallan contra
 el código sin el fix (`KeyError: 'prev_hash'`, luego `assert False` en el
 modo sin clave) y pasan con él. Suite completa: 2504 passed, 0 failed.
+
+---
+
+## B-243 — El loader fonético no respeta `_meta` y vuelve inalcanzable `homoglyph_patterns` [RESUELTO — Claude 2026-12-24]
+
+| Campo | Valor |
+|-------|-------|
+| **Estado** | RESUELTO — Claude 2026-12-24 |
+| **Severidad** | P2 — contrato roto del mapa y pérdida silenciosa de señales de homoglifos |
+| **Archivos** | `phonetic_dict.json`, `vigia/phonetic_loader.py` |
+| **Detectado en** | Sesión 2026-11-18. Hallazgo externo verificado contra los archivos vivos. |
+
+### Observación y contraste con el contrato
+
+El JSON real usa `_meta`, pero `_SKIP_SECTIONS` solo ignora `_metadata` y
+`homoglyph_patterns`. Al cargar `phonetic_dict.json` desde la raíz, el loader
+aplana `_meta` como si fuera una sección de patrones: `version` y `sections`
+terminan en `PHONETIC_MAP` (la clave `description` se filtra por otra regla).
+La corrida observada produce 81 entradas en lugar de las 79 entradas fonéticas
+esperadas y `get_stats()` reporta `_meta` entre las secciones.
+
+Además, `homoglyph_patterns` está incluido en `_SKIP_SECTIONS`. El `continue`
+ocurre antes del bloque que construye `HOMOGLYPH_NOTES`, por lo que ese bloque
+es inalcanzable y la tabla de homoglifos del JSON se pierde. La corrida real
+deja `HOMOGLYPH_NOTES` vacío y `get_stats()["homoglyph_notes"] == 0`, incluida
+la entrada de la `а` cirílica.
+
+### Regresión requerida antes del fix
+
+Agregar un test que cargue el JSON real y compruebe que:
+
+1. `version`, `description` y `sections` no aparecen en `PHONETIC_MAP`.
+2. `HOMOGLYPH_NOTES` contiene la `а` cirílica (`U+0430`) y no está vacío.
+3. `get_stats()["homoglyph_notes"] > 0`.
+4. `len(PHONETIC_MAP)` coincide con el número esperado de entradas de las
+   secciones fonéticas, sin metadatos ni la tabla de referencia de homoglifos.
+
+### Contexto arquitectónico preservado
+
+Este registro no propone reemplazar la arquitectura existente: `SemioticDetectorV2`
+ya produce señales semánticas duras; CAIE ya modela independencia, procedencia,
+correlación artificial y evidencia no analizada; `sift_orchestrator` ya degrada
+artefactos no analizables a `ABSTAIN`; y el bridge ya concentra MCP, sandbox,
+telemetría/auditoría, Kassandra, control de transporte y límites de entrada.
+Para el fork AI, CAIE debe seguir siendo una barrera determinista capaz de
+forzar `ABSTAIN`, no una opinión LLM.
+
+### Hipótesis de trabajo (rama `claude/hypotheses-b243-b248-b249-b250`, 2026-12-24)
+
+**H1 (abducción).** `_SKIP_SECTIONS` fue escrito contra un esquema anterior
+que usaba la clave `_metadata`; cuando el JSON real migró a `_meta` (ambos
+`phonetic_dict.json` de la raíz y de `data/` ya usan `_meta` hoy, confirmado
+por lectura directa), el loader quedó desincronizado sin que nadie lo
+notara porque el fallo es silencioso (entradas espurias, no una excepción).
+`homoglyph_patterns` nunca tuvo motivo para estar en `_SKIP_SECTIONS` — ya
+tiene su propio branch dedicado en la línea 163, que el `continue` de la
+línea 161 vuelve inalcanzable.
+
+**Predicción (deducción).** Si H1 es correcta, el único cambio necesario es
+`_SKIP_SECTIONS = frozenset({"_meta"})` (sacar `"_metadata"`, sacar
+`"homoglyph_patterns"`). Con ese cambio: `PHONETIC_MAP` deja de contener
+`version`/`sections`; `HOMOGLYPH_NOTES` deja de estar vacío y contiene la
+`а` cirílica (U+0430); `get_stats()["homoglyph_notes"] > 0`; y
+`len(PHONETIC_MAP)` cae al número de entradas fonéticas reales (sin el
+ruido de `_meta`). Nada más en el loader necesita tocarse — las otras tres
+ramas (`if not isinstance(section, dict)`, extracción de `entries`,
+umbral HIGH RISK) no participan de esta causa.
+
+**Falsificador.** Si tras el cambio `get_stats()["homoglyph_notes"]`
+sigue en 0, o `version`/`sections` siguen apareciendo en `PHONETIC_MAP`,
+H1 queda refutada y hay una segunda causa no identificada (por ejemplo,
+otro llamador que reconstruye `_SKIP_SECTIONS` por su cuenta, o un tercer
+`phonetic_dict*.json` con un esquema distinto a los dos ya inspeccionados).
+
+**Plan si se confirma:** el fix de una línea arriba, más los 4 tests de
+regresión que esta misma entrada ya especifica (sección "Regresión
+requerida antes del fix"), cargando el JSON real, no un fixture sintético
+— el bug nunca se habría visto en un fixture que ya asumiera el esquema
+correcto.
+
+### Resolución (2026-12-24) — H1 refutada en parte
+
+La predicción "una línea alcanza" era falsa. Había tres causas encadenadas,
+y cada una ocultaba a la siguiente:
+
+1. `_SKIP_SECTIONS` tenía `_metadata` en vez de `_meta`, y además
+   `homoglyph_patterns` (lo que H1 describía).
+2. El branch de homoglifos iteraba la sección directamente, pero los datos
+   reales están anidados bajo `entries`.
+3. Las 21 claves del JSON eran `"\\u0430"` (seis caracteres ASCII), no el
+   escape JSON `"\u0430"`: ninguna podía coincidir con un carácter cirílico.
+
+Además, la fila "Cyrillic Ve" apuntaba a U+0392 (Beta griega); ahora apunta a
+U+0412. Se corrigieron `phonetic_dict.json` y `data/phonetic_dict.json`
+(`data/` no está en la cascada del loader).
+
+**El impacto estaba subestimado.** No era solo un mapa con dos claves de más:
+`infer_intent` reportaba las palabras comunes "version" y "sections" como
+`RUSSIAN_PHONETIC_EVASION`, +15 cada una.
+
+**Verificación:** `tests/test_b243_phonetic_loader_sections.py`, 13 tests; sin
+el fix fallan 8.
+
+---
