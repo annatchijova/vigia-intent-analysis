@@ -1,0 +1,84 @@
+{
+  "case_id": "INC-EBS-TEST2",
+  "chain_tip_sha256": "b8d26063943d08e4aa742c2c2cd730bd9583ce8f30c71d18d9de33662f430c67",
+  "confidence_stored": "3/5",
+  "confidence_submitted": "1/1",
+  "confidence_warnings": [
+    "Confidence 1 capped at 3/5 (diversity ceiling: 1/3 observation groups)"
+  ],
+  "contradictions": [],
+  "diversity": "1/3",
+  "quality": "MINIMAL",
+  "sealed_at": "2026-09-16T18:16:03.981841+00:00",
+  "steps": [
+    {
+      "kind": "objective",
+      "payload": {
+        "case_id": "INC-EBS-TEST2",
+        "objective": "Forensic intent analysis of /tmp/ebs-test2/evidence.json",
+        "trace_version": "1.0"
+      },
+      "seq": 0
+    },
+    {
+      "kind": "hypothesis",
+      "payload": {
+        "description": "NO_SEMIOTIC_ANOMALY_DETECTED",
+        "label": "primary"
+      },
+      "seq": 1
+    },
+    {
+      "kind": "decision",
+      "payload": {
+        "confidence": "1/1",
+        "verdict": "NOISE"
+      },
+      "seq": 2
+    }
+  ],
+  "tool_execution_log": [
+    {
+      "chain_version": "2",
+      "entry_hash": "b6a8581af9e286b9b6ebf57e637cdc54917e2c3900d5265ba7b5263cf9df22e2",
+      "event_id": "rt-INC-EBS-TEST2:0",
+      "input_hash": "2afe9a051db5423c87ca0f85b265cf5adb6d9c78ff6efcc7b34e1ed37bc09f5d",
+      "mode": "python_fallback",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "result_summary": "Forensic intent analysis of /tmp/ebs-test2/evidence.json",
+      "seq": 1,
+      "target": "INC-EBS-TEST2",
+      "timestamp": "2026-09-16T18:16:03.981841+00:00",
+      "tool": "reasoning:objective"
+    },
+    {
+      "chain_version": "2",
+      "entry_hash": "a5333810773b9f9c435e059c35fdba5ba107be3042cf95e57237e1833c098070",
+      "event_id": "rt-INC-EBS-TEST2:1",
+      "input_hash": "5def143131da2d54a27f64d1eae7fa103a44118c2ba8c2ff0304b0f7a5792808",
+      "mode": "python_fallback",
+      "prev_hash": "b6a8581af9e286b9b6ebf57e637cdc54917e2c3900d5265ba7b5263cf9df22e2",
+      "result_summary": "primary: NO_SEMIOTIC_ANOMALY_DETECTED",
+      "seq": 2,
+      "target": "INC-EBS-TEST2",
+      "timestamp": "2026-09-16T18:16:03.981841+00:00",
+      "tool": "reasoning:hypothesis"
+    },
+    {
+      "chain_version": "2",
+      "entry_hash": "b8d26063943d08e4aa742c2c2cd730bd9583ce8f30c71d18d9de33662f430c67",
+      "event_id": "rt-INC-EBS-TEST2:2",
+      "input_hash": "823fe4482447199903468927f56ac17db9c05028fdd5d8bc95019347df0584e0",
+      "mode": "python_fallback",
+      "prev_hash": "a5333810773b9f9c435e059c35fdba5ba107be3042cf95e57237e1833c098070",
+      "result_summary": "{'verdict': 'NOISE', 'confidence': '1/1'}",
+      "seq": 3,
+      "target": "INC-EBS-TEST2",
+      "timestamp": "2026-09-16T18:16:03.981841+00:00",
+      "tool": "reasoning:decision"
+    }
+  ],
+  "trace_id": "rt-INC-EBS-TEST2",
+  "trace_version": "1.0",
+  "verdict": "NOISE"
+}

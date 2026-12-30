@@ -1,0 +1,285 @@
+{
+  "agent_verdict": "NOISE",
+  "analysis_timestamp": "2026-09-16T18:16:03.981841+00:00",
+  "audit_trail": {
+    "agent_version": "1.0.0-SANS-2026",
+    "case_id": "INC-EBS-TEST2",
+    "end_time": "2026-09-16T18:16:03.981846+00:00",
+    "entries": [
+      {
+        "action": "AGENT_INITIALIZED",
+        "case_id": "INC-EBS-TEST2",
+        "entry_sha256": "88fe4f17d2ca2bd4fe30b976a17f3fc861a7d644005a7fe476dec7bd5a441c54",
+        "inputs_summary": {
+          "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
+          "case_id": "INC-EBS-TEST2"
+        },
+        "iteration": 0,
+        "note": "Agent initialized \u2014 source SHA-256: beefaec4b4130632...; runtime fingerprint: 9bc7db4d164ea046...",
+        "outputs_summary": {
+          "agent_sha256": "beefaec4b4130632f75411cfbe2f1c0b8fd740d6b12aa68bd3022f326430ad12",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9bc7db4d164ea0460fc4b2e2985e3e23f4e19f6fa43766e5de52e125f774984c"
+        },
+        "seq": 1,
+        "timestamp": "2026-09-16T18:16:03.614648+00:00",
+        "tool": "vigia_agent"
+      },
+      {
+        "action": "EVIDENCE_INTEGRITY_CHECK",
+        "case_id": "INC-EBS-TEST2",
+        "entry_sha256": "1ca6efd5144f3a21adb78741ca9877aa2cb0a26fdbb29de6b6f7c0b8bac0afc8",
+        "inputs_summary": {
+          "path": "/tmp/ebs-test2/evidence.json"
+        },
+        "iteration": 0,
+        "note": "Computing SHA-256 of original evidence",
+        "outputs_summary": {},
+        "seq": 2,
+        "timestamp": "2026-09-16T18:16:03.614731+00:00",
+        "tool": "sha256_hasher"
+      },
+      {
+        "action": "EVIDENCE_INTEGRITY_CHECK",
+        "case_id": "INC-EBS-TEST2",
+        "entry_sha256": "6f53692c992a283abc0e4c2969a48f7ff0ccd0388d41db3fecb18550c85a5a6d",
+        "inputs_summary": {
+          "path": "/tmp/ebs-test2/evidence.json"
+        },
+        "iteration": 0,
+        "note": "Evidence verified: 0b93b2c8f617d679...",
+        "outputs_summary": {
+          "sha256": "0b93b2c8f617d679c2113ba1544788be160827245139b121cdd52c6289c778e0"
+        },
+        "seq": 3,
+        "timestamp": "2026-09-16T18:16:03.614797+00:00",
+        "tool": "sha256_hasher"
+      },
+      {
+        "action": "PIPELINE_EXECUTE",
+        "case_id": "INC-EBS-TEST2",
+        "entry_sha256": "43f763dd4b27b840f59fc8778ee324635d7fe2cf5f1119385ce14c23c7cae810",
+        "inputs_summary": {
+          "evidence": "/tmp/ebs-test2/evidence.json",
+          "iteration": "0",
+          "params": {}
+        },
+        "iteration": 0,
+        "note": "Executing pipeline \u2014 iteration 0",
+        "outputs_summary": {},
+        "seq": 4,
+        "timestamp": "2026-09-16T18:16:03.614881+00:00",
+        "tool": "vigia_pipeline"
+      },
+      {
+        "action": "PIPELINE_COMPLETE",
+        "case_id": "INC-EBS-TEST2",
+        "entry_sha256": "58388350384169e4b70cee265061eda429e379b1c091183bde2d02ab2ad65ba9",
+        "inputs_summary": {
+          "iteration": "0"
+        },
+        "iteration": 0,
+        "note": "Pipeline completed \u2014 3 signals",
+        "outputs_summary": {
+          "abduction": {
+            "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
+            "best_posterior": "99/100",
+            "confidence": "99/100",
+            "is_conclusive": "True",
+            "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0000)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "",
+            "scenario_context_provenance": "case_description_unverified"
+          },
+          "case_id": "INC-EBS-TEST2",
+          "pipeline_meta": {
+            "artifact_count": "3",
+            "avg_score": "469/600",
+            "ebs_adapter_mode": "motor",
+            "expected_verdict": "UNKNOWN",
+            "resolve": {
+              "motor_confidence": "1.0",
+              "motor_reason": "Insufficient evidence of malicious intent (score=0.0000)",
+              "motor_score": "0.0",
+              "motor_verdict": "NOISE",
+              "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
+            },
+            "source": "ebs_v1_json_adapter"
+          },
+          "signals": [
+            {
+              "artifact_id": "auth:E001",
+              "confidence": "9/10",
+              "description": "Privileged VPN login from device not in inventory (DEV-UNKNOWN-17)",
+              "evidence_type": "auth_log",
+              "source": "auth_correlator",
+              "z_score": "171/200"
+            },
+            {
+              "artifact_id": "fs:E006",
+              "confidence": "9/10",
+              "description": "modified_time precedes the session that created the file (timestomp indicator)",
+              "evidence_type": "filesystem_metadata",
+              "source": "fs_timeline",
+              "z_score": "81/100"
+            },
+            {
+              "artifact_id": "net:E005",
+              "confidence": "4/5",
+              "description": "Outbound connection from process tied to the anomalous session",
+              "evidence_type": "network_egress",
+              "source": "net_correlator",
+              "z_score": "17/25"
+            }
+          ]
+        },
+        "seq": 5,
+        "timestamp": "2026-09-16T18:16:03.981508+00:00",
+        "tool": "vigia_pipeline"
+      },
+      {
+        "action": "CONTRADICTION_CHECK",
+        "case_id": "INC-EBS-TEST2",
+        "entry_sha256": "c90911cdcbae10ab68ab3d1d27b4bbc45b777cc5b8b2cf15ea8cb31f22b599c9",
+        "inputs_summary": {
+          "n_signals": "3"
+        },
+        "iteration": 0,
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
+        "outputs_summary": {
+          "contradictions_found": "0",
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
+        },
+        "seq": 6,
+        "timestamp": "2026-09-16T18:16:03.981616+00:00",
+        "tool": "contradiction_detector"
+      },
+      {
+        "action": "AGENT_EXIT",
+        "case_id": "INC-EBS-TEST2",
+        "entry_sha256": "7fd8dfa3d57759810e54036dee1b30d3fd825ad11cfb4a53c83bf973947c8950",
+        "inputs_summary": {
+          "verdict": "NO_SEMIOTIC_ANOMALY_DETECTED"
+        },
+        "iteration": 0,
+        "note": "Exit code 0 (NOISE) \u2014 analysis complete.",
+        "outputs_summary": {
+          "agent_verdict": "NOISE",
+          "exit_code": "0"
+        },
+        "seq": 7,
+        "timestamp": "2026-09-16T18:16:03.981798+00:00",
+        "tool": "vigia_agent"
+      }
+    ],
+    "start_time": "2026-09-16T18:16:03.594354+00:00",
+    "total_entries": 7
+  },
+  "case_id": "INC-EBS-TEST2",
+  "evidence_path": "/tmp/ebs-test2/evidence.json",
+  "evidence_sha256": "0b93b2c8f617d679c2113ba1544788be160827245139b121cdd52c6289c778e0",
+  "iterations_executed": 1,
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE INC-EBS-TEST2 ===\nEvidence: /tmp/ebs-test2/evidence.json\nEvidence SHA-256: 0b93b2c8f617d679c2113ba1544788be160827245139b121cdd52c6289c778e0\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 99/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 3 se\u00f1al(es): 3 primaria(s) de ['auth_correlator', 'fs_timeline', 'net_correlator'], 0 derivada(s)/no-analizada(s). Top z: Privileged VPN login from device not in =0.85, modified_time precedes the session that =0.81, Outbound connection from process tied to=0.68.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0000)\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Privileged VPN login from device not in inventory (DEV-UNKNOWN-17)] z=0.855 conf=0.90 \u2014 \n  [modified_time precedes the session that created the file (timestomp in] z=0.810 conf=0.90 \u2014 \n  [Outbound connection from process tied to the anomalous session] z=0.680 conf=0.80 \u2014 \n\n--- FINAL ALERT LEVEL ---\nLOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 3 | Derived: 0 | Total: 3",
+  "pipeline_results": {
+    "abduction": {
+      "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
+      "best_posterior": "99/100",
+      "confidence": {
+        "__fraction__": true,
+        "den": 100,
+        "num": 99
+      },
+      "is_conclusive": true,
+      "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0000)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "",
+      "scenario_context_provenance": "case_description_unverified"
+    },
+    "case_id": "INC-EBS-TEST2",
+    "pipeline_meta": {
+      "artifact_count": 3,
+      "avg_score": "469/600",
+      "ebs_adapter_mode": "motor",
+      "expected_verdict": "UNKNOWN",
+      "resolve": {
+        "motor_confidence": "1.0",
+        "motor_reason": "Insufficient evidence of malicious intent (score=0.0000)",
+        "motor_score": "0.0",
+        "motor_verdict": "NOISE",
+        "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
+      },
+      "source": "ebs_v1_json_adapter"
+    },
+    "signals": [
+      {
+        "artifact_id": "auth:E001",
+        "confidence": {
+          "__fraction__": true,
+          "den": 10,
+          "num": 9
+        },
+        "description": "Privileged VPN login from device not in inventory (DEV-UNKNOWN-17)",
+        "evidence_type": "auth_log",
+        "source": "auth_correlator",
+        "z_score": {
+          "__fraction__": true,
+          "den": 200,
+          "num": 171
+        }
+      },
+      {
+        "artifact_id": "fs:E006",
+        "confidence": {
+          "__fraction__": true,
+          "den": 10,
+          "num": 9
+        },
+        "description": "modified_time precedes the session that created the file (timestomp indicator)",
+        "evidence_type": "filesystem_metadata",
+        "source": "fs_timeline",
+        "z_score": {
+          "__fraction__": true,
+          "den": 100,
+          "num": 81
+        }
+      },
+      {
+        "artifact_id": "net:E005",
+        "confidence": {
+          "__fraction__": true,
+          "den": 5,
+          "num": 4
+        },
+        "description": "Outbound connection from process tied to the anomalous session",
+        "evidence_type": "network_egress",
+        "source": "net_correlator",
+        "z_score": {
+          "__fraction__": true,
+          "den": 25,
+          "num": 17
+        }
+      }
+    ]
+  },
+  "runtime_fingerprint": "9bc7db4d164ea0460fc4b2e2985e3e23f4e19f6fa43766e5de52e125f774984c",
+  "sans_compliance": {
+    "accuracy_validation": true,
+    "analytical_reasoning": true,
+    "architectural_guardrails": true,
+    "audit_trail": true,
+    "evidence_integrity": true,
+    "self_correction": false
+  },
+  "self_corrections_applied": 0,
+  "signal_stats": {
+    "n_primary_signals": 3,
+    "n_total_signals": 3,
+    "n_unanalyzed_artifacts": 0
+  },
+  "vigia_agent_version": "1.0.0-SANS-2026"
+}

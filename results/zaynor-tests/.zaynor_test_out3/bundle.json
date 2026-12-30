@@ -1,0 +1,261 @@
+{
+  "agent_verdict": "NOISE",
+  "analysis_timestamp": "2026-09-16T18:16:31.351663+00:00",
+  "audit_trail": {
+    "agent_version": "1.0.0-SANS-2026",
+    "case_id": "INC-EBS-TEST3",
+    "end_time": "2026-09-16T18:16:31.351668+00:00",
+    "entries": [
+      {
+        "action": "AGENT_INITIALIZED",
+        "case_id": "INC-EBS-TEST3",
+        "entry_sha256": "864558293dff5b47983f2099327cf8d9205bccdd6e0e713fd634eac3727a50f9",
+        "inputs_summary": {
+          "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
+          "case_id": "INC-EBS-TEST3"
+        },
+        "iteration": 0,
+        "note": "Agent initialized \u2014 source SHA-256: beefaec4b4130632...; runtime fingerprint: 9bc7db4d164ea046...",
+        "outputs_summary": {
+          "agent_sha256": "beefaec4b4130632f75411cfbe2f1c0b8fd740d6b12aa68bd3022f326430ad12",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "9bc7db4d164ea0460fc4b2e2985e3e23f4e19f6fa43766e5de52e125f774984c"
+        },
+        "seq": 1,
+        "timestamp": "2026-09-16T18:16:30.997346+00:00",
+        "tool": "vigia_agent"
+      },
+      {
+        "action": "EVIDENCE_INTEGRITY_CHECK",
+        "case_id": "INC-EBS-TEST3",
+        "entry_sha256": "7a4a11ecdf778931b3cc55e047ed782a8c6ef8eda5e5ddb7833f6ad981f600e2",
+        "inputs_summary": {
+          "path": "/tmp/ebs-test2/evidence_high.json"
+        },
+        "iteration": 0,
+        "note": "Computing SHA-256 of original evidence",
+        "outputs_summary": {},
+        "seq": 2,
+        "timestamp": "2026-09-16T18:16:30.997428+00:00",
+        "tool": "sha256_hasher"
+      },
+      {
+        "action": "EVIDENCE_INTEGRITY_CHECK",
+        "case_id": "INC-EBS-TEST3",
+        "entry_sha256": "ad062cd9242bae9e2a810526572501f2e135ebb9335eb312342ac13e8acd4997",
+        "inputs_summary": {
+          "path": "/tmp/ebs-test2/evidence_high.json"
+        },
+        "iteration": 0,
+        "note": "Evidence verified: bf46d34115f713ce...",
+        "outputs_summary": {
+          "sha256": "bf46d34115f713ce250b7fc81c33e3741f02922c80ae4418320e999f42062032"
+        },
+        "seq": 3,
+        "timestamp": "2026-09-16T18:16:30.997495+00:00",
+        "tool": "sha256_hasher"
+      },
+      {
+        "action": "PIPELINE_EXECUTE",
+        "case_id": "INC-EBS-TEST3",
+        "entry_sha256": "9f6f0901f2f1b2a228c90961abc02e4edd27d4d564230cc82fdd9c142dc03d91",
+        "inputs_summary": {
+          "evidence": "/tmp/ebs-test2/evidence_high.json",
+          "iteration": "0",
+          "params": {}
+        },
+        "iteration": 0,
+        "note": "Executing pipeline \u2014 iteration 0",
+        "outputs_summary": {},
+        "seq": 4,
+        "timestamp": "2026-09-16T18:16:30.997577+00:00",
+        "tool": "vigia_pipeline"
+      },
+      {
+        "action": "PIPELINE_COMPLETE",
+        "case_id": "INC-EBS-TEST3",
+        "entry_sha256": "32f8daac6238d49b2c086c2e31ed3febc238ad1a677ba032c9ed022b780875df",
+        "inputs_summary": {
+          "iteration": "0"
+        },
+        "iteration": 0,
+        "note": "Pipeline completed \u2014 2 signals",
+        "outputs_summary": {
+          "abduction": {
+            "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
+            "best_posterior": "99/100",
+            "confidence": "99/100",
+            "is_conclusive": "True",
+            "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0000)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "",
+            "scenario_context_provenance": "case_description_unverified"
+          },
+          "case_id": "INC-EBS-TEST3",
+          "pipeline_meta": {
+            "artifact_count": "2",
+            "avg_score": "603/200",
+            "ebs_adapter_mode": "motor",
+            "expected_verdict": "UNKNOWN",
+            "resolve": {
+              "motor_confidence": "1.0",
+              "motor_reason": "Insufficient evidence of malicious intent (score=0.0000)",
+              "motor_score": "0.0",
+              "motor_verdict": "NOISE",
+              "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
+            },
+            "source": "ebs_v1_json_adapter"
+          },
+          "signals": [
+            {
+              "artifact_id": "auth:E001",
+              "confidence": "9/10",
+              "description": "Privileged VPN login from device not in inventory (DEV-UNKNOWN-17)",
+              "evidence_type": "auth_log",
+              "source": "auth_correlator",
+              "z_score": "63/20"
+            },
+            {
+              "artifact_id": "fs:E006",
+              "confidence": "9/10",
+              "description": "modified_time precedes the session that created the file (timestomp indicator)",
+              "evidence_type": "filesystem_metadata",
+              "source": "fs_timeline",
+              "z_score": "72/25"
+            }
+          ]
+        },
+        "seq": 5,
+        "timestamp": "2026-09-16T18:16:31.351340+00:00",
+        "tool": "vigia_pipeline"
+      },
+      {
+        "action": "CONTRADICTION_CHECK",
+        "case_id": "INC-EBS-TEST3",
+        "entry_sha256": "d71a285ea5dd5893f1f471b106371e0f692bfeede907835ad85bd0f42446d4a9",
+        "inputs_summary": {
+          "n_signals": "2"
+        },
+        "iteration": 0,
+        "note": "0 contradiction(s) \u2014 below threshold 1, no correction; 3 rule(s) not evaluable",
+        "outputs_summary": {
+          "contradictions_found": "0",
+          "rules_not_evaluable": [
+            "ENTROPY_VS_BEHAVIORAL: no signal carries a 'tool' key (this path emits evidence_type/source), and no producer emits behavioral_fingerprint \u2014 rule not evaluable",
+            "SEMIOTIC_VS_TECHNICAL: module_results has no 'technical_result' \u2014 no producer in this repository writes it, so alert_level defaults to LOW \u2014 rule not evaluable",
+            "CONFIDENCE_COLLAPSE: mca_score is the mean of the same confidences the rule thresholds on, so 'mean > 6/10 while > 7/10 of terms are < 3/10' is unsatisfiable \u2014 rule needs a different MCA producer, not..."
+          ],
+          "threshold": "1"
+        },
+        "seq": 6,
+        "timestamp": "2026-09-16T18:16:31.351442+00:00",
+        "tool": "contradiction_detector"
+      },
+      {
+        "action": "AGENT_EXIT",
+        "case_id": "INC-EBS-TEST3",
+        "entry_sha256": "d63850714411eafe779f4f6d1b1faecabbb10fcdb24bd90abf8f3ffd1bdf159b",
+        "inputs_summary": {
+          "verdict": "NO_SEMIOTIC_ANOMALY_DETECTED"
+        },
+        "iteration": 0,
+        "note": "Exit code 0 (NOISE) \u2014 analysis complete.",
+        "outputs_summary": {
+          "agent_verdict": "NOISE",
+          "exit_code": "0"
+        },
+        "seq": 7,
+        "timestamp": "2026-09-16T18:16:31.351618+00:00",
+        "tool": "vigia_agent"
+      }
+    ],
+    "start_time": "2026-09-16T18:16:30.977130+00:00",
+    "total_entries": 7
+  },
+  "case_id": "INC-EBS-TEST3",
+  "evidence_path": "/tmp/ebs-test2/evidence_high.json",
+  "evidence_sha256": "bf46d34115f713ce250b7fc81c33e3741f02922c80ae4418320e999f42062032",
+  "iterations_executed": 1,
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE INC-EBS-TEST3 ===\nEvidence: /tmp/ebs-test2/evidence_high.json\nEvidence SHA-256: bf46d34115f713ce250b7fc81c33e3741f02922c80ae4418320e999f42062032\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: NO_SEMIOTIC_ANOMALY_DETECTED\nPosterior confidence: 99/100\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 2 se\u00f1al(es): 2 primaria(s) de ['auth_correlator', 'fs_timeline'], 0 derivada(s)/no-analizada(s). Top z: Privileged VPN login from device not in =3.15, modified_time precedes the session that =2.88.\n[SECONDNESS] 2 se\u00f1al(es) primaria(s) sobre umbral z>2: Privileged VPN login from device not in inventory  (z=3.15); modified_time precedes the session that created th (z=2.88).\n[THIRDNESS] Hip\u00f3tesis: NO_SEMIOTIC_ANOMALY_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0000)\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Privileged VPN login from device not in inventory (DEV-UNKNOWN-17)] z=3.150 conf=0.90 \u2014 \n  [modified_time precedes the session that created the file (timestomp in] z=2.880 conf=0.90 \u2014 \n\n--- FINAL ALERT LEVEL ---\nHIGH \u2014 Significant anomalies detected. Priority forensic review recommended.\n\nCritical signals (z>3, primary): 1\nHigh signals (2<z<=3, primary): 1\nPrimary signals: 2 | Derived: 0 | Total: 2",
+  "pipeline_results": {
+    "abduction": {
+      "best_hypothesis": "NO_SEMIOTIC_ANOMALY_DETECTED",
+      "best_posterior": "99/100",
+      "confidence": {
+        "__fraction__": true,
+        "den": 100,
+        "num": 99
+      },
+      "is_conclusive": true,
+      "narrative": "[MOTOR] Label-blind selection: NO_SEMIOTIC_ANOMALY_DETECTED. Insufficient evidence of malicious intent (score=0.0000)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "",
+      "scenario_context_provenance": "case_description_unverified"
+    },
+    "case_id": "INC-EBS-TEST3",
+    "pipeline_meta": {
+      "artifact_count": 2,
+      "avg_score": "603/200",
+      "ebs_adapter_mode": "motor",
+      "expected_verdict": "UNKNOWN",
+      "resolve": {
+        "motor_confidence": "1.0",
+        "motor_reason": "Insufficient evidence of malicious intent (score=0.0000)",
+        "motor_score": "0.0",
+        "motor_verdict": "NOISE",
+        "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
+      },
+      "source": "ebs_v1_json_adapter"
+    },
+    "signals": [
+      {
+        "artifact_id": "auth:E001",
+        "confidence": {
+          "__fraction__": true,
+          "den": 10,
+          "num": 9
+        },
+        "description": "Privileged VPN login from device not in inventory (DEV-UNKNOWN-17)",
+        "evidence_type": "auth_log",
+        "source": "auth_correlator",
+        "z_score": {
+          "__fraction__": true,
+          "den": 20,
+          "num": 63
+        }
+      },
+      {
+        "artifact_id": "fs:E006",
+        "confidence": {
+          "__fraction__": true,
+          "den": 10,
+          "num": 9
+        },
+        "description": "modified_time precedes the session that created the file (timestomp indicator)",
+        "evidence_type": "filesystem_metadata",
+        "source": "fs_timeline",
+        "z_score": {
+          "__fraction__": true,
+          "den": 25,
+          "num": 72
+        }
+      }
+    ]
+  },
+  "runtime_fingerprint": "9bc7db4d164ea0460fc4b2e2985e3e23f4e19f6fa43766e5de52e125f774984c",
+  "sans_compliance": {
+    "accuracy_validation": true,
+    "analytical_reasoning": true,
+    "architectural_guardrails": true,
+    "audit_trail": true,
+    "evidence_integrity": true,
+    "self_correction": false
+  },
+  "self_corrections_applied": 0,
+  "signal_stats": {
+    "n_primary_signals": 2,
+    "n_total_signals": 2,
+    "n_unanalyzed_artifacts": 0
+  },
+  "vigia_agent_version": "1.0.0-SANS-2026"
+}

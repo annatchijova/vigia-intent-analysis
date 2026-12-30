@@ -1,0 +1,328 @@
+{
+  "agent_verdict": "SUSPICION",
+  "analysis_timestamp": "2026-08-09T19:04:34.291574+00:00",
+  "audit_trail": {
+    "agent_version": "1.0.0-SANS-2026",
+    "case_id": "HACK-BA-2026-001",
+    "end_time": "2026-08-09T19:04:34.291579+00:00",
+    "entries": [
+      {
+        "action": "AGENT_INITIALIZED",
+        "case_id": "HACK-BA-2026-001",
+        "entry_sha256": "cb9563028e23f96bca0634afa7bb0375459c418e35c03878668cc05365c241e2",
+        "inputs_summary": {
+          "agent_file": "/home/labestiadevigia/vigia-repo/vigia_agent.py",
+          "case_id": "HACK-BA-2026-001"
+        },
+        "iteration": 0,
+        "note": "Agent initialized \u2014 source SHA-256: aaf9d220f681ce27...; runtime fingerprint: 546a0ade7e898aad...",
+        "outputs_summary": {
+          "agent_sha256": "aaf9d220f681ce2720749a524979a01363811def99b4f13c2454dc29bc00e80e",
+          "agent_version": "1.0.0-SANS-2026",
+          "runtime_fingerprint": "546a0ade7e898aad07cff891361be5165b63fa7e86c1898908bbc3c2b921ce87"
+        },
+        "seq": 1,
+        "timestamp": "2026-08-09T19:04:33.686637+00:00",
+        "tool": "vigia_agent"
+      },
+      {
+        "action": "EVIDENCE_INTEGRITY_CHECK",
+        "case_id": "HACK-BA-2026-001",
+        "entry_sha256": "ef62d528dd6d16c711b7659cc127d8a852855c598350f2d400328506ac1fd593",
+        "inputs_summary": {
+          "path": "/home/labestiadevigia/hackathon-evidence/capture-20260809/HACK-BA-2026-001.case.json"
+        },
+        "iteration": 0,
+        "note": "Computing SHA-256 of original evidence",
+        "outputs_summary": {},
+        "seq": 2,
+        "timestamp": "2026-08-09T19:04:33.686814+00:00",
+        "tool": "sha256_hasher"
+      },
+      {
+        "action": "EVIDENCE_INTEGRITY_CHECK",
+        "case_id": "HACK-BA-2026-001",
+        "entry_sha256": "47502f2127e1b337851fb4c07fb575892608b6e8cf6164149357fa84dce3cb54",
+        "inputs_summary": {
+          "path": "/home/labestiadevigia/hackathon-evidence/capture-20260809/HACK-BA-2026-001.case.json"
+        },
+        "iteration": 0,
+        "note": "Evidence verified: 0c39629d78287bec...",
+        "outputs_summary": {
+          "sha256": "0c39629d78287bec35c4ba9c1e78a9e428ee8b829bb7af557c5b9f76fd65cadc"
+        },
+        "seq": 3,
+        "timestamp": "2026-08-09T19:04:33.686908+00:00",
+        "tool": "sha256_hasher"
+      },
+      {
+        "action": "PIPELINE_EXECUTE",
+        "case_id": "HACK-BA-2026-001",
+        "entry_sha256": "3266adac24c4abd36f9567fcff098a524fa6347cdc6684ed17446c774f4bdd10",
+        "inputs_summary": {
+          "evidence": "/home/labestiadevigia/hackathon-evidence/capture-20260809/HACK-BA-2026-001.case.json",
+          "iteration": "0",
+          "params": {}
+        },
+        "iteration": 0,
+        "note": "Executing pipeline \u2014 iteration 0",
+        "outputs_summary": {},
+        "seq": 4,
+        "timestamp": "2026-08-09T19:04:33.686999+00:00",
+        "tool": "vigia_pipeline"
+      },
+      {
+        "action": "PIPELINE_COMPLETE",
+        "case_id": "HACK-BA-2026-001",
+        "entry_sha256": "d6218d071541f2c1f798be9768aeff03192b34dbc2aaea0e7f2c5321e0c00bb9",
+        "inputs_summary": {
+          "iteration": "0"
+        },
+        "iteration": 0,
+        "note": "Pipeline completed \u2014 5 signals",
+        "outputs_summary": {
+          "abduction": {
+            "best_hypothesis": "SUSPICION_DETECTED",
+            "best_posterior": "29/50",
+            "confidence": "29/50",
+            "is_conclusive": "True",
+            "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2898)",
+            "narrative_provenance": "deterministic_motor_selection",
+            "scenario_context": "Whether the mandatory eligibility criterion (Apache-2.0 license, rules L78) was enforced consistently across winners and the reporting team. All facts are public GitHub state, hashed into content-addr...",
+            "scenario_context_provenance": "case_description_unverified"
+          },
+          "case_id": "HACK-BA-2026-001",
+          "pipeline_meta": {
+            "artifact_count": "5",
+            "avg_score": "1483/2500",
+            "ebs_adapter_mode": "motor",
+            "expected_verdict": "SUSPICION",
+            "resolve": {
+              "motor_confidence": "0.58",
+              "motor_reason": "Significant signal with structural support (score=0.2898)",
+              "motor_score": "0.2898",
+              "motor_verdict": "SUSPICION",
+              "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
+            },
+            "source": "ebs_v1_json_adapter"
+          },
+          "signals": [
+            {
+              "artifact_id": "A1_witness_fitness_no_license",
+              "confidence": "19/20",
+              "description": "Winner witness-fitness (nicolasLuduena) has no project license (GitHub license: None; only vendored reveal.js third-party licenses). Mandatory rule L78 requires Apache-2.0. Contract compiles; has midn",
+              "evidence_type": "document_record",
+              "source": "generate_forensic_hash",
+              "z_score": "361/400"
+            },
+            {
+              "artifact_id": "A2_m402_no_license",
+              "confidence": "19/20",
+              "description": "Winner m402 (julianariel) has no project license anywhere (GitHub license: None). Mandatory rule L78 requires Apache-2.0. Has midnightntwrk topic. Independent source from A1 (different author, differe",
+              "evidence_type": "document_record",
+              "source": "generate_forensic_hash",
+              "z_score": "361/400"
+            },
+            {
+              "artifact_id": "A3_adepe_compliant_control",
+              "confidence": "19/20",
+              "description": "CONTROL: winner adepe (SanFlan) COMPLIES with L78 \u2014 Apache-2.0 present at contract/LICENSE (added in first commit), just not at repo root. Contract compiles. Not an anomaly; establishes that compliant",
+              "evidence_type": "document_record",
+              "source": "generate_forensic_hash",
+              "z_score": "19/250"
+            },
+            {
+              "artifact_id": "A6_category_enforced_on_reporter",
+              "confidence": "7/10",
+              "description": "The organizers actively enforced Beginner/Open eligibility on the reporting team: after the team's own proactive disclosure of a prior merged PR (a code contribution to a Midnight repo), the team pres",
+              "evidence_type": "witness_testimony",
+              "source": "read_evidence",
+              "z_score": "49/100"
+            },
+            {
+              "artifact_id": "A7_selective_verification_compile_vs_license",
+              "confidence": "7/10",
+              "description": "An organizer publicly stated that 100% of contracts compiled this year \u2014 indicating the compile eligibility criterion (L146 Technical Gate) WAS verified/enforced (and it appears true: the checked winn",
+              "evidence_type": "organizer_statement",
+              "source": "read_evidence",
+              "z_score": "119/200"
+            }
+          ]
+        },
+        "seq": 5,
+        "timestamp": "2026-08-09T19:04:34.290650+00:00",
+        "tool": "vigia_pipeline"
+      },
+      {
+        "action": "CONTRADICTION_CHECK",
+        "case_id": "HACK-BA-2026-001",
+        "entry_sha256": "46c22f5ac02b9a7c1cc748f9ecbd940ccb79d44ccc724fd604925bab6ee70474",
+        "inputs_summary": {
+          "n_signals": "5"
+        },
+        "iteration": 0,
+        "note": "0 contradiction(s) \u2014 below threshold 2, no correction",
+        "outputs_summary": {
+          "contradictions_found": "0",
+          "threshold": "2"
+        },
+        "seq": 6,
+        "timestamp": "2026-08-09T19:04:34.291267+00:00",
+        "tool": "contradiction_detector"
+      },
+      {
+        "action": "AGENT_EXIT",
+        "case_id": "HACK-BA-2026-001",
+        "entry_sha256": "3489b29fc8e175110870ca5636738a831889517101f9295a584b34646ceafd4f",
+        "inputs_summary": {
+          "verdict": "SUSPICION_DETECTED"
+        },
+        "iteration": 0,
+        "note": "Exit code 5 (SUSPICION) \u2014 analysis complete.",
+        "outputs_summary": {
+          "agent_verdict": "SUSPICION",
+          "exit_code": "5"
+        },
+        "seq": 7,
+        "timestamp": "2026-08-09T19:04:34.291526+00:00",
+        "tool": "vigia_agent"
+      }
+    ],
+    "start_time": "2026-08-09T19:04:33.563762+00:00",
+    "total_entries": 7
+  },
+  "case_id": "HACK-BA-2026-001",
+  "evidence_path": "/home/labestiadevigia/hackathon-evidence/capture-20260809/HACK-BA-2026-001.case.json",
+  "evidence_sha256": "0c39629d78287bec35c4ba9c1e78a9e428ee8b829bb7af557c5b9f76fd65cadc",
+  "iterations_executed": 1,
+  "narrative": "=== VIG\u00cdA FORENSIC AGENT \u2014 CASE HACK-BA-2026-001 ===\nEvidence: /home/labestiadevigia/hackathon-evidence/capture-20260809/HACK-BA-2026-001.case.json\nEvidence SHA-256: 0c39629d78287bec35c4ba9c1e78a9e428ee8b829bb7af557c5b9f76fd65cadc\nAnalysis iterations: 1\nSelf-corrections applied: 0\n\n--- MAIN HYPOTHESIS ---\nHypothesis: SUSPICION_DETECTED\nPosterior confidence: 29/50\nConclusive: YES\n\n--- PEIRCEAN NARRATIVE ---\n[FIRSTNESS] 5 se\u00f1al(es): 5 primaria(s) de ['generate_forensic_hash', 'read_evidence'], 0 derivada(s)/no-analizada(s). Top z: Winner witness-fitness (nicolasLuduena) =0.90, Winner m402 (julianariel) has no project=0.90, An organizer publicly stated that 100% o=0.59.\n[SECONDNESS] Ninguna se\u00f1al primaria supera z>2 \u2014 sin desviaci\u00f3n estructural contra baseline en esta iteraci\u00f3n.\n[THIRDNESS] Hip\u00f3tesis: SUSPICION_DETECTED. Conclusiva: s\u00ed.\n\nRazonamiento del motor abductivo:\n[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2898)\n\n--- CASE CONTEXT (UNVERIFIED INPUT \u2014 NOT ANALYTICAL EVIDENCE) ---\nWhether the mandatory eligibility criterion (Apache-2.0 license, rules L78) was enforced consistently across winners and the reporting team. All facts are public GitHub state, hashed into content-addressed bundles and timestamped; the norm is the hashed official rules PDF (mtime 2026-07-22).\n\n--- TOP SIGNALS (top 5 by z-score) ---\n  [Winner witness-fitness (nicolasLuduena) has no project license (GitHub] z=0.902 conf=0.95 \u2014 \n  [Winner m402 (julianariel) has no project license anywhere (GitHub lice] z=0.902 conf=0.95 \u2014 \n  [An organizer publicly stated that 100% of contracts compiled this year] z=0.595 conf=0.70 \u2014 \n  [The organizers actively enforced Beginner/Open eligibility on the repo] z=0.490 conf=0.70 \u2014 \n  [CONTROL: winner adepe (SanFlan) COMPLIES with L78 \u2014 Apache-2.0 present] z=0.076 conf=0.95 \u2014 \n\n--- FINAL ALERT LEVEL ---\nMEDIUM \u2014 SUSPICION verdict with individual z-scores below threshold. Alert floored (B-028/B-065): an intent-class finding cannot present as LOW.\nReconciliation: verdict SUSPICION rests on hypothesis-level aggregation, not on any single high-magnitude signal. Per-signal magnitude level was: LOW (per-signal magnitude) \u2014 no individual primary signal exceeds z>2 in this iteration.\n\nCritical signals (z>3, primary): 0\nHigh signals (2<z<=3, primary): 0\nPrimary signals: 5 | Derived: 0 | Total: 5",
+  "pipeline_results": {
+    "abduction": {
+      "best_hypothesis": "SUSPICION_DETECTED",
+      "best_posterior": "29/50",
+      "confidence": {
+        "__fraction__": true,
+        "den": 50,
+        "num": 29
+      },
+      "is_conclusive": true,
+      "narrative": "[MOTOR] Label-blind selection: SUSPICION_DETECTED. Significant signal with structural support (score=0.2898)",
+      "narrative_provenance": "deterministic_motor_selection",
+      "scenario_context": "Whether the mandatory eligibility criterion (Apache-2.0 license, rules L78) was enforced consistently across winners and the reporting team. All facts are public GitHub state, hashed into content-addressed bundles and timestamped; the norm is the hashed official rules PDF (mtime 2026-07-22).",
+      "scenario_context_provenance": "case_description_unverified"
+    },
+    "case_id": "HACK-BA-2026-001",
+    "pipeline_meta": {
+      "artifact_count": 5,
+      "avg_score": "1483/2500",
+      "ebs_adapter_mode": "motor",
+      "expected_verdict": "SUSPICION",
+      "resolve": {
+        "motor_confidence": "0.58",
+        "motor_reason": "Significant signal with structural support (score=0.2898)",
+        "motor_score": "0.2898",
+        "motor_verdict": "SUSPICION",
+        "selection_function": "vigia_scorer._vigia_score (Aliseda selection)"
+      },
+      "source": "ebs_v1_json_adapter"
+    },
+    "signals": [
+      {
+        "artifact_id": "A1_witness_fitness_no_license",
+        "confidence": {
+          "__fraction__": true,
+          "den": 20,
+          "num": 19
+        },
+        "description": "Winner witness-fitness (nicolasLuduena) has no project license (GitHub license: None; only vendored reveal.js third-party licenses). Mandatory rule L78 requires Apache-2.0. Contract compiles; has midn",
+        "evidence_type": "document_record",
+        "source": "generate_forensic_hash",
+        "z_score": {
+          "__fraction__": true,
+          "den": 400,
+          "num": 361
+        }
+      },
+      {
+        "artifact_id": "A2_m402_no_license",
+        "confidence": {
+          "__fraction__": true,
+          "den": 20,
+          "num": 19
+        },
+        "description": "Winner m402 (julianariel) has no project license anywhere (GitHub license: None). Mandatory rule L78 requires Apache-2.0. Has midnightntwrk topic. Independent source from A1 (different author, differe",
+        "evidence_type": "document_record",
+        "source": "generate_forensic_hash",
+        "z_score": {
+          "__fraction__": true,
+          "den": 400,
+          "num": 361
+        }
+      },
+      {
+        "artifact_id": "A3_adepe_compliant_control",
+        "confidence": {
+          "__fraction__": true,
+          "den": 20,
+          "num": 19
+        },
+        "description": "CONTROL: winner adepe (SanFlan) COMPLIES with L78 \u2014 Apache-2.0 present at contract/LICENSE (added in first commit), just not at repo root. Contract compiles. Not an anomaly; establishes that compliant",
+        "evidence_type": "document_record",
+        "source": "generate_forensic_hash",
+        "z_score": {
+          "__fraction__": true,
+          "den": 250,
+          "num": 19
+        }
+      },
+      {
+        "artifact_id": "A6_category_enforced_on_reporter",
+        "confidence": {
+          "__fraction__": true,
+          "den": 10,
+          "num": 7
+        },
+        "description": "The organizers actively enforced Beginner/Open eligibility on the reporting team: after the team's own proactive disclosure of a prior merged PR (a code contribution to a Midnight repo), the team pres",
+        "evidence_type": "witness_testimony",
+        "source": "read_evidence",
+        "z_score": {
+          "__fraction__": true,
+          "den": 100,
+          "num": 49
+        }
+      },
+      {
+        "artifact_id": "A7_selective_verification_compile_vs_license",
+        "confidence": {
+          "__fraction__": true,
+          "den": 10,
+          "num": 7
+        },
+        "description": "An organizer publicly stated that 100% of contracts compiled this year \u2014 indicating the compile eligibility criterion (L146 Technical Gate) WAS verified/enforced (and it appears true: the checked winn",
+        "evidence_type": "organizer_statement",
+        "source": "read_evidence",
+        "z_score": {
+          "__fraction__": true,
+          "den": 200,
+          "num": 119
+        }
+      }
+    ]
+  },
+  "runtime_fingerprint": "546a0ade7e898aad07cff891361be5165b63fa7e86c1898908bbc3c2b921ce87",
+  "sans_compliance": {
+    "accuracy_validation": true,
+    "analytical_reasoning": true,
+    "architectural_guardrails": true,
+    "audit_trail": true,
+    "evidence_integrity": true,
+    "self_correction": false
+  },
+  "self_corrections_applied": 0,
+  "signal_stats": {
+    "n_primary_signals": 5,
+    "n_total_signals": 5,
+    "n_unanalyzed_artifacts": 0
+  },
+  "vigia_agent_version": "1.0.0-SANS-2026"
+}

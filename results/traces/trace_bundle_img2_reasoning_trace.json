@@ -1,0 +1,106 @@
+{
+  "case_id": "TRACE-IMG2",
+  "chain_tip_sha256": "865482cd3ae47f1e94cce3d2c2f161eef443aa5af2b57fb7d07cf92b900661c4",
+  "confidence_stored": "3/5",
+  "confidence_submitted": "1/1",
+  "confidence_warnings": [
+    "Confidence 1 capped at 3/5 (diversity ceiling: 1/3 observation groups)"
+  ],
+  "contradictions": [],
+  "diversity": "1/3",
+  "quality": "MINIMAL",
+  "sealed_at": "2026-09-17T01:14:27.430745+00:00",
+  "steps": [
+    {
+      "kind": "objective",
+      "payload": {
+        "case_id": "TRACE-IMG2",
+        "objective": "Forensic intent analysis of /home/labestiadevigia/vigia-repo/evidence/owl-2019-hd1-windows",
+        "trace_version": "1.0"
+      },
+      "seq": 0
+    },
+    {
+      "kind": "hypothesis",
+      "payload": {
+        "description": "INTENT_DETECTED",
+        "label": "primary"
+      },
+      "seq": 1
+    },
+    {
+      "kind": "evidence",
+      "payload": {
+        "negation_detected": true,
+        "observation": "NOT_ANALYZED",
+        "text": "artifact not analyzed: registry"
+      },
+      "seq": 2
+    },
+    {
+      "kind": "decision",
+      "payload": {
+        "confidence": "1/1",
+        "verdict": "INTENT"
+      },
+      "seq": 3
+    }
+  ],
+  "tool_execution_log": [
+    {
+      "chain_version": "2",
+      "entry_hash": "2439940b8506789a819660a999707b649c0df7889083f042a19612bcd0d70834",
+      "event_id": "rt-TRACE-IMG2:0",
+      "input_hash": "ab391968efa8bab34b91743462d36a1a950239b392d224ed81ccc98353276acd",
+      "mode": "python_fallback",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "result_summary": "Forensic intent analysis of /home/labestiadevigia/vigia-repo/evidence/owl-2019-hd1-windows",
+      "seq": 1,
+      "target": "TRACE-IMG2",
+      "timestamp": "2026-09-17T01:14:27.430745+00:00",
+      "tool": "reasoning:objective"
+    },
+    {
+      "chain_version": "2",
+      "entry_hash": "f790f08954060ab4eca648ef9dbbfbd1b44a9821adb5888b0283710e9a3876ff",
+      "event_id": "rt-TRACE-IMG2:1",
+      "input_hash": "3735a46db1eab5ac83beed1637f93a9e766204eaa7868e0ba11e930a5cdecec8",
+      "mode": "python_fallback",
+      "prev_hash": "2439940b8506789a819660a999707b649c0df7889083f042a19612bcd0d70834",
+      "result_summary": "primary: INTENT_DETECTED",
+      "seq": 2,
+      "target": "TRACE-IMG2",
+      "timestamp": "2026-09-17T01:14:27.430745+00:00",
+      "tool": "reasoning:hypothesis"
+    },
+    {
+      "chain_version": "2",
+      "entry_hash": "f9ee4428bebc164f7173bf53a7d019d603b6932e4085173b542ca89cb06b5ecb",
+      "event_id": "rt-TRACE-IMG2:2",
+      "input_hash": "b62bed8b40e6e1cdede41803bf416207d89f936870e9c491270083d89a1c396e",
+      "mode": "python_fallback",
+      "prev_hash": "f790f08954060ab4eca648ef9dbbfbd1b44a9821adb5888b0283710e9a3876ff",
+      "result_summary": "[NOT_ANALYZED] artifact not analyzed: registry (-)",
+      "seq": 3,
+      "target": "TRACE-IMG2",
+      "timestamp": "2026-09-17T01:14:27.430745+00:00",
+      "tool": "reasoning:evidence"
+    },
+    {
+      "chain_version": "2",
+      "entry_hash": "865482cd3ae47f1e94cce3d2c2f161eef443aa5af2b57fb7d07cf92b900661c4",
+      "event_id": "rt-TRACE-IMG2:3",
+      "input_hash": "b34319fc3bbab02bec93ef75f81916052654585a07a8b3a0619d6f77c1d4448c",
+      "mode": "python_fallback",
+      "prev_hash": "f9ee4428bebc164f7173bf53a7d019d603b6932e4085173b542ca89cb06b5ecb",
+      "result_summary": "{'verdict': 'INTENT', 'confidence': '1/1'}",
+      "seq": 4,
+      "target": "TRACE-IMG2",
+      "timestamp": "2026-09-17T01:14:27.430745+00:00",
+      "tool": "reasoning:decision"
+    }
+  ],
+  "trace_id": "rt-TRACE-IMG2",
+  "trace_version": "1.0",
+  "verdict": "INTENT"
+}
